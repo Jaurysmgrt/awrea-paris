@@ -27,11 +27,11 @@ export const MAX_GAP = 2;
 export const MIN_CHARS = 50;
 /**
  * Variations d'interlettrage (em) et d'espace entre les mots (em) essayées, des plus discrètes aux plus
- * fortes. Police des textes en Avenir Next ou Mulish (23/11) : leurs espaces s'élargissaient plus que
+ * fortes. Police des textes en Mulish (depuis le 23/11) : ses espaces s'élargissaient plus que
  * ceux de Cormorant ; l'espace entre les mots peut désormais se resserrer d'un cran de plus (−0,05 em,
  * soit 80 % de l'espace de Mulish au plus serré, la limite usuelle des logiciels de mise en page), et la
  * recherche continue tant que le plus grand espace dépasse 1,3 fois l'espace normal (SATISFAIT). Les
- * mesures se font sur la police réellement affichée : les mêmes réglages valent pour les deux.
+ * mesures se font sur la police réellement affichée.
  */
 const TRACKING = [0, -0.0025, 0.0025, -0.005, 0.005, -0.0075, 0.0075, -0.01, 0.01, -0.0125, 0.0125, -0.015, 0.015];
 const WORDS = [0, -0.025, -0.05];

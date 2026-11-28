@@ -2,10 +2,10 @@
  * Rendu d'un e-mail composé de blocs (lib/email/blocks.ts) en HTML compatible avec les messageries :
  * tableaux, styles en ligne, logo officiel en image (public/brand), polices comme sur le site (grands
  * titres en Fraunces 120pt Light, droite, 300 ; petits titres, signature et devise en Fraunces 72pt
- * Italic, 400, jamais sous 24 px ; servies par /fonts, repli sur Georgia, puis serif) ; texte en
- * Avenir Next Regular (choix de la créatrice du 23/11), installée sur les appareils Apple, sinon
- * Helvetica Neue, Helvetica ou Arial, sans police à télécharger (Outlook pour Windows compris, qui
- * sinon prendrait Times New Roman), bouton en pilule « à toute épreuve » pour Outlook, mode sombre
+ * Italic, 400, jamais sous 24 px ; repli sur Georgia, puis serif) ; texte en Mulish Regular (choix de
+ * la créatrice du 28/11), repli sur Helvetica Neue, Helvetica ou Arial ; les deux servies par /fonts
+ * (Outlook pour Windows compris, qui sinon prendrait Times New Roman), bouton en pilule « à toute
+ * épreuve » pour Outlook, mode sombre
  * (Apple Mail, Outlook.com, iOS), version texte. Le même rendu sert à l'envoi, à l'aperçu de
  * l'éditeur (simulation de Gmail, Apple Mail, Outlook, téléphone, clair et sombre) et à l'export
  * vers Brevo ou Klaviyo (repères convertis dans leur syntaxe).
@@ -128,8 +128,8 @@ const imageUrl = (src: string, ctx: EmailContext, width = 1200) => {
 // ------------------------------------------------------------------ styles
 
 function fonts(ctx: EmailContext) {
-  // Outlook pour Windows ignore Fraunces et n'a pas Avenir Next : Georgia pour les titres, Arial pour
-  // le texte (ce que lui imposent ses règles, msoRepli)
+  // Outlook pour Windows ignore les polices du site : Georgia pour les titres, Arial pour le texte (ce
+  // que lui imposent ses règles, msoRepli)
   if (ctx.client === "outlook") return { display: "Georgia, serif", text: "Arial, sans-serif" };
   return fontStacks;
 }
@@ -156,13 +156,14 @@ export const msoRepli = `<!--[if mso]><style>h1,p,div,td,a,span{font-family:Aria
 const marksCss = `tbody[data-bloc]{cursor:pointer}tbody[data-bloc]:hover>tr>td{box-shadow:inset 0 0 0 1px ${palette.taupe}}tbody[data-choisi]>tr>td,tbody[data-choisi]:hover>tr>td{box-shadow:inset 0 0 0 2px ${palette.taupeDeep}}tbody[data-a-ecrire] :is(p,h1){color:${palette.taupeDeep}!important}`;
 
 function head(ctx: EmailContext, title: string) {
-  // les deux faces de Fraunces (droite fine 300 pour les grands titres, italique 400 pour les petits),
-  // servies par le site ; Gmail les ignore et prend Georgia. Le texte n'a aucune police à télécharger.
+  // les deux faces de Fraunces (droite fine 300 pour les grands titres, italique 400 pour les petits)
+  // et Mulish pour le texte, servies par le site ; Gmail les ignore et prend Georgia et Helvetica
   const fontFace =
     ctx.client === "gmail" || ctx.client === "outlook"
       ? ""
       : `<!--[if !mso]><!--><style>@font-face{font-family:'Fraunces';font-weight:300;font-style:normal;src:url('${ctx.assets ?? ctx.site}/fonts/fraunces-120pt-light-latin.woff2') format('woff2');}
-@font-face{font-family:'Fraunces';font-weight:400;font-style:italic;src:url('${ctx.assets ?? ctx.site}/fonts/fraunces-72pt-italic-latin.woff2') format('woff2');}</style><!--<![endif]-->`;
+@font-face{font-family:'Fraunces';font-weight:400;font-style:italic;src:url('${ctx.assets ?? ctx.site}/fonts/fraunces-72pt-italic-latin.woff2') format('woff2');}
+@font-face{font-family:'Mulish';font-weight:400;font-style:normal;src:url('${ctx.assets ?? ctx.site}/fonts/mulish-latin-400.woff2') format('woff2');}</style><!--<![endif]-->`;
   const darkRules = `.e-page{background:${dark.page}!important}.e-card{background:${dark.card}!important}.e-ink{color:${dark.ink}!important}.e-soft{color:${dark.soft}!important}.e-line{border-color:${dark.line}!important}.e-btn{background:${dark.btn}!important;border-color:${dark.btn}!important}.e-btn a{color:${dark.onBtn}!important}.e-ink a{color:${dark.ink}!important}.e-logo-day{display:none!important}.e-logo-night{display:block!important;max-height:none!important;overflow:visible!important}`;
   const prefix = (sel: string) => darkRules.replace(/\.e-/g, `${sel} .e-`);
   // le thème sombre forcé de l'aperçu reprend exactement les règles du mode sombre

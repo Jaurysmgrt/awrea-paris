@@ -83,9 +83,9 @@
 
   /* ============================================================ TYPOGRAPHIE
      Fraunces pour les titres (très grands, interlignage serré : Fraunces 120pt Light droite pour les
-     grands titres, Fraunces 72pt Italic pour les petits titres de 25 px) ; Avenir Next Regular, ou
-     Mulish Regular là où elle manque, pour les textes, la navigation, les boutons et les formulaires
-     (choix de la créatrice du 23/11 : 18 px sur 32 px, chapeaux 20 px sur 32 px, jamais sous 16 px).
+     grands titres, Fraunces 72pt Italic pour les petits titres de 25 px) ; Mulish Regular pour les
+     textes, la navigation, les boutons et les formulaires (choix de la créatrice du 28/11 ; tailles
+     du 23/11 : 18 px sur 32 px, chapeaux 20 px sur 32 px, jamais sous 16 px).
      Interlignages sur la grille de 8 px. */
   .t-display,
   .t-giant,
@@ -869,7 +869,7 @@
   }
 
   /* ========================================================= ÉLÉMENTS DIVERS */
-  /* prix au format « 70,00 € », chiffres alignés (demandés à la police : Avenir Next et Mulish les
+  /* prix au format « 70,00 € », chiffres alignés (demandés à la police : Mulish les
      ont déjà par défaut) */
   .price {
     font-family: var(--font-body);

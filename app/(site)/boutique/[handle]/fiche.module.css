@@ -26,7 +26,7 @@
   justify-items: start;
 }
 /* le nom dans la police des textes, comme sur la maquette : jamais Fraunces pour un nom de pièce ;
-   depuis le passage à Avenir Next (23/11), à la taille d'un titre de bloc (28 puis 32 px) : plus
+   depuis le passage à Mulish (23/11), à la taille d'un titre de bloc (28 puis 32 px) : plus
    grand, une police au grand œil prenait l'allure d'une affiche à côté des titres en Fraunces */
 .nom {
   margin: 0;

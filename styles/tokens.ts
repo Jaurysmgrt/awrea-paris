@@ -12,13 +12,14 @@ export const palette = {
 } as const;
 
 /**
- * Polices des e-mails, comme sur le site. `display` : titres en Fraunces (grands titres de 28 px et
- * plus en Fraunces 120pt Light, droite, 300 ; petits titres en Fraunces 72pt Italic, 400), servie par
- * le site, repli sur Georgia. `text` : textes, boutons et étiquettes en Avenir Next Regular (choix de
- * la créatrice du 23/11), installée sur iPhone, iPad et Mac ; ailleurs, aucune police téléchargée
- * (les messageries les ignorent souvent) : Helvetica Neue, Helvetica, puis Arial.
+ * Polices des e-mails, comme sur le site, servies par le site (/fonts) et déclarées dans l'e-mail
+ * (Apple Mail et iOS les chargent ; Gmail et Outlook les ignorent et prennent le repli).
+ * `display` : titres en Fraunces (grands titres de 28 px et plus en Fraunces 120pt Light, droite,
+ * 300 ; petits titres en Fraunces 72pt Italic, 400), repli sur Georgia. `text` : textes, boutons et
+ * étiquettes en Mulish Regular (choix de la créatrice du 28/11 : Mulish partout), repli sur Helvetica
+ * Neue, Helvetica, puis Arial.
  */
 export const fontStacks = {
   display: "'Fraunces', Georgia, serif",
-  text: "'Avenir Next', Avenir, 'Helvetica Neue', Helvetica, Arial, sans-serif",
+  text: "'Mulish', 'Helvetica Neue', Helvetica, Arial, sans-serif",
 } as const;

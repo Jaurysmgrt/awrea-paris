@@ -8,8 +8,8 @@
  * Couleurs : noir, blanc cassé, gris pierre, gris taupe. La dorure vit dans les mots, les photos et
  * les bijoux, jamais dans l'interface.
  * Polices : Fraunces pour les titres (grands titres en 120pt Light droite, petits titres en 72pt
- * Italic) ; Avenir Next Regular, ou Mulish Regular là où Avenir Next manque, pour les textes, la
- * navigation, les menus, les boutons et les formulaires (choix de la créatrice du 23/11). Grille de
+ * Italic) ; Mulish Regular pour les textes, la navigation, les menus, les boutons et les formulaires
+ * (choix de la créatrice du 28/11 : Mulish partout, Avenir Next demandant une licence web payante). Grille de
  * 8 px : chaque espacement est un multiple de 8. Texte courant : 18 px sur 32 px, chapeaux 20 px sur
  * 32 px (1,6), 60 à 70 caractères par ligne ; jamais de texte sous 16 px.
  * Langage des maquettes : filets noirs très fins, champs soulignés, boutons et pastilles noirs en
@@ -43,15 +43,13 @@
      Deux piles (app/fonts.ts), aucune autre famille : ni la police du logo (jamais chargée), ni
      police système hors des replis.
      Titres : Fraunces, servie par le site.
-     Textes (choix de la créatrice du 23/11) : Avenir Next Regular, installée d'origine sur iPhone,
-     iPad et Mac et appelée par son nom (aucun fichier : police commerciale, RESSOURCES.md) ; puis
-     Avenir ; puis Mulish Regular (SIL OFL), servie par le site sans préchargement, que le navigateur
-     ne télécharge que si les deux premières manquent (Windows, Android) ; puis Arial. Tailles et
-     interlettrages valent pour les deux : aucun réglage propre à Mulish. */
+     Textes : Mulish Regular (SIL OFL), servie par le site et préchargée, pour toutes les clientes ;
+     puis le repli système sans empattement. Choix de la créatrice du 28/11 : Mulish partout, Avenir
+     Next (demandée le 23/11) demandant une licence web payante. */
   --font-*: initial;
   --font-display: var(--font-fraunces), "Fraunces", Georgia, "Times New Roman", serif;
   /* var(--font-mulish) : « mulish », son repli réglé sur Arial (next/font), Arial, sans-serif */
-  --font-body: "Avenir Next", "Avenir", var(--font-mulish);
+  --font-body: var(--font-mulish);
   /* ancien nom, gardé pour les feuilles existantes : c'est la police des textes */
   --font-sans: var(--font-body);
   /* Atelier seulement (tableau de bord privé, jamais le site public) : la police système de
@@ -60,10 +58,9 @@
   --font-ui: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 
   /* Échelle : valeurs mobiles ici, paliers tablette et ordinateur plus bas (:root).
-     Textes (23/11) : Avenir Next et Mulish ont un grand œil (hauteur d'x de 0,50 em pour Mulish,
-     mesurée sur son fichier, à peine moins pour Avenir Next ; 0,39 pour Cormorant Garamond, police
-     des textes jusqu'au 22/11) : le texte courant passe de 20 à 18 px, à peine plus grand à l'œil
-     qu'avant ; rien sous 16 px. Interlignages sur la grille de 8 px :
+     Textes (23/11, Mulish depuis le 28/11) : Mulish a un grand œil (hauteur d'x de 0,50 em, mesurée
+     sur son fichier ; 0,39 pour Cormorant Garamond, police des textes jusqu'au 22/11) : le texte
+     courant passe de 20 à 18 px, à peine plus grand à l'œil qu'avant ; rien sous 16 px. Interlignages sur la grille de 8 px :
      18 × 1,6 = 28,8 px en sortirait, le texte courant prend donc 32 px, comme les notes de 18 px avant
      lui (DESIGN.md) ; le chapeau, 20 px sur 32 px, tient le 1,6 exact. Les titres (Fraunces) ont leurs
      interlignages serrés, multiples de 8 px (--lh-step-*). */
@@ -227,8 +224,7 @@
   /* mesure du texte courant : 60 à 70 caractères, relative à la taille du texte (522 px à 18 px,
      580 px pour un chapeau à 20 px). Chasse moyenne d'un texte français du site (mesurée le 24/11
      sur la page Livraison et retours, les CGV, La Maison et la FAQ) : 0,453 em en Mulish, soit
-     64 caractères ; Avenir Next, qu'on ne peut pas mesurer sans son fichier, reste entre 60 et 70
-     tant que sa chasse ne s'écarte pas de plus de 7 % de celle de Mulish (RESSOURCES.md). */
+     64 caractères. */
   --measure: 29em;
 
   /* rôles de couleur de la scène courante (bascule noir / blanc cassé) */

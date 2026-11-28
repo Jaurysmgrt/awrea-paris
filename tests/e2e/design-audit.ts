@@ -1,7 +1,7 @@
 /**
  * Audit d'homogénéité d'une page, exécuté dans le navigateur (testeur « homogénéité ») :
- * piles de polices (Fraunces pour les titres ; pour les textes, depuis le 23/11, « Avenir Next »,
- * « Avenir » puis Mulish), italiques
+ * piles de polices (Fraunces pour les titres ; Mulish pour les textes, choix de la créatrice du
+ * 28/11), italiques
  * (seulement les titres en Fraunces), textes sous 16 px, couleurs saturées (aucune dorure dans
  * l'interface), espacements sur la grille de 8 px, interlignage 1,6 du texte courant (et notes sur
  * la grille), paragraphes justifiés seulement sur tablette et ordinateur, avec césure et assez de

@@ -10,17 +10,13 @@
  *   400 (« POLICE TITRES »).
  *   Les deux faces forment une seule famille : le style et la graisse choisissent la face
  *   (--font-style-title et --font-weight-title, --font-style-display ; styles/tokens.css).
- * - Textes, navigation, menus, boutons, formulaires, petits textes (choix de la créatrice du 23/11) :
- *   Avenir Next Regular (400). Police commerciale (Monotype) : aucun fichier n'est dans le projet ni
- *   servi par le site. Elle est installée d'origine sur iPhone, iPad et Mac, où la pile des textes
- *   la prend en premier par son nom (« Avenir Next », puis « Avenir » ; --font-body, styles/tokens.css),
- *   sans @font-face qui la déguiserait. Ailleurs (Windows, Android), Mulish Regular, police libre
- *   proche, sous son vrai nom (ci-dessous). Si la Maison achète un jour une licence web d'Avenir
- *   Next : ses fichiers iront dans styles/fonts (RESSOURCES.md), déclarés ici comme Mulish.
- *   Une seule graisse (400) : le navigateur n'imite jamais un gras ni un italique
- *   (`font-synthesis: none`, styles/base.css).
+ * - Textes, navigation, menus, boutons, formulaires, petits textes : Mulish Regular (400), pour toutes
+ *   les clientes (iPhone, Mac, Windows, Android). Choix de la créatrice du 28/11 : Mulish partout,
+ *   Avenir Next (demandée le 23/11) demandant une licence web payante ; aucune autre police n'est
+ *   appelée pour les textes (--font-body, styles/tokens.css). Une seule graisse (400) : le
+ *   navigateur n'imite jamais un gras ni un italique (`font-synthesis: none`, styles/base.css).
  *
- * Cormorant Garamond (textes jusqu'au 23/11) n'est plus chargée par aucune page : ses fichiers restent
+ * Cormorant Garamond (textes jusqu'au 22/11) n'est plus chargée par aucune page : ses fichiers restent
  * dans le dépôt pour les factures et étiquettes PDF (assets/pdf) et les e-mails déjà envoyés
  * (public/fonts).
  *
@@ -46,16 +42,16 @@ export const fraunces = localFont({
 });
 
 /**
- * Textes sur les appareils sans Avenir Next : Mulish Regular (SIL OFL, The Mulish Project Authors,
- * fichier du paquet @fontsource/mulish, sous-ensemble latin de Google Fonts). Jamais préchargée : le
- * navigateur ne la télécharge que si Avenir Next et Avenir manquent (jamais sur iPhone, iPad ni Mac),
- * et seulement pour les caractères de son sous-ensemble (unicode-range).
+ * Textes : Mulish Regular (SIL OFL, The Mulish Project Authors, fichier du paquet @fontsource/mulish,
+ * sous-ensemble latin de Google Fonts). Préchargée comme Fraunces : toutes les pages l'emploient, sur
+ * tous les appareils. Le sous-ensemble est déclaré (unicode-range) : un caractère qu'il n'a pas vient
+ * du repli système sans empattement, sans téléchargement inutile.
  */
 export const mulish = localFont({
   src: [{ path: "../styles/fonts/mulish-latin-400.woff2", weight: "400", style: "normal" }],
   variable: "--font-mulish",
   display: "swap",
-  preload: false,
+  preload: true,
   fallback: ["Arial", "sans-serif"],
   adjustFontFallback: "Arial",
   declarations: [

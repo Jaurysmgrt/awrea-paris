@@ -3,8 +3,8 @@
  * pierre et taupe, aucune dorure dans l'interface ; logo officiel en image (public/brand, blanc cassé
  * sur la bande noire) ; polices comme sur le site, le titre en Fraunces droite fine (300), la
  * signature et la devise en Fraunces italique (400, jamais sous 24 px), servies par /fonts, repli sur
- * Georgia ; le texte en Avenir Next Regular (choix de la créatrice du 23/11), sinon Helvetica Neue,
- * Helvetica ou Arial, sans police à télécharger (lib/email/render.ts) ; bouton noir en
+ * Georgia ; le texte en Mulish Regular (choix de la créatrice du 28/11), servie aussi par /fonts,
+ * repli sur Helvetica Neue, Helvetica ou Arial (lib/email/render.ts) ; bouton noir en
  * pilule ; espacements multiples de 8 px. Tableaux et styles en ligne pour la
  * compatibilité des messageries.
  */
@@ -75,7 +75,8 @@ export function brandEmail(input: BrandEmailInput): { html: string; text: string
   const html = `<!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>${esc(input.title)}</title>
 <!--[if !mso]><!--><style>@font-face{font-family:'Fraunces';font-weight:300;font-style:normal;src:url('${absolute("/fonts/fraunces-120pt-light-latin.woff2")}') format('woff2');}
-@font-face{font-family:'Fraunces';font-weight:400;font-style:italic;src:url('${absolute("/fonts/fraunces-72pt-italic-latin.woff2")}') format('woff2');}</style><!--<![endif]-->
+@font-face{font-family:'Fraunces';font-weight:400;font-style:italic;src:url('${absolute("/fonts/fraunces-72pt-italic-latin.woff2")}') format('woff2');}
+@font-face{font-family:'Mulish';font-weight:400;font-style:normal;src:url('${absolute("/fonts/mulish-latin-400.woff2")}') format('woff2');}</style><!--<![endif]-->
 ${msoRepli}</head>
 <body style="margin:0;padding:0;background:${pearl};">
 <div style="display:none;max-height:0;overflow:hidden;">${esc(input.preheader)}</div>
