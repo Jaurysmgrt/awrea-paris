@@ -1181,3 +1181,13 @@ couverts par des tests (`tests/unit/rapprochement.test.ts`, règles du rapproche
 - Fiche : bloc « Créée pour vous » sous le bouton (trois repères, délai de confection dit une seule fois, lien vers les étapes) ; règle de « Trouver ma taille », colis du panier, enveloppe du contact.
 - Tests : unitaires (délais lus dans les réglages, icônes, accord des langues) et parcours (frise, délais, bloc de la fiche et son lien, anglais) ; captures de 360 à 1920 px, Jour et Nuit.
 - À valider par la créatrice : nouveau chapeau de Savoir-faire, version française de son introduction, titre « Créée pour vous » (« Made for you »), délai placé sous le bouton, texte du lien vers les étapes, icônes des étapes, phrase de fin des délais (5 à 10 jours ouvrés au total après la confection).
+
+## Typographie : Avenir Next pour les textes (cahier de la créatrice du 23/11)
+
+- Textes, navigation, menus, boutons et formulaires en Avenir Next Regular sur iPhone, iPad et Mac, sinon Mulish Regular (SIL OFL), servie par le site sans préchargement ; Fraunces gardée pour les titres ; Cormorant Garamond plus chargée nulle part (facture et étiquettes PDF inchangées, elles intègrent son fichier). Aucun fichier Avenir Next servi : police commerciale, emplacement prévu pour une licence web (`RESSOURCES.md`).
+- Texte courant 18 px sur 32, chapeaux 20 px sur 32, notes 16 px, mesure de 29 em (64 caractères), capitales à 0,04 em, aucun espacement de lettres ajouté à la navigation ni aux boutons ; nom de la pièce à 32 px.
+- Justification réglée pour la nouvelle police : plus grand espace médian 1,33 fois l’espace normal, aucun au-delà de 2.
+- E-mails en Avenir Next, Helvetica ou Arial, sans police à télécharger ; Outlook en Arial et Georgia.
+- Audit des tokens et parcours d’homogénéité à la nouvelle règle ; CLAUDE.md, DESIGN.md, MARQUE.md, RESSOURCES.md et ETAT.md mis à jour.
+- Maintenance de nuit : les parcours complets disposent de 60 minutes (ils en prennent 35 ; la coupure à 30 minutes causait l’alerte « Parcours complets » depuis le 24/11).
+- À valider par la créatrice : interlignage de 32 px pour 18 px (1,78 au lieu de 1,6, pour rester sur la grille de 8 px), capitales moins espacées, nom de la pièce à 32 px, rendu réel d’Avenir Next sur iPhone et Mac, achat éventuel d’une licence web pour Windows et Android.

@@ -32,7 +32,7 @@
 | Point | État |
 | --- | --- |
 | Palette, dorure absente de l'interface | **Fait** : tokens, CSS, e-mails, signatures (halo blanc, fondu blanc entre les pages) ; plus de texture de dentelle sur les fonds (27/10) |
-| Polices officielles : Fraunces 120pt Light (grands titres, 27/10), Fraunces 72pt Italic (petits titres) et Cormorant Garamond (textes) | **Fait** : WOFF2 servis par le site (`styles/fonts`, `next/font/local`), licences OFL ; anciennes polices retirées et refusées par `npm run audit:tokens` ; Croisan jamais chargée |
+| Polices officielles : Fraunces 120pt Light (grands titres, 27/10), Fraunces 72pt Italic (petits titres) et Avenir Next Regular (textes, 23/11 ; sinon Mulish) | **Fait** : WOFF2 servis par le site (`styles/fonts`, `next/font/local`), licences OFL ; anciennes polices retirées et refusées par `npm run audit:tokens` ; Croisan jamais chargée |
 | Logo officiel | **Fait** : PNG à fond transparent dans `public/brand/` (`awrea-logo.png`, `awrea-logo-blanc.png`, `awrea-monogramme.png`, `awrea-aw.png`), déclarés dans `content/brand/assets.ts`, affichés en masque par `components/brand/Logo.tsx` ; icônes `app/icon.png` et `app/apple-icon.png`. **À faire** : SVG à fournir par la Maison ; anciens fichiers SVG provisoires retirés par le nettoyage technique (**En cours**) |
 | Langage des maquettes étendu à tout le site | **En cours** : primitives dans `styles/components.css` et `DESIGN.md` (`.btn`, `.field`, `.badge`, `.rule--center`, `.media--card`, `PageHeader`) ; pages refaites lot par lot |
 | En-tête et pied de page des maquettes | **En cours** (lot en-tête et pied de page) |

@@ -37,14 +37,19 @@ base, compilation et parcours Playwright doivent être verts.
 ## Design et contenu (référence : `MARQUE.md`)
 
 - **Ressources officielles** (`ressources-awrea/`, inventaire et droits dans `RESSOURCES.md`) : elles
-  priment sur toute autre consigne de typographie, de textes, de produits et de mise en page.
+  priment sur toute autre consigne de typographie, de textes, de produits et de mise en page (une
+  exception : la police des textes, Avenir Next depuis le 23/11 à la demande de la créatrice).
 - Palette unique : noir `#0A0A0A`, blanc cassé `#F7F6F3`, gris pierre `#E4E2DD`, gris taupe `#8C8780`
   (textes secondaires ; `--color-taupe-deep` pour les petits textes sur fond clair). La dorure fait
   partie de l'identité dans les mots, les photos et les bijoux, **jamais comme couleur de l'interface**.
 - Polices officielles : Fraunces pour les titres, en Fraunces 120pt Light droite (300) pour les
   grands titres de 28 px et plus (choix de la créatrice du 27/10) et en Fraunces 72pt Italic 400 pour
-  les petits titres de 25 px, et Cormorant Garamond 400 pour les textes, la navigation, les boutons et les formulaires (texte courant
-  20 px sur 32 px, jamais sous 16 px). Aucune autre police ; la police du logo (Croisan, licence
+  les petits titres de 25 px ; Avenir Next Regular (400) pour les textes, la navigation, les menus, les
+  boutons et les formulaires (choix de la créatrice du 23/11), appelée par son nom là où elle est
+  installée (iPhone, iPad, Mac), sinon Mulish Regular (SIL OFL, servie par le site sans préchargement) :
+  texte courant 18 px sur 32 px, chapeaux 20 px sur 32 px, jamais sous 16 px. Aucun fichier Avenir Next
+  n'est servi (police commerciale, `RESSOURCES.md`) ; Cormorant Garamond n'est plus chargée (PDF
+  seulement). Aucune autre police ; la police du logo (Croisan, licence
   personnelle) n'est jamais chargée : le logo vient des fichiers officiels (`content/brand/assets.ts`).
   Ni faux italique ni faux gras. Seule exception : l'Atelier, outil privé, en police système
   lisible (choix de la créatrice du 09/11, `DESIGN.md` › Atelier).
