@@ -24,7 +24,8 @@ const checks = [
   { name: "Base clientes et sécurité par ligne", cmd: "npm run test:db" },
   { name: "Clés secrètes absentes du dépôt", cmd: "node scripts/secret-scan.mjs" },
   { name: "Compilation", cmd: "npm run build" },
-  { name: "Parcours complets (démonstration, bureau et mobile)", cmd: "npx playwright test --reporter=line" },
+  // Plus de 500 parcours sur un seul processus : 30 minutes ne suffisent plus (35 environ en novembre 2026).
+  { name: "Parcours complets (démonstration, bureau et mobile)", cmd: "npx playwright test --reporter=line", minutes: 60 },
   ...(online
     ? [
         { name: "Sécurité du site en ligne (TLS, HTTPS, en-têtes, vulnérabilités, intrusions)", cmd: `node scripts/security-check.mjs ${site} --json maintenance/securite.json` },
@@ -43,7 +44,7 @@ fs.mkdirSync("maintenance", { recursive: true });
 const results = [];
 for (const c of checks) {
   const started = Date.now();
-  const r = spawnSync("bash", ["-lc", c.cmd], { encoding: "utf8", env: { ...process.env, ...(c.env ?? {}), CI: "1" }, maxBuffer: 64 * 1024 * 1024, timeout: 30 * 60 * 1000 });
+  const r = spawnSync("bash", ["-lc", c.cmd], { encoding: "utf8", env: { ...process.env, ...(c.env ?? {}), CI: "1" }, maxBuffer: 64 * 1024 * 1024, timeout: (c.minutes ?? 30) * 60 * 1000 });
   const out = `${r.stdout ?? ""}\n${r.stderr ?? ""}`.trim();
   const ok = r.status === 0;
   results.push({ name: c.name, cmd: c.cmd, ok, warnOnly: Boolean(c.warnOnly), minutes: Math.round((Date.now() - started) / 600) / 100, tail: out.split("\n").slice(-60).join("\n") });
