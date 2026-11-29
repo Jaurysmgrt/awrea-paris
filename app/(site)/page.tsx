@@ -4,25 +4,33 @@ import { getDoc } from "@/lib/edition/read";
 import { fill } from "@/lib/edition/fill";
 import { getCurrentCollection, getProducts, getProductsByHandles } from "@/lib/commerce";
 import { delaiText, type CatalogueTexts } from "@/lib/commerce/texts";
+import { formatPrice } from "@/lib/format";
+import { getLocale } from "@/lib/i18n/server";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { Section } from "@/components/ui/Section";
 import { SplitTitle } from "@/components/ui/SplitTitle";
+import { Media } from "@/components/ui/Media";
 import { NewsletterForm } from "@/components/ui/NewsletterForm";
-import { ProductCard } from "@/components/commerce/ProductCard";
-import { Visuel } from "@/components/home/Visuel";
+import { ProvisionalNote } from "@/components/commerce/ProvisionalNote";
 import { SortieFilm } from "@/components/home/SortieFilm";
 import { VideoLazy } from "@/components/ui/VideoLazy";
 import { delaiDeFamille } from "@/components/home/delais";
-import ed from "@/components/home/editorial.module.css";
 import styles from "./accueil.module.css";
 
 /**
- * Accueil : un film plein écran sous le logo et le menu, l'histoire de la Maison (texte officiel
- * TEASING MARQUE, à côté d'une pièce en grand : choix de la créatrice du 01/11, sans son portrait), la collection Hypnotic Lace (texte officiel TEXTE DE
- * COLLECTION), une sélection de pièces, la création sur demande et la lettre de la Maison. Un
- * message et un appel à l'action par section ; les textes officiels de la créatrice sont marqués
- * data-officiel (seule la typographie y est contrôlée).
- * Textes : content/site/fr/accueil.json (éditeur visuel « Édition »).
+ * Accueil, nouvelle composition du 29/11 (revue de design) : cinq sections, puis le pied de page,
+ * au fer à gauche sur une seule colonne d'alignement, en alternance noir et blanc, un seul appel
+ * par section, des photos de tailles différentes aux angles droits.
+ * 1. le film d'ouverture, le logo et le menu posés dessus en blanc, rien d'écrit (01/11) ;
+ * 2. La Maison (blanc) : le titre géant, la pièce en grand, le texte officiel du TEASING MARQUE
+ *    décalé à côté, la chute en Fraunces italique, un lien souligné vers La Maison ;
+ * 3. « Hypnotic Lace » (noir) : le texte officiel de la collection, collant, et trois pièces en
+ *    page de magazine, une ligne chacune (nom et prix) ; une pilule vers la collection ;
+ * 4. L'atelier (blanc) : trois photos de l'atelier en noir et blanc, « Créée pour vous », les
+ *    délais lus dans le catalogue, un lien vers les étapes ;
+ * 5. la lettre de la Maison (noir), en deux colonnes.
+ * Textes officiels marqués data-officiel (seule la typographie y est contrôlée). Textes et photos :
+ * content/site/fr/accueil.json (éditeur visuel « Édition »).
  */
 type Accueil = typeof import("@/content/site/fr/accueil.json");
 
@@ -36,18 +44,19 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function HomePage() {
-  const [t, catalogue, collection, pieces] = await Promise.all([getDoc<Accueil>("accueil"), getDoc<CatalogueTexts>("catalogue"), getCurrentCollection(), getProducts()]);
-  // la sélection choisie dans l'éditeur ; à défaut, les premières pièces de la collection en cours
-  const choisies = (await getProductsByHandles(t.selection.pieces)).filter((p) => p.variants.length > 0);
-  const selection = choisies.length ? choisies : pieces.filter((p) => !collection || p.collection === collection.handle).slice(0, 3);
+  const [t, catalogue, collection, pieces, locale] = await Promise.all([getDoc<Accueil>("accueil"), getDoc<CatalogueTexts>("catalogue"), getCurrentCollection(), getProducts(), getLocale()]);
+  // les pièces choisies dans l'éditeur ; à défaut, les premières pièces de la collection en cours
+  const choisies = (await getProductsByHandles(t.collection.pieces)).filter((p) => p.variants.length > 0);
+  const selection = (choisies.length ? choisies : pieces.filter((p) => !collection || p.collection === collection.handle)).slice(0, 3);
   const delais = { hauts: delaiText(catalogue, delaiDeFamille(pieces, "hauts")), robes: delaiText(catalogue, delaiDeFamille(pieces, "robes")) };
-  const { ouverture, maison, collection: col, surDemande, lettre } = t;
+  const { ouverture, maison, collection: col, atelier, lettre } = t;
+  const photosAtelier = atelier.images as { src: string; alt: string; width: number; height: number; provisoire?: boolean }[];
 
   return (
     <>
-      {/* ------------------------------------------------ OUVERTURE : un film plein écran dès le haut de
-          la page, le logo et le menu posés dessus en blanc, rien d'écrit (réponses de la créatrice du
-          01/11 : « vidéo plein écran », « en blanc », « rien », inspiration Dior) */}
+      {/* ------------------------------------------------ 1. OUVERTURE : un film plein écran dès le haut
+          de la page, le logo et le menu posés dessus en blanc, rien d'écrit (réponses de la créatrice
+          du 01/11 : « vidéo plein écran », « en blanc », « rien », inspiration Dior) */}
       <Section theme="ivory">
         <div className={styles.film} data-film>
           <VideoLazy
@@ -62,127 +71,125 @@ export default async function HomePage() {
         </div>
       </Section>
 
-      {/* ------------------------------------------------ L'HISTOIRE DE LA MAISON (TEASING MARQUE,
-          officiel) : le titre, le chapeau, puis une pièce en grand à côté du texte de la Maison */}
-      <Section theme="ivory" className="section--tall" labelledBy="accueil-titre">
-        <div className="container">
-          <header className={`${ed.tete} ${ed.centre}`} data-officiel>
-            <SplitTitle id="accueil-titre" text={maison.texte.titre} className={`t-display ${styles.titre}`} />
-            <p className="t-lead t-center">
-              {maison.texte.accroche}
-            </p>
+      {/* ------------------------------------------------ 2. LA MAISON (TEASING MARQUE, officiel) : une
+          page de magazine, asymétrique ; le texte commence plus bas que la photo */}
+      <Section theme="ivory" className={`section--tall ${styles.maison}`} labelledBy="accueil-titre">
+        <div className={`container ${styles.maisonGrille}`} data-officiel>
+          <header className={styles.maisonTitre}>
+            <SplitTitle id="accueil-titre" text={maison.texte.titre} className="t-giant" />
           </header>
-          <div className={`${ed.split} ${styles.grande} ${ed.apresTete}`}>
-            <Visuel image={maison.image} sizes="(min-width: 64rem) 55vw, (min-width: 48rem) 31rem, 100vw" />
-            <div className={ed.texte} data-officiel>
-              <p className="t-body">{maison.texte.paragraphe}</p>
-            </div>
-          </div>
-          <div className={`${ed.chute} ${ed.centre}`} data-officiel>
-            {maison.texte.chute.map((ligne) => (
-              <p key={ligne} className="t-lead t-center">
-                {ligne}
+          <figure className={styles.maisonPhoto}>
+            <Media image={maison.image} ratio="portrait" sizes="(min-width: 64rem) 45vw, 100vw" />
+            <ProvisionalNote image={maison.image} />
+          </figure>
+          <div className={styles.maisonTexte}>
+            <p className="t-lead t-left">{maison.texte.accroche}</p>
+            {maison.texte.paragraphes.map((p) => (
+              <p key={p} className="t-body">
+                {p}
               </p>
             ))}
           </div>
-          <div className={`${ed.action} ${ed.centre}`}>
-            <Link href={maison.cta.href} className="btn">
-              {maison.cta.label}
-            </Link>
+          <div className={styles.maisonChute}>
+            {maison.texte.chute.map((ligne) => (
+              <p key={ligne} className={styles.citation}>
+                {ligne}
+              </p>
+            ))}
+            <p className={styles.lien}>
+              <Link href={maison.cta.href} className="btn btn--link">
+                {maison.cta.label}
+              </Link>
+            </p>
           </div>
         </div>
       </Section>
 
-      {/* ------------------------------------------------ LA COLLECTION (TEXTE DE COLLECTION, officiel) */}
-      <Section theme="ink" className="section--tall" labelledBy="accueil-collection">
-        <div className={`container ${ed.split} ${ed.flip}`}>
-          <Visuel image={col.image} sizes="(min-width: 64rem) 45vw, (min-width: 48rem) 31rem, 100vw" />
-          <div className={ed.texte}>
-            <div className={ed.tete}>
-              <div className={ed.tete} data-officiel>
-                <h2 id="accueil-collection" className="t-display">
-                  {col.texte.titre}
-                </h2>
-                <p className="t-lead t-left">
-                  {col.texte.accroche}
-                </p>
-              </div>
+      {/* ------------------------------------------------ 3. HYPNOTIC LACE (TEXTE DE COLLECTION,
+          officiel) : un seul message, un seul appel ; le texte reste à l'écran pendant que les
+          pièces défilent à côté */}
+      <Section theme="ink" className={`section--tall ${styles.collection}`} labelledBy="accueil-collection">
+        <div className={`container ${styles.collectionGrille}`}>
+          <div className={styles.collectionTexte}>
+            <div className={styles.collectionTete} data-officiel>
+              <p className="t-label">{col.surtitre}</p>
+              <h2 id="accueil-collection" className="t-display">
+                {col.texte.titre}
+              </h2>
+              <p className="t-lead t-left">{col.texte.accroche}</p>
             </div>
-            <div className={ed.texte} data-officiel>
+            <div className={styles.collectionParas} data-officiel>
               {col.texte.paragraphes.map((p) => (
                 <p key={p} className="t-body">
                   {p}
                 </p>
               ))}
             </div>
-            <div className={ed.action}>
+            <p className={styles.collectionAction}>
               <Link href={col.cta.href} className="btn">
                 {col.cta.label}
               </Link>
-            </div>
+            </p>
           </div>
-        </div>
-      </Section>
-
-      {/* ------------------------------------------------ SÉLECTION DE PIÈCES */}
-      {selection.length ? (
-        <Section theme="ivory" className="section--tall" labelledBy="accueil-pieces">
-          <div className="container">
-            <header className={`${ed.tete} ${ed.centre}`}>
-              <h2 id="accueil-pieces" className="t-h2">
-                {t.selection.titre}
-              </h2>
-            </header>
-            <ul className={`${styles.pieces} ${ed.apresTete}`}>
+          {selection.length ? (
+            <ul className={styles.pieces}>
               {selection.map((p, i) => (
-                <li key={p.handle}>
-                  <ProductCard product={p} sizes="(min-width: 64rem) 30vw, (min-width: 30rem) 45vw, 100vw" />
+                <li key={p.handle} className={styles.piece}>
+                  <Link href={`/boutique/${p.handle}`} className={styles.pieceLien}>
+                    {i === 0 ? <Media image={p.images[0]} ratio="look" sizes="(min-width: 64rem) 45vw, 100vw" /> : <Media image={p.images[0]} ratio="portrait" sizes="(min-width: 64rem) 22vw, 50vw" />}
+                    <span className={styles.pieceLigne}>{fill(col.legende, { piece: p.title, prix: formatPrice(p.price, locale) })}</span>
+                  </Link>
                 </li>
               ))}
+              <li className={styles.piecesNote}>
+                <ProvisionalNote groupe={selection.map((p) => p.images[0])} />
+              </li>
             </ul>
-            <div className={`${ed.action} ${ed.centre}`}>
-              <Link href={t.selection.cta.href} className="btn">
-                {t.selection.cta.label}
-              </Link>
-            </div>
-          </div>
-        </Section>
-      ) : null}
-
-      {/* ------------------------------------------------ CRÉATION SUR DEMANDE */}
-      <Section theme="ink" className="section--tall" labelledBy="accueil-sur-demande">
-        <div className={`container ${ed.split}`}>
-          <Visuel image={surDemande.image} ratio="look" sizes="(min-width: 64rem) 45vw, (min-width: 48rem) 31rem, 100vw" />
-          <div className={ed.texte}>
-            <div className={ed.tete}>
-              <h2 id="accueil-sur-demande" className="t-h2">
-                {surDemande.titre}
-              </h2>
-            </div>
-            <p className="t-body">
-              {fill(surDemande.texte, delais)}
-            </p>
-            <div className={ed.action}>
-              <Link href={surDemande.cta.href} className="btn">
-                {surDemande.cta.label}
-              </Link>
-            </div>
-          </div>
+          ) : null}
         </div>
       </Section>
 
-      {/* ------------------------------------------------ LA LETTRE DE LA MAISON */}
-      <Section theme="ivory" className="section--tall" labelledBy="accueil-lettre">
-        <div className={`container-text ${ed.centre}`}>
-          <div className={ed.tete}>
+      {/* ------------------------------------------------ 4. L'ATELIER : on montre au lieu de dire ;
+          trois photos de l'atelier en noir et blanc, la pièce créée pour vous, les délais du
+          catalogue */}
+      <Section theme="ivory" className={`section--tall ${styles.atelier}`} labelledBy="accueil-atelier">
+        <div className={`container ${styles.atelierGrille}`}>
+          <ul className={styles.atelierPhotos}>
+            {photosAtelier.map((im, i) => (
+              <li key={im.src} className={styles.atelierPhoto}>
+                {i === 1 ? <Media image={im} ratio="landscape" sizes="(min-width: 64rem) 30vw, 100vw" /> : <Media image={im} ratio={i === 0 ? "look" : "portrait"} sizes="(min-width: 64rem) 30vw, 50vw" />}
+              </li>
+            ))}
+          </ul>
+          <ProvisionalNote groupe={photosAtelier} />
+          <div className={styles.atelierTexte}>
+            <p className="t-label">{atelier.surtitre}</p>
+            <h2 id="accueil-atelier" className="t-h2">
+              {atelier.titre}
+            </h2>
+            <p className="t-lead t-left">{atelier.texte}</p>
+            <p className="t-body t-left">{fill(atelier.delais, delais)}</p>
+          </div>
+          <p className={styles.atelierLien}>
+            <Link href={atelier.cta.href} className="btn btn--link">
+              {atelier.cta.label}
+            </Link>
+          </p>
+        </div>
+      </Section>
+
+      {/* ------------------------------------------------ 5. LA LETTRE DE LA MAISON (maquette
+          NEWSLETTER), en deux colonnes : le titre à gauche, le formulaire à droite */}
+      <Section theme="ink" className={`section ${styles.lettre}`} labelledBy="accueil-lettre">
+        <div className={`container ${styles.lettreGrille}`}>
+          <div className={styles.lettreTexte}>
+            <p className="t-label">{lettre.surtitre}</p>
             <h2 id="accueil-lettre" className="t-h2">
               {lettre.titre}
             </h2>
-            <p className="t-body t-center">
-              {lettre.texte}
-            </p>
+            <p className="t-body t-left">{lettre.texte}</p>
           </div>
-          <div className={ed.formulaire}>
+          <div className={styles.lettreFormulaire}>
             <NewsletterForm source="home" />
           </div>
         </div>

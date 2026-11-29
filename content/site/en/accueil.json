@@ -11,7 +11,10 @@
       "officiel": true,
       "titre": "The essence of femininity, revealed in the evening",
       "accroche": "An evening wardrobe of one-of-a-kind pieces, between delicate lace and sculptural draping.",
-      "paragraphe": "The delicacy of lace converses with the strength of jewellery, in a subtle balance between sensuality and character. Each piece is made to order, far from the logic of mass production. This choice lies at the heart of our vision: to produce only what is desired, with awareness and respect for the environment. There is no stock, only creations designed for the person who wears them. Our designs come to life in the hands of French artisans, guardians of a precious savoir-faire. We give essential attention to working conditions and to the recognition of these crafts, convinced that the beauty of a piece is also born of the ethics that accompany it.",
+      "paragraphes": [
+        "The delicacy of lace converses with the strength of jewellery, in a subtle balance between sensuality and character. Each piece is made to order, far from the logic of mass production. This choice lies at the heart of our vision: to produce only what is desired, with awareness and respect for the environment. There is no stock, only creations designed for the person who wears them.",
+        "Our designs come to life in the hands of French artisans, guardians of a precious savoir-faire. We give essential attention to working conditions and to the recognition of these crafts, convinced that the beauty of a piece is also born of the ethics that accompany it."
+      ],
       "chute": [
         "To wear Awrea is to choose an exceptional piece, designed to stand the test of time.",
         "A creation that reveals the body instead of concealing it, that celebrates allure, confidence and the freedom to be oneself."
@@ -21,7 +24,7 @@
       "alt": "The Sienna dress worn: high neck, black and gold lace bodice, waist gathered to a point and long black jersey skirt"
     },
     "cta": {
-      "label": "About Awrea Paris",
+      "label": "Read the Maison’s story",
       "href": "/la-maison"
     }
   },
@@ -36,46 +39,50 @@
         "Through sculptural silhouettes and precious details, the “Hypnotic Lace” collection celebrates a femininity of contrasts: delicate, sensual and bold."
       ]
     },
-    "image": {
-      "src": "/media/img/aria-1",
-      "alt": "The Aria dress worn, black lace bodice, gathered draping held by a gold ring and a black satin mermaid skirt",
-      "width": 1330,
-      "height": 1995,
-      "provisoire": true
-    },
+    "pieces": [
+      "body-aura",
+      "robe-odessa",
+      "robe-aria"
+    ],
+    "legende": "{piece}, {prix}",
     "cta": {
       "label": "View the collection",
       "href": "/collections/hypnotic-lace"
     }
   },
-  "selection": {
-    "surtitre": "Hypnotic Lace",
-    "titre": "Discover the new pieces",
-    "pieces": ["body-aura", "robe-odessa", "robe-aria"],
+  "atelier": {
+    "surtitre": "The workshop",
+    "titre": "Made for you",
+    "texte": "Your piece is made in your size, by French artisans.",
+    "delais": "Allow {hauts} for a bodysuit or a top, {robes} for a dress, before dispatch.",
+    "images": [
+      {
+        "src": "/media/img/atelier-5",
+        "alt": "Ivory lace and a pair of scissors on the workshop table",
+        "width": 1200,
+        "height": 1500
+      },
+      {
+        "src": "/media/img/atelier-4",
+        "alt": "A seamstress’s hands working a white fabric on the workshop table",
+        "width": 1200,
+        "height": 800
+      },
+      {
+        "src": "/media/img/atelier-6",
+        "alt": "A needle held between two fingers, close to a white fabric",
+        "width": 1200,
+        "height": 1500
+      }
+    ],
     "cta": {
-      "label": "All pieces",
-      "href": "/boutique"
-    }
-  },
-  "surDemande": {
-    "surtitre": "Made to order",
-    "titre": "French craftsmanship in the service of the exceptional",
-    "texte": "Awrea Paris imagines evening creations made to order by French artisans. The delicacy of lace, the fluidity of draping and the refinement of every detail give rise to singular pieces, designed to reveal the full femininity of the woman who wears them.",
-    "image": {
-      "src": "/media/img/gaia-detail",
-      "alt": "Detail of the Gaïa bodysuit: a band of floral lace set on the bias",
-      "width": 1030,
-      "height": 1544,
-      "provisoire": true
-    },
-    "cta": {
-      "label": "Discover the making",
-      "href": "/sur-commande"
+      "label": "See how your piece is made",
+      "href": "/sur-commande#etapes"
     }
   },
   "lettre": {
     "surtitre": "The Maison’s letter",
-    "titre": "The exceptional, unveiled first",
+    "titre": "Be the first to know",
     "texte": "The pieces to come, the collections in preparation and the Maison’s dates, by email."
   }
 }

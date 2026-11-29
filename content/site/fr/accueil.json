@@ -19,7 +19,10 @@
       "officiel": true,
       "titre": "L’essence de la féminité, révélée le soir",
       "accroche": "Vestiaire du soir en pièce unique, entre dentelle délicate et drapés sculpturaux.",
-      "paragraphe": "La délicatesse de la dentelle dialogue avec la force du bijou, dans un équilibre subtil entre sensualité et caractère. Chaque pièce est créée sur demande, loin des logiques de production de masse. Ce choix est au cœur de notre vision : produire uniquement ce qui est désiré, avec conscience et respect de l’environnement. Il n’y a pas de stock, seulement des créations pensées pour la personne qui les porte. Nos modèles prennent vie entre les mains d’artisans français, gardiens d’un savoir-faire précieux. Nous accordons une attention essentielle aux conditions de travail et à la valorisation de ces métiers, convaincus que la beauté d’une pièce naît aussi de l’éthique qui l’accompagne.",
+      "paragraphes": [
+        "La délicatesse de la dentelle dialogue avec la force du bijou, dans un équilibre subtil entre sensualité et caractère. Chaque pièce est créée sur demande, loin des logiques de production de masse. Ce choix est au cœur de notre vision : produire uniquement ce qui est désiré, avec conscience et respect de l’environnement. Il n’y a pas de stock, seulement des créations pensées pour la personne qui les porte.",
+        "Nos modèles prennent vie entre les mains d’artisans français, gardiens d’un savoir-faire précieux. Nous accordons une attention essentielle aux conditions de travail et à la valorisation de ces métiers, convaincus que la beauté d’une pièce naît aussi de l’éthique qui l’accompagne."
+      ],
       "chute": [
         "Porter Awrea, c’est choisir une pièce d’exception, conçue pour traverser le temps.",
         "Une création qui révèle le corps au lieu de le dissimuler, qui célèbre l’allure, la confiance et la liberté d’être soi."
@@ -33,7 +36,7 @@
       "provisoire": true
     },
     "cta": {
-      "label": "À propos d’Awrea Paris",
+      "label": "Lire l’histoire de la Maison",
       "href": "/la-maison"
     }
   },
@@ -48,46 +51,50 @@
         "À travers des silhouettes sculpturales et des détails précieux, la collection « Hypnotic Lace » célèbre une féminité contrastée : délicate, sensuelle et affirmée."
       ]
     },
-    "image": {
-      "src": "/media/img/aria-1",
-      "alt": "La robe Aria portée, buste en dentelle noire, drapé froncé retenu par un anneau doré et jupe sirène en satin noir",
-      "width": 1330,
-      "height": 1995,
-      "provisoire": true
-    },
+    "pieces": [
+      "body-aura",
+      "robe-odessa",
+      "robe-aria"
+    ],
+    "legende": "{piece}, {prix}",
     "cta": {
       "label": "Voir la collection",
       "href": "/collections/hypnotic-lace"
     }
   },
-  "selection": {
-    "surtitre": "Hypnotic Lace",
-    "titre": "Découvrir les nouvelles pièces",
-    "pieces": ["body-aura", "robe-odessa", "robe-aria"],
+  "atelier": {
+    "surtitre": "L’atelier",
+    "titre": "Créée pour vous",
+    "texte": "Votre pièce est réalisée dans votre taille, par des artisans français.",
+    "delais": "Comptez {hauts} pour un body ou un top, {robes} pour une robe, avant l’expédition.",
+    "images": [
+      {
+        "src": "/media/img/atelier-5",
+        "alt": "Une dentelle ivoire et une paire de ciseaux posées sur la table de l’atelier",
+        "width": 1200,
+        "height": 1500
+      },
+      {
+        "src": "/media/img/atelier-4",
+        "alt": "Les mains d’une couturière qui travaillent une étoffe blanche, sur la table de l’atelier",
+        "width": 1200,
+        "height": 800
+      },
+      {
+        "src": "/media/img/atelier-6",
+        "alt": "Une aiguille tenue entre deux doigts, au ras d’une étoffe blanche",
+        "width": 1200,
+        "height": 1500
+      }
+    ],
     "cta": {
-      "label": "Toutes les pièces",
-      "href": "/boutique"
-    }
-  },
-  "surDemande": {
-    "surtitre": "Sur commande",
-    "titre": "Le savoir-faire français au service de l’exception",
-    "texte": "Awrea Paris imagine des créations du soir confectionnées à la commande par des artisans français. La délicatesse de la dentelle, la fluidité des drapés et le raffinement des détails donnent naissance à des pièces singulières, pensées pour révéler toute la féminité de celle qui les porte.",
-    "image": {
-      "src": "/media/img/gaia-detail",
-      "alt": "Détail du body Gaïa : une bande de dentelle florale posée en biais",
-      "width": 1030,
-      "height": 1544,
-      "provisoire": true
-    },
-    "cta": {
-      "label": "Découvrir la confection",
-      "href": "/sur-commande"
+      "label": "Voir comment votre pièce est faite",
+      "href": "/sur-commande#etapes"
     }
   },
   "lettre": {
     "surtitre": "La lettre de la Maison",
-    "titre": "L’exception se dévoile en avant-première",
+    "titre": "Soyez informé avant tout le monde",
     "texte": "Les pièces qui arrivent, les collections qui se préparent et les rendez-vous de la Maison, par e-mail."
   }
 }

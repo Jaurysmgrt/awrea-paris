@@ -28,25 +28,31 @@ async function open(page: Page, path: string) {
 }
 
 test.describe("Pages de la Maison", () => {
-  test("accueil : présentation et collection officielles, sélection de pièces, création sur demande", async ({ page }) => {
+  test("accueil : présentation et collection officielles, pièces de la collection, atelier", async ({ page }) => {
     await open(page, "/");
     await expect(page.getByRole("heading", { level: 1 })).toHaveAccessibleName(accueil.maison.texte.titre);
     const official = await officialText(page);
     const t = accueil.maison.texte;
-    for (const part of [t.accroche, t.paragraphe, ...t.chute]) expect(official).toContain(plain(part));
+    // le teasing mot pour mot, coupé en deux paragraphes au retour à la ligne de la créatrice
+    for (const part of [t.accroche, ...t.paragraphes, ...t.chute]) expect(official).toContain(plain(part));
     // texte de collection officiel, dans l'ordre
     const c = accueil.collection.texte;
     expect(official).toContain(plain(c.accroche));
     const first = official.indexOf(plain(c.paragraphes[0]));
     expect(first).toBeGreaterThan(-1);
     expect(official.indexOf(plain(c.paragraphes[1]))).toBeGreaterThan(first);
-    // un lien vers la collection, les pièces, la commande sur demande
+    // un lien vers la collection, trois pièces (nom et prix), les étapes de la confection
     const main = page.locator("main");
     await expect(main.locator('a[href="/collections/hypnotic-lace"]').first()).toBeVisible();
-    await expect(main.locator('a[href="/sur-commande"]').first()).toBeVisible();
-    await expect(main.locator(".product-card").first()).toBeVisible();
-    await expect(main.getByText(/visuel provisoire/i).first()).toBeVisible();
+    await expect(main.locator('a[href="/sur-commande#etapes"]')).toBeVisible();
+    await expect(main.locator('a[href^="/boutique/"]')).toHaveCount(3);
+    await expect(main.locator('a[href^="/boutique/"]').first()).toContainText(/€/);
+    // ni pastille, ni cœur, ni carte de boutique sur l'accueil ; une mention par groupe de photos
+    await expect(main.locator(".product-card, .badge, .wish__mark")).toHaveCount(0);
+    await expect(main.getByText(/visuels? provisoires?/i).first()).toBeVisible();
     await expect(main.getByText(/semaines/).first()).toBeVisible();
+    // une seule pilule pleine pour toute la page avant la lettre (l'achat et les formulaires)
+    await expect(main.locator("section:not(:has(form)) a.btn:not(.btn--link)")).toHaveCount(1);
     // plus de séries, d'éditions numérotées ni de collections inventées
     await expect(main.getByText(/Lace is more|Lumière d’or|numérotée|édition limitée|pièces restantes/i)).toHaveCount(0);
   });
@@ -73,11 +79,12 @@ test.describe("Pages de la Maison", () => {
       await expect(page.locator("main [data-film]").getByRole("link")).toHaveCount(0);
       // le film se met en pause (WCAG 2.2.2)
       await expect(page.locator("main [data-film]").getByRole("button", { name: /une femme de dos/ })).toBeVisible();
-      // le logo entier, en grand, en haut, et le menu, en blanc sur le film
+      // le logo entier, en haut (en grand sur ordinateur, 48 px au moins dans la bande du
+      // téléphone), et le menu, en blanc sur le film
       await expect(logo).toHaveCount(1);
       const l = (await logo.boundingBox())!;
       expect(l.y).toBeLessThan(vp.height * 0.1);
-      expect(l.height).toBeGreaterThanOrEqual(80);
+      expect(l.height).toBeGreaterThanOrEqual(vp.width < 1024 ? 48 : 80);
       await expect.poll(() => page.locator(".site-header").evaluate((el) => getComputedStyle(el).color)).toBe(ivoire);
       // l'histoire de la Maison commence sous le film
       const h1 = (await page.locator("h1").boundingBox())!;
@@ -89,16 +96,18 @@ test.describe("Pages de la Maison", () => {
     await expect.poll(() => page.locator(".site-header").evaluate((el) => getComputedStyle(el).color)).not.toBe(ivoire);
   });
 
-  test("accueil sur téléphone : le petit logo de la bande revient une fois le grand sorti de l'écran", async ({ page }) => {
+  test("accueil sur téléphone : le logo entier dans la bande, puis le monogramme une fois défilé", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 664 });
     await open(page, "/");
     const logo = page.getByRole("link", { name: "Awrea Paris, page d’accueil" });
     await expect(page.locator(".site-header")).toHaveAttribute("data-compact", "false");
+    // schéma du téléphone (29/11) : Menu, le logo entier à 48 px, le panier, posés sur le film
+    await expect(page.locator(".site-header__mark-full")).toBeVisible();
     await page.mouse.wheel(0, 600);
     await expect(page.locator(".site-header")).toHaveAttribute("data-compact", "true");
-    // le grand logo, sorti de l'écran, devient inerte ; celui de la bande reste en haut
-    await expect(page.locator(".site-header__top")).toHaveAttribute("inert", "");
-    await expect(page.locator(".site-header__mark")).toBeInViewport();
+    // la bande reste en haut, avec le monogramme, jamais deux logos
+    await expect(page.locator(".site-header__mark-mini")).toBeInViewport();
+    await expect(page.locator(".site-header__mark-full")).toBeHidden();
     // ailleurs, la bande seule, comme avant
     await page.goto("/contact");
     await expect(page.locator(".site-header")).toHaveAttribute("data-accueil", "false");
@@ -110,7 +119,7 @@ test.describe("Pages de la Maison", () => {
   test("accueil : rien n'apparaît ni ne monte au défilement, seule la sortie du film reste", async ({ page }) => {
     await open(page, "/");
     await expect(page.locator("[data-pending], [data-reveal], .reveal-img")).toHaveCount(0);
-    for (const id of ["accueil-collection", "accueil-pieces", "accueil-sur-demande", "accueil-lettre"]) {
+    for (const id of ["accueil-collection", "accueil-atelier", "accueil-lettre"]) {
       const titre = page.locator(`#${id}`);
       await titre.scrollIntoViewIfNeeded();
       await expect(titre).toHaveCSS("opacity", "1");

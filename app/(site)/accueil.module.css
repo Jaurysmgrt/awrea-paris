@@ -53,7 +53,7 @@
   opacity: 0;
   pointer-events: none;
 }
-/* à gauche : la bulle « Une question ? » occupe le coin droit */
+/* le bouton pause en bas à gauche, sur la colonne d'alignement de la page */
 .film :global(.video__toggle) {
   z-index: 2;
   right: auto;
@@ -61,31 +61,269 @@
   bottom: var(--spacing-m);
 }
 
-/* l'histoire de la Maison : une pièce en grand à côté du texte, comme une page de magazine (choix de
-   la créatrice du 01/11, à la place de son portrait) ; la photo prend plus de place que le texte */
+/* ================================================================== SECTIONS (29/11)
+   Une seule colonne d'alignement à gauche, sur la gouttière, pour toute la page ; des photos de
+   tailles différentes d'une section à l'autre, droites ; une seule colonne sur téléphone. */
+
+/* ------------------------------------------------------------- 2. LA MAISON */
+.maisonGrille {
+  display: grid;
+  row-gap: var(--space-block);
+  align-items: start;
+}
+/* le titre géant au fer à gauche, en lignes naturelles : « L’essence de la féminité, » puis
+   « révélée le soir » sur un grand écran */
+.maisonTitre > :global(.t-giant) {
+  text-wrap: wrap;
+}
+.maisonPhoto {
+  margin: 0;
+}
+.maisonTexte > * + * {
+  margin-top: var(--space-paragraph);
+}
+.maisonTexte > :global(.t-lead) + * {
+  margin-top: var(--space-title);
+}
+/* la chute : la voix de la créatrice, en Fraunces 72pt Italic, précédée d'un filet court */
+.maisonChute {
+  display: grid;
+  justify-items: start;
+  gap: var(--spacing-xs);
+}
+.maisonChute::before {
+  content: "";
+  width: var(--spacing-2xl);
+  height: var(--border-width-hair);
+  margin-bottom: var(--spacing-xs);
+  background: var(--fg);
+}
+.citation {
+  max-width: var(--container-text);
+  font-family: var(--font-display);
+  font-style: var(--font-style-display);
+  font-weight: var(--font-weight-regular);
+  font-size: var(--text-step-1);
+  line-height: var(--lh-step-1);
+  letter-spacing: 0;
+  text-wrap: pretty;
+}
+.lien {
+  margin-top: var(--spacing-m);
+}
+@media (max-width: 47.99rem) {
+  .maisonPhoto :global(.media) {
+    margin-inline: calc(-1 * var(--spacing-gutter));
+  }
+}
+@media (min-width: 48rem) and (max-width: 63.99rem) {
+  .maisonPhoto {
+    width: 75%;
+  }
+  .maisonTexte {
+    max-width: var(--container-text);
+  }
+}
+/* ordinateur : la photo à gauche (7 sur 12), le texte à droite, qui commence plus bas que la photo
+   (le décalage casse la symétrie) ; la chute sous la photo, en retrait */
 @media (min-width: 64rem) {
-  .grande {
+  .maisonGrille {
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    column-gap: var(--spacing-gutter);
+  }
+  .maisonTitre {
+    grid-column: 1 / -1;
+  }
+  .maisonPhoto {
+    grid-column: 1;
+    grid-row: 2 / span 2;
+  }
+  .maisonTexte {
+    grid-column: 2;
+    grid-row: 2;
+    max-width: var(--container-text);
+    margin-top: var(--spacing-3xl);
+  }
+  .maisonChute {
+    grid-column: 1 / -1;
+    grid-row: 4;
+    padding-left: var(--spacing-xl);
   }
 }
 
-/* le titre de la Maison, très grand, en lignes équilibrées */
-.titre {
-  text-wrap: balance;
+/* ------------------------------------------------------------- 3. HYPNOTIC LACE */
+.collectionGrille {
+  display: grid;
+  row-gap: var(--space-block);
 }
-
-/* sélection de pièces : une colonne sur téléphone, trois dès la tablette, comme les cartes de la
-   maquette PAGE PRODUIT (photo aux angles arrondis, nom, prix) */
+/* téléphone : le texte, les pièces, puis l'appel ; ordinateur : le texte et l'appel dans une
+   colonne qui reste à l'écran pendant que les pièces défilent */
+.collectionTexte {
+  display: contents;
+}
+.collectionTete {
+  order: 1;
+  display: grid;
+  gap: var(--spacing-m);
+}
+.collectionParas {
+  order: 2;
+}
+.collectionParas > * + * {
+  margin-top: var(--space-paragraph);
+}
+.pieces {
+  order: 3;
+}
+.collectionAction {
+  order: 4;
+}
+@media (min-width: 64rem) {
+  .collectionGrille {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: var(--spacing-gutter);
+    align-items: start;
+  }
+  .collectionTexte {
+    display: grid;
+    row-gap: var(--space-title);
+    position: sticky;
+    top: calc(var(--header-h) + var(--spacing-xl));
+  }
+  .collectionAction {
+    margin-top: var(--space-title);
+  }
+}
+/* les pièces en page de magazine : la première en grand, les deux autres côte à côte, la seconde
+   descendue ; une seule ligne sous chaque photo, le nom et le prix */
 .pieces {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-block) var(--spacing-gutter);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-block) var(--spacing-s);
+  margin: 0;
   padding: 0;
   list-style: none;
 }
+.piece:first-child {
+  grid-column: 1 / -1;
+}
+.piece:nth-child(3) {
+  margin-top: var(--spacing-xl);
+}
+.piecesNote {
+  grid-column: 1 / -1;
+}
+.piecesNote > :global(.visuel-provisoire) {
+  margin-top: 0;
+}
+@media (max-width: 47.99rem) {
+  .piece:first-child :global(.media) {
+    margin-inline: calc(-1 * var(--spacing-gutter));
+  }
+}
 @media (min-width: 48rem) {
   .pieces {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: var(--spacing-gutter);
+  }
+  .piece:nth-child(3) {
+    margin-top: var(--spacing-2xl);
+  }
+}
+.pieceLien {
+  display: grid;
+  gap: var(--spacing-xs);
+  color: inherit;
+}
+.pieceLigne {
+  font-size: var(--text-step-0);
+  line-height: var(--leading-label);
+}
+@media (hover: hover) {
+  .pieceLien:hover .pieceLigne {
+    text-decoration: underline;
+    text-decoration-thickness: var(--border-width-hair);
+    text-underline-offset: 0.2em;
+  }
+}
+
+/* ------------------------------------------------------------- 4. L'ATELIER */
+.atelierGrille {
+  display: grid;
+  row-gap: var(--space-block);
+}
+/* trois photos de tailles inégales, alignées par le bas ; sur téléphone, les mains à fond perdu,
+   les deux autres côte à côte dessous */
+.atelierPhotos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-s);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.atelierPhoto:nth-child(2) {
+  grid-column: 1 / -1;
+  order: -1;
+}
+@media (max-width: 47.99rem) {
+  .atelierPhoto:nth-child(2) :global(.media) {
+    margin-inline: calc(-1 * var(--spacing-gutter));
+  }
+}
+@media (min-width: 48rem) {
+  .atelierPhotos {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 3fr);
+    align-items: end;
+    column-gap: var(--spacing-gutter);
+  }
+  .atelierPhoto:nth-child(2) {
+    grid-column: auto;
+    order: 0;
+  }
+}
+.atelierTexte {
+  display: grid;
+  gap: var(--spacing-m);
+  max-width: var(--container-text);
+}
+.atelierTexte > h2 + * {
+  margin-top: var(--spacing-xs);
+}
+@media (min-width: 64rem) {
+  .atelierGrille {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: var(--spacing-gutter);
+  }
+  .atelierGrille > * {
+    grid-column: 1 / -1;
+  }
+  .atelierGrille > .atelierTexte {
+    grid-column: 1;
+  }
+  .atelierGrille > .atelierLien {
+    grid-column: 2;
+    align-self: end;
+  }
+}
+
+/* ------------------------------------------------------------- 5. LA LETTRE */
+.lettreGrille {
+  display: grid;
+  row-gap: var(--space-block);
+}
+.lettreTexte {
+  display: grid;
+  gap: var(--spacing-m);
+  align-content: start;
+  max-width: var(--container-text);
+}
+.lettreFormulaire {
+  max-width: var(--container-text);
+}
+@media (min-width: 64rem) {
+  .lettreGrille {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    column-gap: var(--spacing-gutter);
   }
 }
 
