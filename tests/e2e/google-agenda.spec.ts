@@ -34,7 +34,7 @@ test("sans les clés Google : « pas encore branchée », renvoi au guide, abonn
   await page.goto(`${ATELIER}/rendez-vous`);
   const google = page.locator("section", { has: page.getByRole("heading", { name: "Google Agenda" }) });
   await expect(google).toContainText(/pas encore branchée/);
-  await expect(google).toContainText(/guide d’activation/);
+  await expect(google).toContainText(/Réglages, Connexions/);
   await expect(google.getByRole("button", { name: /Connecter Google Agenda/ })).toHaveCount(0);
   // l'adresse de retour à déclarer chez Google, à l'adresse secrète de l'Atelier
   await expect(google.locator("code")).toContainText(`${ATELIER}/agenda-google`);
