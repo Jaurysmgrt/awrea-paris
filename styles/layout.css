@@ -49,7 +49,7 @@
   }
 
   /* =========================================================== EN-TÊTE
-     Maquette EN-TÊTE DU SITE : le logo entier centré, la navigation centrée dessous, en Cormorant
+     Maquette EN-TÊTE DU SITE : le logo entier centré, la navigation centrée dessous, dans la police des textes
      (Accueil souligné quand la page est active, chevrons fins des menus déroulants).
      L'en-tête est collant : il défile jusqu'à ce que seule sa bande de navigation reste visible
      (top négatif de la hauteur de la partie haute), puis devient compact (data-compact, posé par
@@ -664,8 +664,11 @@
     display: grid;
     justify-items: center;
   }
+  /* liens du pied, informations secondaires : 16 px, pour que les plus longs (« Suivre ma
+     commande ») tiennent sur une ligne dans leur colonne, de 360 à 1023 px (23/11) */
   .site-footer__link {
     min-height: var(--spacing-touch);
+    font-size: var(--text-step--1);
     text-align: center;
   }
   .site-footer__social {
