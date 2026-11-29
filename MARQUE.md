@@ -241,7 +241,7 @@ pastille « Nouveau », photos des cartes aux angles arrondis. Primitives et cla
 - Mode Nuit : version noire complète, toujours automatique selon le réglage de l'appareil (aucun interrupteur). Boutons
   et pastilles s'y inversent (blanc cassé, texte noir).
 
-### Typographie — Fraunces pour les titres, Avenir Next pour les textes
+### Typographie — Fraunces pour les titres, Mulish pour les textes
 
 - **Fraunces**, police officielle de la Maison (`ressources-awrea/TYPO`, `RESSOURCES.md`), **servie
   par le site** (WOFF2 dans `styles/fonts`, licence libre OFL) : aucun appel à Google Fonts.
@@ -252,23 +252,21 @@ pastille « Nouveau », photos des cartes aux angles arrondis. Primitives et cla
   FAQ, lettres, signatures). Fraunces n'est **jamais employée sous 25 px** : les noms de pièces des
   cartes et des lignes de commande se composent dans la police des textes, comme sur la maquette
   PAGE PRODUIT.
-- **Avenir Next Regular** (400) : textes courants, descriptions, petits textes, informations de
-  livraison, étiquettes, menus, navigation, boutons, formulaires, prix (**choix de la créatrice du
-  23/11/2026**, à la place de Cormorant Garamond). Police commerciale : aucun fichier n'est dans le
-  projet. Elle s'affiche sur iPhone, iPad et Mac, où elle est installée ; ailleurs (Windows,
-  Android), **Mulish Regular**, police libre proche, sous son vrai nom, servie par le site et
-  téléchargée seulement dans ce cas. Jamais une autre police déguisée sous le nom d'Avenir. Pour
-  qu'Avenir Next s'affiche partout, la Maison peut acheter une licence web (`RESSOURCES.md`). Pas de
-  faux italique ni de faux gras (une seule face) : l'emphase passe par l'échelle, la police des
-  titres ou le soulignement.
+- **Mulish Regular** (400), pour toutes les clientes (iPhone, Mac, Windows, Android) : textes
+  courants, descriptions, petits textes, informations de livraison, étiquettes, menus, navigation,
+  boutons, formulaires, prix. **Choix de la créatrice du 28/11/2026 : Mulish partout, Avenir Next
+  demandant une licence web payante** (Avenir Next, demandée le 23/11 à la place de Cormorant
+  Garamond, n'est plus appelée nulle part). Police libre (SIL OFL), servie par le site (WOFF2 dans
+  `styles/fonts`), préchargée comme Fraunces. Pas de faux italique ni de faux gras (une seule
+  face) : l'emphase passe par l'échelle, la police des titres ou le soulignement.
 - Cormorant Garamond n'est plus chargée par aucune page ni aucun e-mail ; les factures et étiquettes
   PDF la gardent (elles intègrent le fichier de leur police).
 - La police du logo (Croisan, licence personnelle) n'est **jamais chargée** : le logo s'affiche à
   partir des fichiers officiels (`content/brand/assets.ts`). Instrument Serif, Inter Tight et
   General Sans sont retirées.
-- Avenir Next a un grand œil : texte courant **18 px** sur **32 px** (la ligne de la grille de
+- Mulish a un grand œil : texte courant **18 px** sur **32 px** (la ligne de la grille de
   8 px : 18 × 1,6 en sortirait) ; chapeaux **20 px** sur 32 px (**1,6**) ; notes 16 px sur 24 px ;
-  **jamais sous 16 px** (étiquettes, fil d'Ariane, pastilles). Mêmes tailles avec Mulish.
+  **jamais sous 16 px** (étiquettes, fil d'Ariane, pastilles).
 - Navigation, liens et boutons en bas de casse, **sans espacement ajouté**, comme sur les
   maquettes ; les intitulés (colonnes du pied de page, surtitres, en-têtes de tableau) en capitales
   à peine ouvertes (0,04 em).
@@ -420,3 +418,4 @@ du site et de l'Atelier pour la créatrice : `GUIDE-CREATRICE.md`.
 | 25/10/2026 | Créatrice | Texte aligné à gauche partout, plus aucun paragraphe justifié ; mode Nuit et animations apaisées toujours automatiques selon le réglage de l’appareil |
 | 27/10/2026 | Créatrice | Cahier des modifications : grands titres en Fraunces 120pt Light droite, corps de texte justifiés sur tablette et ordinateur (à gauche sur téléphone), fondu blanc entre les pages, plus de fausse dentelle sur les fonds noirs, cœur pour les envies, logo AW au pied de page, liens du pied sans soulignement, nouveaux textes de l’accueil et du menu |
 | 23/11/2026 | Créatrice | Cahier « Made to Order » : Avenir Next Regular pour tous les textes (paragraphes, menus, boutons, formulaires, petits textes), Fraunces gardée pour les titres ; Mulish, police libre, là où Avenir Next n'est pas installée ; texte courant 18 px sur 32, chapeaux 20 px, aucun espacement de lettres artificiel |
+| 28/11/2026 | Créatrice | Mulish partout, Avenir Next demandant une licence web payante : Mulish Regular pour tous les textes et toutes les clientes, servie et préchargée par le site ; Fraunces pour les titres ; tailles du 23/11 inchangées |

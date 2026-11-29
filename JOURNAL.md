@@ -1185,6 +1185,7 @@ couverts par des tests (`tests/unit/rapprochement.test.ts`, règles du rapproche
 ## Typographie : Avenir Next pour les textes (cahier de la créatrice du 23/11)
 
 - Textes, navigation, menus, boutons et formulaires en Avenir Next Regular sur iPhone, iPad et Mac, sinon Mulish Regular (SIL OFL), servie par le site sans préchargement ; Fraunces gardée pour les titres ; Cormorant Garamond plus chargée nulle part (facture et étiquettes PDF inchangées, elles intègrent son fichier). Aucun fichier Avenir Next servi : police commerciale, emplacement prévu pour une licence web (`RESSOURCES.md`).
+- Choix de la créatrice du 28/11 : Mulish partout, Avenir Next demandant une licence web payante. Mulish Regular pour tous les textes et toutes les clientes (iPhone, Mac, Windows, Android), préchargée comme Fraunces, puis le repli système sans empattement ; plus aucune pile n’appelle Avenir ; e-mails en Mulish déclarée par le site, repli sur Helvetica et Arial ; tailles, interlignages et justification inchangés ; audit des tokens, homogénéité et documents à la nouvelle règle.
 - Texte courant 18 px sur 32, chapeaux 20 px sur 32, notes 16 px, mesure de 29 em (64 caractères), capitales à 0,04 em, aucun espacement de lettres ajouté à la navigation ni aux boutons ; nom de la pièce à 32 px.
 - Justification réglée pour la nouvelle police : plus grand espace médian 1,33 fois l’espace normal, aucun au-delà de 2.
 - E-mails en Avenir Next, Helvetica ou Arial, sans police à télécharger ; Outlook en Arial et Georgia.

@@ -18,15 +18,14 @@ CONTACT, NEWSLETTER), étendu à toutes les pages.
 | --- | --- | --- | --- |
 | Grands titres (h1 à h3, `.t-h3` à `.t-giant`, `.t-display`), 28 px et plus | Fraunces 120pt Light, 300, droite (choix de la créatrice du 27/10/2026) | `styles/fonts/fraunces-120pt-light-latin.woff2` | `--font-display`, `--font-style-title`, `--font-weight-title` |
 | Petits titres (h4, `.t-h4`, questions de la FAQ, lettres, signatures), 25 px | Fraunces 72pt Italic, 400, en italique | `styles/fonts/fraunces-72pt-italic-latin.woff2` | `--font-display`, `--font-style-display` |
-| Textes, navigation, menus, boutons, formulaires, prix, petits textes (choix de la créatrice du 23/11/2026) | Avenir Next Regular, 400, là où elle est installée (iPhone, iPad, Mac) ; ailleurs Mulish Regular, 400, police libre proche, sous son vrai nom | aucun fichier pour Avenir Next (police commerciale, `RESSOURCES.md`) ; `styles/fonts/mulish-latin-400.woff2` | `--font-body` : `"Avenir Next", "Avenir", var(--font-mulish)` (ancien nom gardé : `--font-sans`) |
+| Textes, navigation, menus, boutons, formulaires, prix, petits textes (choix de la créatrice du 28/11/2026 : Mulish partout, Avenir Next demandant une licence web payante) | Mulish Regular, 400, sur tous les appareils | `styles/fonts/mulish-latin-400.woff2` | `--font-body` : `var(--font-mulish)` (ancien nom gardé : `--font-sans`) |
 
 - Fraunces et Mulish chargées par `next/font/local` (`app/fonts.ts`) : les familles s'appellent
-  `fraunces` et `mulish` dans le CSS ; aucun appel extérieur ; licences OFL jointes. Mulish n'est
-  jamais préchargée (`preload: false`, `unicode-range` de son sous-ensemble) : le navigateur ne la
-  télécharge que si Avenir Next et Avenir manquent. Aucune police ne prend le nom d'Avenir.
-  Cormorant Garamond, police des textes jusqu'au 22/11, n'est plus téléchargée par aucune page.
-- Mêmes tailles, interlignages et interlettrages pour Avenir Next et Mulish : aucun réglage propre à
-  l'une des deux (mesures et marge de sécurité dans `RESSOURCES.md`).
+  `fraunces` et `mulish` dans le CSS ; aucun appel extérieur ; licences OFL jointes. Toutes deux
+  préchargées : chaque page les emploie, sur tous les appareils. Mulish garde son sous-ensemble latin
+  (`unicode-range`) ; après elle, le repli système sans empattement. Avenir Next, demandée le 23/11,
+  n'est plus appelée (28/11 : licence web payante). Cormorant Garamond, police des textes jusqu'au
+  22/11, n'est plus téléchargée par aucune page.
 - Deux faces de Fraunces dans une seule famille (le style et la graisse choisissent la face), une
   seule face pour les textes (Regular) : `font-synthesis: none` (`styles/base.css`) interdit au
   navigateur d'inventer un gras ou un italique. Une règle qui pose `--font-style-title`, `--font-weight-title` ou
@@ -44,23 +43,24 @@ CONTACT, NEWSLETTER), étendu à toutes les pages.
 - PDF (factures, étiquettes de retour) : les TTF officiels dans `assets/pdf/`
   (`Fraunces72pt-Italic.ttf`, `CormorantGaramond-Regular.ttf`), lus par pdf-lib et intégrés au PDF,
   avec le logo officiel (`public/brand/awrea-logo.png`) ; `next.config.ts` les joint aux fonctions
-  serveur. Inchangés le 23/11 : un PDF intègre le fichier de sa police, et la Maison n'a pas de
-  fichier Avenir Next ; le texte des PDF reste donc en Cormorant Garamond.
-- E-mails : Fraunces servie par `public/fonts/`, déclarée dans `lib/email/render.ts` et
-  `lib/email/templates.ts`, repli sur `Georgia, serif` (Gmail, Outlook). Même règle que le site
+  serveur. Inchangés depuis le passage des textes à Mulish : le texte des PDF reste en Cormorant
+  Garamond (à refaire en Mulish si la Maison le souhaite).
+- E-mails : Fraunces et Mulish servies par `public/fonts/`, déclarées dans `lib/email/render.ts` et
+  `lib/email/templates.ts` (Apple Mail et iOS les chargent), repli sur `Georgia, serif` et Helvetica
+  (Gmail, Outlook). Même règle que le site
   (réponse de la créatrice du 12/11) : les titres (28 px et plus) en Fraunces droite fine (300) ; la
   signature, le nom d'une pièce et la devise du pied (24 px) en Fraunces italique (400). Le texte
-  (23/11) : « Avenir Next », Avenir, « Helvetica Neue », Helvetica, Arial, sans-serif
-  (`fontStacks.text`), sans police à télécharger, 18 px sur 32, capitales de 16 px à peine ouvertes.
-  La police d'un bloc reste au choix dans l'éditeur (« Avenir Next » pour le texte, même aperçu).
+  (28/11) : « Mulish », « Helvetica Neue », Helvetica, Arial, sans-serif (`fontStacks.text`), 18 px
+  sur 32, capitales de 16 px à peine ouvertes. La police d'un bloc reste au choix dans l'éditeur
+  (« Mulish » pour le texte, même aperçu).
   Outlook pour Windows ne voit pas la déclaration des polices (commentaire conditionnel) et reçoit
   Arial pour le texte et Georgia pour les textes en Fraunces (classe `e-serif`), sans quoi il
   composerait en Times New Roman. Le gabarit du code de connexion de Supabase suit la même règle.
 
 ### Échelle typographique
 
-Avenir Next et Mulish ont un grand œil (hauteur d'x de 0,50 em pour Mulish, à peine moins pour
-Avenir Next, contre 0,39 pour Cormorant Garamond) : depuis le 23/11, le texte courant est à 18 px (à
+Mulish a un grand œil (hauteur d'x de 0,50 em, contre 0,39 pour Cormorant Garamond) : depuis le
+23/11, le texte courant est à 18 px (à
 peine plus grand à l'œil que les 20 px de Cormorant), rien ne descend sous 16 px. Taille choisie à
 l'œil sur les captures de la page Livraison et retours, de la fiche et de l'accueil, de 360 à
 1440 px, entre 17,5 / 28 px, 18 / 28,8 px, 18 / 32 px et 20 / 32 px.
@@ -93,9 +93,7 @@ l'œil sur les captures de la page Livraison et retours, de la fiche et de l'acc
   du design system utilisent les `--lh-step-*` de leur palier.
 
 - Mesure : `--measure: 29em`, soit 64 caractères de Mulish (chasse moyenne des textes français du
-  site, mesurée le 24/11 : 0,453 em) ; Avenir Next, qu'on ne peut pas mesurer ici, reste entre 60 et
-  70 caractères tant que sa chasse ne s'écarte pas de plus de 7 % de celle de Mulish ;
-  `--container-text: 31rem` (496 px, 61 caractères). L'Atelier garde sa mesure (24,5 em). Corps de texte (`p.t-body`, textes
+  site, mesurée le 24/11 : 0,453 em) ; `--container-text: 31rem` (496 px, 61 caractères). L'Atelier garde sa mesure (24,5 em). Corps de texte (`p.t-body`, textes
   des pages `.prose`) justifiés sur tablette et ordinateur, avec césure automatique et dernière ligne
   au fer à gauche ; alignés à gauche sur téléphone (choix de la créatrice du 27/10/2026). Chapeaux,
   notes, textes centrés et lignes courtes (`.t-left`) jamais justifiés.
@@ -117,7 +115,7 @@ l'œil sur les captures de la page Livraison et retours, de la fiche et de l'acc
   liens et boutons au dessin de la police (`--tracking-snug: 0`) ; capitales `0,04 em`
   (`--tracking-label`, la moitié d'avant : l'ouverture que leur dessin demande pour rester
   lisibles) ; `--tracking-wide` `0,08 em` (numéro d'un certificat).
-- Chiffres : Avenir Next et Mulish ont des chiffres alignés ; les prix et les tableaux les demandent
+- Chiffres : Mulish a des chiffres alignés ; les prix et les tableaux les demandent
   aussi explicitement (« 70,00 € »).
 
 ### Couleurs
@@ -170,18 +168,18 @@ et les animations apaisées par la durée unique (`--dur`).
 - `npm run audit:tokens` : valeurs en dur, italique hors de la police des titres, police des
   textes sans style droit, Fraunces sous 25 px, polices retirées (Instrument Serif, Inter Tight,
   General Sans) et police du logo (code, contenus, gabarits d'e-mails de Supabase), Cormorant
-  Garamond ailleurs que dans les PDF, pile des textes (`"Avenir Next", "Avenir", var(--font-mulish)`),
-  Mulish jamais préchargée, aucun `@font-face` au nom d'Avenir, arrondis hors des tokens
-  `--radius-*`, tailles de texte sous 16 px, interlignages des tokens hors de la grille, fichiers de
-  `styles/fonts` (emplacement prévu : `avenir-next-*` et sa licence).
+  Garamond ailleurs que dans les PDF, pile des textes (`var(--font-mulish)`), Mulish préchargée,
+  Avenir ou Avenir Next appelée nulle part (piles, déclarations, code, gabarits d'e-mails), arrondis
+  hors des tokens `--radius-*`, tailles de texte sous 16 px, interlignages des tokens hors de la
+  grille, fichiers de `styles/fonts`.
 - `tests/e2e/homogeneite.spec.ts` (avec `tests/e2e/design-audit.ts`) : sur téléphone, tablette et
-  ordinateur, seulement deux piles de polices (Fraunces ; Avenir Next, Avenir, Mulish), l'italique
+  ordinateur, seulement deux piles de polices (Fraunces ; Mulish), l'italique
   réservé aux titres en Fraunces, aucun texte sous 16 px, interlignages des paragraphes dans la
   police des textes sur la grille de 8 px, entre 1,45 et 1,8 (1,6 pour les chapeaux), grille de 8 px, paragraphes alignés à gauche sur téléphone, justifiés au-delà
   seulement sans espace de plus de 2 fois l'espace normal et avec 50 caractères par ligne au moins,
   75 caractères par ligne au plus, et
-  chaque texte aligné sur le bord de son titre (2 px près) ; et les polices téléchargées : Fraunces préchargée, Mulish
-  seulement là où Avenir Next manque, jamais préchargée, Cormorant Garamond jamais.
+  chaque texte aligné sur le bord de son titre (2 px près) ; et les polices téléchargées : Fraunces
+  et Mulish préchargées, jamais Cormorant Garamond ni Avenir.
 
 ## Atelier : interface d'outil (09/11)
 
