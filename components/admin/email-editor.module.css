@@ -300,8 +300,10 @@
   font-style: normal;
   font-weight: var(--font-weight-title);
 }
+/* le texte des e-mails : Mulish, la police du site (déjà chargée), puis Helvetica ou Arial, la pile
+   même de l'e-mail (fontStacks.text, styles/tokens.ts) */
 .police[data-police="texte"] .policeEchantillon {
-  font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  font-family: var(--font-mulish), "Helvetica Neue", Helvetica, Arial, sans-serif;
   font-style: normal;
   font-weight: var(--font-weight-regular);
 }

@@ -34,7 +34,8 @@ jobs:
   verifier:
     # Ubuntu 24.04 fixé : Playwright 1.56 n'installe pas Chromium sur ubuntu-latest (26.04)
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    # Compilation, parcours complets (jusqu'à 60 minutes) et contrôles du site en ligne.
+    timeout-minutes: 90
     permissions:
       contents: read
     outputs:
