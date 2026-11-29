@@ -1193,3 +1193,10 @@ couverts par des tests (`tests/unit/rapprochement.test.ts`, règles du rapproche
 - Audit des tokens et parcours d’homogénéité à la nouvelle règle ; CLAUDE.md, DESIGN.md, MARQUE.md, RESSOURCES.md et ETAT.md mis à jour.
 - Maintenance de nuit : les parcours complets disposent de 60 minutes (ils en prennent 35 ; la coupure à 30 minutes causait l’alerte « Parcours complets » depuis le 24/11).
 - À valider par la créatrice : interlignage de 32 px pour 18 px (1,78 au lieu de 1,6, pour rester sur la grille de 8 px), capitales moins espacées, nom de la pièce à 32 px, rendu réel d’Avenir Next sur iPhone et Mac, achat éventuel d’une licence web pour Windows et Android.
+
+## Parcours UX de l’Atelier : retouches (23 au 29/11)
+
+- Les trois bloquants du parcours : l’Édition n’est plus masquée par le voile des cookies, le champ du code de la double authentification ne laisse plus voir le mot de passe, Réglages › Connexions ne déborde plus.
+- Jargon retiré et parcours en simulation expliqués, éditeur visuel et éditeur d’e-mails lisibles sans code, confirmations dans la page, liens nommés dans les e-mails.
+- Menu toujours lisible, interrupteurs centrés, commandes et clientes sur téléphone et tablette, cartes de commandes allégées, cibles tactiles sans effet de bord ; facture dans un nouvel onglet. L’éditeur visuel garde la police système de l’Atelier.
+- Parcours Playwright de l’Atelier : 40 sur 40 après mise à jour de la phrase des notifications pas encore branchées.
