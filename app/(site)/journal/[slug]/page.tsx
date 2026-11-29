@@ -101,7 +101,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         </div>
       </Section>
       {others.length ? (
-        <Section theme="pearl" className="section" labelledBy="more-title">
+        <Section theme="ink" className="section" labelledBy="more-title">
           <div className="container">
             <h2 id="more-title" className="t-label">
               {t.aLireAussi}

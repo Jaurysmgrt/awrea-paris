@@ -1,6 +1,7 @@
 {
   "nouveau": "Nouveau",
   "visuelProvisoire": "Visuel provisoire",
+  "visuelsProvisoires": "Visuels provisoires, en attendant les photos de la Maison.",
   "delai": {
     "plage": "{min} à {max} semaines",
     "fixe": "{n} semaines",

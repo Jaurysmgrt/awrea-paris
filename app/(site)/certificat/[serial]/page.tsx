@@ -35,7 +35,7 @@ export default async function CertificatPage({ params }: Params) {
   const mine = Boolean(session && (c.customerId === session.id || c.ownerEmailHash === emailHash(session.email)));
 
   return (
-    <Section theme="paper" className="certificate-page">
+    <Section theme="ivory" className="certificate-page">
       <div className="container certificate-page__grid">
         {c.image ? (
           <div className="certificate-page__media no-print">

@@ -61,7 +61,11 @@ export function CertificateActions({ serial, mine, signedIn, t }: { serial: stri
             <label htmlFor="claim-code" className="field__label">
               {t.code}
             </label>
-            <input id="claim-code" name="code" className="field__input" required autoComplete="off" autoCapitalize="characters" spellCheck={false} maxLength={12} placeholder={t.exemple} />
+            <input id="claim-code" name="code" className="field__input" required autoComplete="off" autoCapitalize="characters" spellCheck={false} maxLength={12} aria-describedby="claim-code-aide" />
+            {/* le format sous le champ, jamais en texte d'exemple grisé (29/11) */}
+            <p id="claim-code-aide" className="field__hint">
+              {t.exemple}
+            </p>
           </div>
           {state === "error" ? (
             <p className="field__error" role="alert">

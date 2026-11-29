@@ -150,7 +150,6 @@ export function CartDrawer() {
                         </button>
                       </div>
                       <p className="t-note t-left cart-line__lead">{fill(t.delaiLigne, { delai: delaiText(tc, l.leadTime) })}</p>
-                      <ProvisionalNote image={l.image} />
                       <div className="cart-line__qty">
                         <span className="t-label t-soft" aria-hidden="true">
                           {t.quantiteLibelle}
@@ -169,6 +168,8 @@ export function CartDrawer() {
                   </li>
                 ))}
               </ul>
+              {/* une seule mention pour toutes les lignes (29/11) */}
+              <ProvisionalNote groupe={lines.map((l) => l.image)} />
 
               <div className="drawer__gift">
                 <label className="check">
@@ -187,9 +188,11 @@ export function CartDrawer() {
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
                       onBlur={() => message !== cart.gift.message && dispatch({ type: "gift", wrap: true, message })}
-                      placeholder={t.messageAide}
+                      aria-describedby="gift-message-aide"
                     />
-                    <span className="field__hint">{fill(t.caracteres, { n: 300 - message.length })}</span>
+                    <span id="gift-message-aide" className="field__hint">
+                      {t.messageAide} {fill(t.caracteres, { n: 300 - message.length })}
+                    </span>
                   </div>
                 ) : null}
                 {gift?.wrap ? (
@@ -230,12 +233,12 @@ export function CartDrawer() {
                           <span className="suggest__text">
                             <span className="t-body">{s.title}</span>
                             <span className="price">{formatPrice(s.price, locale)}</span>
-                            <ProvisionalNote image={s.image} />
                           </span>
                         </Link>
                       </li>
                     ))}
                   </ul>
+                  <ProvisionalNote groupe={suggestions.map((s) => s.image)} />
                 </section>
               ) : null}
 

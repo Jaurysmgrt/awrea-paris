@@ -59,7 +59,8 @@ test.describe("Collection Hypnotic Lace (ordinateur)", () => {
     for (const label of [boutique.categories.robe, boutique.categories.body, boutique.categories.top]) await expect(option(page, label)).toBeVisible();
 
     for (const handle of [...ROBES, ...MOINS_DE_100]) await expect(card(page, handle)).toBeVisible();
-    await expect(page.locator("main .product-card__badge").first()).toHaveText(catalogue.nouveau);
+    // pastille « Nouveau » retirée des sept pièces (décision du 29/11), réglable dans l'Atelier
+    await expect(page.locator("main .product-card__badge")).toHaveCount(0);
     await expect(page.locator("main .product-card__lead").first()).toContainText(/Sur demande, \d/);
     await expect(status(page)).toContainText(/\d+ pièces/);
     await expect(page.getByRole("button", { name: f.bouton, exact: true })).toBeHidden();
@@ -232,7 +233,7 @@ test.describe("Fiche d'une pièce", () => {
     await expect(h1).toHaveCSS("font-style", "normal");
     const main = page.locator("main");
     await expect(main.locator(".product__price")).toHaveText(/^70,00\s€$/);
-    await expect(main.locator(".badge", { hasText: catalogue.nouveau }).first()).toBeVisible();
+    await expect(main.locator(".badge", { hasText: catalogue.nouveau })).toHaveCount(0);
     // fiche allégée (retour du 01/11 : « trop de texte, brouillon ») : la taille et le bouton, puis le
     // bloc « Créée pour vous » (cahier du 23/11) où le délai de confection est dit une seule fois,
     // jamais comme un délai total ; tout le reste dans des rubriques fermées
@@ -255,7 +256,8 @@ test.describe("Fiche d'une pièce", () => {
     await expect(guide.getByRole("link", { name: fiche.mesures.lien })).toHaveAttribute("href", "/guide-des-tailles");
     await expect(guide.getByRole("link", { name: fiche.conseil.lien })).toHaveAttribute("href", "/rendez-vous");
     await page.keyboard.press("Escape");
-    await expect(main.getByText(catalogue.visuelProvisoire).first()).toBeVisible();
+    // une seule mention pour toute la galerie de la fiche (29/11)
+    await expect(main.locator(".gallery").getByText(catalogue.visuelsProvisoires)).toHaveCount(1);
 
     // photos aux angles arrondis, comme les cartes de la collection
     const radius = await main.locator(".gallery .media").first().evaluate((el) => parseFloat(getComputedStyle(el).borderTopLeftRadius));

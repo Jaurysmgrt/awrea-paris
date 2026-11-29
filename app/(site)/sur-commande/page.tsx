@@ -53,7 +53,7 @@ export default async function SurCommandePage() {
       </Section>
 
       {/* ------------------------------------------------ LE TEMPS DE LA CRÉATION (confection, expédition, livraison) */}
-      <Section id="delais" theme="pearl" className={`section--tall ${styles.ancre}`} labelledBy="commande-delais">
+      <Section id="delais" theme="ink" className={`section--tall ${styles.ancre}`} labelledBy="commande-delais">
         <div className={`container-prose ${ed.centre}`}>
           <div className={ed.tete}>
             <h2 id="commande-delais" className="t-h2">

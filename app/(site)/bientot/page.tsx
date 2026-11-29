@@ -28,7 +28,7 @@ export default async function BientotPage() {
   return (
     <>
       <PageHeader title={t.attente.titre} lead={t.attente.chapeau} crumbs={[{ name: t.fil, path: "/bientot" }]} />
-      <Section theme="paper" className="section" labelledBy="bientot-lettre">
+      <Section theme="ink" className="section" labelledBy="bientot-lettre">
         <div className="container-prose">
           <NewsletterBlock source="bientot" titleId="bientot-lettre" />
         </div>

@@ -55,7 +55,7 @@ export default async function PressePage() {
           </div>
         </Section>
       ) : null}
-      <Section theme="pearl" className="section" labelledBy="press-contact">
+      <Section theme="ink" className="section" labelledBy="press-contact">
         <div className="container grid-12 press-contact">
           <div className="stack-m">
             <h2 id="press-contact" className="t-h3">

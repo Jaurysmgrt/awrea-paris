@@ -215,6 +215,34 @@ for (const file of [...walk(path.join(root, "app")), ...walk(path.join(root, "co
   });
 }
 
+// ------------------------------------------- deux couleurs sur le site public (décision du 28/11)
+// Le site public n'a que le noir et le blanc cassé : ni gris pierre, ni taupe, ni second noir, ni
+// papier texturé, ni mélange avec la transparence ou opacité partielle qui produiraient du gris.
+// Les nuances restent permises à l'Atelier et à l'éditeur visuel (outils privés), aux rôles
+// « -atelier » et aux lignes justifiées par « token-ok ».
+{
+  const NUANCE = /--color-(pearl|taupe|taupe-deep|ink-soft|ivory-soft|pearl-deep|night-soft)\b|paper\.webp|color-mix\(|\bopacity:\s*0?\.\d+/;
+  const prive = (rel) => /^(styles\/(admin|tokens|print)\.css|components\/(admin|edition)\/|app\/gestion\/)/.test(rel);
+  const feuilles = [...fs.readdirSync(cssDir).filter((f) => f.endsWith(".css")).map((f) => path.join(cssDir, f)), ...walkAll(path.join(root, "app"), /\.css$/), ...walkAll(path.join(root, "components"), /\.css$/)];
+  for (const file of feuilles) {
+    const rel = path.relative(root, file);
+    if (prive(rel)) continue;
+    fs.readFileSync(file, "utf8").split("\n").forEach((raw, i) => {
+      if (raw.includes("token-ok") || /^\s*--[a-z-]+-atelier:/.test(raw)) return;
+      const line = raw.replace(/\/\*.*?\*\//g, "");
+      if (NUANCE.test(line)) report(file, i + 1, "nuance hors du noir et du blanc cassé sur le site public (28/11)", raw);
+    });
+  }
+  // sections : blanches ou noires seulement (« pearl » et « paper » n'existent plus que dans l'Atelier)
+  for (const file of [...walk(path.join(root, "app")), ...walk(path.join(root, "components"))]) {
+    const rel = path.relative(root, file);
+    if (prive(rel)) continue;
+    fs.readFileSync(file, "utf8").split("\n").forEach((raw, i) => {
+      if (/theme(=|:\s*)["'{]*["'](pearl|paper)["']/.test(raw)) report(file, i + 1, "section grise ou papier sur le site public (deux couleurs, 28/11)", raw);
+    });
+  }
+}
+
 // ------------------------------------------- miroir TypeScript des couleurs
 const css = fs.readFileSync(path.join(cssDir, "tokens.css"), "utf8");
 const ts = fs.readFileSync(path.join(root, "styles/tokens.ts"), "utf8");

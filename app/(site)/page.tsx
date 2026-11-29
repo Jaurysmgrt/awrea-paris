@@ -150,7 +150,7 @@ export default async function HomePage() {
       ) : null}
 
       {/* ------------------------------------------------ CRÉATION SUR DEMANDE */}
-      <Section theme="pearl" className="section--tall" labelledBy="accueil-sur-demande">
+      <Section theme="ink" className="section--tall" labelledBy="accueil-sur-demande">
         <div className={`container ${ed.split}`}>
           <Visuel image={surDemande.image} ratio="look" sizes="(min-width: 64rem) 45vw, (min-width: 48rem) 31rem, 100vw" />
           <div className={ed.texte}>
@@ -172,7 +172,7 @@ export default async function HomePage() {
       </Section>
 
       {/* ------------------------------------------------ LA LETTRE DE LA MAISON */}
-      <Section theme="paper" className="section--tall" labelledBy="accueil-lettre">
+      <Section theme="ivory" className="section--tall" labelledBy="accueil-lettre">
         <div className={`container-text ${ed.centre}`}>
           <div className={ed.tete}>
             <h2 id="accueil-lettre" className="t-h2">

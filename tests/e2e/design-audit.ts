@@ -16,6 +16,8 @@ export interface DesignAudit {
   /** textes sous 16 px (le minimum du design system) */
   small: string[];
   saturated: string[];
+  /** couleurs hors du noir et du blanc cassé (décision du 28/11 : deux couleurs, aucun gris, aucune opacité partielle) */
+  grays: string[];
   spacing: string[];
   leading: string[];
   /** paragraphes justifiés (alignés à gauche sur téléphone, justifiés au-delà) */
@@ -65,11 +67,24 @@ export function auditInPage(): DesignAudit {
     return (Math.max(r, g, b) - Math.min(r, g, b)) / 255;
   };
   const off8 = (v: number) => Math.abs(v) > 1.01 && Math.abs(v / 8 - Math.round(v / 8)) * 8 > 0.51;
+  // deux couleurs seulement (28/11) : le noir #0A0A0A et le blanc cassé #F7F6F3, pleins ; une teinte
+  // transparente à moitié ou une opacité partielle produisent du gris
+  const PALETTE = [
+    [10, 10, 10],
+    [247, 246, 243],
+  ];
+  const horsPalette = (c: string) => {
+    const [r, g, b, a = 1] = rgb(c);
+    if (r === undefined || a < 0.02) return false;
+    if (a < 0.98) return true;
+    return !PALETTE.some(([pr, pg, pb]) => Math.abs(r - pr) <= 3 && Math.abs(g - pg) <= 3 && Math.abs(b - pb) <= 3);
+  };
 
   const families = new Set<string>();
   const italics = new Set<string>();
   const small = new Set<string>();
   const saturated = new Set<string>();
+  const grays = new Set<string>();
   const spacing = new Set<string>();
   const leading = new Set<string>();
 
@@ -100,7 +115,13 @@ export function auditInPage(): DesignAudit {
       const v = cs[prop];
       if (prop.startsWith("border") && cs[prop.replace("Color", "Width") as "borderTopWidth"] === "0px") continue;
       if (saturation(v) > 0.12) saturated.add(`${describe(el)} ${prop} ${v}`);
+      if (prop === "outlineColor" && cs.outlineStyle === "none") continue;
+      // la couleur du texte ne compte que pour un élément qui porte du texte
+      if (prop === "color" && !ownText(el)) continue;
+      if (horsPalette(v)) grays.add(`${describe(el)} ${prop} ${v}`);
     }
+    const op = Number(cs.opacity);
+    if (op > 0.02 && op < 0.98) grays.add(`${describe(el)} opacity ${op}`);
     if (cs.display === "inline" || cs.display === "contents") continue;
     const checks: [string, number][] = [
       ["margin-top", parseFloat(cs.marginTop)],
@@ -187,6 +208,7 @@ export function auditInPage(): DesignAudit {
     italics: Array.from(italics),
     small: Array.from(small),
     saturated: Array.from(saturated),
+    grays: Array.from(grays),
     spacing: Array.from(spacing),
     leading: Array.from(leading),
     justified,

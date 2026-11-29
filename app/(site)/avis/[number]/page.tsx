@@ -23,7 +23,7 @@ export default async function AvisPage({ params, searchParams }: { params: Promi
   return (
     <>
       <PageHeader title={t.titre} lead={order ? t.chapeau : t.invalide} crumbs={[{ name: t.titre, path: `/avis/${number}` }]} />
-      <Section theme="paper" className="section">
+      <Section theme="ivory" className="section">
         <div className="container-text stack-l">
           {!order ? (
             <p className="t-body">

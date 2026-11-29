@@ -208,7 +208,7 @@ formulation interdite transforme une publication automatique en proposition à v
 image de banque d'images. **Exception jusqu'aux shootings** : les photos provisoires générées des
 pièces (`ressources-awrea/PHOTOS IA EN ATTENDANT`, déclinées dans `public/media/img/`) sont admises.
 Chacune est marquée `provisoire: true` dans le catalogue et dans l'éditeur, porte la mention discrète
-« visuel provisoire » sur le site, n'est jamais envoyée aux flux Google et Meta, et se remplace dès
+« visuel provisoire » sur le site (une seule mention par groupe de photos depuis le 29/11 : grille, galerie, section), n’est jamais envoyée aux flux Google et Meta, et se remplace dès
 que la vraie photo existe. Aucune autre image générée n'entre sur le site.
 
 ## 3. Direction artistique (octobre 2026)
@@ -216,30 +216,40 @@ que la vraie photo existe. Aucune autre image générée n'entre sur le site.
 Le langage des maquettes officielles (`ressources-awrea/DA PRÉSENTATION` : EN-TÊTE DU SITE, BAS DE
 PAGE, PAGE PRODUIT, FORMULAIRE CONTACT, NEWSLETTER) est étendu à tout le site : titres très grands en
 italique, filets noirs très fins, champs sans cadre soulignés d'un filet, boutons noirs en pilule,
-pastille « Nouveau », photos des cartes aux angles arrondis. Primitives et classes : `DESIGN.md`.
+pastille « Nouveau » (réservée à une vraie nouveauté depuis le 29/11), photos des cartes aux angles
+arrondis. Primitives et classes : `DESIGN.md`.
 
-### Couleurs — quatre, aucune autre
+### Couleurs — deux, aucune autre (décision du 28/11/2026)
 
 | Rôle | Valeur | Token |
 | --- | --- | --- |
 | Noir | `#0A0A0A` | `--color-ink` |
 | Blanc cassé | `#F7F6F3` | `--color-ivory` |
-| Gris pierre | `#E4E2DD` | `--color-pearl` |
-| Gris taupe (textes secondaires) | `#8C8780` | `--color-taupe` |
 
+- **Le site public n'a que le noir et le blanc cassé** (18,3:1 l'un sur l'autre, AA partout, petits
+  textes compris) : ni gris pierre en fond, ni papier texturé, ni taupe en texte, ni second noir en
+  Nuit, ni gris au survol, ni texte d'exemple grisé, ni opacité qui produit du gris. La hiérarchie
+  passe par la taille, les capitales, Fraunces italique, l'espace et des filets noirs fins et peu
+  nombreux. Le gris pierre (`#E4E2DD`) et le gris taupe (`#8C8780`) ne servent plus qu'à l'Atelier
+  et à l'éditeur visuel, outils privés (contrôlé par `npm run audit:tokens` et
+  `tests/e2e/homogeneite.spec.ts`).
+- **Sections blanches et noires en alternance** (texte blanc cassé sur noir) : deux sections
+  voisines n'ont jamais la même couleur ; deux blocs d'une même section se séparent d'un filet noir,
+  jamais d'un autre fond. L'achat (fiche, panier, paiement) reste sur blanc ; le pied de page reste
+  blanc (maquette BAS DE PAGE) et la lettre, juste au-dessus, prend la couleur opposée à la section
+  qui la précède.
 - **La dorure fait partie de l'identité dans les mots, les photos et les bijoux, jamais comme couleur
   de l'interface** : aucun doré dans les filets, survols, halos, icônes, boutons, pastilles ni
   e-mails.
-- Le taupe pur fait 3,3:1 sur le blanc cassé : il sert aux grands textes et aux textes secondaires
-  sur fond noir (5,6:1). Les petits textes secondaires sur fond clair utilisent `--color-taupe-deep`
-  (taupe mêlé de noir : 5,5:1 sur blanc cassé, 4,6:1 sur gris pierre). WCAG AA partout.
-- Filets : noirs (ou blanc cassé sur noir) et très fins (1 px), comme sur les maquettes de
-  `ressources-awrea/DA PRÉSENTATION`. Aucune ombre.
+- Filets : noirs (ou blanc cassé sur noir), pleins et très fins (1 px), comme sur les maquettes de
+  `ressources-awrea/DA PRÉSENTATION`, et peu nombreux. Aucune ombre.
 - Arrondis, seulement ceux des maquettes : boutons et pastilles noirs en pilule
   (`--radius-pill`), photos des cartes de pièces aux angles arrondis (`--radius-card`, 16 px),
   vignettes (`--radius-soft`, 8 px). Sections, grandes photos et champs restent droits.
-- Mode Nuit : version noire complète, toujours automatique selon le réglage de l'appareil (aucun interrupteur). Boutons
-  et pastilles s'y inversent (blanc cassé, texte noir).
+- Mode Nuit : inversion simple, toujours automatique selon le réglage de l'appareil (aucun
+  interrupteur) : chaque section blanche devient noire, chaque section noire devient blanche, avec le
+  même et unique noir. Boutons et pastilles s'y inversent (blanc cassé, texte noir). La page
+  Rendez-vous garde sa section noire dans les deux modes (02/11).
 
 ### Typographie — Fraunces pour les titres, Mulish pour les textes
 
@@ -348,7 +358,8 @@ pastille « Nouveau », photos des cartes aux angles arrondis. Primitives et cla
 - **Fondu blanc** entre les pages, court et discret (`PageTransition`, à la place du pan de tissu
   noir le 27/10/2026).
 - **Loupe dentelle** sur les photos de détail des pièces.
-- Liens soulignés d'un filet noir très fin ; survols par inversion noir / blanc cassé.
+- Liens soulignés d'un filet noir très fin ; au survol d'un bouton, son libellé se souligne
+  (refonte du 29/11 : ni gris ni inversion).
 
 ### Touches que seule Awrea peut avoir
 
@@ -419,3 +430,4 @@ du site et de l'Atelier pour la créatrice : `GUIDE-CREATRICE.md`.
 | 27/10/2026 | Créatrice | Cahier des modifications : grands titres en Fraunces 120pt Light droite, corps de texte justifiés sur tablette et ordinateur (à gauche sur téléphone), fondu blanc entre les pages, plus de fausse dentelle sur les fonds noirs, cœur pour les envies, logo AW au pied de page, liens du pied sans soulignement, nouveaux textes de l’accueil et du menu |
 | 23/11/2026 | Créatrice | Cahier « Made to Order » : Avenir Next Regular pour tous les textes (paragraphes, menus, boutons, formulaires, petits textes), Fraunces gardée pour les titres ; Mulish, police libre, là où Avenir Next n'est pas installée ; texte courant 18 px sur 32, chapeaux 20 px, aucun espacement de lettres artificiel |
 | 28/11/2026 | Créatrice | Mulish partout, Avenir Next demandant une licence web payante : Mulish Regular pour tous les textes et toutes les clientes, servie et préchargée par le site ; Fraunces pour les titres ; tailles du 23/11 inchangées |
+| 28/11 et 29/11/2026 | Pilotage du site | Refonte du design : deux couleurs (noir et blanc cassé), sections blanches et noires en alternance, mode Nuit en inversion simple ; en-tête épuré (sous-menus en rideau, « Mon Panier (2) », bande compacte centrée, schéma du téléphone sous 1024 px) ; bulle « Une question ? » allégée qui ne recouvre plus rien ; pastille « Nouveau » retirée des sept pièces ; « Visuel provisoire » une fois par groupe |

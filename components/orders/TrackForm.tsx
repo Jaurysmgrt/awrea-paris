@@ -37,7 +37,11 @@ export function TrackForm({ t }: { t: SuiviTexts["formulaire"] }) {
           <label className="field__label" htmlFor="track-number">
             {t.numero}
           </label>
-          <input className="field__input" id="track-number" name="number" required placeholder={t.exempleNumero} autoComplete="off" autoCapitalize="characters" />
+          <input className="field__input" id="track-number" name="number" required aria-describedby="track-number-aide" autoComplete="off" autoCapitalize="characters" />
+          {/* l'exemple sous le champ, jamais en texte d'exemple grisé (29/11) */}
+          <p id="track-number-aide" className="field__hint">
+            {t.exempleNumero}
+          </p>
         </div>
         <div className="field">
           <label className="field__label" htmlFor="track-email">

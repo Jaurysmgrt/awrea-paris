@@ -120,7 +120,28 @@ l'œil sur les captures de la page Livraison et retours, de la fiche et de l'acc
 
 ### Couleurs
 
-Inchangées : noir `#0A0A0A`, blanc cassé `#F7F6F3`, gris pierre `#E4E2DD`, gris taupe `#8C8780`.
+Site public : deux couleurs seulement (décision du 28/11, refonte du 29/11), le noir `#0A0A0A`
+(`--color-ink`) et le blanc cassé `#F7F6F3` (`--color-ivory`). Les rôles `--fg-soft` (texte
+secondaire) et `--line` (filets) valent `--fg` ; `--media-bg` (photo en chargement) est transparent.
+Plus de gris pierre en fond, de papier texturé (`theme="paper"`, `paper.webp`), de taupe en texte, de
+second noir en Nuit (`--color-night-soft`), de gris au survol, de voile gris derrière les fenêtres
+(page blanche derrière une fenêtre centrée, rien derrière le panier), de texte d'exemple dans les
+champs (l'exemple passe en aide sous le champ), ni d'opacité partielle. Le gris pierre et le gris
+taupe ne servent plus qu'à l'Atelier et à l'éditeur visuel : `styles/admin.css` y relit les rôles
+`--fg-soft-atelier`, `--line-atelier` et `--media-bg-atelier` de `styles/tokens.css`. Contrôles :
+`npm run audit:tokens` (nuances et sections grises refusées hors des outils privés, sauf
+`token-ok` : le voile du film de l'accueil, traitement de l'image pour le menu blanc) et
+`tests/e2e/homogeneite.spec.ts` (`grays` : toute couleur rendue hors des deux, ou à moitié
+transparente, et toute opacité partielle).
+
+- Sections : `Section theme="ivory"` (blanche, par défaut) ou `theme="ink"` (noire), en alternance ;
+  `section--suite` pour une section de la même couleur que la précédente (un filet noir sur la
+  largeur du contenu les sépare). La lettre du pied de page est une bande pleine largeur, noire, ou
+  blanche quand la dernière section de la page est noire (`styles/layout.css`).
+- Mode Nuit : inversion simple (`styles/tokens.css`) : sections blanches en noir, sections noires de
+  la page (`main > .scene`, `main > article > .scene`, `.site-footer > .scene`) en blanc cassé, sauf
+  `data-nuit="noir"` (Rendez-vous).
+
 La dorure fait partie de l'identité dans les mots, les photos et les bijoux, jamais comme couleur de
 l'interface.
 
@@ -128,10 +149,10 @@ l'interface.
 
 | Maquette | Primitive | Détail |
 | --- | --- | --- |
-| Bouton « Submit » (contact, lettre) | `.btn` | capsule noire pleine, sans filet visible, texte blanc cassé 18 px ; au survol le fond s'adoucit à peine (14 %), sans aplat ni inversion (dossier du 02/11) ; mode Nuit et fond noir : capsule ivoire, texte noir. `.btn--capsule` : plus haute et plus longue, pour l'appel principal d'une page (« Prendre rendez-vous »). `.btn--block` pleine largeur ; `.btn--outline` action secondaire (filet noir en pilule) ; `.btn--link` lien souligné. `.btn--solid` : ancien nom, identique à `.btn`. Un seul bouton plein par groupe : avant les ressources officielles, `.btn` seul était l'action secondaire, ces usages passent en `.btn btn--outline`. |
-| Champs « Prénom * », « E-mail * » | `.field`, `.field__label`, `.field__input`, `.field-row` | sans cadre, étiquette au-dessus en bas de casse, un filet dessous (taupe foncé, 3:1 au moins) ; focus : filet noir doublé, sans décalage, et un contour transparent qui devient l'anneau de focus en contraste forcé ; erreur : filet en tirets et message `.field__error` écrit sous le champ ; `.field-row` met deux champs côte à côte dès 768 px |
+| Bouton « Submit » (contact, lettre) | `.btn` | capsule noire pleine, sans filet visible, texte blanc cassé 18 px ; au survol le libellé se souligne d'un filet, sans gris, sans aplat ni inversion (29/11) ; désactivé (rare) : pilule au filet en tirets, jamais d'opacité ; mode Nuit et fond noir : capsule ivoire, texte noir. `.btn--capsule` : plus haute et plus longue, pour l'appel principal d'une page (« Prendre rendez-vous »). `.btn--block` pleine largeur ; `.btn--outline` action secondaire (filet noir en pilule) ; `.btn--link` lien souligné. `.btn--solid` : ancien nom, identique à `.btn`. Un seul bouton plein par groupe : avant les ressources officielles, `.btn` seul était l'action secondaire, ces usages passent en `.btn btn--outline`. |
+| Champs « Prénom * », « E-mail * » | `.field`, `.field__label`, `.field__input`, `.field-row` | sans cadre, étiquette au-dessus en bas de casse, un filet noir dessous (29/11), aucun texte d'exemple dans le champ ; focus : filet noir doublé, sans décalage, et un contour transparent qui devient l'anneau de focus en contraste forcé ; erreur : filet en tirets et message `.field__error` écrit sous le champ ; `.field-row` met deux champs côte à côte dès 768 px |
 | Case « Je souhaite m'inscrire » | `.check` | carré au filet, anneau de focus de 2 px |
-| Pastille « Nouveau » | `.badge` | noire en pilule, texte blanc cassé 16 px ; `.badge--outline` filet seul |
+| Pastille « Nouveau » | `.badge` | noire en pilule, texte blanc cassé 16 px ; `.badge--outline` filet seul ; retirée des sept pièces le 29/11 (elle était partout), la case « Nouveau » de l'Atelier › Catalogue la remet sur une vraie nouveauté |
 | Filet du pied de page | `.rule--center` | filet noir centré (blanc cassé en mode Nuit), précédé du logo simplifié « AW » (monogramme officiel, `.site-footer__mark`, 27/10/2026) ; `.rule--ink` pleine largeur ; `.rule` séparateur discret |
 | Liens du pied de page | `.link.link--quiet` | sans soulignement, un filet n'apparaît qu'au survol (27/10/2026) |
 | Envies sur les photos | `WishlistButton`, `.wish__mark` | petit cœur au fil en haut à droite de la photo, plein une fois gardé (le cœur remplace le losange le 27/10/2026) |
@@ -146,14 +167,15 @@ l'interface.
 | Sommaire des pages légales | `LegalView`, `.legal__toc` | deux niveaux (rubriques numérotées quand les titres ne le sont pas, intertitres en retrait) ; à gauche du texte et toujours visible sur ordinateur, au-dessus sur téléphone |
 | Cartes de la page collection | `.media--card`, `.product-card__media` | photo aux angles arrondis (16 px) ; `.media--soft` pour les vignettes (8 px) |
 | Carte « Le body Aura, 70,00 € » | `components/commerce/ProductCard.tsx`, `.product-card__body` | sous la photo, au fer à gauche : la pastille « Nouveau », le nom dans la police des textes, 18 px (`.t-body`), le prix à la ligne, puis le délai de fabrication (`.product-card__lead`) |
-| Mention « visuel provisoire » | `ProvisionalNote`, `.visuel-provisoire` | note de 16 px en texte secondaire, sur sa ligne, juste sous la photo provisoire, jamais en surimpression ; `Media` l'ajoute avec la prop `provisoire` |
+| Mention « visuel provisoire » | `ProvisionalNote`, `.visuel-provisoire` | note de 16 px, noire, sur sa ligne, jamais en surimpression ; une seule par groupe (29/11) : `groupe={images}` sous une grille, une galerie, une liste ou une section, au pluriel dès deux photos (« Visuels provisoires, en attendant les photos de la Maison. ») ; `image` pour une photo seule ; `Media` l'ajoute avec la prop `provisoire` |
 | Titres « Contact », « Collection Hypnotic Lace » | `PageHeader` (`.page-head--center`) | très grand titre en Fraunces 120pt Light, centré ; `align="left"` quand une photo ou un formulaire l'accompagne ; `giant` pour les pages éditoriales |
 | Filtres « Catégorie + », « Prix + » | `.disclosure` | intitulé en bas de casse, filet fin dessous, « + » fermé, « − » ouvert ; `.disclosure--question` (FAQ) : question en Fraunces 25 / 32 px |
 | Navigation « Accueil », « Collections ⌄ » | `.link`, `.t-nav` | police des textes, 18 px, en bas de casse, sans interlettrage ajouté ; la page en cours reste soulignée, `.link--quiet` ne se souligne qu'au survol |
-| En-tête du site | `components/layout/Header.tsx`, `Menu.tsx` (`HeaderBar`) | collant : le logo entier centré au-dessus des cinq entrées centrées, puis, au défilement, une bande compacte avec le monogramme et la même navigation ; navigation visible dès 768 px, menu plein écran (`<dialog>`) sur téléphone ; sur l'accueil (`data-accueil`, 01/11/2026), l'en-tête est posé en blanc sur le film d'ouverture et ne prend pas de place dans la page, et le téléphone montre aussi le logo entier (80 px) au-dessus de la bande ; entrées dans `content/site/fr/navigation.json` |
+| En-tête du site | `components/layout/Header.tsx`, `Menu.tsx` (`HeaderBar`) | refonte du 29/11 : dès 1024 px, le logo entier centré (96 puis 112 px) au-dessus des cinq entrées centrées, rien d'autre (ni filet ni ombre) ; sous-menus en « rideau » (bande pleine largeur sous la ligne du menu, sur le fond de la page, sous-entrées sur une ligne centrée à 48 px les unes des autres, un seul filet en bas) ; « Mon Panier (2) » (nombre de pièces dans l'intitulé, `entete.nombre`) ; au défilement, une bande compacte de 64 px sans filet, le monogramme (48 px) centré sur l'axe et les entrées de part et d'autre (deux listes : la première moitié à gauche), en fondu, jamais deux logos ; sous 1024 px, le schéma du téléphone : « Menu », le logo entier (48 px) au centre, « Panier (2) » puis « Mon Panier (2) » dès 480 px, menu plein écran (`<dialog>`) aux entrées en Fraunces 120pt Light ; sur l'accueil (`data-accueil`, 01/11/2026), l'en-tête est posé en blanc sur le film d'ouverture, sous un voile limité à sa hauteur ; entrées dans `content/site/fr/navigation.json` |
+| « Une question ? » | `components/assistant/AssistantLauncher.tsx` (rendu dans `Footer`), `styles/signature.css` | gardée et allégée le 29/11 : un mot souligné, jamais une pastille, jamais par-dessus le contenu ; à la fin du pied de page sur téléphone et tablette (et dans le menu plein écran) ; sur ordinateur, dans la gouttière de droite, écrit de bas en haut, précédé d'un filet, effacé tant que le film de l'accueil est à l'écran |
 | Chevron « ⌄ » des menus | `components/ui/Chevron.tsx`, `.chevron` | le signe n'existe dans aucune des deux polices : trait fin en SVG, à la couleur du texte, décoratif (l'état est porté par `aria-expanded`) |
 | Icônes au fil | `components/ui/Icon.tsx` (tracés : `components/ui/icones.ts`), `.icone` (20 px), `.icone--l` (24 px), `.link--icone` | un seul jeu, sans bibliothèque (cahier du 23/11/2026) : trait de 1 px quelle que soit la taille, sans remplissage, à la couleur du texte (mode Nuit automatique), décoratives (`aria-hidden`) ; famille de couture (ciseaux, horloge, colis, coche, étoffe, règle, enveloppe, cintre, aiguille, domicile) employée seulement là où elle aide : les cinq étapes et les délais de Savoir-faire, le bloc « Créée pour vous », la règle de « Trouver ma taille », le colis de la livraison dans le panier, l'enveloppe de l'e-mail sur Contact ; jamais une icône par ligne. `.link--icone` : le filet ne souligne que les mots et la zone sensible gagne 8 px en haut et en bas |
-| Lettre « Suivez-nous » (maquette NEWSLETTER) | `NewsletterBlock`, `NewsletterForm` (`components/ui/NewsletterForm.tsx`) | surtitre, titre et formulaire complet (Nom, Prénom, E-mail, Téléphone facultatif, consentement, `.btn--block`) ; version compacte (`compact`) : e-mail et consentement, dans le pied de page ; textes dans `content/site/fr/site.json` (clé `lettre`) |
+| Lettre « Suivez-nous » (maquette NEWSLETTER) | `NewsletterBlock`, `NewsletterForm` (`components/ui/NewsletterForm.tsx`) | surtitre, titre et formulaire complet (Nom, Prénom, E-mail, Téléphone facultatif, consentement, `.btn--block`) ; version compacte (`compact`) : e-mail et consentement, en tête du pied de page, dans une bande de la couleur opposée à la dernière section, en deux colonnes dès 1024 px (titre à gauche, formulaire à droite, 29/11) ; textes dans `content/site/fr/site.json` (clé `lettre`) |
 | Intitulés « LA MARQUE », « SERVICE CLIENT » | `.t-label`, `.eyebrow` | capitales 16 px, interlettrage léger (0,04 em) |
 | Tailles, options | `.chip`, `.segmented` | pilules au filet, pleines une fois choisies |
 | Prix « 70,00 € » | `.price` | 18 px, chiffres alignés |

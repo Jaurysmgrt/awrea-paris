@@ -117,18 +117,19 @@ export async function DropView({ drop, notice, onBientot = false }: { drop: Drop
       </PageHeader>
 
       {texte.length || images.length ? (
-        <Section theme="paper" className="section" labelledBy="avant-premiere-collection">
+        <Section theme="ink" className="section" labelledBy="avant-premiere-collection">
           <div className={`container ${s.collection} ${images.length ? "" : s.seul}`}>
             {images.length ? (
               <ul className={s.images}>
                 {images.map((img, i) => (
                   <li key={`${img.src}-${i}`} className={s.image}>
                     <Media image={img} ratio="portrait" sizes={i === 0 ? SIZES.first : SIZES.next} priority={i === 0} />
-                    <ProvisionalNote image={img} />
                   </li>
                 ))}
               </ul>
             ) : null}
+            {/* une seule mention pour les photos de la section (29/11) */}
+            <ProvisionalNote groupe={images} />
             <div className={s.texte}>
               <h2 id="avant-premiere-collection" className="t-h2">
                 {t.collection.titre}
@@ -154,7 +155,7 @@ export async function DropView({ drop, notice, onBientot = false }: { drop: Drop
       </Section>
 
       {revealed && products.length ? (
-        <Section theme="paper" className="section" labelledBy="avant-premiere-pieces">
+        <Section theme="ivory" className="section section--suite" labelledBy="avant-premiere-pieces">
           <div className={`container ${s.pieces}`}>
             <h2 id="avant-premiere-pieces" className="t-h2">
               {t.pieces.titre}
@@ -166,6 +167,7 @@ export async function DropView({ drop, notice, onBientot = false }: { drop: Drop
                 </li>
               ))}
             </ul>
+            <ProvisionalNote groupe={products.map((p) => p.images[0])} />
           </div>
         </Section>
       ) : null}

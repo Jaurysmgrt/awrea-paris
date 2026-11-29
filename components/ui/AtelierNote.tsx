@@ -13,7 +13,7 @@ import { fill } from "@/lib/edition/fill";
 export type CoulissesTexts = typeof import("@/content/site/fr/coulisses.json");
 export type AtelierMomentKey = keyof CoulissesTexts["moments"];
 
-export function AtelierNote({ t, moment, theme = "paper", link = true }: { t: CoulissesTexts; moment: AtelierMomentKey; theme?: "paper" | "ivory" | "pearl" | "ink"; link?: boolean }) {
+export function AtelierNote({ t, moment, theme = "ivory", link = true }: { t: CoulissesTexts; moment: AtelierMomentKey; theme?: "ivory" | "ink"; link?: boolean }) {
   const m = t.moments[moment];
   const id = `atelier-${moment}`;
   return (

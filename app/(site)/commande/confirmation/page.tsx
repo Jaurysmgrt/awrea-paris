@@ -56,7 +56,7 @@ export default async function ConfirmationPage({
 
   return (
     <>
-      <Section theme="paper" className="confirmation">
+      <Section theme="ivory" className="confirmation">
         {/* retour de la page de Stripe, paiement réussi ou en cours de validation : le panier se vide */}
         {sp.s && order && !echec ? <ViderPanier /> : null}
         {paye && order ? (

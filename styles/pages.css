@@ -1216,6 +1216,7 @@
     font-size: max(var(--text-step--2), 0.85em); /* token-ok : proportionnel au texte qui l'entoure, jamais sous 16 px */
     letter-spacing: var(--tracking-snug);
     color: var(--accent);
+    background: transparent; /* le fond jaune de <mark>, jamais : deux couleurs (29/11) */
     outline: var(--border-width-hair) dashed var(--accent);
     outline-offset: calc(-1 * var(--border-width-hair));
   }

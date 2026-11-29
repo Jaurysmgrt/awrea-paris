@@ -117,7 +117,7 @@ export function WithdrawalForm() {
         {field("email", "E-mail (pour l’accusé de réception)", { required: true, type: "email", autoComplete: "email", maxLength: 200 })}
       </div>
       <div className="form__row">
-        {field("order", "Numéro de commande", { required: true, placeholder: "AW-1031", maxLength: 40 })}
+        {field("order", "Numéro de commande", { required: true, maxLength: 40 })}
         {field("receivedAt", "Date de réception (facultatif)", { type: "date" })}
       </div>
       {field("pieces", "Pièces concernées (facultatif : toutes par défaut)", { maxLength: 300 })}

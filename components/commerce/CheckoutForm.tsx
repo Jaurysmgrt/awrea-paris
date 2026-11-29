@@ -165,11 +165,12 @@ export function CheckoutForm({ paiement = "essai", stripeTest = false }: { paiem
                   </div>
                   <p className="t-label t-soft">{fill(t.ligne, { taille: l.size, n: l.quantity })}</p>
                   <p className="t-note t-left">{fill(t.delaiLigne, { delai: delaiText(tc, l.leadTime) })}</p>
-                  <ProvisionalNote image={l.image} />
                 </div>
               </li>
             ))}
           </ul>
+          {/* une seule mention pour toutes les lignes (29/11) */}
+          <ProvisionalNote groupe={cart.lines.map((l) => l.image)} />
           <dl className="totals">
             <div>
               <dt>{p.sousTotal}</dt>
@@ -307,7 +308,7 @@ export function CheckoutForm({ paiement = "essai", stripeTest = false }: { paiem
 
   return (
     <div className="checkout">
-      <aside className="checkout-summary scene" data-theme="pearl" aria-label={t.recapitulatif}>
+      <aside className="checkout-summary scene" data-theme="ivory" aria-label={t.recapitulatif}>
         <button type="button" className="checkout-summary__toggle" aria-expanded={summaryOpen} onClick={() => setSummaryOpen((v) => !v)}>
           <span className="t-label">{summaryOpen ? t.recapMasquer : t.recapAfficher}</span>
           <span className="price">{formatPrice(total, locale)}</span>

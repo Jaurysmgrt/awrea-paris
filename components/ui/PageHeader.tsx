@@ -28,7 +28,7 @@ export function PageHeader({
   lead?: React.ReactNode;
   eyebrow?: string;
   crumbs: { name: string; path: string }[];
-  theme?: "ink" | "ivory" | "paper" | "pearl";
+  theme?: "ink" | "ivory";
   giant?: boolean;
   align?: "center" | "left";
   leadCentre?: boolean;

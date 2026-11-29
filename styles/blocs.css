@@ -82,6 +82,10 @@
       margin-top: var(--space-section);
     }
   }
+  /* « Visuels provisoires… » : une fois, sous toute la galerie (29/11) */
+  .bloc-galerie__note {
+    grid-column: 1 / -1;
+  }
 
   /* tenue */
   .bloc-tenue {

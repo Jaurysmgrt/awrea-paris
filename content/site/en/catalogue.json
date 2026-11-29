@@ -1,6 +1,7 @@
 {
   "nouveau": "New",
   "visuelProvisoire": "Provisional image",
+  "visuelsProvisoires": "Provisional images, until the Maison’s own photographs arrive.",
   "delai": {
     "plage": "{min} to {max} weeks",
     "fixe": "{n} weeks",

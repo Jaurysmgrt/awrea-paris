@@ -32,7 +32,7 @@ export default async function OutfitsPage() {
       <PageHeader title={t.titre} lead={t.chapeau} crumbs={[{ name: t.titre, path: "/outfits" }]} />
       {withProducts.length ? (
         withProducts.map(({ look, products }, i) => (
-          <Section key={look.handle} theme={i % 2 ? "pearl" : "ivory"} className="section--tall" labelledBy={`look-${look.handle}`} id={look.handle}>
+          <Section key={look.handle} theme={i % 2 ? "ink" : "ivory"} className="section--tall" labelledBy={`look-${look.handle}`} id={look.handle}>
             <div className={`container grid-12 silhouette ${i % 2 ? "silhouette--flip" : ""}`}>
               <div className="silhouette__stage">
                 <ShopTheLook look={look} products={products} priority={i === 0} />

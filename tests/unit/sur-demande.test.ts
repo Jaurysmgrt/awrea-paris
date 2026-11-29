@@ -95,7 +95,8 @@ test("catalogue de démonstration : les sept pièces d'Hypnotic Lace, créées s
     assert.equal(p.collection, "hypnotic-lace");
     assert.deepEqual(p.leadTime, DEFAULT_LEAD_TIME[p.category], p.handle);
     assert.equal(p.leadTimeProvisional, true, p.handle);
-    assert.equal(p.isNew, true, p.handle);
+    // pastille « Nouveau » retirée des sept pièces (29/11), réglable dans l'Atelier
+    assert.equal(p.isNew, false, p.handle);
     assert.ok(p.variants.length > 0, p.handle);
     // photos générées en attendant les shootings : toutes signalées
     for (const i of [...p.images, ...(p.detailImage ? [p.detailImage] : [])]) assert.equal(i.provisoire, true, i.src);

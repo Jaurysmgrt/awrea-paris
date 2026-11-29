@@ -113,7 +113,7 @@ export default async function CollectionPage({ params, searchParams }: { params:
       </Section>
 
       {c.moodboard.length ? (
-        <Section theme="pearl" className="section--tall" labelledBy="moodboard-title">
+        <Section theme="ink" className="section--tall" labelledBy="moodboard-title">
           <div className="container">
             <header className="section-head">
               <p className="eyebrow">{t.collection.moodboard.surtitre}</p>
@@ -126,12 +126,13 @@ export default async function CollectionPage({ params, searchParams }: { params:
                 <li key={`${m.image.src}-${i}`} className={`moodboard__item moodboard__item--${m.span ?? "tall"}`}>
                   <figure>
                     <Media image={m.image} ratio="auto" sizes="(min-width: 64rem) 40vw, 100vw" className="moodboard__media media--card" />
-                    <ProvisionalNote image={m.image} />
                     {m.caption ? <figcaption className="t-note media__caption">{m.caption}</figcaption> : null}
                   </figure>
                 </li>
               ))}
             </ul>
+            {/* une seule mention pour toute la planche (29/11) */}
+            <ProvisionalNote groupe={c.moodboard.map((m) => m.image)} />
           </div>
         </Section>
       ) : null}

@@ -6,6 +6,7 @@ import { fill } from "@/lib/edition/fill";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Section } from "@/components/ui/Section";
 import { ProductCard } from "@/components/commerce/ProductCard";
+import { ProvisionalNote } from "@/components/commerce/ProvisionalNote";
 import { getProductsByHandles } from "@/lib/commerce";
 import { getSharedWishlist } from "@/lib/customers";
 
@@ -39,6 +40,9 @@ export default async function SharedWishlistPage({ params }: { params: Promise<{
                 </li>
               ))}
             </ul>
+          ) : null}
+          {products.length ? (
+            <ProvisionalNote groupe={products.map((p) => p.images[0])} />
           ) : (
             <p className="t-lead">{p.vide}</p>
           )}

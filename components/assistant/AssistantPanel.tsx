@@ -235,7 +235,9 @@ export default function AssistantPanel({ open, onClose }: { open: boolean; onClo
             send(input);
           }}
         >
-          <label htmlFor="assistant-input" className="sr-only">
+          {/* l'étiquette se voit, au-dessus du champ, comme dans tous les formulaires : plus de
+              texte d'exemple dans le champ (29/11) */}
+          <label htmlFor="assistant-input" className="field__label assistant__label">
             {t.champ}
           </label>
           <textarea
@@ -245,7 +247,6 @@ export default function AssistantPanel({ open, onClose }: { open: boolean; onClo
             rows={1}
             maxLength={2000}
             value={input}
-            placeholder={t.placeholder}
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={(e) => {
               if (e.key === "Enter" && !e.shiftKey) {

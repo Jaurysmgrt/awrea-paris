@@ -56,7 +56,8 @@ test.describe("Assistante clientes (mode démonstration sans clé API)", () => {
     await page.goto("/boutique/robe-odessa");
     await waitForHydration(page);
     await expect(bouton).toBeHidden();
-    // ailleurs, présente ; effacée pendant la saisie d'un champ ; le pied de page lui réserve sa hauteur
+    // ailleurs, présente ; effacée pendant la saisie d'un champ ; sur ordinateur, elle flotte dans la
+    // gouttière de droite, où rien d'autre ne se pose : jamais sur le formulaire (refonte du 29/11)
     await page.goto("/contact");
     await waitForHydration(page);
     await expect(bouton).toBeVisible();
@@ -64,12 +65,30 @@ test.describe("Assistante clientes (mode démonstration sans clé API)", () => {
     await expect(bouton).toBeHidden();
     await page.locator("main form input").first().blur();
     await expect(bouton).toBeVisible();
-    const reserve = await page.evaluate(() => {
-      const pied = getComputedStyle(document.querySelector(".site-footer")!).paddingBottom;
+    const dansLaGouttiere = await page.evaluate(() => {
       const b = document.querySelector(".assistant-launcher")!.getBoundingClientRect();
-      return parseFloat(pied) >= innerHeight - b.top;
+      const contenu = document.querySelector("main .container")!;
+      const droite = contenu.getBoundingClientRect().right - parseFloat(getComputedStyle(contenu).paddingRight);
+      return b.left >= droite && b.right <= innerWidth && b.width >= 44;
     });
-    expect(reserve).toBe(true);
+    expect(dansLaGouttiere).toBe(true);
+    // le film de l'accueil n'est jamais couvert
+    await page.goto("/");
+    await waitForHydration(page);
+    await expect(bouton).toBeHidden();
+  });
+
+  test("téléphone : « Une question ? » à la fin du pied de page et dans le menu, jamais par-dessus la page", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await acceptCookies(page);
+    await page.goto("/sur-commande");
+    await waitForHydration(page);
+    const bouton = page.locator(".assistant-launcher");
+    await expect(bouton).toHaveCSS("position", "static");
+    expect(await bouton.evaluate((el) => el.closest(".site-footer") !== null)).toBe(true);
+    await page.getByRole("button", { name: "Menu" }).click();
+    await page.getByRole("dialog", { name: "Menu" }).getByRole("button", { name: "Une question ?" }).click();
+    await expect(page.getByRole("dialog", { name: "L’assistante Awrea" })).toBeVisible();
   });
 
   test("étape d’une commande : seulement avec le numéro et l’e-mail de la commande", async ({ request }) => {

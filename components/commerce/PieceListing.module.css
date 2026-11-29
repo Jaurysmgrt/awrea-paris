@@ -19,6 +19,11 @@
   }
 }
 
+/* « Visuels provisoires… » : une fois, sous la grille (29/11) */
+.provisoire {
+  margin-top: var(--space-block);
+}
+
 /* aucune pièce pour cette sélection : une phrase et le lien pour tout revoir */
 .empty {
   display: grid;

@@ -22,7 +22,7 @@
     "lienCompte": "votre compte",
     "offerte": "On vous a offert cette pièce ? Rattachez-la à votre compte avec le code imprimé sur votre certificat.",
     "code": "Code du certificat",
-    "exemple": "XXXX-XXXX",
+    "exemple": "Sous la forme XXXX-XXXX.",
     "erreur": "Le rattachement n’a pas abouti. Merci de réessayer.",
     "verification": "Vérification…",
     "rattacher": "Rattacher à mon compte",

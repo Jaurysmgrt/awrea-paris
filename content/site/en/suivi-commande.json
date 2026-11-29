@@ -11,7 +11,7 @@
   },
   "formulaire": {
     "numero": "Order number",
-    "exempleNumero": "AW-1031",
+    "exempleNumero": "For example AW-1031.",
     "email": "Order email",
     "envoyer": "Track my order",
     "envoi": "Searching…",

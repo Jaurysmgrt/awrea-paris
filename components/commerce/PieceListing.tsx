@@ -13,6 +13,7 @@ import type { CatalogueTexts } from "@/lib/commerce/texts";
 import type { Collection, Product } from "@/lib/commerce/types";
 import { ProductCard } from "./ProductCard";
 import { CollectionFilters } from "./CollectionFilters";
+import { ProvisionalNote } from "./ProvisionalNote";
 import { applyFilters, facets, readFilters, type FilterGroup, type FilterOption, type SearchParams } from "./piece-filters";
 import s from "./PieceListing.module.css";
 
@@ -83,13 +84,17 @@ export async function PieceListing({
     <CollectionFilters action={action} groups={groups} count={found.length} texts={f}>
       <h2 className="sr-only">{heading}</h2>
       {found.length ? (
-        <ul className={s.grid}>
-          {found.map((p, i) => (
-            <li key={p.handle}>
-              <ProductCard product={p} priority={i < 2} sizes="(min-width: 90rem) 25vw, (min-width: 64rem) 33vw, (min-width: 30rem) 50vw, 100vw" />
-            </li>
-          ))}
-        </ul>
+        <>
+          <ul className={s.grid}>
+            {found.map((p, i) => (
+              <li key={p.handle}>
+                <ProductCard product={p} priority={i < 2} sizes="(min-width: 90rem) 25vw, (min-width: 64rem) 33vw, (min-width: 30rem) 50vw, 100vw" />
+              </li>
+            ))}
+          </ul>
+          {/* une seule mention pour toute la grille (29/11) */}
+          <ProvisionalNote groupe={found.map((p) => p.images[0])} className={s.provisoire} />
+        </>
       ) : (
         <div className={s.empty}>
           <p className="t-lead t-left">{t.vide.texte}</p>

@@ -23,10 +23,18 @@ test.describe("En-tête de la maquette : logo centré, navigation centrée desso
 
     const width = await page.evaluate(() => document.documentElement.clientWidth);
     const logo = (await page.locator(".site-header__logo").boundingBox())!;
-    const list = (await nav.locator(".site-nav__list").boundingBox())!;
+    // les cinq entrées, en deux listes (la bande compacte les répartit de part et d'autre du
+    // monogramme) : ensemble, elles restent centrées sous le logo
+    const list = await nav.locator(".site-nav__list").evaluateAll((uls) => {
+      const r = uls.map((u) => u.getBoundingClientRect());
+      const x = Math.min(...r.map((b) => b.left));
+      return { x, y: Math.min(...r.map((b) => b.top)), width: Math.max(...r.map((b) => b.right)) - x };
+    });
     expect(Math.abs(logo.x + logo.width / 2 - width / 2)).toBeLessThan(2);
     expect(Math.abs(list.x + list.width / 2 - width / 2)).toBeLessThan(2);
     expect(list.y).toBeGreaterThan(logo.y + logo.height - 1); // la navigation sous le logo
+    // rien d'autre dans la barre : ni filet ni ombre (refonte du 29/11)
+    expect(await page.locator(".site-header__band").evaluate((el) => getComputedStyle(el).borderBottomWidth)).toBe("0px");
     await expect(page.getByRole("link", { name: "Awrea Paris, page d’accueil" })).toHaveCount(1);
     // capture de la créatrice (01/11, Safari) : chaque dessin du logo de l'en-tête a sa propre
     // hauteur (--logo-h), jamais 100 % de son parent, que Safari ne convertit pas en largeur
@@ -53,6 +61,17 @@ test.describe("En-tête de la maquette : logo centré, navigation centrée desso
     await expect(sous.getByRole("link", { name: "Prendre rendez-vous" })).toHaveAttribute("href", "/rendez-vous");
     await page.keyboard.press("Tab");
     await expect(sous.getByRole("link", { name: "Étapes de confection" })).toBeFocused();
+    // un rideau, pas une boîte : une bande pleine largeur sous la ligne du menu, les sous-entrées sur
+    // une seule ligne centrée, un seul filet en bas, ni cadre ni ombre (refonte du 29/11)
+    const width = await page.evaluate(() => document.documentElement.clientWidth);
+    const rideau = (await sous.boundingBox())!;
+    const bande = (await page.locator(".site-header__band").boundingBox())!;
+    expect(Math.abs(rideau.width - width)).toBeLessThan(2);
+    expect(Math.abs(rideau.y - (bande.y + bande.height))).toBeLessThan(2);
+    const style = await sous.evaluate((el) => ({ haut: getComputedStyle(el).borderTopWidth, bas: getComputedStyle(el).borderBottomWidth, ombre: getComputedStyle(el).boxShadow, rayon: getComputedStyle(el).borderRadius }));
+    expect(style).toEqual({ haut: "0px", bas: "1px", ombre: "none", rayon: "0px" });
+    const lignes = await sous.locator("a, button").evaluateAll((els) => new Set(els.map((e) => Math.round(e.getBoundingClientRect().top))).size);
+    expect(lignes).toBe(1);
     await page.keyboard.press("Escape");
     await expect(surCommande).toHaveAttribute("aria-expanded", "false");
     await expect(surCommande).toBeFocused();
@@ -98,7 +117,7 @@ test.describe("En-tête de la maquette : logo centré, navigation centrée desso
     await expect(page.locator("dialog.drawer")).toBeVisible();
   });
 
-  test("au défilement, en-tête compact : le monogramme et la même navigation", async ({ page }) => {
+  test("au défilement, en-tête compact : le monogramme centré, les entrées de part et d'autre", async ({ page }) => {
     await acceptCookies(page);
     await page.goto("/boutique");
     await waitForHydration(page);
@@ -107,13 +126,28 @@ test.describe("En-tête de la maquette : logo centré, navigation centrée desso
     await expect(page.locator(".site-header__mark")).toBeHidden();
     await page.mouse.wheel(0, 1200);
     await expect(header).toHaveAttribute("data-compact", "true");
-    await expect(page.locator(".site-header__mark-mini")).toBeVisible();
+    const mono = page.locator(".site-header__mark-mini");
+    await expect(mono).toBeVisible();
     await expect(page.locator(".site-header__logo")).not.toBeInViewport();
     const nav = mainNav(page);
     await expect(nav.getByRole("button", { name: "Collections" })).toBeInViewport();
     const box = (await nav.boundingBox())!;
     expect(box.y).toBeGreaterThanOrEqual(0);
-    expect(box.y + box.height).toBeLessThanOrEqual(96);
+    expect(box.y + box.height).toBeLessThanOrEqual(64);
+    // le monogramme sur l'axe, « Accueil · Savoir-faire · Collections » à sa gauche, « Contact · Mon
+    // Panier » à sa droite, à égale distance (refonte du 29/11)
+    const width = await page.evaluate(() => document.documentElement.clientWidth);
+    const m = (await mono.boundingBox())!;
+    expect(Math.abs(m.x + m.width / 2 - width / 2)).toBeLessThan(2);
+    const gauche = (await nav.getByRole("button", { name: "Collections" }).boundingBox())!;
+    const droite = (await nav.getByRole("link", { name: "Contact" }).boundingBox())!;
+    expect(gauche.x + gauche.width).toBeLessThan(m.x);
+    expect(droite.x).toBeGreaterThan(m.x + m.width);
+    expect(Math.abs(m.x - (gauche.x + gauche.width) - (droite.x - (m.x + m.width)))).toBeLessThan(2);
+    // retour en haut : jamais deux logos à la fois
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await expect(header).toHaveAttribute("data-compact", "false");
+    await expect(page.locator(".site-header__mark")).toBeHidden();
   });
 
   test("fondu entre les pages : un clic pendant que le voile se retire n'est jamais perdu", async ({ page }) => {
@@ -174,7 +208,12 @@ test.describe("Téléphone : Menu, logo au centre, panier ; menu plein écran", 
     await waitForHydration(page);
     const menuButton = page.getByRole("button", { name: "Menu" });
     const mark = page.locator(".site-header__mark");
-    const cart = page.getByRole("button", { name: /^Panier\s*: 0 pièce/ });
+    // « Panier » sur un petit téléphone ; son nom dit l'intitulé entier et le nombre de pièces
+    const cart = page.getByRole("button", { name: /Mon Panier\s*: 0 pièce/ });
+    await expect(cart.locator(".site-header__cart-court")).toHaveText("Panier");
+    await expect(cart.locator(".site-header__cart-long")).toBeHidden();
+    // le logo entier du téléphone : 48 px de haut au moins, sinon « PARIS » devient illisible
+    expect((await page.locator(".site-header__mark-full").boundingBox())!.height).toBeGreaterThanOrEqual(48);
     const [m, l, c] = await Promise.all([menuButton.boundingBox(), mark.boundingBox(), cart.boundingBox()]);
     expect(m!.x + m!.width).toBeLessThan(l!.x);
     expect(l!.x + l!.width).toBeLessThan(c!.x);
@@ -206,6 +245,25 @@ test.describe("Téléphone : Menu, logo au centre, panier ; menu plein écran", 
     await menu.getByRole("button", { name: /Mon panier\s*: 0 pièce/ }).click();
     await expect(menu).toBeHidden();
     await expect(page.locator("dialog.drawer")).toBeVisible();
+  });
+});
+
+test.describe("Tablette : le schéma du téléphone sous 1024 px", () => {
+  test.use({ viewport: { width: 768, height: 1024 } });
+
+  test("Menu, logo entier au centre, « Mon Panier » ; la navigation de l'ordinateur n'apparaît qu'à 1024 px", async ({ page }) => {
+    await acceptCookies(page);
+    await page.goto("/contact");
+    await waitForHydration(page);
+    await expect(page.getByRole("button", { name: "Menu" })).toBeVisible();
+    await expect(mainNav(page)).toBeHidden();
+    const panier = page.getByRole("button", { name: /Mon Panier\s*: 0 pièce/ });
+    await expect(panier.locator(".site-header__cart-long")).toHaveText("Mon Panier");
+    await expect(panier.locator(".site-header__cart-court")).toBeHidden();
+    const width = await page.evaluate(() => document.documentElement.clientWidth);
+    const logo = (await page.locator(".site-header__mark-full").boundingBox())!;
+    expect(logo.height).toBeGreaterThanOrEqual(48);
+    expect(Math.abs(logo.x + logo.width / 2 - width / 2)).toBeLessThan(2);
   });
 });
 

@@ -674,8 +674,9 @@
     justify-items: center;
     gap: var(--space-paragraph);
   }
+  /* 64 px : à 48, le « PARIS » du monogramme ne se lisait pas (revue du 29/11) */
   .site-footer__logo {
-    --logo-h: var(--size-logo);
+    --logo-h: calc(var(--size-logo) * 4 / 3);
   }
   .site-footer__mark .site-footer__rule {
     width: min(100%, var(--container-prose));
@@ -794,6 +795,10 @@
     justify-items: stretch;
     max-width: none;
     row-gap: var(--spacing-xs);
+  }
+  .newsletter-block__tete {
+    display: grid;
+    gap: var(--spacing-xs);
   }
   .newsletter-block--compact .newsletter-block__title {
     text-align: left;

@@ -91,9 +91,15 @@ async function Bloc({ b, first }: { b: Block; first: boolean }) {
         <ul className={`bloc container bloc-galerie bloc-galerie--${stegaClean(text(b.disposition) || "quinconce")}`}>
           {list.map((im, i) => (
             <li key={i} className="bloc-galerie__item">
-              <Media image={img(im)} ratio="tall" sizes="(min-width: 64rem) 33vw, 50vw" provisoire={img(im).provisoire} />
+              <Media image={img(im)} ratio="tall" sizes="(min-width: 64rem) 33vw, 50vw" />
             </li>
           ))}
+          {/* une seule mention pour la galerie (29/11) */}
+          {list.some((im) => img(im).provisoire) ? (
+            <li className="bloc-galerie__note">
+              <ProvisionalNote groupe={list.map((im) => img(im))} />
+            </li>
+          ) : null}
         </ul>
       );
     }
@@ -185,6 +191,9 @@ async function Bloc({ b, first }: { b: Block; first: boolean }) {
                 </li>
               ))}
             </ul>
+          ) : null}
+          {products.length ? (
+            <ProvisionalNote groupe={products.map((p) => p.images[0])} />
           ) : (
             <p className="t-note bloc-vide">Aucune pièce choisie pour l’instant.</p>
           )}

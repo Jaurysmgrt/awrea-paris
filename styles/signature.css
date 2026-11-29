@@ -738,6 +738,9 @@
     padding: var(--spacing-xs) var(--spacing-m);
     border-top: var(--border-width-hair) solid var(--line);
   }
+  .assistant__label {
+    grid-column: 1 / -1;
+  }
   .assistant__input {
     min-height: var(--spacing-touch) !important;
     max-height: calc(var(--spacing-2xl) * 1.2);

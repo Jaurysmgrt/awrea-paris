@@ -15,6 +15,9 @@
  * Inconnus, jamais inventés : compositions, doublures, entretien, taille du mannequin
  * (« [À COMPLÉTER : …] » ou champ vide masqué, liste dans LEGAL-A-COMPLETER.md).
  * Les descriptions s'en tiennent à ce que montrent les photos.
+ *
+ * Pastille « Nouveau » retirée des sept pièces (décision du 29/11 : elle était sur toutes, elle ne
+ * distinguait rien) ; la case « Nouveau » de l'Atelier › Catalogue la remet sur une vraie nouveauté.
  */
 import type { Image, Product, Size, Variant } from "@/lib/commerce/types";
 
@@ -45,7 +48,7 @@ export const products: Product[] = [
     price: 7000,
     leadTime: BODY_TOP,
     leadTimeProvisional: true,
-    isNew: true,
+    isNew: false,
     variants: sizes("aura", "AUR"),
     images: [visuel("aura-1", "Le body Aura porté, dentelle noire pailletée d’or, drapé noir noué sur le buste et manches longues", 1536, 2304)],
     detailImage: visuel("aura-detail", "Détail du body Aura : la dentelle noire pailletée d’or et le nœud du drapé", 990, 1486),
@@ -77,7 +80,7 @@ export const products: Product[] = [
     price: 10000,
     leadTime: ROBE,
     leadTimeProvisional: true,
-    isNew: true,
+    isNew: false,
     variants: sizes("odessa", "ODS"),
     images: [visuel("odessa-1", "La robe Odessa portée, bustier noir à bretelles et taille en dentelle noire florale", 1536, 2304)],
     detailImage: visuel("odessa-detail", "Détail de la robe Odessa : la dentelle florale noire de la taille sous le bustier", 990, 1486),
@@ -109,7 +112,7 @@ export const products: Product[] = [
     price: 20400,
     leadTime: ROBE,
     leadTimeProvisional: true,
-    isNew: true,
+    isNew: false,
     variants: sizes("aria", "ARI"),
     images: [visuel("aria-1", "La robe Aria portée, haut sans manches en dentelle noire, drapé froncé à l’anneau doré et jupe sirène en satin noir", 1330, 1995)],
     detailImage: visuel("aria-detail", "Détail de la robe Aria : le drapé froncé tenu par un anneau doré sur la dentelle noire", 950, 1425),
@@ -142,7 +145,7 @@ export const products: Product[] = [
     priceProvisional: true,
     leadTime: ROBE,
     leadTimeProvisional: true,
-    isNew: true,
+    isNew: false,
     variants: sizes("sienna", "SIE"),
     images: [visuel("sienna-1", "La robe Sienna portée, col montant, buste en dentelle noire et or, taille froncée en pointe et jupe longue en jersey noir", 1536, 2304)],
     detailImage: visuel("sienna-detail", "Détail de la robe Sienna : la dentelle noire et or du buste et les fronces de la taille", 990, 1487),
@@ -175,7 +178,7 @@ export const products: Product[] = [
     priceProvisional: true,
     leadTime: BODY_TOP,
     leadTimeProvisional: true,
-    isNew: true,
+    isNew: false,
     variants: sizes("gaia", "GAI"),
     images: [visuel("gaia-1", "Le body Gaïa porté, noir à manches longues, encolure bateau et bandes de dentelle florale en biais", 1494, 2240)],
     detailImage: visuel("gaia-detail", "Détail du body Gaïa : une bande de dentelle florale posée en biais", 1030, 1544),
@@ -208,7 +211,7 @@ export const products: Product[] = [
     priceProvisional: true,
     leadTime: BODY_TOP,
     leadTimeProvisional: true,
-    isNew: true,
+    isNew: false,
     variants: sizes("evina", "EVI"),
     images: [visuel("evina-1", "Le top Evina porté, blanc, col en V profond, manches amples et taille froncée", 1024, 1536)],
     description: [
@@ -240,7 +243,7 @@ export const products: Product[] = [
     priceProvisional: true,
     leadTime: BODY_TOP,
     leadTimeProvisional: true,
-    isNew: true,
+    isNew: false,
     variants: sizes("kira", "KIR"),
     images: [visuel("kira-1", "Le top Kira porté, noir, col en V, manches amples et taille en dentelle noire", 1024, 1536)],
     description: [

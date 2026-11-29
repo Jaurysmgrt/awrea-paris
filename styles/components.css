@@ -57,6 +57,15 @@
   .section--flush-top {
     padding-top: 0;
   }
+  /* section de la même couleur que la précédente (« Porter avec » sous les avis de la fiche) : un
+     filet noir sur la largeur du contenu les sépare, jamais un autre fond (29/11) */
+  .section--suite {
+    padding-top: 0;
+  }
+  .section--suite > :is(.container, .container-text, .container-prose) {
+    padding-top: var(--spacing-2xl);
+    background: linear-gradient(var(--line), var(--line)) var(--spacing-gutter) 0 / calc(100% - 2 * var(--spacing-gutter)) var(--border-width-hair) no-repeat;
+  }
 
   .page-top {
     padding-top: calc(var(--header-h) + var(--spacing-xl));
@@ -811,6 +820,10 @@
   }
   .media__caption > .visuel-provisoire {
     margin-top: 0;
+  }
+  /* une mention pour tout un groupe (grille, galerie, liste, 29/11) : sous le groupe, avec de l'air */
+  .visuel-provisoire--groupe {
+    margin-top: var(--spacing-m);
   }
   /* adresse web ou e-mail dans un texte (LegalText) : elle se coupe à n'importe quel caractère
      plutôt que de déborder sur téléphone, jamais par la césure, pour ne pas y ajouter de trait

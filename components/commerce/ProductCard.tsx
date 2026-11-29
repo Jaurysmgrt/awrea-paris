@@ -6,13 +6,14 @@ import { getDoc } from "@/lib/edition/read";
 import { delaiText, fill, type CatalogueTexts } from "@/lib/commerce/texts";
 import { WishlistButton } from "./WishlistButton";
 import { CardVideo } from "./CardVideo";
-import { ProvisionalNote } from "./ProvisionalNote";
 
 /**
  * Carte d'une pièce (maquette PAGE PRODUIT) : photo aux angles arrondis, seconde image puis vidéo
- * au survol ; sous la photo, au fer à gauche, la pastille noire « Nouveau », le nom dans la police des textes
- * (« Le body Aura ») et le prix à la ligne (« 70,00 € »), puis le délai de fabrication de la pièce
- * créée sur demande. Une photo provisoire porte la mention « visuel provisoire ».
+ * au survol ; sous la photo, au fer à gauche, la pastille noire « Nouveau » quand l'Atelier la pose
+ * (retirée des sept pièces le 29/11), le nom dans la police des textes (« Le body Aura ») et le prix
+ * à la ligne (« 70,00 € »), puis le délai de fabrication de la pièce créée sur demande. La mention
+ * « visuels provisoires » s'écrit une fois sous la grille (ProvisionalNote groupe), plus sous
+ * chaque carte.
  */
 export async function ProductCard({ product, sizes, priority, headingLevel = 3 }: { product: Product; sizes?: string; priority?: boolean; headingLevel?: 2 | 3 }) {
   const t = await getDoc<CatalogueTexts>("catalogue");
@@ -32,7 +33,6 @@ export async function ProductCard({ product, sizes, priority, headingLevel = 3 }
           <Price amount={product.price} />
         </div>
         <p className="t-note t-left product-card__lead">{fill(t.surDemande.carte, { delai: delaiText(t, product.leadTime) })}</p>
-        <ProvisionalNote image={first} />
       </Link>
       <div className="product-card__wish">
         <WishlistButton handle={product.handle} title={product.title} variant="icon" />

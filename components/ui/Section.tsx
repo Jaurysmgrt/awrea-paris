@@ -1,6 +1,11 @@
-type Theme = "ink" | "ivory" | "paper" | "pearl";
+type Theme = "ink" | "ivory";
 
-/** Section de page : déclare son thème (noir, ivoire, papier, perle) pour la bascule au scroll. */
+/**
+ * Section de page : blanche (« ivory », par défaut) ou noire (« ink »), en alternance (décision du
+ * 28/11 : deux couleurs, aucune autre). Deux sections voisines n'ont jamais la même couleur ; si
+ * elles doivent l'avoir, la seconde porte la classe « section--suite » (un filet noir les sépare).
+ * Le mode Nuit les inverse (styles/tokens.css).
+ */
 export function Section({
   theme = "ivory",
   as: Tag = "section",

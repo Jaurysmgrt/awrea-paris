@@ -68,7 +68,6 @@ export default async function JournalPage() {
                       <Link href={`/journal/${a.slug}`} tabIndex={-1} aria-hidden="true">
                         <Media image={a.cover} ratio="landscape" sizes="(min-width: 64rem) 30vw, 100vw" />
                       </Link>
-                      <ProvisionalNote image={a.cover} />
                     </div>
                     <p className="t-label t-soft">
                       {a.category} · <time dateTime={a.date}>{formatDate(a.date, locale)}</time>
@@ -86,6 +85,8 @@ export default async function JournalPage() {
               ))}
             </ul>
           ) : null}
+          {/* une seule mention pour les autres articles (29/11) */}
+          <ProvisionalNote groupe={rest.map((a) => a.cover)} />
         </div>
       </Section>
     </>

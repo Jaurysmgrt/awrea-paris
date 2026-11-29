@@ -44,21 +44,17 @@ export function ProductGallery({ product }: { product: Product }) {
         {slides.map((s, i) => (
           <li key={s.key} data-index={i} className={`gallery__slide gallery__slide--${s.kind}`}>
             {s.kind === "image" ? (
-              <>
-                <Media image={s.img} priority={i === 0} eager sizes="(min-width: 64rem) 50vw, 88vw" />
-                <ProvisionalNote image={s.img} />
-              </>
+              <Media image={s.img} priority={i === 0} eager sizes="(min-width: 64rem) 50vw, 88vw" />
             ) : s.kind === "video" && product.video ? (
               <VideoLazy src={product.video.src} poster={product.video.poster} label={product.video.alt} className="media media--portrait" />
             ) : s.kind === "loupe" ? (
-              <>
-                <LaceLoupe image={s.img} hint={false} eager />
-                <ProvisionalNote image={s.img} />
-              </>
+              <LaceLoupe image={s.img} hint={false} eager />
             ) : null}
           </li>
         ))}
       </ul>
+      {/* une seule mention pour toute la galerie de la fiche (29/11) */}
+      <ProvisionalNote groupe={slides.map((s) => ("img" in s ? s.img : null))} />
       <p className="gallery__count t-label" aria-hidden="true">
         {index + 1} / {slides.length}
       </p>

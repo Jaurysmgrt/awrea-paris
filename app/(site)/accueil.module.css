@@ -18,6 +18,18 @@
   position: absolute;
   inset: 0;
 }
+/* Voile du menu (29/11) : le haut du film est clair (gris moyen mesuré sur l'affiche : 197 sur 255),
+   le logo et le menu blancs n'y atteindraient pas le contraste AA. Un traitement de l'image, pas une
+   couleur de l'interface : un noir qui s'efface, limité à la hauteur de l'en-tête (au lieu de la
+   moitié du film), et rien plus bas. */
+.film {
+  --film-voile: calc(var(--header-h) + var(--spacing-m));
+}
+@media (min-width: 64rem) {
+  .film {
+    --film-voile: calc(var(--header-h) + var(--size-logo) * 3 + var(--spacing-xl));
+  }
+}
 .film::before {
   content: "";
   position: absolute;
@@ -25,10 +37,9 @@
   z-index: 1;
   background: linear-gradient(
     to bottom,
-    color-mix(in oklab, var(--color-ink) 70%, transparent),
-    color-mix(in oklab, var(--color-ink) 52%, transparent) 20%,
-    color-mix(in oklab, var(--color-ink) 22%, transparent) 34%,
-    transparent 50%
+    color-mix(in oklab, var(--color-ink) 64%, transparent), /* token-ok : voile du film, traitement de l'image (AA du menu blanc) */
+    color-mix(in oklab, var(--color-ink) 56%, transparent) var(--film-voile), /* token-ok : voile du film */
+    transparent calc(var(--film-voile) + var(--spacing-2xl))
   );
   pointer-events: none;
 }

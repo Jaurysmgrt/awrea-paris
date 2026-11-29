@@ -9,7 +9,8 @@ import { auditInPage, type DesignAudit } from "./design-audit";
  * Mulish pour les textes, sur tous les appareils (choix de la créatrice du 28/11 : Mulish partout,
  * Avenir Next demandant une licence web payante ; next/font nomme ses polices d'après les constantes
  * d'app/fonts.ts). Fraunces et Mulish préchargées, jamais Cormorant Garamond ni Avenir. L'italique réservé aux titres, aucun texte sous 16 px, aucune dorure dans
- * l'interface, espacements multiples de 8 px, interlignage 1,6 (notes de 18 px sur 32 px),
+ * l'interface, deux couleurs seulement (le noir et le blanc cassé, pleins : ni gris ni opacité
+ * partielle, décision du 28/11), espacements multiples de 8 px, interlignage 1,6 (notes de 18 px sur 32 px),
  * paragraphes alignés à gauche sur téléphone et justifiés au-delà, avec césure et sans trou entre
  * les mots, de 75 caractères par ligne au plus, et textes alignés sur le bord de leur titre.
  */
@@ -83,6 +84,7 @@ for (const size of SIZES) {
         expect(a.italics, "italiques hors des titres en Fraunces").toEqual([]);
         expect(a.small, "textes sous 16 px").toEqual([]);
         expect(a.saturated, "couleurs saturées (doré)").toEqual([]);
+        expect(a.grays, "couleurs hors du noir et du blanc cassé (deux couleurs, 28/11)").toEqual([]);
         expect(a.spacing, "espacements hors de la grille de 8 px").toEqual([]);
         expect(a.leading, "interlignage du texte courant différent de 1,6, ou hors de la grille de 8 px").toEqual([]);
         // corps de texte justifiés sur tablette et ordinateur, alignés à gauche sur téléphone ;
