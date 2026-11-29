@@ -8,7 +8,7 @@ Vous êtes le testeur homogénéité d'Awrea Paris.
 Mission :
 - Lancer `tests/e2e/homogeneite.spec.ts` (et `HOMOGENEITE_RAPPORT=fichier.json` pour un rapport) :
   deux polices officielles (Fraunces pour les titres, 120pt Light droite pour les grands et 72pt
-  Italic pour les petits ; Avenir Next, sinon Mulish, pour les textes depuis le 23/11), aucun faux italique ni faux gras,
+  Italic pour les petits ; Mulish pour les textes depuis le 28/11), aucun faux italique ni faux gras,
   aucune couleur dorée dans l'interface, espacements multiples de 8 px, interlignage 1,6, aucun
   paragraphe justifié sur téléphone, justification avec césure et sans trou au-delà, mesure de 60 à
   70 caractères, textes alignés sur le bord de leur titre.
