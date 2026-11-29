@@ -6,8 +6,13 @@
  * ce lien reste le chemin vers elle.
  */
 import type { ReactNode } from "react";
+import { stripLocale } from "@/lib/i18n/routing";
 
 export const OUVRIR_ASSISTANTE = "awrea:ouvrir-assistante";
+
+/** Pages où la cliente remplit ses coordonnées ou paie : aucune distraction, pas d'assistante. */
+const SANS_ASSISTANTE = /^\/(?:commande|compte)(?:\/|$)/;
+export const assistanteMasquee = (pathname: string) => SANS_ASSISTANTE.test(stripLocale(pathname));
 
 export function OuvrirAssistante({ children }: { children: ReactNode }) {
   return (

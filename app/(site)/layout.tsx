@@ -38,9 +38,10 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
               <main id="contenu" tabIndex={-1}>
                 {children}
               </main>
-              <Footer />
+              {/* « Une question ? » vit dans le pied de page (refonte du 29/11) : à sa fin sur
+                  téléphone et tablette, dans la gouttière de droite sur ordinateur */}
+              <Footer assistant={<Assistant />} />
               <CartDrawerLazy />
-              <Assistant />
               {/* fenêtre « Profitez de votre privilège » : jamais en mode Édition */}
               {editing ? null : <Privilege />}
               <Justification active={!editing} />

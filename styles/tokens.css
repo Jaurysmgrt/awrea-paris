@@ -5,8 +5,9 @@
  * (vérifié par `npm run audit:tokens`). Référence de la marque : MARQUE.md ; ressources
  * officielles et langage des maquettes : RESSOURCES.md, DESIGN.md.
  *
- * Couleurs : noir, blanc cassé, gris pierre, gris taupe. La dorure vit dans les mots, les photos et
- * les bijoux, jamais dans l'interface.
+ * Couleurs du site public : deux seulement, le noir et le blanc cassé (décision du 28/11, refonte
+ * du 29/11) ; le gris pierre et le gris taupe ne servent plus qu'à l'Atelier et à l'éditeur visuel.
+ * La dorure vit dans les mots, les photos et les bijoux, jamais dans l'interface.
  * Polices : Fraunces pour les titres (grands titres en 120pt Light droite, petits titres en 72pt
  * Italic) ; Mulish Regular pour les textes, la navigation, les menus, les boutons et les formulaires
  * (choix de la créatrice du 28/11 : Mulish partout, Avenir Next demandant une licence web payante). Grille de
@@ -18,24 +19,27 @@
 
 @theme {
   /* --------------------------------------------------------------- COULEURS
-     Quatre couleurs, aucune autre. Les nuances sont des mélanges de celles-ci.
+     Site public : deux couleurs, aucune autre (décision du 28/11) : le noir et le blanc cassé,
+     18,3:1 l'un sur l'autre. La hiérarchie passe par la taille, les capitales, Fraunces italique,
+     l'espace et quelques filets noirs ; jamais par un gris, une opacité ou un second noir.
+     Le gris pierre, le gris taupe et leurs mélanges ne servent plus qu'aux outils privés (Atelier,
+     éditeur visuel), qui gardent leurs nuances (rôles « -atelier » plus bas).
      Noms historiques conservés : ink = noir, ivory = blanc cassé, pearl = gris pierre. */
   --color-*: initial;
   --color-ink: #0a0a0a;
   --color-ivory: #f7f6f3;
-  --color-pearl: #e4e2dd;
-  --color-taupe: #8c8780;
+  --color-pearl: #e4e2dd; /* Atelier et éditeur seulement */
+  --color-taupe: #8c8780; /* Atelier et éditeur seulement */
   --color-transparent: transparent;
   --color-current: currentColor;
-  /* rôles dérivés (contrastes AA vérifiés : voir MARQUE.md) */
-  /* taupe des petits textes sur fond clair : 5,5:1 sur blanc cassé, 4,6:1 sur gris pierre
-     (le taupe pur, 3,3:1, reste réservé aux grands textes et aux fonds noirs, où il atteint 5,6:1) */
+  /* nuances des outils privés (Atelier, éditeur visuel), jamais du site public
+     (npm run audit:tokens) : taupe des petits textes, 5,5:1 sur blanc cassé, 4,6:1 sur gris pierre */
   --color-taupe-deep: color-mix(in oklab, var(--color-taupe) 74%, var(--color-ink));
   --color-ink-soft: var(--color-taupe-deep);
   --color-ivory-soft: var(--color-taupe);
   --color-pearl-deep: color-mix(in oklab, var(--color-pearl) 82%, var(--color-ink));
-  /* mode nuit : le noir de la Maison lui-même (plus sombre, demande de la créatrice du 09/11) ;
-     les sections gris pierre du mode Jour prennent un noir à peine levé, pour garder l'alternance */
+  /* mode nuit : le noir de la Maison lui-même, le seul noir du site (demande de la créatrice du
+     09/11, refonte du 29/11) ; le noir à peine levé ne sert plus qu'au gris pierre de l'Atelier */
   --color-night: var(--color-ink);
   --color-night-soft: color-mix(in oklab, var(--color-ink) 95%, var(--color-pearl));
 
@@ -139,7 +143,7 @@
   --spacing-2xl: 4rem; /* 64 → 96 → 128 */
   --spacing-3xl: 6rem; /* 96 → 128 → 192 */
   --spacing-gutter: 1rem; /* marges latérales : 16 → 24 → 40 → 64 */
-  --spacing-header: 4rem; /* 64 → 80 */
+  --spacing-header: 4rem; /* 64 partout : la bande du menu, épurée (refonte du 29/11) */
   --spacing-touch: 3rem; /* cible tactile : 48 px */
   --spacing-line: 2rem; /* une ligne de texte courant : 32 px */
 
@@ -227,13 +231,19 @@
      64 caractères. */
   --measure: 29em;
 
-  /* rôles de couleur de la scène courante (bascule noir / blanc cassé) */
+  /* rôles de couleur de la scène courante (bascule noir / blanc cassé). Site public : le texte
+     secondaire (--fg-soft) et les filets (--line) prennent la couleur du texte, les photos en
+     chargement le fond de leur section (aucun aplat gris). Les outils privés (Atelier) lisent leurs
+     nuances dans les rôles « -atelier » (styles/admin.css). */
   --bg: var(--color-ivory);
   --fg: var(--color-ink);
-  --fg-soft: var(--color-ink-soft);
-  --line: color-mix(in oklab, var(--color-ink) 22%, transparent);
+  --fg-soft: var(--color-ink);
+  --line: var(--color-ink);
   --accent: var(--color-ink);
-  --media-bg: var(--color-pearl);
+  --media-bg: transparent;
+  --fg-soft-atelier: var(--color-ink-soft);
+  --line-atelier: color-mix(in oklab, var(--color-ink) 22%, transparent);
+  --media-bg-atelier: var(--color-pearl);
 
   --header-h: var(--spacing-header);
 
@@ -289,7 +299,6 @@
     --spacing-2xl: 6rem;
     --spacing-3xl: 8rem;
     --spacing-gutter: 2.5rem;
-    --spacing-header: 5rem;
   }
 }
 @media (min-width: 64rem) {
@@ -321,58 +330,70 @@
   }
 }
 
+/* Sections : noires (ink) ou blanches (ivory), en alternance (décision du 28/11). « paper » est
+   l'ancien nom d'une section blanche ; « pearl » (gris pierre) n'existe plus que dans l'Atelier. */
 [data-theme="ink"] {
   --bg: var(--color-ink);
   --fg: var(--color-ivory);
-  --fg-soft: var(--color-ivory-soft);
-  --line: color-mix(in oklab, var(--color-ivory) 24%, transparent);
+  --fg-soft: var(--color-ivory);
+  --line: var(--color-ivory);
   --accent: var(--color-ivory);
+  --fg-soft-atelier: var(--color-ivory-soft);
+  --line-atelier: color-mix(in oklab, var(--color-ivory) 24%, transparent);
 }
 
 [data-theme="ivory"],
 [data-theme="paper"] {
   --bg: var(--color-ivory);
   --fg: var(--color-ink);
-  --fg-soft: var(--color-ink-soft);
-  --line: color-mix(in oklab, var(--color-ink) 22%, transparent);
+  --fg-soft: var(--color-ink);
+  --line: var(--color-ink);
   --accent: var(--color-ink);
+  --fg-soft-atelier: var(--color-ink-soft);
+  --line-atelier: color-mix(in oklab, var(--color-ink) 22%, transparent);
 }
 
+/* Atelier seulement (aperçus, bandeaux) */
 [data-theme="pearl"] {
   --bg: var(--color-pearl);
   --fg: var(--color-ink);
   --fg-soft: var(--color-ink-soft);
   --line: color-mix(in oklab, var(--color-ink) 26%, transparent);
   --accent: var(--color-ink);
+  --fg-soft-atelier: var(--color-ink-soft);
+  --line-atelier: color-mix(in oklab, var(--color-ink) 26%, transparent);
 }
 
 /* ================================================================ MODE NUIT
-   Version noire complète du site. Activée par le script de <head> (sans flash) selon
-   le choix enregistré « Jour · Nuit · Auto », « Auto » suivant le réglage du téléphone.
-   Les sections claires deviennent noires (le gris pierre, un noir à peine levé) : l'alternance
-   demeure. */
+   Inversion simple, avec le même et unique noir (décision du 28/11) : chaque section blanche
+   devient noire, chaque section noire devient blanche. Toujours automatique, selon le réglage de
+   l'appareil (script de <head>, sans flash). */
 html[data-mode="dark"] {
   color-scheme: dark;
-  --media-bg: var(--color-night-soft);
+  --media-bg-atelier: var(--color-night-soft);
 }
 html[data-mode="dark"] [data-theme="ivory"],
 html[data-mode="dark"] [data-theme="paper"] {
   --bg: var(--color-night);
   --fg: var(--color-ivory);
-  --fg-soft: var(--color-ivory-soft);
-  --line: color-mix(in oklab, var(--color-ivory) 20%, transparent);
+  --fg-soft: var(--color-ivory);
+  --line: var(--color-ivory);
   --accent: var(--color-ivory);
+  --fg-soft-atelier: var(--color-ivory-soft);
+  --line-atelier: color-mix(in oklab, var(--color-ivory) 20%, transparent);
 }
-/* L'alternance s'inverse en mode Nuit (choix de la créatrice du 01/11) : le site est noir, et les
-   sections noires du mode Jour passent en ivoire, texte noir. Sections de page seulement (l'Atelier
-   et les blocs de l'Édition gardent leur noir), sauf celles marquées data-nuit="noir", noires dans
-   les deux modes (page Rendez-vous, dossier du 02/11 : section noire, bouton ivoire). */
-html[data-mode="dark"] :is(main > .scene, main > article > .scene)[data-theme="ink"]:not([data-nuit="noir"]) {
+/* Les sections noires du mode Jour passent en blanc cassé, texte noir (choix de la créatrice du
+   01/11) : sections de page seulement, et la lettre du pied de page (l'Atelier et les blocs de
+   l'Édition gardent leur noir), sauf celles marquées data-nuit="noir", noires dans les deux modes
+   (page Rendez-vous, dossier du 02/11 : section noire, bouton ivoire). */
+html[data-mode="dark"] :is(main > .scene, main > article > .scene, .site-footer > .scene)[data-theme="ink"]:not([data-nuit="noir"]) {
   --bg: var(--color-ivory);
   --fg: var(--color-ink);
-  --fg-soft: var(--color-ink-soft);
-  --line: color-mix(in oklab, var(--color-ink) 22%, transparent);
+  --fg-soft: var(--color-ink);
+  --line: var(--color-ink);
   --accent: var(--color-ink);
+  --fg-soft-atelier: var(--color-ink-soft);
+  --line-atelier: color-mix(in oklab, var(--color-ink) 22%, transparent);
 }
 html[data-mode="dark"] [data-theme="pearl"] {
   --bg: var(--color-night-soft);
@@ -380,6 +401,8 @@ html[data-mode="dark"] [data-theme="pearl"] {
   --fg-soft: var(--color-ivory-soft);
   --line: color-mix(in oklab, var(--color-ivory) 22%, transparent);
   --accent: var(--color-ivory);
+  --fg-soft-atelier: var(--color-ivory-soft);
+  --line-atelier: color-mix(in oklab, var(--color-ivory) 22%, transparent);
 }
 
 /* animations apaisées : réglage du système, ou choix fait sur le site (lib/prefs.ts) */

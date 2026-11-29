@@ -49,30 +49,29 @@
   html:has(:is(main > .scene, main > article > .scene):first-child[data-theme="ink"]) body {
     --bg: var(--color-ink);
     --fg: var(--color-ivory);
-    --fg-soft: var(--color-ivory-soft);
-    --line: color-mix(in oklab, var(--color-ivory) 24%, transparent);
+    --fg-soft: var(--color-ivory);
+    --line: var(--color-ivory);
     --accent: var(--color-ivory);
   }
-  html:has(:is(main > .scene, main > article > .scene):first-child[data-theme="pearl"]) body {
-    --bg: var(--color-pearl);
-  }
-  /* mode nuit : la page reste dans les noirs ; une section noire du mode Jour passe en ivoire
-     (l'alternance s'inverse, choix de la créatrice du 01/11) */
+  /* mode nuit : inversion simple, avec le seul noir de la Maison ; une page qui s'ouvre sur une
+     section noire en Jour s'ouvre sur du blanc cassé (choix de la créatrice du 01/11) */
   html[data-mode="dark"] {
     background: var(--color-ink);
   }
   html[data-mode="dark"] body {
     --bg: var(--color-night);
     --fg: var(--color-ivory);
-    --fg-soft: var(--color-ivory-soft);
-    --line: color-mix(in oklab, var(--color-ivory) 20%, transparent);
+    --fg-soft: var(--color-ivory);
+    --line: var(--color-ivory);
     --accent: var(--color-ivory);
+    --fg-soft-atelier: var(--color-ivory-soft);
+    --line-atelier: color-mix(in oklab, var(--color-ivory) 20%, transparent);
   }
   html[data-mode="dark"]:has(:is(main > .scene, main > article > .scene):first-child[data-theme="ink"]:not([data-nuit="noir"])) body {
     --bg: var(--color-ivory);
     --fg: var(--color-ink);
-    --fg-soft: var(--color-ink-soft);
-    --line: color-mix(in oklab, var(--color-ink) 22%, transparent);
+    --fg-soft: var(--color-ink);
+    --line: var(--color-ink);
     --accent: var(--color-ink);
   }
   /* passage Jour ↔ Nuit (lib/prefs.ts) : un seul fondu de la page entière, sans que chaque bloc ne

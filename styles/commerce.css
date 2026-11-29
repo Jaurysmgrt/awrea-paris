@@ -547,21 +547,9 @@
       transform: translateY(var(--spacing-xs));
     }
   }
+  /* aucun voile gris (refonte du 29/11) : la page reste telle quelle derrière la fenêtre */
   .privilege::backdrop {
-    background: color-mix(in oklab, var(--color-ink) 55%, transparent);
-    opacity: 0;
-    transition:
-      opacity var(--dur) var(--ease),
-      overlay var(--dur) allow-discrete,
-      display var(--dur) allow-discrete;
-  }
-  .privilege[open]::backdrop {
-    opacity: 1;
-  }
-  @starting-style {
-    .privilege[open]::backdrop {
-      opacity: 0;
-    }
+    background: transparent;
   }
   .privilege__panel {
     position: relative;

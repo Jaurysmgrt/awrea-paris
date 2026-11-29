@@ -5,6 +5,17 @@
     white-space: pre-line;
   }
 
+  /* L'Atelier, outil privé, garde ses nuances (gris taupe des textes secondaires, filets légers,
+     aplat gris pierre des images en chargement) : le site public n'a plus que le noir et le blanc
+     cassé (décision du 28/11). Chaque élément relit les rôles « -atelier » de sa section
+     (styles/tokens.css). */
+  :is(.admin, .admin-login-shell),
+  :is(.admin, .admin-login-shell) * {
+    --fg-soft: var(--fg-soft-atelier);
+    --line: var(--line-atelier);
+    --media-bg: var(--media-bg-atelier);
+  }
+
   /* ======================================== INTERFACE SIMPLE ET LISIBLE (09/11)
      Demande de la créatrice : l'Atelier « trop compliqué, trop de texte, brouillon », « une
      bonne typo bien lisible, du Arial ». Dans l'Atelier seulement (le site garde ses polices,

@@ -3,13 +3,16 @@
  * Navigation du site, côté navigateur (maquette EN-TÊTE DU SITE).
  *
  * - HeaderBar : la barre de l'en-tête, rendue par Header.tsx qui lit le document « navigation ».
- *   Logo entier centré, puis les cinq entrées centrées dans la police des textes : Accueil, Savoir-faire ⌄,
- *   Collections ⌄, Contact, Mon Panier ⌄. Les menus déroulants sont des boutons de divulgation
+ *   Ordinateur (dès 1024 px) : logo entier centré, puis les cinq entrées centrées dans la police des
+ *   textes : Accueil, Savoir-faire ⌄, Collections ⌄, Contact, Mon Panier (2) ⌄. Les sous-menus
+ *   s'ouvrent en « rideau » (bande pleine largeur sous le menu) ; ce sont des boutons de divulgation
  *   (aria-expanded) : ouverture au clic, au clavier (Entrée, Espace), au survol en confort ;
  *   Échap, un clic ailleurs ou le focus qui s'en va les referment. Au défilement, l'en-tête
- *   devient compact : le monogramme et la même navigation (styles/layout.css).
- * - Menu : le menu plein écran du téléphone, un dialogue modal (<dialog>) qui reprend les cinq
- *   entrées et leurs sous-entrées.
+ *   devient compact : le monogramme centré, les entrées de part et d'autre (deux listes, la
+ *   première moitié à gauche) ; refonte du 29/11, styles/layout.css.
+ *   Téléphone et tablette : « Menu », le logo au centre, « Mon Panier (2) ».
+ * - Menu : le menu plein écran du téléphone et de la tablette, un dialogue modal (<dialog>) qui
+ *   reprend les cinq entrées et leurs sous-entrées.
  * - Aucun sélecteur de langue (brief du 09/11) : le site suit la langue de l'appareil (proxy.ts,
  *   preferredLocale). Sous /en, la page en cours se repère sans le préfixe.
  * - CookiesButton : « Gérer mes cookies » du pied de page (rouvre les préférences).
@@ -30,6 +33,7 @@ import { useTexts } from "@/components/content/Texts";
 import { loadSearchIndex } from "@/components/search/load";
 import { fill } from "@/lib/edition/fill";
 import { CONSENT_OPEN_EVENT } from "@/lib/consent";
+import { OUVRIR_ASSISTANTE, assistanteMasquee } from "@/components/assistant/OuvrirAssistante";
 import { stripLocale } from "@/lib/i18n/routing";
 
 const loadSearch = () => import("@/components/search/SearchOverlay");
@@ -80,13 +84,19 @@ function usePieces() {
   };
 }
 
-/** Compteur discret à côté d'un libellé (masqué aux lecteurs d'écran : le nom du bouton le dit). */
-const Compteur = ({ n }: { n: number }) =>
-  n > 0 ? (
+/**
+ * Nombre de pièces écrit dans l'intitulé, « Mon Panier (2) » (refonte du 29/11) ; rien quand il n'y
+ * en a pas. Masqué aux lecteurs d'écran : le nom du bouton le dit déjà (« Mon Panier : 2 pièces »).
+ */
+function Compteur({ n }: { n: number }) {
+  const t = useTexts<SiteTexts>("site").entete;
+  return n > 0 ? (
     <span className="site-header__count" aria-hidden="true">
-      {n}
+      {" "}
+      {fill(t.nombre, { n })}
     </span>
   ) : null;
+}
 
 interface Actions {
   pathname: string;
@@ -162,6 +172,9 @@ export function HeaderBar({ nav }: { nav: NavigationDoc }) {
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchMounted, setSearchMounted] = useState(false);
   const [compact, setCompact] = useState(false);
+  // la bande compacte a déjà paru : le retour en haut se fait en fondu (styles/layout.css)
+  const [revenu, setRevenu] = useState(false);
+  if (compact && !revenu) setRevenu(true);
   const [ouvert, setOuvert] = useState<Ouverture>(null);
   const topRef = useRef<HTMLDivElement>(null);
   const bandRef = useRef<HTMLDivElement>(null);
@@ -243,10 +256,64 @@ export function HeaderBar({ nav }: { nav: NavigationDoc }) {
   }, [ouvert, uid]);
 
   const actions: Actions = { pathname, panier: count, envies: handles.length, onSearch: openSearch, onCart: openCart, onDone: fermer };
+  // intitulé du panier, « Mon Panier », lu dans la navigation (le bouton du téléphone l'abrège)
+  const panierLong = nav.principal.find((e) => e.type === "panier")?.label ?? t.panierCourt;
+  // la bande compacte répartit les entrées de part et d'autre du monogramme : la première moitié à
+  // gauche (Accueil, Savoir-faire, Collections), le reste à droite (Contact, Mon Panier)
+  const moitie = Math.ceil(nav.principal.length / 2);
+
+  const entree = (entry: NavEntry, i: number) => {
+    const open = ouvert?.i === i;
+    const panier = entry.type === "panier";
+    return (
+      <li
+        key={i}
+        className="site-nav__item"
+        onPointerEnter={(e) => {
+          if (e.pointerType === "mouse" && entry.sousMenu && ouvert?.par !== "clic") setOuvert({ i, par: "survol" });
+        }}
+        onPointerLeave={(e) => {
+          if (e.pointerType === "mouse") setOuvert((o) => (o?.i === i && o.par === "survol" ? null : o));
+        }}
+        onBlur={(e) => {
+          if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setOuvert((o) => (o?.i === i ? null : o));
+        }}
+      >
+        {entry.sousMenu ? (
+          <>
+            <button
+              type="button"
+              className="site-nav__trigger link link--quiet"
+              aria-expanded={open}
+              aria-controls={subId(i)}
+              aria-label={panier ? pieces.nom(entry.label, count) : undefined}
+              data-current={entry.sousMenu.some((s) => isCurrent(pathname, s.href)) || undefined}
+              onClick={() => setOuvert((o) => (o?.i === i && o.par === "clic" ? null : { i, par: "clic" }))}
+            >
+              {entry.label}
+              {panier ? <Compteur n={count} /> : null}
+              <Chevron />
+            </button>
+            <ul id={subId(i)} className="site-nav__sub" data-open={open}>
+              {entry.sousMenu.map((s, j) => (
+                <li key={j}>
+                  <SousEntree item={s} a={actions} className="link link--quiet" />
+                </li>
+              ))}
+            </ul>
+          </>
+        ) : entry.href ? (
+          <Link href={entry.href} className="link link--quiet" aria-current={isCurrent(pathname, entry.href) ? "page" : undefined}>
+            {entry.label}
+          </Link>
+        ) : null}
+      </li>
+    );
+  };
 
   return (
     <>
-      <header className="site-header" data-compact={compact} data-accueil={pathname === "/"}>
+      <header className="site-header" data-compact={compact} data-revenu={revenu || undefined} data-accueil={pathname === "/"}>
         {/* partie haute (tablette et ordinateur, et l'accueil sur téléphone) : le logo entier, centré ;
             inerte une fois compact */}
         <div ref={topRef} className="site-header__top" inert={compact}>
@@ -271,60 +338,15 @@ export function HeaderBar({ nav }: { nav: NavigationDoc }) {
             </Link>
 
             <nav ref={navRef} className="site-nav" aria-label={t.navigation}>
-              <ul className="site-nav__list">
-                {nav.principal.map((entry, i) => {
-                  const open = ouvert?.i === i;
-                  const panier = entry.type === "panier";
-                  return (
-                    <li
-                      key={i}
-                      className="site-nav__item"
-                      onPointerEnter={(e) => {
-                        if (e.pointerType === "mouse" && entry.sousMenu && ouvert?.par !== "clic") setOuvert({ i, par: "survol" });
-                      }}
-                      onPointerLeave={(e) => {
-                        if (e.pointerType === "mouse") setOuvert((o) => (o?.i === i && o.par === "survol" ? null : o));
-                      }}
-                      onBlur={(e) => {
-                        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setOuvert((o) => (o?.i === i ? null : o));
-                      }}
-                    >
-                      {entry.sousMenu ? (
-                        <>
-                          <button
-                            type="button"
-                            className="site-nav__trigger link link--quiet"
-                            aria-expanded={open}
-                            aria-controls={subId(i)}
-                            aria-label={panier ? pieces.nom(entry.label, count) : undefined}
-                            data-current={entry.sousMenu.some((s) => isCurrent(pathname, s.href)) || undefined}
-                            onClick={() => setOuvert((o) => (o?.i === i && o.par === "clic" ? null : { i, par: "clic" }))}
-                          >
-                            {entry.label}
-                            {panier ? <Compteur n={count} /> : null}
-                            <Chevron />
-                          </button>
-                          <ul id={subId(i)} className="site-nav__sub" data-open={open}>
-                            {entry.sousMenu.map((s, j) => (
-                              <li key={j}>
-                                <SousEntree item={s} a={actions} className="link link--quiet" />
-                              </li>
-                            ))}
-                          </ul>
-                        </>
-                      ) : entry.href ? (
-                        <Link href={entry.href} className="link link--quiet" aria-current={isCurrent(pathname, entry.href) ? "page" : undefined}>
-                          {entry.label}
-                        </Link>
-                      ) : null}
-                    </li>
-                  );
-                })}
-              </ul>
+              <ul className="site-nav__list site-nav__list--avant">{nav.principal.slice(0, moitie).map((entry, i) => entree(entry, i))}</ul>
+              <ul className="site-nav__list site-nav__list--apres">{nav.principal.slice(moitie).map((entry, i) => entree(entry, i + moitie))}</ul>
             </nav>
 
-            <button type="button" className="site-header__cart link link--quiet" aria-haspopup="dialog" aria-label={pieces.nom(t.panierCourt, count)} onClick={openCart}>
-              {t.panierCourt}
+            {/* téléphone et tablette : « Panier (2) », puis « Mon Panier (2) » dès qu'il y a la place ;
+                son nom dit toujours l'intitulé entier et le nombre de pièces */}
+            <button type="button" className="site-header__cart link link--quiet" aria-haspopup="dialog" aria-label={pieces.nom(panierLong, count)} onClick={openCart}>
+              <span className="site-header__cart-court">{t.panierCourt}</span>
+              <span className="site-header__cart-long">{panierLong}</span>
               <Compteur n={count} />
             </button>
 
@@ -370,9 +392,10 @@ export function Menu({ open, onClose, nav, actions }: { open: boolean; onClose: 
     }
   }, [open]);
 
-  // l'écran s'élargit (tablette tournée) : la navigation de l'en-tête prend le relais
+  // l'écran s'élargit (tablette tournée, fenêtre agrandie) : la navigation de l'en-tête prend le
+  // relais dès 1024 px
   useEffect(() => {
-    const mq = window.matchMedia("(min-width: 48rem)");
+    const mq = window.matchMedia("(min-width: 64rem)");
     const onChange = () => mq.matches && onClose();
     mq.addEventListener("change", onChange);
     return () => mq.removeEventListener("change", onChange);
@@ -408,7 +431,7 @@ export function Menu({ open, onClose, nav, actions }: { open: boolean; onClose: 
     <dialog id="site-menu" ref={ref} className="site-menu" data-theme="ivory" data-open={open} aria-label={t.menu.titre} onClose={onClose}>
       <div className="site-menu__inner container">
         <div className="site-menu__bar">
-          <button type="button" className="site-menu__close link link--quiet" onClick={onClose}>
+          <button type="button" className="site-menu__close" onClick={onClose}>
             <Icon name="close" />
             {t.menu.fermer}
           </button>
@@ -423,6 +446,23 @@ export function Menu({ open, onClose, nav, actions }: { open: boolean; onClose: 
             ))}
           </ul>
         </nav>
+        {/* « Une question ? » : sur téléphone, la bulle vit à la fin du pied de page ; le menu l'offre
+            aussi, sauf pendant la commande et dans le compte */}
+        {assistanteMasquee(actions.pathname) ? null : (
+          <p className="site-menu__prefs">
+            <button
+              type="button"
+              className="link"
+              aria-controls="assistant-panel"
+              onClick={() => {
+                onClose();
+                window.dispatchEvent(new Event(OUVRIR_ASSISTANTE));
+              }}
+            >
+              {t.menu.question}
+            </button>
+          </p>
+        )}
       </div>
     </dialog>
   );

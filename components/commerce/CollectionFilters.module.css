@@ -144,12 +144,12 @@
   }
 }
 
-/* les cartes ; pendant le chargement de la sélection, elles s'effacent à peine */
+/* les cartes ; pendant le chargement de la sélection, elles restent telles quelles (aucune opacité
+   qui griserait, refonte du 29/11) : aria-busy le dit aux lecteurs d'écran */
 .results {
   grid-area: pieces;
   min-width: 0;
-  transition: opacity var(--dur) var(--ease);
 }
 .results[aria-busy="true"] {
-  opacity: 0.5;
+  cursor: progress;
 }

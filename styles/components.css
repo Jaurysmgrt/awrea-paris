@@ -43,16 +43,10 @@
       color var(--dur) var(--ease);
   }
 
-  .scene[data-theme="paper"] {
-    background-color: var(--color-ivory);
-    background-image: url("/media/texture/paper.webp");
-    background-size: var(--size-paper-tile);
-  }
-  /* papier de nuit : le grain reste, la feuille devient noire */
-  html[data-mode="dark"] .scene[data-theme="paper"] {
-    background-color: var(--color-night);
-    background-blend-mode: multiply;
-  }
+  /* Deux sortes de sections seulement (décision du 28/11) : blanches (theme="ivory") et noires
+     (theme="ink"), en alternance ; deux sections voisines n'ont jamais la même couleur, et deux blocs
+     d'une même section se séparent d'un filet (.rule--ink), jamais d'un autre fond. Le papier
+     texturé et le gris pierre ont disparu du site public. */
 
   .section {
     padding-block: var(--spacing-2xl);
@@ -331,12 +325,14 @@
       background-color var(--dur) var(--ease),
       border-color var(--dur) var(--ease);
   }
-  /* survol : le fond s'adoucit à peine (dossier de la créatrice du 02/11 : « une transition très
-     subtile et élégante, sans animation excessive ») ; ni aplat qui monte, ni inversion */
+  /* survol : le libellé se souligne d'un filet, dans la pilule (refonte du 29/11 : plus aucun
+     gris, le fond ne s'adoucit plus ; dossier du 02/11 : « une transition très subtile et
+     élégante, sans animation excessive ») ; ni aplat qui monte, ni inversion */
   @media (hover: hover) {
     .btn:hover:not([disabled], [aria-disabled="true"]) {
-      background-color: color-mix(in oklab, var(--btn-bg) 86%, var(--btn-fg));
-      border-color: color-mix(in oklab, var(--btn-edge) 86%, var(--btn-fg));
+      text-decoration: underline;
+      text-decoration-thickness: var(--border-width-hair);
+      text-underline-offset: 0.2em;
     }
   }
   /* capsule : l'appel principal d'une page (« Prendre rendez-vous »), plus long et plus haut ;
@@ -380,9 +376,14 @@
     display: flex;
     width: 100%;
   }
+  /* état désactivé, rare (la fiche garde son bouton actif et dit « Choisissez une taille ») :
+     jamais d'opacité, qui grise ; une pilule au filet en tirets, au libellé qui dit pourquoi */
   .btn[disabled],
   .btn[aria-disabled="true"] {
-    opacity: 0.45;
+    --btn-fg: var(--fg);
+    --btn-bg: transparent;
+    --btn-edge: var(--fg);
+    border-style: dashed;
     cursor: not-allowed;
   }
 
@@ -534,8 +535,10 @@
       box-shadow var(--dur) var(--ease);
     appearance: none;
   }
+  /* aucun texte d'exemple dans les champs du site (refonte du 29/11) : l'étiquette au-dessus et
+     l'aide dessous suffisent ; un exemple éventuel resterait à la couleur du texte, jamais grisé */
   .field__input::placeholder {
-    color: var(--fg-soft);
+    color: var(--fg);
     opacity: 1;
   }
   .field__input:hover {
@@ -723,7 +726,6 @@
   .segmented {
     display: inline-grid;
     grid-auto-flow: column;
-    border-bottom: var(--border-width-hair) solid var(--line);
   }
   .segmented__item {
     display: inline-flex;
@@ -835,22 +837,16 @@
   }
 
   /* ===================================================== SQUELETTES
-     Pendant un chargement, des aplats ivoire à peine nacrés tiennent la place exacte du
-     contenu : rien ne saute, rien ne paraît figé. */
+     Pendant un chargement, la place exacte du contenu est tenue sans aplat gris (refonte du
+     29/11) : la photo attendue par un cadre au filet fin, les lignes par un vide. Rien ne saute. */
   .skeleton {
     display: block;
-    background: linear-gradient(
-        100deg,
-        transparent 30%,
-        color-mix(in oklab, var(--bg) 60%, var(--color-ivory)) 50%,
-        transparent 70%
-      )
-      0 0 / 300% 100%,
-      color-mix(in oklab, var(--fg) 7%, var(--bg));
-    animation: skeleton-sheen calc(var(--dur-breath) * 2) var(--ease) infinite;
+    background: transparent;
   }
   .skeleton--media {
     aspect-ratio: 4 / 5;
+    outline: var(--border-width-hair) solid var(--line);
+    outline-offset: calc(-1 * var(--border-width-hair));
   }
   .skeleton--line {
     height: 0.9em;
@@ -858,14 +854,6 @@
   }
   .skeleton--short {
     width: 40%;
-  }
-  @keyframes skeleton-sheen {
-    from {
-      background-position: 100% 0, 0 0;
-    }
-    to {
-      background-position: -50% 0, 0 0;
-    }
   }
 
   /* ========================================================= ÉLÉMENTS DIVERS */
@@ -941,8 +929,16 @@
     content: "/";
     margin-right: var(--spacing-2xs);
   }
+  /* tout en noir (refonte du 29/11) : les maillons qui mènent ailleurs se soulignent, la page en
+     cours ne l'est pas */
+  .breadcrumb a {
+    text-decoration: underline;
+    text-decoration-thickness: var(--border-width-hair);
+    text-underline-offset: 0.2em;
+  }
   .breadcrumb [aria-current] {
     color: var(--fg);
+    text-decoration: none;
   }
 
   /* panneau dépliant (FAQ, matières, guide des tailles, filtres) : comme les filtres de la

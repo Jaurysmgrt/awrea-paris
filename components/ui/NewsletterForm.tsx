@@ -203,7 +203,7 @@ export function NewsletterBlock({ source = "site", compact = false, titleId }: {
   const titre = titleId ?? `${id}-titre`;
   return (
     <div className={`newsletter-block ${compact ? "newsletter-block--compact" : ""}`}>
-      <p className="t-lead t-center newsletter-block__kicker">{t.surtitre}</p>
+      <p className={`t-lead ${compact ? "" : "t-center "}newsletter-block__kicker`}>{t.surtitre}</p>
       <h2 id={titre} className={`${compact ? "t-h3" : "t-h2"} newsletter-block__title`}>
         {t.titre}
       </h2>

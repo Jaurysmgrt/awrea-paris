@@ -1,5 +1,7 @@
 /**
- * Pied de page (maquette BAS DE PAGE) : la lettre de la Maison en version compacte, le logo
+ * Pied de page (maquette BAS DE PAGE) : la lettre de la Maison en version compacte, dans une bande
+ * de la couleur opposée à la dernière section de la page (alternance noir et blanc, refonte du
+ * 29/11), puis, toujours sur blanc, le logo
  * simplifié « AW » puis un filet fin centré, quatre colonnes aux intitulés en capitales (La marque,
  * Service client, Légal, Nous suivre ; Instagram dans une pastille noire), « © Awrea Paris 2026 »
  * centré dessous. Liens sans soulignement, un filet n'apparaît qu'au survol (cahier des
@@ -27,7 +29,7 @@ function InstagramGlyph() {
   );
 }
 
-export async function Footer() {
+export async function Footer({ assistant }: { assistant?: React.ReactNode }) {
   const [nav, site] = await Promise.all([getDoc<NavigationDoc>("navigation"), getDoc<SiteTexts>("site")]);
   const t = site.pied;
 
@@ -56,32 +58,40 @@ export async function Footer() {
   };
 
   return (
-    <footer className="site-footer scene" data-theme="ivory">
-      <div className="container site-footer__inner">
-        <section className="site-footer__news" aria-labelledby="pied-lettre-titre">
+    <footer className="site-footer">
+      {/* la lettre : une bande pleine largeur, noire par défaut, de la couleur opposée à la dernière
+          section de la page (styles/layout.css), en deux colonnes */}
+      <section className="site-footer__news scene" data-theme="ink" aria-labelledby="pied-lettre-titre">
+        <div className="container">
           <NewsletterBlock source="footer" compact titleId="pied-lettre-titre" />
-        </section>
-
-        <div className="site-footer__mark">
-          <Logo variant="monogram" decorative className="site-footer__logo" />
-          <hr className="rule rule--center site-footer__rule" />
         </div>
+      </section>
 
-        <nav className="site-footer__cols" aria-label={t.navigation}>
-          {nav.pied.map((col, i) => (
-            <div key={i} className="site-footer__col">
-              <h2 className="t-label site-footer__title">{col.titre}</h2>
-              <ul className="site-footer__links">
-                {col.liens.map((l, j) => (
-                  <li key={j}>{lien(l)}</li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </nav>
+      {/* le pied de la maquette BAS DE PAGE, toujours blanc (noir en mode Nuit) */}
+      <div className="site-footer__base scene" data-theme="ivory">
+        <div className="container site-footer__inner">
+          <div className="site-footer__mark">
+            <Logo variant="monogram" decorative className="site-footer__logo" />
+            <hr className="rule rule--center site-footer__rule" />
+          </div>
 
-        <p className="t-center site-footer__copy">{t.copyright}</p>
+          <nav className="site-footer__cols" aria-label={t.navigation}>
+            {nav.pied.map((col, i) => (
+              <div key={i} className="site-footer__col">
+                <h2 className="t-label site-footer__title">{col.titre}</h2>
+                <ul className="site-footer__links">
+                  {col.liens.map((l, j) => (
+                    <li key={j}>{lien(l)}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </nav>
 
+          <p className="t-center site-footer__copy">{t.copyright}</p>
+
+          {assistant}
+        </div>
       </div>
     </footer>
   );

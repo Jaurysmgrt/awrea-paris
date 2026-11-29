@@ -5,6 +5,7 @@
     "menu": "Menu",
     "panierCourt": "Panier",
     "compteur": "{libelle} : {nombre}",
+    "nombre": "({n})",
     "pieces": {
       "une": "{n} pièce",
       "plusieurs": "{n} pièces"
@@ -12,7 +13,8 @@
   },
   "menu": {
     "titre": "Menu",
-    "fermer": "Fermer"
+    "fermer": "Fermer",
+    "question": "Une question ?"
   },
   "pied": {
     "navigation": "Pied de page",

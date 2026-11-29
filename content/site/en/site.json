@@ -5,6 +5,7 @@
     "menu": "Menu",
     "panierCourt": "Bag",
     "compteur": "{libelle}: {nombre}",
+    "nombre": "({n})",
     "pieces": {
       "une": "{n} piece",
       "plusieurs": "{n} pieces"
@@ -12,7 +13,8 @@
   },
   "menu": {
     "titre": "Menu",
-    "fermer": "Close"
+    "fermer": "Close",
+    "question": "A question?"
   },
   "pied": {
     "navigation": "Footer",

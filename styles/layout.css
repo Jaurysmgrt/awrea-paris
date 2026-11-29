@@ -49,16 +49,24 @@
   }
 
   /* =========================================================== EN-TÊTE
-     Maquette EN-TÊTE DU SITE : le logo entier centré, la navigation centrée dessous, dans la police des textes
-     (Accueil souligné quand la page est active, chevrons fins des menus déroulants).
-     L'en-tête est collant : il défile jusqu'à ce que seule sa bande de navigation reste visible
-     (top négatif de la hauteur de la partie haute), puis devient compact (data-compact, posé par
-     components/layout/Menu.tsx) : le monogramme apparaît à gauche, la même navigation au centre,
-     sur un aplat plein souligné d'un filet (jamais de verre dépoli). Sa marge basse négative
-     (--header-h) garde le rythme des pages, qui réservent --header-h en haut : leur contenu
-     commence toujours sous la navigation. Téléphone : une seule bande, bouton Menu à gauche, logo
-     au centre, panier à droite. */
+     Maquette EN-TÊTE DU SITE, épurée (refonte du 29/11) :
+     - ordinateur (dès 1024 px) : le logo entier centré, puis les cinq entrées centrées dessous, dans
+       la police des textes, noires, chevrons au trait fin ; la page en cours soulignée d'un filet.
+       Rien d'autre dans la barre, ni filet ni ombre. Au défilement, une bande compacte : le
+       monogramme centré sur l'axe, les entrées réparties de part et d'autre, à égale distance ;
+       le passage d'un état à l'autre est un fondu, sans jamais montrer deux logos ;
+     - sous-menus en « rideau » : une bande pleine largeur juste sous la ligne du menu, sur le fond de
+       la page, les sous-entrées sur une ligne centrée sur l'axe du logo, un seul filet en bas ; ni
+       cadre, ni ombre, ni arrondi ;
+     - téléphone et tablette (sous 1024 px) : une seule bande, « Menu » à gauche, le logo entier
+       (48 px, jamais moins : « PARIS » doit rester lisible) au centre, le panier et son nombre de
+       pièces à droite ; une fois défilée, le monogramme à la place du logo.
+     L'en-tête est collant : il défile jusqu'à ce que seule sa bande reste visible (top négatif de la
+     hauteur de la partie haute), puis devient compact (data-compact, posé par
+     components/layout/Menu.tsx). Sa marge basse négative (--header-h) garde le rythme des pages, qui
+     réservent --header-h en haut : leur contenu commence toujours sous la navigation. */
   .site-header {
+    --site-header-top: 0px; /* token-ok : aucune partie haute sous 1024 px */
     position: sticky;
     top: 0;
     z-index: var(--z-header);
@@ -67,17 +75,12 @@
     color: var(--fg);
     transition: color var(--dur) var(--ease);
   }
-  @media (min-width: 48rem) {
-    .site-header {
-      --site-header-logo: var(--size-logo-l); /* 80 px */
-      --site-header-top: calc(var(--spacing-m) + var(--site-header-logo) + var(--spacing-xs));
-      height: calc(var(--site-header-top) + var(--header-h));
-      top: calc(-1 * var(--site-header-top));
-    }
-  }
   @media (min-width: 64rem) {
     .site-header {
       --site-header-logo: calc(var(--size-logo) * 2); /* 96 px */
+      --site-header-top: calc(var(--spacing-m) + var(--site-header-logo) + var(--spacing-xs));
+      height: calc(var(--site-header-top) + var(--header-h));
+      top: calc(-1 * var(--site-header-top));
     }
   }
   @media (min-width: 90rem) {
@@ -86,11 +89,11 @@
     }
   }
 
-  /* partie haute (tablette et ordinateur) : le logo entier */
+  /* partie haute (ordinateur) : le logo entier */
   .site-header__top {
     display: none;
   }
-  @media (min-width: 48rem) {
+  @media (min-width: 64rem) {
     .site-header__top {
       display: flex;
       justify-content: center;
@@ -109,7 +112,7 @@
     color: inherit;
   }
   /* accueil : l'en-tête est posé sur le film d'ouverture, qui commence tout en haut de la page
-     (réponses de la créatrice du 01/11 : « posés sur la vidéo, en blanc ») ; il ne prend plus de
+     (réponses de la créatrice du 01/11 : « posés sur la vidéo, en blanc ») ; il ne prend pas de
      place dans la page, et reste blanc tant qu'il n'est pas devenu la bande compacte */
   .site-header[data-accueil="true"] {
     margin-bottom: calc(-1 * (var(--site-header-top) + var(--header-h)));
@@ -117,42 +120,19 @@
   .site-header[data-accueil="true"]:not([data-compact="true"]) {
     color: var(--color-ivory);
   }
-  /* accueil sur téléphone : le logo entier en grand au-dessus de la bande, comme sur ordinateur
-     (retour du 01/11 : « quand on arrive, je veux voir le logo ») ; la bande garde Menu et Panier,
-     et son petit logo n'apparaît qu'une fois le grand sorti de l'écran */
-  @media (max-width: 47.99rem) {
-    .site-header[data-accueil="true"] {
-      --site-header-logo: var(--size-logo-l); /* 80 px */
-      --site-header-top: calc(var(--spacing-m) + var(--site-header-logo) + var(--spacing-xs));
-      height: calc(var(--site-header-top) + var(--header-h));
-      top: calc(-1 * var(--site-header-top));
-    }
-    .site-header[data-accueil="true"] .site-header__top {
-      display: flex;
-      justify-content: center;
-      align-items: flex-end;
-      height: var(--site-header-top);
-      padding-top: var(--spacing-m);
-      padding-bottom: var(--spacing-xs);
-    }
-    .site-header[data-accueil="true"]:not([data-compact="true"]) .site-header__mark {
-      visibility: hidden;
-    }
-  }
 
-  /* bande de navigation : la seule partie visible une fois l'en-tête compact */
+  /* bande de navigation : la seule partie visible une fois l'en-tête compact ; elle porte les
+     rideaux des sous-menus (position) */
   .site-header__band {
+    position: relative;
     height: var(--header-h);
-    border-bottom: var(--border-width-hair) solid transparent;
-    transition:
-      background-color var(--dur) var(--ease),
-      border-color var(--dur) var(--ease);
+    transition: background-color var(--dur) var(--ease);
   }
   .site-header[data-compact="true"] .site-header__band {
     background-color: var(--bg);
-    border-bottom-color: var(--line);
   }
   .site-header__inner {
+    position: relative;
     height: 100%;
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
@@ -179,14 +159,25 @@
     min-height: var(--spacing-touch);
     white-space: nowrap;
   }
+  /* nombre de pièces écrit dans l'intitulé : « Mon Panier (2) » ; le nom du bouton le dit aux
+     lecteurs d'écran (« Mon Panier : 2 pièces ») */
   .site-header__count {
-    align-self: flex-start;
-    font-size: var(--text-step--2);
-    line-height: var(--leading-label);
     font-variant-numeric: lining-nums;
   }
+  /* « Panier » sur les petits téléphones, « Mon Panier » dès qu'il y a la place */
+  .site-header__cart-long {
+    display: none;
+  }
+  @media (min-width: 30rem) {
+    .site-header__cart-court {
+      display: none;
+    }
+    .site-header__cart-long {
+      display: inline;
+    }
+  }
 
-  /* logo de la bande : entier sur téléphone, monogramme une fois compact */
+  /* logo de la bande : entier, puis le monogramme une fois compact */
   .site-header__mark {
     grid-area: mark;
     display: block;
@@ -202,65 +193,86 @@
     display: block;
   }
 
-  /* navigation (tablette et ordinateur) */
+  /* navigation (ordinateur) */
   .site-nav {
     display: none;
   }
-  @media (min-width: 48rem) {
-    /* le logo à gauche, la navigation au centre ; la colonne de droite reste vide (plus de
-       sélecteur de langue, brief du 09/11) et garde la navigation exactement au centre */
+  @media (min-width: 64rem) {
     .site-header__inner {
-      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-      grid-template-areas: "mark nav .";
+      display: block;
     }
     .site-header__menu,
     .site-header__cart {
       display: none;
     }
     .site-nav {
-      display: block;
-      grid-area: nav;
+      display: flex;
+      justify-content: center;
+      gap: var(--site-nav-gap);
+      height: 100%;
+      --site-nav-gap: var(--spacing-m);
     }
-    /* le monogramme n'apparaît qu'une fois le logo entier sorti de l'écran */
+    /* le monogramme n'existe que dans la bande compacte, centré sur l'axe ; il apparaît en fondu
+       et disparaît d'un coup au retour en haut, quand le logo entier revient : jamais deux logos */
     .site-header__mark {
-      justify-self: start;
-      opacity: 0;
-      visibility: hidden;
-      transition:
-        opacity var(--dur) var(--ease),
-        visibility 0s linear var(--dur);
+      display: none;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      translate: -50% -50%;
     }
     .site-header[data-compact="true"] .site-header__mark {
-      opacity: 1;
-      visibility: visible;
-      transition:
-        opacity var(--dur) var(--ease),
-        visibility 0s;
+      display: block;
+      animation: entete-fondu var(--dur) var(--ease);
+    }
+    /* bande compacte : les entrées de part et d'autre du monogramme, à égale distance de l'axe ;
+       « Accueil · Savoir-faire · Collections » au fer à droite, « Contact · Mon Panier » au fer à
+       gauche */
+    .site-header[data-compact="true"] .site-nav {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) calc(var(--size-logo) * 380 / 325 + 2 * var(--spacing-l)) minmax(0, 1fr);
+      animation: entete-fondu var(--dur) var(--ease);
+    }
+    .site-header[data-compact="true"] .site-nav__list--avant {
+      grid-column: 1;
+      justify-content: flex-end;
+    }
+    .site-header[data-compact="true"] .site-nav__list--apres {
+      grid-column: 3;
+      justify-content: flex-start;
+    }
+    /* retour en haut : la navigation reprend sa place sous le logo, en fondu (data-revenu) */
+    .site-header[data-revenu="true"]:not([data-compact="true"]) .site-nav {
+      animation: entete-retour var(--dur) var(--ease);
+    }
+  }
+  @media (min-width: 90rem) {
+    .site-nav {
+      --site-nav-gap: calc(var(--spacing-m) + var(--spacing-3xs)); /* 32 px, l'écart de la maquette */
+    }
+  }
+  @keyframes entete-fondu {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes entete-retour {
+    from {
+      opacity: 0;
     }
   }
   .site-nav__list {
     display: flex;
     justify-content: center;
-    align-items: center;
-    gap: var(--spacing-m);
+    align-items: stretch;
+    gap: var(--site-nav-gap);
+    height: 100%;
   }
-  /* tablette portrait : la navigation, toujours au centre, laisse au monogramme de la bande compacte
-     sa place entière (il touchait « Accueil » à 768 px, parcours UX du 23/11) */
-  @media (min-width: 48rem) and (max-width: 63.99rem) {
-    .site-nav__list {
-      gap: var(--spacing-s);
-    }
-    .site-header__inner {
-      column-gap: var(--spacing-2xs);
-    }
-  }
-  @media (min-width: 64rem) {
-    .site-nav__list {
-      gap: calc(var(--spacing-m) + var(--spacing-3xs)); /* 32 px, l'écart de la maquette */
-    }
-  }
+  /* chaque entrée occupe toute la hauteur de la bande : le rideau commence juste sous elle, et la
+     souris passe de l'une à l'autre sans le refermer */
   .site-nav__item {
-    position: relative;
+    display: flex;
+    align-items: center;
   }
   /* une sous-page en cours : l'entrée qui la contient reste soulignée */
   .site-nav__trigger[data-current="true"] {
@@ -276,44 +288,43 @@
   [aria-expanded="true"] > .chevron {
     rotate: 180deg;
   }
-  /* menu déroulant : un panneau droit au filet fin, centré sous son entrée ; collé à l'entrée
-     (aucun vide entre les deux) pour que le survol passe de l'un à l'autre sans le refermer */
+  /* rideau : une bande pleine largeur sous la ligne du menu, sur le fond de la page ; les
+     sous-entrées sur une seule ligne, centrée sur l'axe du logo, à 48 px les unes des autres ; un
+     seul filet ferme la bande en bas. Il masque proprement le contenu au lieu de le chevaucher.
+     Fondu sur la durée unique, rien en animations apaisées. */
   .site-nav__sub {
     position: absolute;
     top: 100%;
-    left: 50%;
-    width: max-content;
-    display: grid;
-    padding: var(--spacing-xs) var(--spacing-m);
+    left: 0;
+    right: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 var(--spacing-l);
+    padding: var(--spacing-m) var(--spacing-gutter);
     background: var(--bg);
     color: var(--fg);
-    border: var(--border-width-hair) solid var(--line);
-    translate: -50% 0;
+    border-bottom: var(--border-width-hair) solid var(--fg);
     opacity: 0;
     visibility: hidden;
-    transform: translateY(calc(-1 * var(--spacing-3xs)));
     transition:
       opacity var(--dur) var(--ease),
-      transform var(--dur) var(--ease),
       visibility 0s linear var(--dur);
   }
   .site-nav__sub[data-open="true"] {
     opacity: 1;
     visibility: visible;
-    transform: none;
     transition:
       opacity var(--dur) var(--ease),
-      transform var(--dur) var(--ease),
       visibility 0s;
-  }
-  .site-nav__sub .link {
-    width: 100%;
   }
 
   /* ============================================================== MENU
-     Menu plein écran du téléphone : dialogue modal natif sur le fond de la page (blanc cassé, noir
-     en mode Nuit), entrées séparées de filets fins, sous-entrées dépliées sur place. Il descend
-     comme un rideau ; les animations apaisées le font apparaître sans mouvement (--dur). */
+     Menu plein écran du téléphone et de la tablette (sous 1024 px) : dialogue modal natif sur le
+     fond de la page (blanc cassé, noir en mode Nuit), entrées en Fraunces 120pt Light au fer à
+     gauche, séparées de filets noirs, sous-entrées dépliées sur place dans la police des textes, en
+     retrait. Il descend comme un rideau ; les animations apaisées le font apparaître sans
+     mouvement (--dur). */
   .site-menu {
     position: fixed;
     inset: 0;
@@ -359,9 +370,17 @@
     align-items: center;
     gap: var(--spacing-s);
   }
+  /* « Fermer » : la croix et le mot, sans soulignement */
   .site-menu__close {
     justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-2xs);
     min-height: var(--spacing-touch);
+    font-family: var(--font-body);
+    font-style: normal;
+    font-size: var(--text-step-0);
+    line-height: var(--leading-label);
   }
   .site-menu__close svg {
     width: var(--spacing-m);
@@ -394,19 +413,19 @@
     gap: var(--spacing-xs);
     min-height: var(--spacing-touch);
     padding-block: var(--spacing-xs);
-    font-family: var(--font-body);
-    font-style: normal;
-    font-weight: var(--font-weight-regular);
-    font-size: var(--text-step-2);
-    line-height: var(--lh-step-2);
-    letter-spacing: var(--tracking-snug);
+    font-family: var(--font-display);
+    font-style: var(--font-style-title);
+    font-weight: var(--font-weight-title);
+    font-size: var(--text-step-3);
+    line-height: var(--lh-step-3);
+    letter-spacing: var(--tracking-display);
     text-align: left;
     color: inherit;
   }
   .site-menu__entry[aria-current="page"] {
     text-decoration: underline;
     text-decoration-thickness: var(--border-width-hair);
-    text-underline-offset: 0.2em;
+    text-underline-offset: 0.16em;
   }
   .site-menu__entry .chevron {
     width: var(--spacing-m);
@@ -414,7 +433,7 @@
   }
   .site-menu__sub {
     display: grid;
-    padding-bottom: var(--spacing-xs);
+    padding: 0 0 var(--spacing-xs) var(--spacing-m);
   }
   .site-menu__sub[hidden] {
     display: none;
@@ -504,8 +523,9 @@
       font-size: var(--text-step-5);
     }
   }
+  /* aucun texte d'exemple grisé (refonte du 29/11) : l'étiquette au-dessus du champ suffit */
   .search__input::placeholder {
-    color: color-mix(in oklab, var(--fg) 30%, transparent);
+    color: transparent;
   }
   .search__input::-webkit-search-cancel-button {
     appearance: none;
@@ -608,17 +628,35 @@
      centrées aux intitulés en capitales espacées et aux liens soulignés, Instagram dans une
      pastille noire (blanc cassé en mode Nuit), « © Awrea Paris 2026 » centré dessous. Deux
      colonnes sur téléphone, quatre dès la tablette. */
-  .site-footer {
+  .site-footer__base {
     padding-block: var(--spacing-2xl) var(--spacing-l);
   }
   .site-footer__inner {
     display: grid;
     gap: var(--spacing-xl);
   }
+  /* la lettre : une bande pleine largeur, de la couleur opposée à la section qui la précède
+     (refonte du 29/11) ; noire par défaut (data-theme="ink") */
   .site-footer__news {
-    width: 100%;
-    max-width: var(--container-prose);
-    margin-inline: auto;
+    padding-block: var(--spacing-2xl);
+  }
+  /* … blanche quand la dernière section de la page est noire ; le filet centré du pied de page
+     la sépare alors du pied, blanc lui aussi */
+  body:has(main > :nth-last-child(1 of :not(script, style, link, template, noscript)).scene[data-theme="ink"], main > article:nth-last-child(1 of :not(script, style, link, template, noscript)) > :nth-last-child(1 of :not(script, style, link, template, noscript)).scene[data-theme="ink"]) .site-footer__news {
+    --bg: var(--color-ivory);
+    --fg: var(--color-ink);
+    --fg-soft: var(--color-ink);
+    --line: var(--color-ink);
+    --accent: var(--color-ink);
+  }
+  /* mode Nuit : inversion simple ; la lettre blanchie par la règle du mode Nuit (styles/tokens.css)
+     redevient noire quand la dernière section, noire en Jour, a pris le blanc cassé */
+  html[data-mode="dark"] body:has(main > :nth-last-child(1 of :not(script, style, link, template, noscript)).scene[data-theme="ink"]:not([data-nuit="noir"]), main > article:nth-last-child(1 of :not(script, style, link, template, noscript)) > :nth-last-child(1 of :not(script, style, link, template, noscript)).scene[data-theme="ink"]:not([data-nuit="noir"])) .site-footer__news {
+    --bg: var(--color-night);
+    --fg: var(--color-ivory);
+    --fg-soft: var(--color-ivory);
+    --line: var(--color-ivory);
+    --accent: var(--color-ivory);
   }
   /* une page qui porte déjà la lettre en entier (accueil, Bientôt…) : pas de seconde lettre au pied */
   body:has(main :is(.newsletter:not(.newsletter--compact), .newsletter__merci)) .site-footer__news {
@@ -713,7 +751,6 @@
   .display-prefs__legend {
     float: left; /* une légende en ligne, à côté des choix */
     margin-right: var(--spacing-2xs);
-    color: var(--fg-soft);
   }
   .display-prefs .segmented__item {
     padding-inline: var(--spacing-xs);
@@ -751,12 +788,37 @@
     display: grid;
     gap: var(--spacing-2xs);
   }
+  /* version compacte (fin de chaque page) : plus un bloc centré, une signature basse en deux
+     colonnes, le titre à gauche, l'e-mail et le consentement à droite (refonte du 29/11) */
+  .newsletter-block--compact {
+    justify-items: stretch;
+    max-width: none;
+    row-gap: var(--spacing-xs);
+  }
+  .newsletter-block--compact .newsletter-block__title {
+    text-align: left;
+  }
+  .newsletter-block--compact .newsletter {
+    margin-top: var(--space-title);
+  }
+  @media (min-width: 64rem) {
+    .newsletter-block--compact {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      grid-template-rows: auto 1fr;
+      column-gap: var(--spacing-gutter);
+      align-items: start;
+    }
+    .newsletter-block--compact .newsletter {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      margin-top: 0;
+    }
+  }
   .newsletter--compact {
     max-width: var(--container-text);
-    margin-inline: auto;
   }
   .newsletter--compact .newsletter__submit {
-    justify-self: center;
+    justify-self: start;
   }
 
   /* ========================================================= COOKIES
@@ -767,12 +829,13 @@
   html[data-consent="set"] :is(.consent, .consent-veil) {
     display: none;
   }
+  /* voile sans teinte (refonte du 29/11 : aucun gris) : la page reste visible telle quelle, mais
+     ne répond plus tant que le choix n'est pas fait ; le bandeau, posé dessus, a son filet */
   .consent-veil {
     position: fixed;
     inset: 0;
     z-index: var(--z-cookie-veil);
-    background: color-mix(in oklab, var(--color-ink) 45%, transparent);
-    animation: consent-veil-in var(--dur) var(--ease) var(--dur) both;
+    background: transparent;
   }
   html.consent-bloque,
   html:not([data-consent="set"]):has(.consent-veil) {
@@ -781,18 +844,13 @@
   .consent:focus {
     outline: none;
   }
-  @keyframes consent-veil-in {
-    from {
-      opacity: 0;
-    }
-  }
   /* le bandeau porte toutes ses couleurs, accent compris : il ne suit jamais l'alternance de la
      scène (sans quoi son titre passait blanc sur blanc au passage d'une section noire) */
   .consent {
     --bg: var(--color-ivory);
     --fg: var(--color-ink);
-    --fg-soft: var(--color-ink-soft);
-    --line: color-mix(in oklab, var(--color-ink) 22%, transparent);
+    --fg-soft: var(--color-ink);
+    --line: var(--color-ink);
     --accent: var(--color-ink);
     position: fixed;
     inset: auto 0 0 0;
@@ -806,12 +864,12 @@
     padding-block: var(--spacing-s) calc(var(--spacing-s) + env(safe-area-inset-bottom));
     animation: consent-in var(--dur) var(--ease) var(--dur) both;
   }
-  /* mode nuit : le même bandeau, noir et or */
+  /* mode nuit : le même bandeau, inversé */
   html[data-mode="dark"] .consent {
     --bg: var(--color-night);
     --fg: var(--color-ivory);
-    --fg-soft: var(--color-ivory-soft);
-    --line: color-mix(in oklab, var(--color-ivory) 20%, transparent);
+    --fg-soft: var(--color-ivory);
+    --line: var(--color-ivory);
     --accent: var(--color-ivory);
   }
   @keyframes consent-in {
@@ -976,8 +1034,9 @@
     outline: var(--border-width-hair) solid var(--fg);
     outline-offset: var(--spacing-2xs);
   }
-  .switch input:disabled + .switch__track {
-    opacity: 0.55;
+  /* toujours actif (cookies nécessaires) : le filet passe en tirets, sans opacité qui grise */
+  .switch input:disabled + .switch__track::before {
+    border-top-style: dashed;
   }
   .switch:has(input:disabled) {
     cursor: default;
@@ -1011,21 +1070,10 @@
       transform: translateX(100%);
     }
   }
+  /* aucun voile gris derrière le panier (refonte du 29/11) : la page reste telle quelle, le panneau
+     s'en détache par son filet ; un clic à côté le referme toujours */
   .drawer::backdrop {
-    background: color-mix(in oklab, var(--color-ink) 55%, transparent);
-    opacity: 0;
-    transition:
-      opacity var(--dur) var(--ease),
-      overlay var(--dur) allow-discrete,
-      display var(--dur) allow-discrete;
-  }
-  .drawer[open]::backdrop {
-    opacity: 1;
-  }
-  @starting-style {
-    .drawer[open]::backdrop {
-      opacity: 0;
-    }
+    background: transparent;
   }
   .drawer__panel {
     display: flex;
@@ -1061,10 +1109,12 @@
   .drawer__livraison > .icone {
     margin-top: calc((var(--leading-note) - var(--size-icon)) / 2);
   }
+  /* jauge de la livraison offerte : un filet fin pour le chemin, un trait plus épais pour la part
+     déjà faite (plus de filet gris sous le trait noir) */
   .drawer__progress {
     margin-top: var(--spacing-2xs);
-    height: var(--border-width-hair);
-    background: var(--line);
+    height: var(--border-width-focus);
+    background: linear-gradient(var(--line), var(--line)) 0 50% / 100% var(--border-width-hair) no-repeat;
   }
   .drawer__suggest {
     display: grid;
