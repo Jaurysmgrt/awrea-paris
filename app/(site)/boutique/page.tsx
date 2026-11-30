@@ -33,7 +33,7 @@ export default async function BoutiquePage({ searchParams }: { searchParams: Pro
   return (
     <>
       <JsonLd data={collectionSchema({ title: tPlain.titre, description: tPlain.seo.description, path: "/boutique", items: products.map((p) => ({ name: p.title, path: `/boutique/${p.handle}` })) }, await getLocale())} />
-      <PageHeader title={t.titre} lead={t.chapeau} crumbs={[{ name: t.titre, path: "/boutique" }]} />
+      <PageHeader title={t.titre} lead={t.chapeau} fil={false} crumbs={[{ name: t.titre, path: "/boutique" }]} />
       <Section theme="ivory" className="section section--flush-top" aria-label={t.piecesTitre}>
         <div className="container">
           <PieceListing products={products} collections={collections} searchParams={sp} action="/boutique" heading={t.piecesTitre} />

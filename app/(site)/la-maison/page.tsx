@@ -27,8 +27,8 @@ export default async function MaisonPage() {
     <>
       {/* en-tête de page (mêmes classes que components/ui/PageHeader) : le titre est la devise officielle */}
       <Section theme="ivory" as="header" className="page-header">
-        <div className="container page-head page-head--center">
-          <Breadcrumbs items={[{ name: t.titre, path: "/la-maison" }]} />
+        <div className="container page-head page-head--left">
+          <Breadcrumbs items={[{ name: t.titre, path: "/la-maison" }]} visible={false} />
           <p className="eyebrow">{t.titre}</p>
           <h1 className={`page-head__title t-display ${styles.devise}`} data-officiel>
             {t.apropos.titre.map((ligne, i) => (
@@ -55,13 +55,13 @@ export default async function MaisonPage() {
       </Section>
 
       <Section theme="ink" className="section--tall" labelledBy="maison-suite">
-        <div className={`container-text ${ed.centre}`}>
+        <div className="container-text">
           <div className={ed.tete}>
             <p className="eyebrow">{t.suite.surtitre}</p>
             <h2 id="maison-suite" className="t-h2">
               {t.suite.titre}
             </h2>
-            <p className="t-body t-center">{t.suite.texte}</p>
+            <p className="t-body">{t.suite.texte}</p>
           </div>
           <div className={ed.action}>
             <Link href={t.suite.cta.href} className="btn">

@@ -1,31 +1,27 @@
 /*
- * Les étapes de confection : « Le temps de la création » (Delais.tsx, cahier de la créatrice du
- * 23/11). La frise, la séquence de photographies et les trois espaces ont leurs propres styles
- * (frise.module.css, espaces.module.css). Tokens seulement. Tout est centré (brief du 09/11) ; trois
- * temps séparés de filets fins : côte à côte dès la tablette, l'un sous l'autre sur téléphone.
+ * Les étapes de confection : têtes de section et « Le temps de la création » (Delais.tsx, cahier de
+ * la créatrice du 23/11). La frise et les trois engagements ont leurs propres styles
+ * (frise.module.css, espaces.module.css). Tokens seulement. Refonte du 29/11 : tout au fer à
+ * gauche ; « Le temps de la création » en noir, trois temps sans icônes ni filets verticaux, les
+ * délais en Fraunces : côte à côte dès la tablette, l'un sous l'autre sur téléphone.
  */
 /* ancres #etapes et #delais (lien des fiches) : un peu d'air sous l'en-tête collant */
 .ancre {
   scroll-margin-top: var(--spacing-l);
 }
+/* tête de section au fer à gauche, sur la mesure du texte */
+.tete {
+  max-width: var(--container-text);
+}
 .temps {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  border-block: var(--border-width-hair) solid var(--line);
+  gap: var(--space-block) var(--spacing-gutter);
 }
 .phase {
   display: grid;
   gap: var(--spacing-xs);
-  justify-items: center;
   align-content: start;
-  padding-block: var(--spacing-l);
-  text-align: center;
-}
-.phase + .phase {
-  border-top: var(--border-width-hair) solid var(--line);
-}
-.phase > :global(.icone) {
-  color: var(--fg);
 }
 .familles,
 .modes {
@@ -36,15 +32,11 @@
 .famille,
 .mode {
   display: grid;
-  justify-items: center;
 }
 .famille dd,
 .mode dd {
   margin: 0;
-  text-align: center;
-}
-.famille dt {
-  color: var(--fg);
+  text-align: left;
 }
 /* un mode de livraison : son nom, puis son délai après l'expédition */
 .mode dt,
@@ -54,21 +46,11 @@
   font-size: var(--text-step--1);
   line-height: var(--leading-label);
 }
-.mode dd {
-  color: var(--fg-soft);
-}
 .fin {
   margin-top: var(--space-block);
 }
 @media (min-width: 48rem) {
   .temps {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-  .phase {
-    padding-inline: var(--spacing-s);
-  }
-  .phase + .phase {
-    border-top: 0;
-    border-left: var(--border-width-hair) solid var(--line);
   }
 }

@@ -15,11 +15,10 @@
       },
       "texte": "Votre commande met l’atelier au travail. La pièce est coupée et assemblée dans votre taille, puis elle vous est envoyée. Aucune étagère pleine, aucun carton d’invendus.",
       "image": {
-        "src": "/media/img/aura-detail",
-        "alt": "Le body Aura de près, dentelle noire pailletée d’or et drapé noir noué sur le buste",
-        "width": 990,
-        "height": 1486,
-        "provisoire": true
+        "src": "/media/img/atelier-1",
+        "alt": "Deux mains qui épinglent une étoffe noire, à côté d’un mètre ruban",
+        "width": 1200,
+        "height": 800
       }
     },
     {
@@ -31,11 +30,10 @@
       },
       "texte": "La dentelle, les drapés et l’éclat de la dorure demandent des gestes sûrs. Ce sont les leurs, à chaque pièce.",
       "image": {
-        "src": "/media/img/sienna-detail",
-        "alt": "La robe Sienna de près, dentelle noire et or au col montant, taille froncée en pointe",
-        "width": 990,
-        "height": 1487,
-        "provisoire": true
+        "src": "/media/img/atelier-4",
+        "alt": "Les mains d’une couturière qui travaillent une étoffe blanche, sur la table de l’atelier",
+        "width": 1200,
+        "height": 800
       }
     },
     {
@@ -47,11 +45,10 @@
       },
       "texte": "Les semaines qui séparent votre commande de l’expédition sont celles de la confection. Elles laissent aux artisans le temps de bien faire.",
       "image": {
-        "src": "/media/img/odessa-detail",
-        "alt": "La robe Odessa de près, bustier noir à bretelles et taille en dentelle noire",
-        "width": 990,
-        "height": 1486,
-        "provisoire": true
+        "src": "/media/img/atelier-3",
+        "alt": "Des mains qui tiennent une aiguille au ras d’une étoffe blanche",
+        "width": 1200,
+        "height": 800
       }
     },
     {
@@ -63,11 +60,10 @@
       },
       "texte": "Une pièce commandée est une pièce attendue, puis portée. Rien n’est produit pour dormir dans une réserve.",
       "image": {
-        "src": "/media/img/gaia-detail",
-        "alt": "Le body Gaïa de près, jersey noir et bandes de dentelle noire posées en biais",
-        "width": 1030,
-        "height": 1544,
-        "provisoire": true
+        "src": "/media/img/atelier-5",
+        "alt": "Une dentelle ivoire et une paire de ciseaux posées sur la table de l’atelier",
+        "width": 1200,
+        "height": 1500
       }
     }
   ],

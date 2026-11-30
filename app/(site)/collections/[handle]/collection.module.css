@@ -1,21 +1,39 @@
 /*
- * Page d'une collection (maquette PAGE PRODUIT) : sous le grand titre centré, le texte officiel de
- * la collection, son accroche puis ses paragraphes, tous centrés sur l'axe du titre dans une
- * colonne resserrée (cahier du 10/11 : « centrer, réduire la largeur, éviter les blocs imposants »).
+ * Page d'une collection (maquette PAGE PRODUIT), refonte du 29/11 : elle se distingue de la
+ * boutique par une ouverture noire ; sous le grand titre centré de la maquette, le texte officiel
+ * de la collection au fer à gauche (son accroche puis ses paragraphes) et une grande photo droite,
+ * côte à côte sur ordinateur, l'une sous l'autre sur téléphone. La grille des pièces suit sur blanc.
  * Tokens seulement.
  */
-.texte {
+.ouverture {
   width: 100%;
   display: grid;
-  justify-items: center;
+  gap: var(--space-block) var(--spacing-gutter);
+  margin-top: var(--space-block);
+  text-align: left;
+}
+.texte {
+  display: grid;
+  align-content: start;
   gap: var(--space-paragraph);
-}
-.accroche {
-  max-width: var(--measure);
-}
-/* paragraphes du texte officiel : centrés, sur une colonne plus étroite que l'accroche, jamais
-   justifiés (un texte centré ne se justifie pas) */
-.paragraphe {
   max-width: var(--container-text);
-  text-wrap: pretty;
+}
+.photo {
+  margin: 0;
+}
+@media (max-width: 47.99rem) {
+  .photo :global(.media) {
+    margin-inline: calc(-1 * var(--spacing-gutter));
+  }
+}
+@media (min-width: 48rem) and (max-width: 63.99rem) {
+  .photo {
+    width: 75%;
+  }
+}
+@media (min-width: 64rem) {
+  .ouverture {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    align-items: center;
+  }
 }

@@ -1,10 +1,43 @@
 /*
- * L’Atelier : les quatre chapitres, photo et texte en alternance, séparés par le blanc d’une
- * section. Tokens seulement.
+ * L’Atelier (refonte du 29/11) : une photo de l’atelier à fond perdu, puis les quatre chapitres
+ * comme un article ; sur ordinateur, le surtitre et une photo en marge (3 colonnes sur 12), le texte
+ * dans une seule colonne (6 sur 12) ; sur téléphone, tout l’un sous l’autre. Tokens seulement.
  */
+.fondPerdu {
+  margin: 0 0 var(--space-section);
+}
+.fondPerdu > :global(.visuel-provisoire) {
+  padding-inline: var(--spacing-gutter);
+}
 .chapitres {
   display: grid;
   gap: var(--space-section);
-  padding-block: 0;
+  margin-block: 0;
   list-style: none;
+}
+.chapitre {
+  display: grid;
+  gap: var(--spacing-m) var(--spacing-gutter);
+  align-items: start;
+}
+.marge {
+  display: grid;
+  gap: var(--spacing-m);
+}
+.margePhoto {
+  margin: 0;
+  max-width: var(--container-card);
+}
+.corps {
+  display: grid;
+  gap: var(--space-title);
+  max-width: var(--container-text);
+}
+@media (min-width: 64rem) {
+  .chapitre {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 6fr) minmax(0, 3fr);
+  }
+  .margePhoto {
+    max-width: none;
+  }
 }

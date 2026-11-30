@@ -7,7 +7,7 @@ import { PageHeader } from "@/components/ui/PageHeader";
 import { Section } from "@/components/ui/Section";
 import ed from "@/components/home/editorial.module.css";
 import styles from "./sur-commande.module.css";
-import { Frise, SequencePhotos } from "./Frise";
+import { Frise } from "./Frise";
 import { Delais } from "./Delais";
 import { Espaces } from "./Espaces";
 
@@ -35,31 +35,31 @@ export default async function SurCommandePage() {
 
   return (
     <>
-      <PageHeader title={t.titre} lead={t.chapeau} leadCentre crumbs={[{ name: t.nom, path: "/sur-commande" }]} />
+      <PageHeader title={t.titre} lead={t.chapeau} fil={false} crumbs={[{ name: t.nom, path: "/sur-commande" }]} />
 
       {/* ------------------------------------------------ LES ÉTAPES DE CONFECTION, EN FRISE */}
       <Section id="etapes" theme="ivory" className={`section section--flush-top ${styles.ancre}`} labelledBy="commande-etapes">
         <div className="container">
-          <header className={`${ed.tete} ${ed.centre}`}>
+          <header className={`${ed.tete} ${styles.tete}`}>
             <p className="eyebrow">{t.etapes.surtitre}</p>
             <h2 id="commande-etapes" className="t-h2">
               {t.etapes.titre}
             </h2>
-            <p className="t-body t-center">{t.parcours.intro}</p>
+            <p className="t-body">{t.parcours.intro}</p>
           </header>
           <Frise etapes={t.etapes.frise} officiel={t.etapes.officiel} />
-          <SequencePhotos etapes={t.etapes.frise} label={t.parcours.photos} />
         </div>
       </Section>
 
-      {/* ------------------------------------------------ LE TEMPS DE LA CRÉATION (confection, expédition, livraison) */}
+      {/* ------------------------------------------------ LE TEMPS DE LA CRÉATION (confection, expédition,
+          livraison) : en noir, l'image forte de la page (29/11) */}
       <Section id="delais" theme="ink" className={`section--tall ${styles.ancre}`} labelledBy="commande-delais">
-        <div className={`container-prose ${ed.centre}`}>
-          <div className={ed.tete}>
+        <div className="container">
+          <div className={`${ed.tete} ${styles.tete}`}>
             <h2 id="commande-delais" className="t-h2">
               {t.delais.titre}
             </h2>
-            <p className="t-body t-center">{t.delais.texte}</p>
+            <p className="t-body">{t.delais.texte}</p>
           </div>
           <div className={ed.apresTete}>
             <Delais t={t.delais} catalogue={catalogue} pieces={pieces} />

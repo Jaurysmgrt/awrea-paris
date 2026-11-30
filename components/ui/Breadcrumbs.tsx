@@ -7,11 +7,16 @@ import { stegaClean } from "@/lib/edition/stega";
 
 type SiteTexts = typeof import("@/content/site/fr/site.json");
 
-/** Fil d'Ariane visible + BreadcrumbList Schema.org, dans la langue de la page (document « site »). */
-export async function Breadcrumbs({ items }: { items: { name: string; path: string }[] }) {
+/**
+ * Fil d'Ariane visible + BreadcrumbList Schema.org, dans la langue de la page (document « site »).
+ * `visible={false}` : pages de premier niveau (refonte du 29/11), seul le balisage pour les moteurs
+ * de recherche reste.
+ */
+export async function Breadcrumbs({ items, visible = true }: { items: { name: string; path: string }[]; visible?: boolean }) {
   const [locale, site] = await Promise.all([getLocale(), getDoc<SiteTexts>("site")]);
   const t = site.filAriane;
   const all = [{ name: t.accueil, path: "/" }, ...items];
+  if (!visible) return <JsonLd data={breadcrumbSchema(all.map((it) => ({ ...it, name: stegaClean(it.name) })), locale)} />;
   return (
     <nav aria-label={t.nom}>
       <ol className="breadcrumb">

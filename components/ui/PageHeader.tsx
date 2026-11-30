@@ -8,9 +8,12 @@ import { SplitTitle } from "./SplitTitle";
  * très grand titre en Fraunces italique, centré par défaut ; le chapeau garde son alignement à gauche
  * et sa mesure, sa colonne est centrée sous le titre.
  * « giant » : pages éditoriales, où le titre devient une affiche (encore plus grand).
- * « align="left" » : titre au fer à gauche, quand une photo ou un formulaire l'accompagne.
- * « leadCentre » : le chapeau se centre lui aussi, sur l'axe du titre, dans une colonne d'environ
- * 650 px (page « À la demande », dossier de la créatrice du 02/11).
+ * Refonte du 29/11 : les têtes de page sont au fer à gauche (« align="left" », par défaut) ; seule
+ * la collection garde le titre centré de la maquette PAGE PRODUIT (« align="center" »). Les pages
+ * de premier niveau (Boutique, Savoir-faire, Contact, Journal) n'affichent plus leur fil d'Ariane
+ * (« fil={false} ») : la page ne commence plus par cinq couches centrées.
+ * « leadCentre » (avec un titre centré) : le chapeau se centre lui aussi, sur l'axe du titre, dans
+ * une colonne d'environ 650 px.
  */
 export function PageHeader({
   title,
@@ -19,8 +22,9 @@ export function PageHeader({
   crumbs,
   theme = "ivory",
   giant = false,
-  align = "center",
+  align = "left",
   leadCentre = false,
+  fil = true,
   lang,
   children,
 }: {
@@ -32,6 +36,8 @@ export function PageHeader({
   giant?: boolean;
   align?: "center" | "left";
   leadCentre?: boolean;
+  /** fil d'Ariane visible (les pages de premier niveau n'en ont pas) */
+  fil?: boolean;
   /** langue du titre et du chapeau quand elle diffère de celle de la page (texte resté en français sous /en) */
   lang?: string;
   children?: React.ReactNode;
@@ -39,7 +45,7 @@ export function PageHeader({
   return (
     <Section theme={theme} as="header" className="page-header">
       <div className={`container page-head page-head--${align}`}>
-        <Breadcrumbs items={crumbs} />
+        <Breadcrumbs items={crumbs} visible={fil} />
         {eyebrow ? (
           <p className="eyebrow" lang={lang}>
             {eyebrow}

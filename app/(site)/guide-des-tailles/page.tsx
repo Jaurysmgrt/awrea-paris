@@ -31,7 +31,7 @@ export default async function GuideDesTaillesPage() {
   const guide = shop.sizeGuide;
   return (
     <>
-      <PageHeader title={t.titre} lead={t.chapeau} leadCentre crumbs={[{ name: t.titre, path: "/guide-des-tailles" }]} />
+      <PageHeader title={t.titre} lead={t.chapeau} crumbs={[{ name: t.titre, path: "/guide-des-tailles" }]} />
 
       {/* ------------------------------------------------ LE TABLEAU */}
       <Section theme="ivory" className="section section--flush-top" labelledBy="tailles-tableau">

@@ -27,7 +27,7 @@ export default async function ContactPage() {
   const c = t.coordonnees;
   return (
     <>
-      <PageHeader title={t.titre} align="left" crumbs={[{ name: t.titre, path: "/contact" }]} />
+      <PageHeader title={t.titre} fil={false} crumbs={[{ name: t.titre, path: "/contact" }]} />
       <Section theme="ivory" className="section section--flush-top" labelledBy="contact-formulaire">
         <div className={`container ${styles.contact}`}>
           <Visuel image={t.image} ratio="landscape" priority className={styles.photo} sizes="(min-width: 64rem) 50vw, 100vw" />

@@ -79,6 +79,39 @@ export default async function CollectionPage({ params, searchParams }: { params:
 
   return (
     <>
+      {/* la collection se distingue de la boutique (29/11) : elle s'ouvre sur une section noire, le
+          titre centré de la maquette PAGE PRODUIT, le texte officiel au fer à gauche à côté d'une
+          grande photo droite ; la grille des pièces suit, sur blanc */}
+      <PageHeader
+        theme="ink"
+        align="center"
+        title={fill(t.collection.titre, { collection: c.title })}
+        crumbs={[
+          { name: t.titre, path: "/collections" },
+          { name: c.title, path: `/collections/${c.handle}` },
+        ]}
+      >
+        {intro.length || c.cover ? (
+          <div className={s.ouverture}>
+            {intro.length ? (
+              <div className={s.texte} data-officiel={official}>
+                {c.lead.trim() ? <p className="t-lead t-left">{c.lead}</p> : null}
+                {c.intention.map((p) => (
+                  <p key={p} className="t-body">
+                    {p}
+                  </p>
+                ))}
+              </div>
+            ) : null}
+            {c.cover ? (
+              <figure className={s.photo}>
+                <Media image={c.cover} ratio="portrait" priority sizes="(min-width: 64rem) 40vw, 100vw" />
+                <ProvisionalNote image={c.cover} />
+              </figure>
+            ) : null}
+          </div>
+        ) : null}
+      </PageHeader>
       <JsonLd
         data={collectionSchema({
           title: c.title,
@@ -87,26 +120,8 @@ export default async function CollectionPage({ params, searchParams }: { params:
           items: pieces.map((p) => ({ name: p.title, path: `/boutique/${p.handle}` })),
         }, await getLocale())}
       />
-      <PageHeader
-        title={fill(t.collection.titre, { collection: c.title })}
-        crumbs={[
-          { name: t.titre, path: "/collections" },
-          { name: c.title, path: `/collections/${c.handle}` },
-        ]}
-      >
-        {intro.length ? (
-          <div className={s.texte} data-officiel={official}>
-            {c.lead.trim() ? <p className={`t-lead t-center ${s.accroche}`}>{c.lead}</p> : null}
-            {c.intention.map((p) => (
-              <p key={p} className={`t-body t-center ${s.paragraphe}`}>
-                {p}
-              </p>
-            ))}
-          </div>
-        ) : null}
-      </PageHeader>
 
-      <Section theme="ivory" className="section section--flush-top" aria-label={t.collection.piecesTitre}>
+      <Section theme="ivory" className="section" aria-label={t.collection.piecesTitre}>
         <div className="container">
           <PieceListing products={pieces} collections={collections} searchParams={sp} action={`/collections/${c.handle}`} current={c.handle} heading={t.collection.piecesTitre} />
         </div>

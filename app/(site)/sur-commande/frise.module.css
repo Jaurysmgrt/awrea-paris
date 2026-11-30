@@ -1,30 +1,32 @@
 /*
- * Les cinq étapes de confection (Frise.tsx, cahier de la créatrice du 23/11). Tokens seulement.
- * Téléphone et tablette : les étapes l'une sous l'autre ; à gauche, le repère (numéro, icône) et une
- * ligne fine qui descend jusqu'au numéro suivant ; le texte à droite, sur sa mesure de lecture.
- * Ordinateur : les cinq étapes côte à côte ; au-dessus de chacune, le numéro, puis l'icône et la
- * ligne qui court jusqu'à l'icône suivante ; le texte dessous. Les couleurs suivent la section :
- * ligne, numéros et icônes noirs sur l'ivoire du mode Jour, ivoire sur le noir du mode Nuit.
+ * Les cinq étapes de confection (Frise.tsx, cahier de la créatrice du 23/11 ; refonte du 29/11 :
+ * de haut en bas sur tous les écrans, chaque étape avec sa photographie). Tokens seulement.
+ * À gauche, le repère : le numéro, l'icône au trait (20 px) et une ligne fine qui descend jusqu'au
+ * numéro suivant ; puis le texte, sur sa mesure ; puis la photo, droite, à ses proportions : dessous
+ * sur téléphone et tablette, à droite du texte et à sa hauteur sur ordinateur. Les couleurs suivent
+ * la section : noir sur le blanc cassé du mode Jour, blanc cassé sur le noir du mode Nuit.
  */
 .frise {
   --rail: var(--spacing-l);
-  --pas: var(--spacing-l); /* entre deux étapes */
+  --pas: var(--spacing-xl); /* entre deux étapes */
   display: grid;
   gap: var(--pas);
-  /* la colonne (repère et texte) centrée sous la tête de section, centrée elle aussi */
-  max-width: calc(var(--rail) + var(--spacing-s) + var(--container-text));
-  /* l'espace sous la tête de section, comme partout (editorial.module.css, apresTete) */
-  margin: var(--space-block) auto 0;
+  margin: var(--space-block) 0 0;
   padding: 0;
   list-style: none;
 }
 .etape {
   display: grid;
   grid-template-columns: var(--rail) minmax(0, 1fr);
+  grid-template-areas:
+    "repere texte"
+    "repere photo";
   column-gap: var(--spacing-s);
+  row-gap: var(--spacing-m);
   align-content: start;
 }
 .repere {
+  grid-area: repere;
   display: grid;
   grid-template-rows: auto auto minmax(0, 1fr);
   justify-items: center;
@@ -42,8 +44,8 @@
 }
 .icone {
   display: block;
-  width: var(--size-icon-l);
-  height: var(--size-icon-l);
+  width: var(--size-icon);
+  height: var(--size-icon);
 }
 /* la ligne : du repère jusqu'au numéro de l'étape suivante (elle traverse l'espace entre deux
    étapes, à 8 px du numéro) ; la dernière étape n'en a pas */
@@ -57,64 +59,41 @@
   visibility: hidden;
 }
 .texte {
+  grid-area: texte;
   display: grid;
   gap: var(--spacing-2xs);
   align-content: start;
   max-width: var(--container-text);
 }
-.nom {
-  color: var(--fg);
+.photo {
+  grid-area: photo;
+  margin: 0;
 }
-.texte p:last-child {
-  color: var(--fg-soft);
+.photo :global(.media) {
+  aspect-ratio: var(--ratio);
 }
-
-/* ordinateur : les cinq étapes côte à côte */
+.note {
+  margin-left: calc(var(--rail) + var(--spacing-s));
+}
+@media (min-width: 48rem) and (max-width: 63.99rem) {
+  .photo {
+    max-width: var(--container-text);
+  }
+}
+/* ordinateur : le texte au fer à gauche, la photo à sa droite, à hauteur de son étape ; les photos
+   gardent leurs formats, différents d'une étape à l'autre */
 @media (min-width: 64rem) {
   .frise {
-    --pas: var(--spacing-m);
-    max-width: none;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    column-gap: var(--pas);
+    --pas: var(--spacing-2xl);
   }
   .etape {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto auto;
-    row-gap: var(--spacing-s);
+    grid-template-columns: var(--rail) minmax(0, 6fr) minmax(0, 5fr);
+    grid-template-areas: "repere texte photo";
+    column-gap: var(--spacing-gutter);
   }
-  .repere {
-    grid-template-columns: auto minmax(0, 1fr);
-    grid-template-rows: auto auto;
-    grid-template-areas:
-      "numero numero"
-      "icone trait";
-    justify-items: start;
-    align-items: center;
-    column-gap: var(--spacing-2xs);
-  }
-  .numero {
-    grid-area: numero;
-  }
-  .icone {
-    grid-area: icone;
-  }
-  /* la ligne court vers la droite jusqu'à l'icône suivante, à 8 px d'elle */
-  .trait {
-    grid-area: trait;
-    justify-self: stretch;
-    width: auto;
-    height: var(--border-width-hair);
-    margin-bottom: 0;
-    margin-right: calc(var(--spacing-2xs) - var(--pas));
-    transform-origin: left center;
-  }
-  .texte {
-    max-width: none;
-  }
-}
-@media (min-width: 90rem) {
-  .frise {
-    --pas: var(--spacing-l);
+  .photo {
+    max-height: calc(var(--spacing-3xl) * 3);
+    max-width: calc(var(--spacing-3xl) * 3 * var(--ratio));
   }
 }
 
@@ -134,79 +113,11 @@
 .frise[data-anime] .etape[data-vu] .trait {
   scale: none;
 }
-@media (min-width: 64rem) {
-  .frise[data-anime] .trait {
-    scale: 0 1;
-  }
-}
 @media (prefers-reduced-motion: reduce) {
   .frise[data-anime] .etape {
     opacity: 1;
   }
   .frise[data-anime] .trait {
     scale: none;
-  }
-}
-
-/* ------------------------------------------------------------------ la séquence de photographies
-   Même hauteur pour toutes, chacune à ses proportions (--ratio, posé par la page). Sous 1440 px, la
-   rangée défile horizontalement, aimantée ; au-delà, elle tient sur la largeur. Noir et blanc. */
-.sequence {
-  /* 144 px sur téléphone (la photo suivante dépasse au bord), 192 px sur tablette et portable */
-  --hauteur: calc(var(--spacing-3xl) * 1.5);
-  display: flex;
-  gap: var(--spacing-s);
-  margin: var(--space-block) calc(-1 * var(--spacing-gutter)) 0;
-  padding: 0 var(--spacing-gutter) var(--spacing-xs);
-  list-style: none;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scroll-padding-inline: var(--spacing-gutter);
-  overscroll-behavior-x: contain;
-  scrollbar-width: none;
-}
-.sequence::-webkit-scrollbar {
-  display: none;
-}
-.sequence:focus-visible {
-  outline-offset: calc(-1 * var(--border-width-focus));
-}
-.vue {
-  flex: none;
-  width: calc(var(--ratio) * var(--hauteur));
-  display: grid;
-  gap: var(--spacing-2xs);
-  align-content: start;
-  scroll-snap-align: start;
-}
-.photo {
-  height: var(--hauteur);
-}
-.photo img {
-  filter: grayscale(1);
-}
-.repereVue {
-  color: var(--fg-soft);
-  font-variant-numeric: lining-nums tabular-nums;
-}
-@media (min-width: 64rem) {
-  .sequence {
-    --hauteur: var(--spacing-3xl);
-  }
-}
-@media (min-width: 90rem) {
-  .sequence {
-    margin-inline: 0;
-    padding-inline: 0;
-    overflow: visible;
-  }
-  .vue {
-    flex: var(--ratio) 1 0;
-    width: auto;
-    min-width: 0;
-  }
-  .photo {
-    height: auto;
-    aspect-ratio: var(--ratio);
   }
 }

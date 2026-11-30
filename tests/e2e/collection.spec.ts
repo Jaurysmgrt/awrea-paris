@@ -259,9 +259,9 @@ test.describe("Fiche d'une pièce", () => {
     // une seule mention pour toute la galerie de la fiche (29/11)
     await expect(main.locator(".gallery").getByText(catalogue.visuelsProvisoires)).toHaveCount(1);
 
-    // photos aux angles arrondis, comme les cartes de la collection
+    // les grandes photos de la fiche aux angles droits (29/11) ; l'arrondi reste aux cartes
     const radius = await main.locator(".gallery .media").first().evaluate((el) => parseFloat(getComputedStyle(el).borderTopLeftRadius));
-    expect(radius).toBeGreaterThan(0);
+    expect(radius).toBe(0);
 
     // plus de numéro d'édition, de série ni de stock
     await expect(main.getByText(/N° \d+ \/ \d+|édition limitée|série numérotée|pièces? restantes?|en stock|épuisée?|liste d’attente/i)).toHaveCount(0);

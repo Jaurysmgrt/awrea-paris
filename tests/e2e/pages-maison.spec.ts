@@ -157,15 +157,15 @@ test.describe("Pages de la Maison", () => {
     await expect(page.locator("main").getByText(/numéro d’édition|fait main à Paris|atelier parisien/i)).toHaveCount(0);
   });
 
-  test("étapes de confection : le chapeau centré, l'introduction, les cinq étapes, leurs photographies, le temps de la création et les trois espaces", async ({ page }) => {
+  test("étapes de confection : la tête au fer à gauche, l'introduction, la frise des cinq étapes et leurs photos, le temps de la création et les trois espaces", async ({ page }) => {
     await open(page, "/sur-commande");
     await expect(page.getByRole("heading", { level: 1 })).toHaveAccessibleName(surCommande.titre);
-    // le chapeau, centré sur l'axe du titre, jamais au fer à gauche (dossier du 02/11), 650 px au plus
+    // refonte du 29/11 : la tête de page au fer à gauche, sans fil d'Ariane (page de premier niveau),
+    // le chapeau sur le bord du titre
+    await expect(page.locator("main .breadcrumb")).toHaveCount(0);
     const chapeau = page.locator(".page-head__lead");
-    await expect(chapeau).toHaveCSS("text-align", "center");
     const [titre, texte] = await Promise.all([page.getByRole("heading", { level: 1 }).boundingBox(), chapeau.boundingBox()]);
-    expect(Math.abs(titre!.x + titre!.width / 2 - (texte!.x + texte!.width / 2))).toBeLessThan(2);
-    expect(texte!.width).toBeLessThanOrEqual(650);
+    expect(Math.abs(titre!.x - texte!.x)).toBeLessThan(2);
     await expect(page.locator("main .eyebrow").first()).toHaveText(surCommande.etapes.surtitre);
     await expect(page.getByRole("heading", { level: 2, name: "Le parcours d’une création singulière" })).toBeVisible();
     // une introduction humaine en tête de section (cahier du 23/11), sous l'ancre des fiches
@@ -182,21 +182,25 @@ test.describe("Pages de la Maison", () => {
       await expect(etapes.nth(i)).toContainText(e.numero);
       await expect(etapes.nth(i).locator("svg[aria-hidden='true']")).toHaveCount(1);
     }
-    // leurs photographies, toujours là : en séquence sous la frise, dans l'ordre des étapes
-    const photos = page.getByRole("list", { name: surCommande.parcours.photos }).locator("img");
-    await expect(photos).toHaveCount(5);
-    for (const [i, e] of surCommande.etapes.frise.entries()) await expect(photos.nth(i)).toHaveAttribute("alt", e.image.alt);
+    // chaque étape avec sa photographie, dans la frise (29/11) ; plus de seconde série numérotée
+    for (const [i, e] of surCommande.etapes.frise.entries()) await expect(etapes.nth(i).locator("img")).toHaveAttribute("alt", e.image.alt);
+    await expect(page.getByRole("list", { name: surCommande.parcours.photos })).toHaveCount(0);
+    // la frise de haut en bas sur ordinateur aussi : chaque étape sous la précédente
+    const tops = await etapes.evaluateAll((els) => els.map((el) => el.getBoundingClientRect().top));
+    for (let i = 1; i < tops.length; i++) expect(tops[i]).toBeGreaterThan(tops[i - 1] + 100);
     // le temps de la création : trois temps séparés, le délai de confection jamais pris pour le total
     const temps = page.locator("#delais");
     await expect(page.getByRole("heading", { level: 2, name: surCommande.delais.titre })).toBeVisible();
     await expect(temps.getByText(/n’est pas le délai total/)).toBeVisible();
     await expect(temps.locator("h3")).toHaveText([surCommande.delais.confection.titre, surCommande.delais.expedition.titre, surCommande.delais.livraison.titre]);
-    // 1. la confection : deux familles, leur délai lu dans le catalogue, tout centré
+    // 1. la confection : deux familles, leur délai lu dans le catalogue, en Fraunces, au fer à gauche,
+    // sur une section noire (29/11)
+    await expect(temps).toHaveCSS("background-color", "rgb(10, 10, 10)");
     const delais = temps.locator("dl dd.t-h3");
     await expect(delais).toHaveCount(2);
     for (const dd of await delais.all()) {
       await expect(dd).toHaveText(/\d+(\s| )(à(\s| )\d+(\s| ))?semaines?/);
-      await expect(dd).toHaveCSS("text-align", "center");
+      await expect(dd).toHaveCSS("text-align", "left");
     }
     await expect(temps.locator("dl").first().locator("dt")).toHaveText(Object.values(surCommande.delais.groupes));
     // 2. la préparation et l'expédition : ce qui est sûr, sans durée inventée
@@ -210,8 +214,9 @@ test.describe("Pages de la Maison", () => {
       await expect(modes.nth(i).locator("dd")).toHaveText(r.delay.replace(/ après expédition$/, ""));
     }
     await expect(temps.locator(`a[href="${surCommande.delais.fin.lien.href}"]`)).toHaveText(surCommande.delais.fin.lien.label);
-    // l'engagement, le suivi et le conseil : leurs destinations de toujours
+    // l'engagement, le suivi et le conseil : leurs destinations de toujours, sans numéros
     for (const e of surCommande.espaces.liste) await expect(page.locator(`main a[href="${e.lien.href}"]`, { hasText: e.lien.label })).toBeVisible();
+    for (const e of surCommande.espaces.liste) await expect(page.locator("main").getByText(e.numero, { exact: true })).toHaveCount(surCommande.etapes.frise.some((f) => f.numero === e.numero) ? 1 : 0);
   });
 
   test("guide des tailles : le tableau des réglages et le chemin vers « Trouver ma taille »", async ({ page }) => {

@@ -28,7 +28,7 @@ export default async function JournalPage() {
   const [first, ...rest] = articles;
   return (
     <>
-      <PageHeader title={t.titre} lead={t.chapeau} crumbs={[{ name: t.titre, path: "/journal" }]} />
+      <PageHeader title={t.titre} lead={t.chapeau} fil={false} crumbs={[{ name: t.titre, path: "/journal" }]} />
       <Section theme="ivory" className="section section--flush-top" aria-label={t.articles}>
         <div className="container">
           {first ? (

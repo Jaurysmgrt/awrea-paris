@@ -18,7 +18,7 @@
 }
 @media (min-width: 64rem) {
   .apropos {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
   }
   .portrait {
     position: sticky;

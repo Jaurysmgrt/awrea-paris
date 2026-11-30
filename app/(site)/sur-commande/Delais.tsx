@@ -1,5 +1,4 @@
 import Link from "@/components/ui/Link";
-import { Icon, isIconName } from "@/components/ui/Icon";
 import { fill } from "@/lib/edition/fill";
 import { delaiText, type CatalogueTexts } from "@/lib/commerce/texts";
 import { modesDeLivraison } from "@/lib/commerce/delais-livraison";
@@ -15,8 +14,9 @@ import s from "./sur-commande.module.css";
  * 2. La préparation et l'expédition : aucune durée n'est fixée ; ce qui est sûr est dit (une commande
  *    part en une seule fois, l'e-mail de suivi dès l'expédition).
  * 3. La livraison : selon le mode, délais lus dans les réglages de la boutique (content/settings.ts).
- * Puis l'enveloppe prévue par les conditions générales de vente, avec leur lien. Tout est centré,
- * comme le voulait le brief du 09/11 ; trois colonnes à filets dès la tablette, empilées sur téléphone.
+ * Puis l’enveloppe prévue par les conditions générales de vente, avec leur lien. Refonte du 29/11 :
+ * en noir, au fer à gauche, sans icônes ni filets verticaux ; les délais en Fraunces, l’image forte de
+ * la page ; trois colonnes dès la tablette, empilées sur téléphone.
  */
 type Textes = typeof import("@/content/site/fr/sur-commande.json")["delais"];
 
@@ -24,12 +24,10 @@ const FAMILLES: FamilleDelai[] = ["hauts", "robes"];
 
 export function Delais({ t, catalogue, pieces }: { t: Textes; catalogue: CatalogueTexts; pieces: Pick<Product, "category" | "leadTime">[] }) {
   const modes = modesDeLivraison(shop.shippingRates, t.livraison.modes as Record<string, string>, t.livraison.delai);
-  const icone = (name: string) => (isIconName(name) ? <Icon name={name} className="icone icone--l" /> : null);
   return (
     <>
       <div className={s.temps}>
         <div className={s.phase}>
-          {icone(t.confection.icon)}
           <h3 className="t-label">
             {t.confection.titre}
           </h3>
@@ -41,23 +39,21 @@ export function Delais({ t, catalogue, pieces }: { t: Textes; catalogue: Catalog
               </div>
             ))}
           </dl>
-          <p className="t-note t-center">{t.confection.note}</p>
+          <p className="t-note t-left">{t.confection.note}</p>
         </div>
 
         <div className={s.phase}>
-          {icone(t.expedition.icon)}
           <h3 className="t-label">
             {t.expedition.titre}
           </h3>
-          <p className="t-note t-center">{t.expedition.texte}</p>
+          <p className="t-note t-left">{t.expedition.texte}</p>
         </div>
 
         <div className={s.phase}>
-          {icone(t.livraison.icon)}
           <h3 className="t-label">
             {t.livraison.titre}
           </h3>
-          <p className="t-note t-center">{t.livraison.texte}</p>
+          <p className="t-note t-left">{t.livraison.texte}</p>
           <dl className={s.modes} data-livraison>
             {modes.map((m) => (
               <div key={m.id} className={s.mode}>
@@ -68,7 +64,7 @@ export function Delais({ t, catalogue, pieces }: { t: Textes; catalogue: Catalog
           </dl>
         </div>
       </div>
-      <p className={`t-note t-center ${s.fin}`}>
+      <p className={`t-note t-left ${s.fin}`}>
         {t.fin.avant}
         <Link href={t.fin.lien.href} className="text-link">
           {t.fin.lien.label}
