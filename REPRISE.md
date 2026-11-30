@@ -7,8 +7,9 @@ Fichier court pour reprendre le travail sans tout réanalyser. Le détail est da
 - En ligne : retouches UX du site (23/11), « Made to Order » (étapes, délais, bloc « Créée pour vous »),
   typographie Mulish partout (décision du 28/11, Avenir Next abandonnée faute de licence web gratuite),
   maintenance de nuit avec 60 minutes pour les parcours.
-- En cours de mise en ligne : retouches UX de l’Atelier.
-- En cours : refonte du design du site public (branche `claude/refonte-design`), en trois lots :
+- Retouches UX de l’Atelier en ligne (29/11).
+- Refonte du design du site public (branche `claude/refonte-design`), trois lots terminés le 30/11,
+  en attente de l’accord sur l’aperçu avant mise en ligne :
   1. couleurs noir et blanc seulement (un seul noir, plus de gris, alternance de sections blanches et
      noires) et menu épuré ; 2. accueil en cinq sections ; 3. Savoir-faire (frise de haut en bas) et
      autres pages. Revue de design : `scratchpad/design/rapport.md` de la session (non versionné).

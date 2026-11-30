@@ -39,9 +39,10 @@ base, compilation et parcours Playwright doivent être verts.
 - **Ressources officielles** (`ressources-awrea/`, inventaire et droits dans `RESSOURCES.md`) : elles
   priment sur toute autre consigne de typographie, de textes, de produits et de mise en page (une
   exception : la police des textes, Mulish depuis le 28/11 à la demande de la créatrice).
-- Palette unique : noir `#0A0A0A`, blanc cassé `#F7F6F3`, gris pierre `#E4E2DD`, gris taupe `#8C8780`
-  (textes secondaires ; `--color-taupe-deep` pour les petits textes sur fond clair). La dorure fait
-  partie de l'identité dans les mots, les photos et les bijoux, **jamais comme couleur de l'interface**.
+- Palette du site public : noir `#0A0A0A` et blanc cassé `#F7F6F3` seulement (choix de la créatrice du
+  28/11 : un seul noir, plus aucun gris) ; sections noires et blanches en alternance, mode Nuit en
+  inversion simple ; gris pierre et taupe réservés à l'Atelier et à l'éditeur. La dorure fait partie de
+  l'identité dans les mots, les photos et les bijoux, **jamais comme couleur de l'interface**.
 - Polices officielles : Fraunces pour les titres, en Fraunces 120pt Light droite (300) pour les
   grands titres de 28 px et plus (choix de la créatrice du 27/10) et en Fraunces 72pt Italic 400 pour
   les petits titres de 25 px ; Mulish Regular (400) pour les textes, la navigation, les menus, les

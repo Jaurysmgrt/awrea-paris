@@ -1200,3 +1200,11 @@ couverts par des tests (`tests/unit/rapprochement.test.ts`, règles du rapproche
 - Jargon retiré et parcours en simulation expliqués, éditeur visuel et éditeur d’e-mails lisibles sans code, confirmations dans la page, liens nommés dans les e-mails.
 - Menu toujours lisible, interrupteurs centrés, commandes et clientes sur téléphone et tablette, cartes de commandes allégées, cibles tactiles sans effet de bord ; facture dans un nouvel onglet. L’éditeur visuel garde la police système de l’Atelier.
 - Parcours Playwright de l’Atelier : 40 sur 40 après mise à jour de la phrase des notifications pas encore branchées.
+
+## Refonte du design du site public (29 et 30/11)
+
+- Deux couleurs seulement sur le site public (noir et blanc cassé, un seul noir, plus aucun gris), sections noires et blanches en alternance, mode Nuit en inversion simple ; l’Atelier garde ses gris. Contrôle des tokens et homogénéité refusent toute autre teinte.
+- En-tête épuré fidèle à la maquette : sous-menus en bande pleine largeur, « Mon Panier (n) », bande compacte centrée, schéma du téléphone sous 1024 px ; la bulle « Une question ? » ne recouvre plus rien ; pastille « Nouveau » retirée ; « Visuel provisoire » une fois par groupe.
+- Accueil en cinq sections au fer à gauche (film, La Maison, Hypnotic Lace, l’atelier, la lettre), textes officiels mot pour mot, blocs de l’Édition conservés.
+- Savoir-faire en frise verticale avec la photo de chaque étape, « Le temps de la création » en noir ; têtes de page au fer à gauche, collection ouverte en noir, L’Atelier illustré par les photos d’atelier, portrait de La Maison agrandi.
+- Reste : couverture du Journal et galerie de la fiche ; à valider par la créatrice : survol des boutons souligné, nouveaux libellés, voile sous l’en-tête du film (contraste du menu).
