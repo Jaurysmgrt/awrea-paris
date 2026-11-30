@@ -17,7 +17,8 @@ import fiche from "../../content/site/fr/fiche-piece.json";
 import { collections } from "../../data/demo/collections";
 
 const f = boutique.filtres;
-const plain = (s: string) => s.replace(/[\s ]+/g, " ").trim();
+// césure posée par la justification (U+00AD) et espaces insécables : le texte, tel qu’il se lit
+const plain = (s: string) => s.replace(/\u00ad/g, "").replace(/[\s\u00a0\u202f]+/g, " ").trim();
 const ROBES = ["robe-odessa", "robe-aria", "robe-sienna"];
 const MOINS_DE_100 = ["body-aura", "body-gaia", "top-evina", "top-kira"];
 const card = (page: Page, handle: string) => page.locator(`main .product-card a[href="/boutique/${handle}"]`).first();
