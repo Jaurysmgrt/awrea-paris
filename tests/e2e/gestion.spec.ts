@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import path from "node:path";
-import { adminLogin as login, ATELIER, ATELIER_EMAIL, PERSONAL_PASSWORD, SETUP_PASSWORD } from "./admin-auth";
+import { accepterConfirmation, adminLogin as login, ATELIER, ATELIER_EMAIL, PERSONAL_PASSWORD, SETUP_PASSWORD } from "./admin-auth";
 
 test.describe("Tableau de bord Atelier et agents (mode démonstration)", () => {
   test("accès protégé", async ({ request }) => {
@@ -153,8 +153,10 @@ test.describe("Tableau de bord Atelier et agents (mode démonstration)", () => {
     await page.goto(`${ATELIER}/validations`);
     const proposal = page.locator(".proposal[data-status=pending]").first();
     await expect(proposal).toBeVisible();
-    page.once("dialog", (d) => d.accept());
     await proposal.getByRole("button", { name: "Valider" }).click();
+    // une proposition d'argent ou irréversible demande une confirmation dans la page
+    await page.getByRole("alertdialog").or(page.locator(".proposal[data-status=approved]").first()).waitFor();
+    if (await page.getByRole("alertdialog").isVisible()) await accepterConfirmation(page);
     await expect(page.locator(".proposal[data-status=approved]").first()).toBeVisible();
     await page.goto(`${ATELIER}/journal`);
     await expect(page.getByText(/Validé par la créatrice/).first()).toBeVisible();
@@ -210,8 +212,8 @@ test.describe("Tableau de bord Atelier et agents (mode démonstration)", () => {
     const nav = page.getByRole("navigation", { name: "Menu de l’Atelier" });
     // le nombre de choses à traiter peut suivre le nom (« Commandes 1 à traiter »)
     for (const name of ["Vue d’ensemble", "Produits", "Commandes", "Clientes", "Réglages"]) await expect(nav.getByRole("link", { name: new RegExp(`^${name}(\\s|$)`) })).toBeVisible();
-    // les sous-entrées n'apparaissent que dans leur rubrique
-    await expect(nav.getByRole("link", { name: "Avant-premières", exact: true })).toHaveCount(0);
+    // les sous-entrées restent visibles depuis toutes les pages (parcours UX du 23/11)
+    await expect(nav.getByRole("link", { name: "Avant-premières", exact: true })).toBeVisible();
     await expect(nav.getByRole("link", { name: /Drops|Stock/i })).toHaveCount(0);
     await expect(nav.getByRole("link", { name: "Réglages", exact: true })).toHaveAttribute("aria-current", "page");
     // délais de fabrication par défaut (provisoires) et ce qui reste à confirmer, réglé pièce par pièce dans le Catalogue

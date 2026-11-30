@@ -9,6 +9,7 @@ import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "@/components/ui/Link";
 import { useAtelier } from "./AtelierContext";
+import { useConfirmation } from "./Confirmation";
 import { CRITERES, DECLENCHEURS, EXCLUSIONS, type CritereId, type DeclencheurId, type Definition, type Etape, type ExclusionId, type Statut } from "@/lib/marketing/parcours/types";
 
 export type EmailChoix = { id: string; nom: string; pret: boolean; raison?: string };
@@ -22,7 +23,7 @@ const nouvelleEtape = (type: Etape["type"], email?: string): Etape => {
 };
 const NOMS: Record<Etape["type"], string> = { email: "Envoyer un e-mail", attente: "Attendre", condition: "Vérifier" };
 
-export function ParcoursEditor({ id, statut, initial, emails }: { id: string; statut: Statut; initial: Definition; emails: EmailChoix[] }) {
+export function ParcoursEditor({ id, statut, initial, emails, simulation = true }: { id: string; statut: Statut; initial: Definition; emails: EmailChoix[]; simulation?: boolean }) {
   const atelier = useAtelier();
   const router = useRouter();
   const [def, setDef] = useState<Definition>(initial);
@@ -30,6 +31,7 @@ export function ParcoursEditor({ id, statut, initial, emails }: { id: string; st
   const [busy, setBusy] = useState(false);
   const [retour, setRetour] = useState<Retour | null>(null);
   const [essai, setEssai] = useState<Record<string, Retour>>({});
+  const { confirmer, fenetre } = useConfirmation();
   const actif = statut === "actif";
   /** actif : on regarde, on s'envoie un essai, mais on ne modifie pas (mettre en pause d'abord) */
   const ro = actif || busy;
@@ -72,7 +74,7 @@ export function ParcoursEditor({ id, statut, initial, emails }: { id: string; st
     if (r.ok) router.refresh();
   };
   const retirer = async () => {
-    if (!window.confirm(`Retirer le parcours « ${def.nom} » ? Ce qu’il a déjà fait reste au journal.`)) return;
+    if (!(await confirmer(`Retirer le parcours « ${def.nom} » ? Ce qu’il a déjà fait reste au journal.`, "Retirer le parcours"))) return;
     setBusy(true);
     const r = await appel({}, "DELETE");
     setBusy(false);
@@ -87,6 +89,7 @@ export function ParcoursEditor({ id, statut, initial, emails }: { id: string; st
 
   return (
     <div className="stack-l">
+      {fenetre}
       {actif ? <p className="t-note t-left">Ce parcours est actif. Mettez-le en pause pour le modifier.</p> : null}
       <form
         className="stack-l"
@@ -285,7 +288,7 @@ export function ParcoursEditor({ id, statut, initial, emails }: { id: string; st
             </button>
           ) : (
             <button type="button" className="btn btn--outline" disabled={busy} onClick={() => void changerStatut("actif")}>
-              Activer
+              {simulation ? "Activer en simulation" : "Activer"}
             </button>
           )}
           {!actif ? (
@@ -294,6 +297,7 @@ export function ParcoursEditor({ id, statut, initial, emails }: { id: string; st
             </button>
           ) : null}
         </div>
+        {simulation ? <p className="t-note t-left">En simulation, rien ne part : le parcours prépare ses e-mails et les note dans le journal.</p> : null}
         {retour?.texte ? (
           <p className={retour.ok ? "t-note t-left" : "field__error"} role={retour.ok ? "status" : "alert"}>
             {retour.texte}
