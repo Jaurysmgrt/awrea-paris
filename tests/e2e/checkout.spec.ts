@@ -149,8 +149,9 @@ test.describe("Parcours d’achat complet (mode test)", () => {
     await page.goto("/collections/hypnotic-lace");
     for (const handle of ["body-aura", "robe-odessa", "robe-aria", "robe-sienna", "body-gaia", "top-evina", "top-kira"]) {
       await expect(page.locator(`.product-card a[href="/boutique/${handle}"]`).first()).toBeVisible();
+      // une pièce ajoutée par l'agent Catalogue peut porter la pastille, pas les sept de la collection
+      await expect(page.locator(".product-card", { has: page.locator(`a[href="/boutique/${handle}"]`) }).locator(".product-card__badge")).toHaveCount(0);
     }
-    await expect(page.locator(".product-card__badge")).toHaveCount(0);
     await expect(page.locator(".product-card__lead").first()).toContainText(/Sur demande, \d/);
     // l'ancienne collection mène à la nouvelle, les fiches retirées à la boutique (308)
     const old = await page.request.get("/collections/lace-is-more", { maxRedirects: 0 });

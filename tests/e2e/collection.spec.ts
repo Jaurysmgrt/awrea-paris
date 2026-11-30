@@ -60,8 +60,11 @@ test.describe("Collection Hypnotic Lace (ordinateur)", () => {
     for (const label of [boutique.categories.robe, boutique.categories.body, boutique.categories.top]) await expect(option(page, label)).toBeVisible();
 
     for (const handle of [...ROBES, ...MOINS_DE_100]) await expect(card(page, handle)).toBeVisible();
-    // pastille « Nouveau » retirée des sept pièces (décision du 29/11), réglable dans l'Atelier
-    await expect(page.locator("main .product-card__badge")).toHaveCount(0);
+    // pastille « Nouveau » retirée des sept pièces (décision du 29/11), réglable dans l'Atelier ;
+    // une pièce ajoutée pendant les essais par l'agent Catalogue peut la porter, à juste titre
+    for (const handle of [...ROBES, ...MOINS_DE_100]) {
+      await expect(page.locator("main .product-card", { has: page.locator(`a[href="/boutique/${handle}"]`) }).locator(".product-card__badge")).toHaveCount(0);
+    }
     await expect(page.locator("main .product-card__lead").first()).toContainText(/Sur demande, \d/);
     await expect(status(page)).toContainText(/\d+ pièces/);
     await expect(page.getByRole("button", { name: f.bouton, exact: true })).toBeHidden();
