@@ -39,7 +39,7 @@ test("page Application : installation expliquée, notifications pas encore branc
   await expect(page.getByRole("heading", { name: "Installer l’application" })).toBeVisible();
   await expect(page.getByText("Sur un autre appareil")).toBeVisible();
   // aucune clé VAPID dans l'environnement de test : rien n'est simulé
-  await expect(page.getByText(/Les notifications ne sont pas encore branchées/)).toBeVisible();
+  await expect(page.getByText(/Les notifications arriveront quand la personne qui s’occupe du site les aura branchées/)).toBeVisible();
   await expect(page.getByRole("button", { name: "Recevoir les notifications ici" })).toHaveCount(0);
   await expect(page.getByText(/ne montre jamais le nom, l’adresse ni le téléphone d’une cliente/)).toBeVisible();
   // le service worker s'enregistre, avec la portée de l'Atelier

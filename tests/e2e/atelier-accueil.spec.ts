@@ -3,7 +3,7 @@ import { adminLogin, ATELIER } from "./admin-auth";
 
 /**
  * Vue d'ensemble de l'Atelier et menu clair (brief de la créatrice du 03/11 et du 07/11) : ce qui attend, les gestes courants, quatre chiffres réels, les dernières
- * commandes ; un menu en six rubriques dont les sous-entrées n'apparaissent que dans leur rubrique.
+ * commandes ; un menu en six rubriques dont les sous-entrées restent visibles sous leur rubrique.
  */
 test("Vue d'ensemble : priorités, raccourcis, chiffres et dernières commandes mènent quelque part", async ({ page }) => {
   await adminLogin(page);
@@ -64,7 +64,7 @@ test("Vue d'ensemble : domiciliation et médiateur rappelés dans « À faire en
   await expect(page.locator("section#mediation mark.todo")).toHaveText("[À COMPLÉTER : médiateur de la consommation]");
 });
 
-test("menu clair : six rubriques, sous-entrées dans leur rubrique, titres identiques aux pages", async ({ page }) => {
+test("menu clair : six rubriques, sous-entrées toujours visibles, titres identiques aux pages", async ({ page }) => {
   await adminLogin(page);
   await page.goto(ATELIER);
   const side = page.locator(".admin__side");
@@ -74,7 +74,10 @@ test("menu clair : six rubriques, sous-entrées dans leur rubrique, titres ident
   await expect(nav.getByRole("link", { name: "Vue d’ensemble", exact: true })).toHaveAttribute("aria-current", "page");
   // aucune entrée vide ni ancienne rubrique
   await expect(nav.getByText(/Coulisses|Fichier clientes|Aujourd’hui/)).toHaveCount(0);
-  await expect(nav.getByRole("link", { name: /^Retours/ })).toHaveCount(0);
+  // les sous-entrées se voient dès l'accueil : « Où sont mes factures ? » a sa réponse (23/11)
+  for (const name of [/^Retours/, /^Factures/, /^Paiements/, /^Avant-premières/]) await expect(nav.getByRole("link", { name })).toBeVisible();
+  // « Se déconnecter » reste à portée sans faire défiler la colonne
+  await expect(nav.getByRole("button", { name: "Se déconnecter" })).toBeInViewport();
 
   // chaque entrée ouvre la page qui porte son nom
   for (const [name, titre] of [
@@ -93,9 +96,7 @@ test("menu clair : six rubriques, sous-entrées dans leur rubrique, titres ident
     await expect(page.getByRole("heading", { level: 1, name: titre, exact: true }), name).toBeVisible();
   }
 
-  // dans Commandes, ses sous-entrées apparaissent
-  await nav.getByRole("link", { name: /^Commandes(\s|$)/ }).click();
-  for (const name of [/^Retours/, /^Factures/]) await expect(nav.getByRole("link", { name })).toBeVisible();
+  // une sous-entrée ouvre sa page et s'allume
   await nav.getByRole("link", { name: /^Retours/ }).click();
   await expect(page.getByRole("heading", { level: 1, name: "Retours" })).toBeVisible();
   await expect(nav.getByRole("link", { name: /^Retours/ })).toHaveAttribute("aria-current", "page");
@@ -112,4 +113,34 @@ test("téléphone : menu replié derrière un bouton, Vue d'ensemble sans débor
   await nav.getByRole("button", { name: "Fermer le menu" }).click();
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   expect(overflow).toBeLessThanOrEqual(0);
+});
+
+/**
+ * Réglages › Connexions (parcours UX du 23/11) : la page ne s'élargissait plus sur téléphone
+ * (1 239 px) et ne montrait que des noms de variables. Chaque service dit son état en mots simples et
+ * ce qu'il apporte ; les noms techniques restent dans un détail replié, pour la personne qui
+ * s'occupe du site.
+ */
+test("Réglages › Connexions : aucun débordement, des mots simples, le technique replié", async ({ page }) => {
+  await adminLogin(page);
+  for (const width of [390, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(`${ATELIER}/reglages`);
+    const bloc = page.locator("section").filter({ has: page.getByRole("heading", { level: 2, name: "Connexions" }) });
+    await bloc.getByText("Voir chaque service", { exact: true }).click();
+    const paiement = bloc.locator(".connexion").filter({ has: page.getByText("Paiement en ligne", { exact: true }) });
+    await expect(paiement).toHaveCount(1);
+    await expect(paiement).toContainText(/Branché|Pas encore branché/);
+    await expect(paiement).toContainText("Les clientes règlent leur commande");
+    await expect(bloc.getByRole("heading", { name: "À faire par la personne qui s’occupe du site" })).toBeVisible();
+    // aucun nom de variable visible tant que le détail technique est replié
+    const visible = await bloc.evaluate((el) => (el as HTMLElement).innerText);
+    expect(visible, `${width}`).not.toMatch(/[A-Z]{2,}_[A-Z_]+|ACTIVATION\.md|\.data\/store/);
+    await bloc.getByText("Détail technique", { exact: true }).click();
+    await expect(bloc.getByText(/STRIPE_SECRET_KEY/)).toBeVisible();
+    // toutes les parties repliées ouvertes, la page garde la largeur de l'écran
+    for (const d of await page.locator("details.replie").all()) await d.evaluate((e) => ((e as HTMLDetailsElement).open = true));
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(overflow, `${width}`).toBeLessThanOrEqual(0);
+  }
 });
