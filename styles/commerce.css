@@ -278,10 +278,13 @@
     gap: var(--spacing-xs);
     margin-top: var(--spacing-2xs);
   }
+  /* − 1 + dans une pilule au filet fin (finitions du 06/12) : la même forme que les boutons et les
+     tailles, plus de rectangle isolé dans le panier */
   .qty {
     display: inline-flex;
     align-items: center;
     border: var(--border-width-hair) solid var(--line);
+    border-radius: var(--radius-pill);
     font-family: var(--font-body);
     font-style: normal;
     font-size: var(--text-step--1);
@@ -328,12 +331,14 @@
     font-variant-numeric: tabular-nums;
     text-align: right;
   }
+  /* le total se distingue par sa taille, celle du texte courant, plutôt que par des capitales
+     (finitions du 06/12 : moins de capitales dans le panier) */
   .totals__total {
     padding-top: var(--spacing-2xs);
     margin-top: var(--spacing-3xs);
     border-top: var(--border-width-hair) solid var(--line);
-    text-transform: uppercase;
-    letter-spacing: var(--tracking-label);
+    font-size: var(--text-step-0);
+    line-height: var(--leading-label);
   }
   /* pied du panier : le total seul, sans second filet sous celui du pied */
   .drawer__total .totals__total {
@@ -457,6 +462,11 @@
     display: inline-flex;
     align-items: baseline;
     gap: var(--spacing-xs);
+  }
+  /* « Partager » en bas de casse comme tous les liens (finitions du 06/12), à la taille de la
+     référence qu'il côtoie */
+  .share .link {
+    font-size: var(--text-step--1);
   }
 
   /* ============================================== BARRE D'ACHAT (téléphone, tablette) */

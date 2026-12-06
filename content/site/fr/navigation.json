@@ -28,6 +28,11 @@
       ]
     }
   ],
+  "raccourcis": [
+    { "label": "Prendre rendez-vous", "href": "/rendez-vous" },
+    { "label": "Mon compte", "href": "/compte" },
+    { "label": "Instagram", "href": "https://www.instagram.com/awrea.paris", "type": "instagram" }
+  ],
   "pied": [
     {
       "titre": "La marque",

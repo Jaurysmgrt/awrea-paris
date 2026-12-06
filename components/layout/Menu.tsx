@@ -55,6 +55,8 @@ export interface NavEntry extends NavLink {
 /** content/site/fr/navigation.json */
 export interface NavigationDoc {
   principal: NavEntry[];
+  /** bas du menu du téléphone : quelques liens utiles, en petit, sous les grandes entrées */
+  raccourcis?: NavLink[];
   pied: { titre: string; liens: NavLink[] }[];
 }
 
@@ -444,6 +446,21 @@ export function Menu({ open, onClose, nav, actions, onSearch }: { open: boolean;
             ))}
           </ul>
         </nav>
+        {nav.raccourcis?.length ? (
+          <ul className="site-menu__raccourcis">
+            {nav.raccourcis.map((l, i) => (
+              <li key={i}>
+                {l.href && /^https?:/.test(l.href) ? (
+                  <a href={l.href} className="link link--quiet" target="_blank" rel="noopener noreferrer me" aria-label={fill(t.pied.lienExterne, { libelle: l.label })}>
+                    {l.label}
+                  </a>
+                ) : (
+                  <SousEntree item={l} a={actions} className="link link--quiet" />
+                )}
+              </li>
+            ))}
+          </ul>
+        ) : null}
       </div>
     </dialog>
   );

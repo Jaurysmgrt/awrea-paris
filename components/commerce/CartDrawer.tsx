@@ -101,7 +101,7 @@ export function CartDrawer() {
     >
       <div className="drawer__panel">
         <header className="drawer__head">
-          <h2 id="cart-title" className="t-label">
+          <h2 id="cart-title" className="t-h4">
             {cart?.totalQuantity ? fill(t.titreNombre, { n: cart.totalQuantity }) : t.titre}
           </h2>
           <button type="button" className="icon-btn" onClick={close} aria-label={t.fermer}>
@@ -144,7 +144,7 @@ export function CartDrawer() {
                         <span className="price">{formatPrice(l.unitPrice * l.quantity, locale)}</span>
                       </div>
                       <div className="cart-line__row">
-                        <p className="t-label t-soft cart-line__meta">{fill(t.taille, { taille: l.size })}</p>
+                        <p className="t-note t-soft cart-line__meta">{fill(t.taille, { taille: l.size })}</p>
                         <button type="button" className="link link--quiet" disabled={busy} onClick={() => dispatch({ type: "remove", lineId: l.id }, { announce: fill(t.retiree, { piece: l.title }) })}>
                           {t.retirer}
                         </button>
@@ -152,7 +152,7 @@ export function CartDrawer() {
                       <p className="t-note t-left cart-line__lead">{fill(t.delaiLigne, { delai: delaiText(tc, l.leadTime) })}</p>
                       <ProvisionalNote image={l.image} />
                       <div className="cart-line__qty">
-                        <span className="t-label t-soft" aria-hidden="true">
+                        <span className="t-note t-soft" aria-hidden="true">
                           {t.quantiteLibelle}
                         </span>
                         <div className="qty" role="group" aria-label={fill(t.quantite, { piece: l.title })}>
@@ -219,7 +219,7 @@ export function CartDrawer() {
 
               {suggestions.length ? (
                 <section className="drawer__suggest" aria-labelledby="suggest-title">
-                  <h3 id="suggest-title" className="t-label">
+                  <h3 id="suggest-title" className="t-h4">
                     {t.suggestions}
                   </h3>
                   <ul className="drawer__suggest-list">
@@ -277,7 +277,7 @@ export function CartDrawer() {
                   </div>
                 </dl>
                 {longest ? <p className="t-note t-left">{fill(t.surDemande, { delai: delaiText(tc, longest) })}</p> : null}
-                <p className="t-label t-soft drawer__pay">{t.moyens}</p>
+                <p className="t-note t-soft drawer__pay">{t.moyens}</p>
               </section>
             </div>
 

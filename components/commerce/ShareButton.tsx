@@ -29,7 +29,7 @@ export function ShareButton({ title, text, path }: { title: string; text: string
   };
   return (
     <span className="share">
-      <button type="button" className="link link--quiet t-label" onClick={share}>
+      <button type="button" className="link link--quiet" onClick={share}>
         {t.bouton}
       </button>
       <span className="t-note share__status" role="status" aria-live="polite">
