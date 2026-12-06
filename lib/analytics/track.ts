@@ -11,7 +11,11 @@ export type TrackEvent =
   | { name: "sign_up" }
   | { name: "newsletter" };
 
+import type { Etape } from "./mesure";
+
 type W = Window & {
+  /** accord de mesure d'audience donné (posé par components/analytics/Trackers.tsx) */
+  __awreaMesure?: boolean;
   plausible?: (event: string, opts?: { props?: Record<string, string | number>; revenue?: { currency: string; amount: number } }) => void;
   gtag?: (...args: unknown[]) => void;
   fbq?: (...args: unknown[]) => void;
@@ -21,10 +25,30 @@ type W = Window & {
 
 const euros = (cents: number) => Math.round(cents) / 100;
 
+/**
+ * Compteur de la Maison (lib/agents/analytics.ts) : une étape du parcours, sans cookie ni
+ * identifiant, seulement après l'accord de mesure d'audience. La visite n'est comptée qu'une fois
+ * par onglet.
+ */
+export function compter(etape: Etape) {
+  if (typeof window === "undefined" || !(window as W).__awreaMesure) return;
+  if (etape === "visite") {
+    try {
+      if (sessionStorage.getItem("awrea_visite")) return;
+      sessionStorage.setItem("awrea_visite", "1");
+    } catch {
+      /* stockage indisponible : la visite est comptée */
+    }
+  }
+  navigator.sendBeacon?.("/api/track", new Blob([JSON.stringify({ etape })], { type: "application/json" }));
+}
+
 export function track(e: TrackEvent) {
   if (typeof window === "undefined") return;
   const w = window as W;
   const value = "value" in e ? euros(e.value) : "price" in e ? euros(e.price) : undefined;
+  if (e.name === "add_to_cart") compter("panier");
+  if (e.name === "begin_checkout") compter("paiement");
   // audience (Plausible ou GA4)
   if (w.plausible) {
     const props: Record<string, string | number> = {};

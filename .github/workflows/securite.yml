@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
-      SITE_URL: ${{ vars.SITE_URL || 'https://www.awreaparis.com' }}
+      SITE_URL: ${{ vars.SITE_URL || 'https://awrea-paris.vercel.app' }}
       CRON_SECRET: ${{ secrets.CRON_SECRET }}
     steps:
       - uses: actions/checkout@v4

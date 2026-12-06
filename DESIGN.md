@@ -135,6 +135,12 @@ verre liquide transparent sur la bulle « Une question ? » (`--verre-liquide-*`
 dessous), et nulle part ailleurs ; pilules qui s'enfoncent sous le doigt (`--appui`), cœur qui bat une
 fois (`--battement`), barre de défilement fine à la couleur du texte.
 
+Revue du 06/12 (codes des grandes maisons) : les grilles de pièces passent à deux colonnes dès le
+téléphone (boutique, sélections, liste d'envies partagée ; la sélection de trois pièces de l'accueil
+reste en grandes images) ; la bulle « Une question ? » s'efface pendant la lecture sur téléphone et
+tablette (la page descend) et revient dès qu'elle remonte (`html[data-lecture]`) ; la taille portée
+par la mannequin (`product.model`, donnée par la Maison) s'affiche sous le choix de la taille.
+
 ### Langage des maquettes : les primitives
 
 | Maquette | Primitive | Détail |

@@ -718,6 +718,12 @@
       visibility: hidden;
       opacity: 0;
     }
+    /* sur téléphone et tablette, pendant la lecture (la page descend), il laisse le texte libre et
+       revient dès que la page remonte (AssistantLauncher : data-lecture) ; au clavier, il reste */
+    html[data-lecture="true"] .assistant-launcher:not([data-open="true"], :focus-visible) {
+      visibility: hidden;
+      opacity: 0;
+    }
   }
   /* le pied de page lui réserve sa hauteur : la fin de la page n'est jamais dessous */
   body:has(.assistant-launcher) .site-footer {

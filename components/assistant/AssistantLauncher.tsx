@@ -7,7 +7,9 @@
  * Il ne recouvre jamais le contenu (arbitrage de design n° 9, parcours UX du 23/11) : absent de la
  * commande, de sa confirmation et du compte ; ailleurs, il s'efface pendant la saisie d'un champ et
  * sur la fiche tant que la barre d'achat ou la colonne de la pièce sont à l'écran
- * (styles/signature.css), et le pied de page lui réserve sa hauteur.
+ * (styles/signature.css), et le pied de page lui réserve sa hauteur. Sur téléphone et tablette, il
+ * s'efface aussi pendant la lecture, quand la page descend, et revient dès qu'elle remonte, en haut
+ * et en bas de la page (html[data-lecture], 06/12).
  *
  * Verre liquide (demande de la créatrice du 06/12) : la bulle est presque transparente ; data-ton
  * dit au verre s'il doit éclaircir le dessous (libellé noir) ou le fumer (libellé ivoire), selon ce
@@ -105,6 +107,28 @@ export function AssistantLauncher() {
       window.removeEventListener("resize", lire);
       cancelAnimationFrame(image);
       window.clearTimeout(attente);
+    };
+  }, [pathname]);
+
+  // pendant la lecture (la page descend), la bulle laisse le texte libre ; elle revient dès que la
+  // page remonte, tout en haut et tout en bas (le pied de page lui réserve sa place)
+  useEffect(() => {
+    const html = document.documentElement;
+    let avant = window.scrollY;
+    const SEUIL = 8;
+    const suivre = () => {
+      const y = window.scrollY;
+      const enBas = y + window.innerHeight >= document.documentElement.scrollHeight - SEUIL;
+      if (y <= SEUIL || enBas) html.dataset.lecture = "false";
+      else if (y - avant > SEUIL) html.dataset.lecture = "true";
+      else if (avant - y > SEUIL) html.dataset.lecture = "false";
+      else return;
+      avant = y;
+    };
+    window.addEventListener("scroll", suivre, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", suivre);
+      delete html.dataset.lecture;
     };
   }, [pathname]);
 

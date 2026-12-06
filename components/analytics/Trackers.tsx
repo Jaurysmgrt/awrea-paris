@@ -5,12 +5,15 @@
  *    Microsoft Clarity (cartes de chaleur, enregistrements de visite masqués) en complément ;
  *  - publicité : Meta Pixel (Instagram, Facebook), pixel TikTok et balise Google Ads.
  * Sans identifiant configuré, rien n'est chargé. Les pages vues suivent la navigation.
+ * Avec le même accord, sans outil extérieur : compteurs de la Maison (visites, ajouts au panier,
+ * paiements commencés), lus par le rapport du lundi (lib/agents/analytics.ts).
  */
 import { useEffect, useRef } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useConsent } from "@/components/consent/ConsentProvider";
 import { captureSource } from "./source";
 import { adresseMesuree } from "@/lib/analytics/adresse";
+import { compter } from "@/lib/analytics/track";
 
 const PLAUSIBLE_DOMAIN = process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN;
 const PLAUSIBLE_SRC = process.env.NEXT_PUBLIC_PLAUSIBLE_SRC ?? "https://plausible.io/js/script.manual.revenue.js";
@@ -26,6 +29,7 @@ type Queue = ((...args: unknown[]) => void) & { q?: unknown[] };
 type TikTok = unknown[] & Record<string, unknown> & { page?: () => void; track?: (...a: unknown[]) => void };
 
 type W = Window & {
+  __awreaMesure?: boolean;
   dataLayer?: unknown[];
   gtag?: (...args: unknown[]) => void;
   plausible?: ((...args: unknown[]) => void) & { q?: unknown[] };
@@ -68,7 +72,10 @@ export function Trackers() {
 
   useEffect(() => {
     const w = window as W;
+    // compteurs de la Maison (visites, paniers, paiements commencés), sans outil extérieur
+    w.__awreaMesure = analytics;
     if (analytics) {
+      compter("visite");
       captureSource();
       if (PLAUSIBLE_DOMAIN && !loaded.current.plausible) {
         loaded.current.plausible = true;

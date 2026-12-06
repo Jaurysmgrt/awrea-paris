@@ -162,7 +162,7 @@ export async function DropView({ drop, notice, onBientot = false }: { drop: Drop
             <ul className="shop-grid">
               {products.map((p) => (
                 <li key={p.handle}>
-                  <ProductCard product={p} sizes="(min-width: 64rem) 33vw, (min-width: 48rem) 50vw, 100vw" />
+                  <ProductCard product={p} sizes="(min-width: 64rem) 33vw, 50vw" />
                 </li>
               ))}
             </ul>

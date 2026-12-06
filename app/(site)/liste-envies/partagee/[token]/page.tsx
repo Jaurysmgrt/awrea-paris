@@ -36,7 +36,7 @@ export default async function SharedWishlistPage({ params }: { params: Promise<{
               <ul className="shop-grid">
                 {products.map((product) => (
                   <li key={product.handle}>
-                    <ProductCard product={product} sizes="(min-width: 64rem) 30vw, (min-width: 30rem) 50vw, 100vw" />
+                    <ProductCard product={product} sizes="(min-width: 64rem) 30vw, 50vw" />
                   </li>
                 ))}
               </ul>

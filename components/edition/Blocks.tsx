@@ -182,7 +182,7 @@ async function Bloc({ b, first }: { b: Block; first: boolean }) {
               <ul className="editorial-grid">
                 {products.map((p, i) => (
                   <li key={p.handle} className={`editorial-grid__item editorial-grid__item--${i % 4}`}>
-                    <ProductCard product={p} sizes="(min-width: 64rem) 33vw, (min-width: 48rem) 50vw, 100vw" />
+                    <ProductCard product={p} sizes="(min-width: 64rem) 33vw, 50vw" />
                   </li>
                 ))}
               </ul>

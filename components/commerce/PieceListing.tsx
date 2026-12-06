@@ -87,7 +87,7 @@ export async function PieceListing({
           <ul className={s.grid}>
             {found.map((p, i) => (
               <li key={p.handle}>
-                <ProductCard product={p} priority={i < 2} sizes="(min-width: 90rem) 25vw, (min-width: 64rem) 33vw, (min-width: 30rem) 50vw, 100vw" />
+                <ProductCard product={p} priority={i < 2} sizes="(min-width: 90rem) 25vw, (min-width: 64rem) 33vw, 50vw" />
               </li>
             ))}
           </ul>
