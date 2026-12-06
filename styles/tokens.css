@@ -228,6 +228,23 @@
   --verre-filtre: blur(1rem); /* 16 px de flou */
   --verre-filet: 40%; /* filet du bord, de la couleur du texte */
   --verre-filet-photo: 64%; /* filet clair du bord, sur une photo */
+  /* la bulle « Une question ? » en vrai verre liquide (seconde demande du 06/12 : « vraiment
+     transparent ») : un voile presque nul et un flou léger, la page se voit dessous ; le dessous est
+     adouci puis éclairci (texte noir) ou fumé (texte ivoire), pour que le libellé garde le contraste
+     AA sur le noir, le blanc et les photos ; un reflet clair en haut à gauche, une arête en bas à
+     droite ; sous le doigt, la bulle s'écrase comme une goutte */
+  --verre-voile-bulle: 12%;
+  --verre-voile-bulle-survol: 24%;
+  /* clair : l'ivoire reste ivoire, le noir remonte à mi-gris ; sombre : le noir reste noir, le blanc
+     descend à un gris foncé. Sur le fond de la page, la bulle est donc invisible, filet mis à part. */
+  --verre-liquide-clair: blur(0.125rem) contrast(0.32) brightness(1.47); /* 2 px de flou */
+  --verre-liquide-sombre: blur(0.125rem) contrast(0.82) brightness(0.44);
+  --verre-reflet: 96%;
+  --verre-reflet-sombre: 56%;
+  --verre-arete: 28%;
+  --verre-arete-sombre: 16%;
+  --goutte-x: 1.06;
+  --goutte-y: 0.92;
 
   /* FINITIONS (06/12) : sous le doigt, une pilule s'enfonce à peine ; un cœur choisi bat une fois */
   --appui: 0.96;

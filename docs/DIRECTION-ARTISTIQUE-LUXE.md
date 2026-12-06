@@ -48,6 +48,12 @@ cassé et le noir. Rien n'est ajouté pour décorer ; ce qui reste est dessiné 
    site qui vend des téléphones ») : la bulle « Une question ? » et le cœur des cartes, seuls boutons qui
    flottent sur les photos et le texte, deviennent un voile du fond avec un flou, comme un papier calque
    ; ni couleurs ravivées, ni dégradé, ni ombre ; plein si l'appareil demande moins de transparence.
+   Seconde demande du même jour (« vraiment transparent » pour la bulle) : la bulle devient un vrai
+   verre liquide, invisible sur le fond de la page à part son filet (reflet clair en haut à gauche,
+   arête en bas à droite) ; le texte et les photos se voient au travers, adoucis : éclaircis sous un
+   libellé noir, fumés sous un libellé ivoire, selon ce qui passe sous la bulle (section claire ou
+   noire, pied de page, Jour, Nuit). Contraste du libellé mesuré sur noir, blanc, photo et texte :
+   6,3 à 1 au pire. Sous le doigt, la bulle s'écrase comme une goutte.
 10. **Finitions** (06/12) : les pilules s'enfoncent à peine sous le doigt ; le cœur bat une fois quand on
    garde une pièce ; barre de défilement fine et curseur de saisie à la couleur du texte ; plus de voile
    gris au toucher sur iPhone. Le survol des boutons reste celui du 02/11 (fond qui s'adoucit à peine).

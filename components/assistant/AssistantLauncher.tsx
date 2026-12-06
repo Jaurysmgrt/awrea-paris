@@ -8,6 +8,10 @@
  * commande, de sa confirmation et du compte ; ailleurs, il s'efface pendant la saisie d'un champ et
  * sur la fiche tant que la barre d'achat ou la colonne de la pièce sont à l'écran
  * (styles/signature.css), et le pied de page lui réserve sa hauteur.
+ *
+ * Verre liquide (demande de la créatrice du 06/12) : la bulle est presque transparente ; data-ton
+ * dit au verre s'il doit éclaircir le dessous (libellé noir) ou le fumer (libellé ivoire), selon ce
+ * qui passe sous la bulle (sections claires ou noires, pied de page, Jour, Nuit, ambiances).
  */
 import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
@@ -24,6 +28,28 @@ const AssistantPanel = dynamic(loadPanel, { ssr: false });
 /** Pages où la cliente remplit ses coordonnées ou paie : aucune distraction, rien de flottant. */
 const SANS_ASSISTANTE = /^\/(?:commande|compte)(?:\/|$)/;
 const assistanteMasquee = (pathname: string) => SANS_ASSISTANTE.test(stripLocale(pathname));
+
+/**
+ * Ton du verre selon ce qui passe sous la bulle, comme le verre liquide qui s'adapte à ce qu'il
+ * recouvre : « sombre » au-dessus d'une section au texte ivoire (moment du soir, pied de page noir,
+ * mode Nuit), « clair » sinon. On lit la couleur du texte de l'élément situé sous le centre de la
+ * bulle ; la toile ramène toute couleur opaque à #rrggbb.
+ */
+function tonSousLaBulle(bulle: HTMLElement): "clair" | "sombre" {
+  const r = bulle.getBoundingClientRect();
+  const sous =
+    document.elementsFromPoint(r.left + r.width / 2, r.top + r.height / 2).find((e) => !bulle.contains(e) && !e.closest(".assistant")) ??
+    document.body;
+  const valeur = getComputedStyle(sous).getPropertyValue("--fg").trim();
+  const ctx = document.createElement("canvas").getContext("2d");
+  if (!valeur || !ctx) return "clair";
+  ctx.fillStyle = "black";
+  ctx.fillStyle = valeur;
+  const m = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(String(ctx.fillStyle));
+  if (!m) return "clair";
+  const [rouge, vert, bleu] = m.slice(1).map((h) => parseInt(h, 16));
+  return 0.2126 * rouge + 0.7152 * vert + 0.0722 * bleu > 128 ? "sombre" : "clair";
+}
 
 export function AssistantLauncher() {
   const t = useTexts<AssistantTexts>("assistante");
@@ -47,6 +73,40 @@ export function AssistantLauncher() {
     window.addEventListener(OUVRIR_ASSISTANTE, ouvrir);
     return () => window.removeEventListener(OUVRIR_ASSISTANTE, ouvrir);
   }, []);
+
+  // le ton du verre suit ce qui passe dessous : à l'arrivée, à chaque page, pendant le défilement,
+  // au changement de mode (Jour, Nuit) et quand une ambiance a fini de glisser
+  useEffect(() => {
+    const bulle = launcherRef.current;
+    if (!bulle) return;
+    let image = 0;
+    let attente = 0;
+    const lire = () => {
+      cancelAnimationFrame(image);
+      image = requestAnimationFrame(() => {
+        bulle.dataset.ton = tonSousLaBulle(bulle);
+      });
+    };
+    const apresGlissement = () => {
+      lire();
+      // les couleurs d'une ambiance glissent : relire quand elles sont arrivées
+      const durees = getComputedStyle(document.documentElement).transitionDuration.split(",").map((d) => parseFloat(d) || 0);
+      window.clearTimeout(attente);
+      attente = window.setTimeout(lire, Math.max(0, ...durees) * 1000 + 50);
+    };
+    lire();
+    const observateur = new MutationObserver(apresGlissement);
+    observateur.observe(document.documentElement, { attributes: true, attributeFilter: ["data-ambiance", "data-mode"] });
+    window.addEventListener("scroll", lire, { passive: true });
+    window.addEventListener("resize", lire);
+    return () => {
+      observateur.disconnect();
+      window.removeEventListener("scroll", lire);
+      window.removeEventListener("resize", lire);
+      cancelAnimationFrame(image);
+      window.clearTimeout(attente);
+    };
+  }, [pathname]);
 
   if (assistanteMasquee(pathname)) return null;
 
