@@ -55,7 +55,7 @@ export default async function MaisonPage() {
       </Section>
 
       <Section theme="ink" className="section--tall" labelledBy="maison-suite">
-        <div className={`container-text ${ed.centre}`}>
+        <div className={`container ${ed.centre}`}>
           <div className={ed.tete}>
             <p className="eyebrow">{t.suite.surtitre}</p>
             <h2 id="maison-suite" className="t-h2">

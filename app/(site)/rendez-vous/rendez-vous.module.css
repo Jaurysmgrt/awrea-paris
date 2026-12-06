@@ -38,9 +38,9 @@
   text-wrap: balance;
 }
 .texte > p {
-  max-width: var(--container-chapeau);
+  max-width: var(--measure-centre);
   text-align: center;
-  text-wrap: pretty;
+  text-wrap: balance;
 }
 .suite {
   width: 100%;

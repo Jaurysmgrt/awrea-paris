@@ -134,7 +134,9 @@ export function auditInPage(): DesignAudit {
     const advance = ctx.measureText(text).width / Math.max(1, text.length);
     const lines = Math.round(p.getBoundingClientRect().height / parseFloat(cs.lineHeight));
     const chars = Math.round(p.getBoundingClientRect().width / advance);
-    if (lines > 1 && chars > 75) wide.push(`${describe(p)} ${chars} caractères`);
+    // les textes courts centrés prennent toute la largeur de la page, en lignes équilibrées
+    // (demande du 06/12) : la mesure de 75 caractères ne vaut que pour les textes de lecture
+    if (lines > 1 && chars > 75 && cs.textAlign !== "center") wide.push(`${describe(p)} ${chars} caractères`);
     if (cs.textAlign === "justify") {
       justified.push(describe(p));
       if (lines > 1) {

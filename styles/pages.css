@@ -37,8 +37,8 @@
   .page-head {
     display: grid;
     gap: var(--spacing-m);
-    padding-top: calc(var(--header-h) + var(--spacing-xl));
-    padding-bottom: var(--spacing-xl);
+    padding-top: calc(var(--header-h) + var(--space-block));
+    padding-bottom: var(--space-block);
   }
   /* le chapeau suit la mesure commune des paragraphes (styles/base.css) */
   .page-head__lead {
@@ -59,17 +59,19 @@
     text-align: center;
     text-wrap: balance;
   }
+  /* chapeau sous un titre centré : toute la largeur de la page, lignes équilibrées (06/12) */
   .page-head--center .page-head__lead {
+    max-width: var(--measure-centre);
     margin-inline: auto;
     text-align: center;
-    text-wrap: pretty;
+    text-wrap: balance;
   }
   /* chapeau centré sur l'axe du titre (page « À la demande », dossier de la créatrice du 02/11 :
      « jamais aligné à gauche », environ 650 px de large), sur téléphone comme sur ordinateur */
   .page-head__lead--centre {
-    max-width: var(--container-chapeau);
+    max-width: var(--measure-centre);
     text-align: center;
-    text-wrap: pretty;
+    text-wrap: balance;
   }
 
   /* ============================================================ OUVERTURE */
@@ -328,7 +330,7 @@
     width: min(100%, var(--container-text));
     margin-inline: auto;
     padding-inline: var(--spacing-gutter);
-    padding-bottom: var(--spacing-2xl);
+    padding-bottom: var(--space-section);
   }
   @media (min-width: 64rem) {
     .collection-hero {
@@ -337,11 +339,11 @@
       min-height: 100svh;
     }
     .collection-hero__inner {
-      padding-bottom: var(--spacing-2xl);
+      padding-bottom: var(--space-section);
     }
     .collection-hero__media {
       width: 100%;
-      padding: 0 var(--spacing-gutter) var(--spacing-2xl) 0;
+      padding: 0 var(--spacing-gutter) var(--space-section) 0;
     }
   }
   .collection-sign {
@@ -370,7 +372,7 @@
       grid-column: span 4;
     }
     .moodboard__item:nth-child(3n + 2) {
-      margin-top: var(--spacing-2xl);
+      margin-top: var(--space-block);
     }
   }
   .moodboard__item--wide {
@@ -425,7 +427,7 @@
     gap: var(--spacing-2xs);
   }
   .empty {
-    padding-block: var(--spacing-2xl);
+    padding-block: var(--space-section);
     max-width: var(--container-prose);
     margin-inline: auto;
   }
@@ -433,7 +435,7 @@
   /* =========================================================== FICHE PRODUIT */
   .product {
     padding-top: calc(var(--header-h) + var(--spacing-s));
-    padding-bottom: var(--spacing-2xl);
+    padding-bottom: var(--space-section);
   }
   .product__grid {
     display: grid;
@@ -645,7 +647,7 @@
   /* ================================================================== ATELIER */
   .steps {
     display: grid;
-    gap: var(--spacing-2xl);
+    gap: var(--space-block);
   }
   .step {
     display: grid;
@@ -743,7 +745,7 @@
   .journal-lead {
     row-gap: var(--spacing-l);
     align-items: end;
-    padding-bottom: var(--spacing-2xl);
+    padding-bottom: var(--space-block);
     border-bottom: var(--border-width-hair) solid var(--line);
   }
   .journal-lead__media,
@@ -761,14 +763,14 @@
   .journal-list {
     display: grid;
     gap: var(--spacing-xl) var(--spacing-gutter);
-    padding-top: var(--spacing-2xl);
+    padding-top: var(--space-block);
   }
   @media (min-width: 48rem) {
     .journal-list {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
     .journal-list > li:nth-child(even) {
-      margin-top: var(--spacing-2xl);
+      margin-top: var(--space-block);
     }
   }
   @media (min-width: 90rem) {
@@ -779,17 +781,20 @@
       margin-top: 0;
     }
     .journal-list > li:nth-child(3n + 2) {
-      margin-top: var(--spacing-2xl);
+      margin-top: var(--space-block);
     }
   }
   .article-head .container {
-    padding-bottom: var(--spacing-l);
+    padding-bottom: 0;
   }
   .article-body > * + * {
     margin-top: var(--spacing-m);
   }
+  .article-body > .pull-quote:first-child {
+    margin-top: 0;
+  }
   .pull-quote {
-    margin-block: var(--spacing-xl);
+    margin-block: var(--space-block);
     padding-left: var(--spacing-m);
     border-left: var(--border-width-hair) solid var(--accent);
     font-style: normal;
@@ -851,7 +856,7 @@
     }
     .contact__aside {
       grid-column: 9 / span 4;
-      padding-top: var(--spacing-3xl);
+      padding-top: var(--space-block);
     }
   }
   .contact__address {
@@ -1590,7 +1595,7 @@
   /* ============================================================ CONFIRMATION */
   .confirmation {
     padding-top: calc(var(--header-h) + var(--spacing-l));
-    padding-bottom: var(--spacing-2xl);
+    padding-bottom: var(--space-section);
     overflow: hidden;
   }
   .confirmation__details {

@@ -11,7 +11,8 @@ import { auditInPage, type DesignAudit } from "./design-audit";
  * d'app/fonts.ts). Fraunces et Mulish préchargées, jamais Cormorant Garamond ni Avenir. L'italique réservé aux titres, aucun texte sous 16 px, aucune dorure dans
  * l'interface, espacements multiples de 8 px, interlignage 1,6 (notes de 18 px sur 32 px),
  * paragraphes alignés à gauche sur téléphone et justifiés au-delà, avec césure et sans trou entre
- * les mots, de 75 caractères par ligne au plus, et textes alignés sur le bord de leur titre.
+ * les mots, de 75 caractères par ligne au plus (sauf les textes courts centrés, sur toute la largeur
+ * de la page depuis le 06/12), et textes alignés sur le bord de leur titre.
  */
 const PAGES = [
   "/", "/collections", "/collections/hypnotic-lace", "/boutique", "/boutique/robe-odessa", "/boutique/body-aura", "/outfits",

@@ -64,15 +64,19 @@ base, compilation et parcours Playwright doivent être verts.
   soumis au contrôle d'écriture (`LEGAL-A-COMPLETER.md`).
 - Grille de 8 px : tous les espacements sont des multiples de 8 ; interlignage 1,6 du texte courant ;
   distances identiques partout (`--space-title`, `--space-paragraph`, `--space-block`,
-  `--space-section`). Jamais de valeur en dur : passer par les tokens (`npm run audit:tokens`).
+  `--space-section`), resserrées le 06/12 : 32 → 48 → 64 px entre deux blocs, deux fois plus entre
+  deux sections, sur toutes les pages. Jamais de valeur en dur : passer par les tokens (`npm run audit:tokens`).
 - Corps de texte justifiés avec césure sur tablette et ordinateur, alignés à gauche sur téléphone
   (règle de `styles/base.css`, choix de la créatrice du 27/10/2026) ; jamais de trou entre les mots
   (`components/ui/Justification.tsx` : césure française et anglaise, réglage fin de l'interlettrage,
   fer à gauche pour une colonne de moins de 50 caractères ou un espace de plus de 2 fois l'espace normal),
-  60 à 70 caractères par ligne, textes alignés sur le bord de leur titre (contrôlés par
+  60 à 70 caractères par ligne pour les textes de lecture (les textes courts centrés, chapeaux,
+  introductions et notes, prennent toute la largeur de la page en lignes équilibrées, demande du
+  06/12 : `--measure-centre`), textes alignés sur le bord de leur titre (contrôlés par
   `tests/e2e/homogeneite.spec.ts`). Titres, chapeaux, notes, boutons, prix et navigation jamais
   justifiés.
-- Luxe discret : un message et un appel à l'action par section, beaucoup de blanc, aucune
+- Luxe discret : un message et un appel à l'action par section, du blanc mesuré (sans grands vides
+  depuis le 06/12), aucune
   bannière promotionnelle, aucun prix barré, cinq entrées de menu au plus.
 - Vocabulaire de maison de couture : « pièce », « la Maison », « l'atelier », « la créatrice ».
   Vouvoiement, aucun emoji, aucune urgence artificielle.
