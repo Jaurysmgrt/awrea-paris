@@ -126,7 +126,7 @@ l'interface.
 
 ### Refonte « luxe discret » du 05/12 (branche `claude/refonte-luxe`)
 
-Prime sur les lignes ci-dessous quand elles diffèrent : ambiances qui glissent du blanc cassé au noir au
+Validée par la créatrice le 06/12 ; prime sur les lignes ci-dessous quand elles diffèrent : ambiances qui glissent du blanc cassé au noir au
 défilement, photos aux angles droits qui se posent une fois, cartes réduites au nom et au prix, mention
 « Visuels provisoires » une fois par grille, « Rechercher » en toutes lettres, menus déroulants en bande,
 pied de page noir. Détail, références et écarts aux maquettes : `docs/DIRECTION-ARTISTIQUE-LUXE.md`.

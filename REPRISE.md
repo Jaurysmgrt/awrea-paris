@@ -17,7 +17,9 @@ Fichier court pour reprendre le travail sans tout réanalyser. Le détail est da
 ## Au 05/12/2026
 
 - Refonte « luxe discret » prête en aperçu sur la branche `claude/refonte-luxe` (non fusionnée, rien en
-  ligne) : `docs/DIRECTION-ARTISTIQUE-LUXE.md`. La refonte de `claude/refonte-design` a été refusée.
+  ligne) : `docs/DIRECTION-ARTISTIQUE-LUXE.md`. Ses quatre écarts aux maquettes sont validés par la
+  créatrice (06/12) ; mise en ligne seulement sur son accord. La refonte de `claude/refonte-design` a
+  été refusée.
 - Sauvegarde du site d'origine : branche `sauvegarde/original-2026-12-05`.
 
 ## Décisions récentes de la Maison

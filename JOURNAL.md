@@ -1212,4 +1212,4 @@ couverts par des tests (`tests/unit/rapprochement.test.ts`, règles du rapproche
 - Veille : The Row, Khaite, Totême, Locomotive (principes seulement) ; audit du site par captures, ordinateur et téléphone.
 - Fond qui glisse du blanc cassé au noir au moment du soir, pied de page noir, photos aux angles droits qui se posent une fois, cartes nom et prix, « Visuels provisoires » une fois par grille, en-tête avec « Rechercher » et « Panier (n) », menus en bande, recherche en panneau léger, menu du téléphone en Fraunces, survols plus vifs.
 - Tests mis à jour pour le nouveau comportement (pied de page, mode Nuit, animations de l'accueil, cartes) ; parcours du site public verts ; l'Atelier n'est pas touché.
-- À valider par la créatrice : écarts aux maquettes (angles droits, « Nouveau » retiré des cartes, pied de page noir, animations au défilement), voir `docs/DIRECTION-ARTISTIQUE-LUXE.md`.
+- Validés par la créatrice le 06/12 : les quatre écarts aux maquettes (angles droits, « Nouveau » retiré des cartes, pied de page noir, fond qui glisse et photos qui se posent) ; CLAUDE.md, MARQUE.md, DESIGN.md et l'agent animations mis à jour.

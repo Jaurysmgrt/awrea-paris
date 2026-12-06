@@ -216,7 +216,8 @@ que la vraie photo existe. Aucune autre image générée n'entre sur le site.
 Le langage des maquettes officielles (`ressources-awrea/DA PRÉSENTATION` : EN-TÊTE DU SITE, BAS DE
 PAGE, PAGE PRODUIT, FORMULAIRE CONTACT, NEWSLETTER) est étendu à tout le site : titres très grands en
 italique, filets noirs très fins, champs sans cadre soulignés d'un filet, boutons noirs en pilule,
-pastille « Nouveau », photos des cartes aux angles arrondis. Primitives et classes : `DESIGN.md`.
+pastille « Nouveau » (sur la fiche). Depuis le 06/12, photos aux angles droits et pied de page noir
+(choix de la créatrice, `docs/DIRECTION-ARTISTIQUE-LUXE.md`). Primitives et classes : `DESIGN.md`.
 
 ### Couleurs — quatre, aucune autre
 
@@ -236,8 +237,8 @@ pastille « Nouveau », photos des cartes aux angles arrondis. Primitives et cla
 - Filets : noirs (ou blanc cassé sur noir) et très fins (1 px), comme sur les maquettes de
   `ressources-awrea/DA PRÉSENTATION`. Aucune ombre.
 - Arrondis, seulement ceux des maquettes : boutons et pastilles noirs en pilule
-  (`--radius-pill`), photos des cartes de pièces aux angles arrondis (`--radius-card`, 16 px),
-  vignettes (`--radius-soft`, 8 px). Sections, grandes photos et champs restent droits.
+  (`--radius-pill`). Photos du site public aux angles droits (`--radius-photo`, choix de la
+  créatrice du 06/12) ; l'Atelier garde ses arrondis. Sections et champs restent droits.
 - Mode Nuit : version noire complète, toujours automatique selon le réglage de l'appareil (aucun interrupteur). Boutons
   et pastilles s'y inversent (blanc cassé, texte noir).
 
@@ -327,8 +328,9 @@ pastille « Nouveau », photos des cartes aux angles arrondis. Primitives et cla
   cours reste soulignée.
 - Pied de page : filet centré, quatre colonnes en capitales : LA MARQUE (Contact, À propos),
   SERVICE CLIENT (Guide des tailles, Livraison & retours, Suivre ma commande), LÉGAL (Mentions
-  légales, CGV, Confidentialité, Gérer mes cookies), NOUS SUIVRE (Instagram, pastille noire) ;
-  « © Awrea Paris 2026 » centré dessous.
+  légales, CGV, Confidentialité, Gérer mes cookies), NOUS SUIVRE (Instagram) ;
+  « © Awrea Paris 2026 » centré dessous. Pied de page noir depuis le 06/12, pastille Instagram
+  blanc cassé : chaque page finit le soir.
 
 ### Mouvement
 
@@ -337,11 +339,11 @@ pastille « Nouveau », photos des cartes aux angles arrondis. Primitives et cla
   séquences signature (qui enchaînent cette même durée). Contrôlé par `npm run audit:tokens`.
 - Toutes les animations sont coupées par « animations apaisées » quand l'appareil le demande
   (`prefers-reduced-motion`) et ne ralentissent jamais l'affichage.
-- **Au strict minimum** (choix de la créatrice du 01/11/2026 : « ça fait kitsch et vu et revu ») :
-  rien n'apparaît ni ne monte au défilement, aucun fond ne glisse d'une couleur à l'autre, aucun
-  bouton n'est attiré par le curseur, aucun halo ne le suit. Restent la sortie du film d'ouverture
-  de l'accueil, le fondu blanc entre les pages et des survols discrets (boutons, liens, photos des
-  pièces, loupe dentelle).
+- **Peu d'animations, choisies** (choix de la créatrice du 01/11/2026, revu le 06/12) : aucun texte
+  ne bouge au défilement, aucun bouton n'est attiré par le curseur, aucun halo ne le suit. Depuis le
+  06/12, le fond glisse du blanc cassé au noir quand un moment du soir passe le milieu de l'écran, et
+  chaque photo se pose une fois en apparaissant. Restent aussi la sortie du film d'ouverture de
+  l'accueil, le fondu blanc entre les pages et des survols rapides (`--dur-vif`).
 
 ### Interactions signature (adaptées)
 
@@ -419,3 +421,4 @@ du site et de l'Atelier pour la créatrice : `GUIDE-CREATRICE.md`.
 | 27/10/2026 | Créatrice | Cahier des modifications : grands titres en Fraunces 120pt Light droite, corps de texte justifiés sur tablette et ordinateur (à gauche sur téléphone), fondu blanc entre les pages, plus de fausse dentelle sur les fonds noirs, cœur pour les envies, logo AW au pied de page, liens du pied sans soulignement, nouveaux textes de l’accueil et du menu |
 | 23/11/2026 | Créatrice | Cahier « Made to Order » : Avenir Next Regular pour tous les textes (paragraphes, menus, boutons, formulaires, petits textes), Fraunces gardée pour les titres ; Mulish, police libre, là où Avenir Next n'est pas installée ; texte courant 18 px sur 32, chapeaux 20 px, aucun espacement de lettres artificiel |
 | 28/11/2026 | Créatrice | Mulish partout, Avenir Next demandant une licence web payante : Mulish Regular pour tous les textes et toutes les clientes, servie et préchargée par le site ; Fraunces pour les titres ; tailles du 23/11 inchangées |
+| 06/12/2026 | Créatrice | Refonte « luxe discret » validée : photos aux angles droits, pastille « Nouveau » retirée des cartes (gardée sur la fiche), pied de page noir, fond qui glisse du blanc cassé au noir au moment du soir et photos qui se posent une fois (`docs/DIRECTION-ARTISTIQUE-LUXE.md`) |

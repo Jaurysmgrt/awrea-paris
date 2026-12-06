@@ -1,6 +1,7 @@
 # Direction artistique : refonte « luxe discret » (cahier du 05/12/2026)
 
-Branche `claude/refonte-luxe`, jamais fusionnée sans l'accord de la créatrice. Le site en ligne et la
+Branche `claude/refonte-luxe`, jamais fusionnée sans l'accord de la créatrice. Les quatre écarts aux
+maquettes ont été validés par la créatrice le 06/12. Le site en ligne et la
 branche `main` sont intacts ; sauvegarde de l'original : `sauvegarde/original-2026-12-05`.
 
 ## Intention
@@ -44,7 +45,7 @@ cassé et le noir. Rien n'est ajouté pour décorer ; ce qui reste est dessiné 
 7. **Pied de page noir**, Instagram en pastille claire.
 8. **Survols rapides** : boutons et liens réagissent en 0,32 s (`--dur-vif`, dérivé de `--dur`).
 
-## Écarts aux maquettes officielles (à valider par la créatrice)
+## Écarts aux maquettes officielles (validés par la créatrice le 06/12/2026)
 
 - Photos des cartes aux angles droits (la maquette les arrondit).
 - Pastille « Nouveau » retirée des cartes (gardée sur la fiche).
