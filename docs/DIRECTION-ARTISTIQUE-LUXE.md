@@ -44,6 +44,13 @@ cassé et le noir. Rien n'est ajouté pour décorer ; ce qui reste est dessiné 
    barre du menu.
 7. **Pied de page noir**, Instagram en pastille claire.
 8. **Survols rapides** : boutons et liens réagissent en 0,32 s (`--dur-vif`, dérivé de `--dur`).
+9. **Calque d'atelier** (demande du 06/12 : « liquid glass » sur quelques boutons, « sans que ça fasse
+   site qui vend des téléphones ») : la bulle « Une question ? » et le cœur des cartes, seuls boutons qui
+   flottent sur les photos et le texte, deviennent un voile du fond avec un flou, comme un papier calque
+   ; ni couleurs ravivées, ni dégradé, ni ombre ; plein si l'appareil demande moins de transparence.
+10. **Finitions** (06/12) : les pilules s'enfoncent à peine sous le doigt ; le cœur bat une fois quand on
+   garde une pièce ; barre de défilement fine et curseur de saisie à la couleur du texte ; plus de voile
+   gris au toucher sur iPhone. Le survol des boutons reste celui du 02/11 (fond qui s'adoucit à peine).
 
 ## Écarts aux maquettes officielles (validés par la créatrice le 06/12/2026)
 

@@ -373,8 +373,9 @@ pastille « Nouveau » (sur la fiche). Depuis le 06/12, photos aux angles droits
 - Aucune rareté ni urgence, aucune quantité affichée : une pièce créée sur demande se commande
   toujours.
 - Images traitées comme des œuvres (légendes discrètes) ; matières visibles.
-- À éviter : couleurs saturées, Y2K, brutalisme, néomorphisme, claymorphisme, verre dépoli et flou,
-  collages, gadgets, et les codes de la liste noire (`docs/equipes/design/liste-noire.md`).
+- À éviter : couleurs saturées, Y2K, brutalisme, néomorphisme, claymorphisme, verre dépoli et flou
+  (une exception, demandée par la créatrice le 06/12 : le calque des deux boutons flottants, la bulle
+  « Une question ? » et le cœur des cartes), collages, gadgets, et les codes de la liste noire (`docs/equipes/design/liste-noire.md`).
 - Test final de chaque page : pourrait-elle appartenir à une maison de couture parisienne, et à
   aucune autre qu'Awrea ?
 
@@ -422,3 +423,4 @@ du site et de l'Atelier pour la créatrice : `GUIDE-CREATRICE.md`.
 | 23/11/2026 | Créatrice | Cahier « Made to Order » : Avenir Next Regular pour tous les textes (paragraphes, menus, boutons, formulaires, petits textes), Fraunces gardée pour les titres ; Mulish, police libre, là où Avenir Next n'est pas installée ; texte courant 18 px sur 32, chapeaux 20 px, aucun espacement de lettres artificiel |
 | 28/11/2026 | Créatrice | Mulish partout, Avenir Next demandant une licence web payante : Mulish Regular pour tous les textes et toutes les clientes, servie et préchargée par le site ; Fraunces pour les titres ; tailles du 23/11 inchangées |
 | 06/12/2026 | Créatrice | Refonte « luxe discret » validée : photos aux angles droits, pastille « Nouveau » retirée des cartes (gardée sur la fiche), pied de page noir, fond qui glisse du blanc cassé au noir au moment du soir et photos qui se posent une fois (`docs/DIRECTION-ARTISTIQUE-LUXE.md`) |
+| 06/12/2026 | Créatrice | « Liquid glass » sur quelques boutons, « sans que ça fasse site qui vend des téléphones » : un calque d'atelier (voile et flou, ni couleurs ravivées ni ombre) sur la bulle « Une question ? » et le cœur des cartes seulement ; finitions discrètes : pilules qui s'enfoncent sous le doigt, cœur qui bat une fois, barre de défilement fine, aucun voile gris au toucher sur iPhone |

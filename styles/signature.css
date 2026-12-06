@@ -604,9 +604,7 @@
     gap: var(--spacing-xs);
     min-height: var(--spacing-touch);
     padding: var(--spacing-2xs) var(--spacing-s);
-    background: var(--bg);
     color: var(--fg);
-    border: var(--border-width-hair) solid var(--fg);
     border-radius: var(--radius-pill);
     font-family: var(--font-body);
     font-style: normal;
@@ -615,14 +613,68 @@
     letter-spacing: var(--tracking-text);
     transition:
       background-color var(--dur) var(--ease),
+      border-color var(--dur) var(--ease),
       color var(--dur) var(--ease),
+      transform var(--dur-vif) var(--ease),
       opacity var(--dur) var(--ease),
       visibility var(--dur) var(--ease);
   }
-  /* bouton discret, au filet comme les boutons secondaires ; survol : plein, comme tous les boutons */
+  /* bouton discret en verre liquide (06/12) : le texte de la page passe dessous, flouté ; survol :
+     plein, comme tous les boutons */
   .assistant-launcher:hover {
     background: var(--fg);
+    border-color: var(--fg);
     color: var(--bg);
+  }
+
+  /* =============================================== VERRE LIQUIDE (demande de la créatrice du 06/12)
+     Deux boutons seulement, ceux qui flottent : la bulle « Une question ? » sur toutes les pages, le
+     cœur posé sur la photo des cartes. Un calque d'atelier plutôt qu'un écran de téléphone : voile et
+     flou seulement. Le voile suit le fond (Jour, Nuit, ambiances) ; sur une photo, il reste clair
+     dans tous les modes. Ni dégradé ni ombre. */
+  .assistant-launcher,
+  .product-card__wish .wish--icon {
+    --verre-fond: var(--bg);
+    --verre-bord: color-mix(in oklab, var(--fg) var(--verre-filet), transparent);
+    background-color: color-mix(in oklab, var(--verre-fond) var(--verre-voile), transparent);
+    -webkit-backdrop-filter: var(--verre-filtre);
+    backdrop-filter: var(--verre-filtre);
+    border: var(--border-width-hair) solid var(--verre-bord);
+  }
+  .product-card__wish .wish--icon {
+    --verre-fond: var(--color-ivory);
+    --verre-bord: color-mix(in oklab, var(--color-ivory) var(--verre-filet-photo), transparent);
+    --accent: var(--color-ink); /* cœur choisi : plein, noir sur le verre clair */
+    border-radius: var(--radius-full);
+    transition:
+      background-color var(--dur-vif) var(--ease),
+      transform var(--dur-vif) var(--ease);
+  }
+  .product-card__wish .wish--icon:hover {
+    background-color: color-mix(in oklab, var(--verre-fond) var(--verre-voile-survol), transparent);
+  }
+  /* sous le doigt, le verre s'enfonce à peine, comme toutes les pilules (components.css) */
+  .assistant-launcher:active,
+  .product-card__wish .wish--icon:active {
+    transform: scale(var(--appui));
+  }
+  html[data-motion="reduce"] :is(.assistant-launcher, .product-card__wish .wish--icon):active {
+    transform: none;
+  }
+  /* sans flou possible, ou si l'appareil demande moins de transparence : un aplat plein */
+  @supports not ((backdrop-filter: blur(0)) or (-webkit-backdrop-filter: blur(0))) {
+    .assistant-launcher,
+    .product-card__wish .wish--icon {
+      background-color: var(--verre-fond);
+    }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    .assistant-launcher,
+    .product-card__wish .wish--icon {
+      background-color: var(--verre-fond);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
   }
   /* il ne recouvre jamais le contenu (parcours UX du 23/11) : il s'efface pendant la saisie d'un
      champ (clavier du téléphone, fin des lignes), et sur la fiche tant que la colonne de la pièce

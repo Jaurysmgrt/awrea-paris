@@ -130,6 +130,9 @@ Validée par la créatrice le 06/12 ; prime sur les lignes ci-dessous quand elle
 défilement, photos aux angles droits qui se posent une fois, cartes réduites au nom et au prix, mention
 « Visuels provisoires » une fois par grille, « Rechercher » en toutes lettres, menus déroulants en bande,
 pied de page noir. Détail, références et écarts aux maquettes : `docs/DIRECTION-ARTISTIQUE-LUXE.md`.
+Demande du 06/12 : calque d'atelier (voile et flou, tokens `--verre-*`) sur la bulle « Une question ? »
+et le cœur des cartes seulement ; pilules qui s'enfoncent sous le doigt (`--appui`), cœur qui bat une
+fois (`--battement`), barre de défilement fine à la couleur du texte.
 
 ### Langage des maquettes : les primitives
 

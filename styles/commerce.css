@@ -117,6 +117,16 @@
     fill: var(--accent);
     stroke: var(--accent);
   }
+  /* au moment où l'on garde une pièce, le cœur bat une fois (finitions du 06/12) ; jamais au
+     chargement de la page, seulement après le geste */
+  .wish[data-bat] .wish__mark {
+    animation: battement var(--dur) var(--ease);
+  }
+  @keyframes battement {
+    40% {
+      transform: scale(var(--battement));
+    }
+  }
 
   /* ===================================================== GRILLE ÉDITORIALE
      Asymétrique : décalages verticaux et largeurs variables, jamais une grille de cartes. */

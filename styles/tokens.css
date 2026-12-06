@@ -217,6 +217,22 @@
   --dur-vif: calc(var(--dur) * 0.4); /* survols, menus, recherche : la réponse d'un geste, 0,32 s */
   --dur-ambiance: calc(var(--dur) * 1.25); /* glissement du fond d'une ambiance à l'autre, 1 s */
 
+  /* VERRE LIQUIDE, en calque d'atelier (demandes de la créatrice du 06/12 : « liquid glass » sur
+     quelques boutons, « sans que ça fasse site qui vend des téléphones ») : réservé aux deux boutons
+     qui flottent sur les photos et le texte, la bulle « Une question ? » et le cœur des cartes. Un
+     voile du fond de la page et un flou, comme le papier calque des patrons ; ni couleurs ravivées,
+     ni dégradé, ni ombre. Le voile garde le contraste AA du texte sur une photo très sombre ou très
+     claire. Plein si l'appareil demande moins de transparence. */
+  --verre-voile: 64%; /* part du fond dans le voile */
+  --verre-voile-survol: 84%;
+  --verre-filtre: blur(1rem); /* 16 px de flou */
+  --verre-filet: 40%; /* filet du bord, de la couleur du texte */
+  --verre-filet-photo: 64%; /* filet clair du bord, sur une photo */
+
+  /* FINITIONS (06/12) : sous le doigt, une pilule s'enfonce à peine ; un cœur choisi bat une fois */
+  --appui: 0.96;
+  --battement: 1.24;
+
   /* grands titres (28 px et plus) : Fraunces 120pt Light, droite et fine (cahier des modifications
      du 27/10) ; petits titres (25 px) : Fraunces 72pt Italic, la face d'origine. Seules les règles
      qui posent aussi --font-display s'en servent (npm run audit:tokens). */

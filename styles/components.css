@@ -342,7 +342,16 @@
     cursor: pointer;
     transition:
       background-color var(--dur-vif) var(--ease),
-      border-color var(--dur-vif) var(--ease);
+      border-color var(--dur-vif) var(--ease),
+      transform var(--dur-vif) var(--ease);
+  }
+  /* sous le doigt, la pilule s'enfonce à peine et revient (finitions du 06/12) : le geste répond,
+     sans rien ajouter à l'écran ; immobile en animations apaisées */
+  .btn:not(.btn--link, [disabled], [aria-disabled="true"]):active {
+    transform: scale(var(--appui));
+  }
+  html[data-motion="reduce"] .btn:active {
+    transform: none;
   }
   /* survol : le fond s'adoucit à peine (dossier de la créatrice du 02/11 : « une transition très
      subtile et élégante, sans animation excessive ») ; ni aplat qui monte, ni inversion ; réponse

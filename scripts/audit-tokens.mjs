@@ -78,7 +78,11 @@ for (const f of fs.readdirSync(cssDir).filter((f) => f.endsWith(".css") && f !==
     if (/(font-family|@font-face|--font-)[^;]*/.test(line) && AVENIR.test(line)) report(file, i + 1, "Avenir Next n'est plus appelée (Mulish partout, 28/11)", raw);
     if (RETIRED_FONT.test(line)) report(file, i + 1, "police retirée ou police du logo (deux polices officielles seulement)", raw);
     if (/border-radius:/.test(line) && !/border-radius:\s*(0|inherit|var\(--radius-[a-z]+\))\s*;/.test(line)) report(file, i + 1, "arrondi hors des tokens --radius-*", raw);
-    if (/backdrop-filter|filter:\s*blur/.test(line)) report(file, i + 1, "verre dépoli ou flou interdit", raw);
+    // verre liquide (demande de la créatrice du 06/12) : permis seulement dans signature.css, par le
+    // token --verre-filtre, pour les deux boutons flottants ; partout ailleurs, verre et flou interdits
+    const verrePermis =
+      f === "signature.css" && /backdrop-filter:\s*(var\(--verre-filtre\)|none)\s*;|@supports not \(\(backdrop-filter: blur\(0\)\)/.test(line);
+    if (/backdrop-filter|filter:\s*blur/.test(line) && !verrePermis) report(file, i + 1, "verre dépoli ou flou interdit", raw);
   });
   // règle par règle : les deux polices et leur style, le plancher de Fraunces, la grille des
   // interlignages
