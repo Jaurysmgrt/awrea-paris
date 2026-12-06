@@ -131,7 +131,7 @@ jobs:
         if: always()
         env:
           CRON_SECRET: ${{ secrets.CRON_SECRET }}
-          SITE_URL: ${{ vars.SITE_URL || 'https://www.awreaparis.com' }}
+          SITE_URL: ${{ vars.SITE_URL || 'https://awrea-paris.vercel.app' }}
           OK: ${{ job.status == 'success' }}
           HORS_SITE: ${{ env.BACKUP_S3_BUCKET != '' }}
           LIEN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}

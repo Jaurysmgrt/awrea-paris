@@ -169,8 +169,7 @@ export default async function ProductPage({ params }: { params: Promise<{ handle
                     ) : null}
                     {/* « Coupe et taille » retirée (cahier du 10/11) : la coupe, le guide complet et le
                         rendez-vous de conseil passent dans la fenêtre du guide des tailles ; la taille
-                        portée par le modèle reste ici */}
-                    {product.model ? <p>{product.model}</p> : null}
+                        portée par la mannequin est sous le choix de la taille (ProductForm, 06/12) */}
                   </div>
                 </details>
                 <details className="disclosure">

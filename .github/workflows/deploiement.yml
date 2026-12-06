@@ -1,16 +1,24 @@
 # Contrôle après chaque mise en ligne, avec retour automatique à la version précédente.
 #
-# Vercel signale chaque déploiement à GitHub. Quand la PRODUCTION vient d'être mise à jour, les
-# parcours du site en ligne (sans rien modifier) et le contrôle de sécurité sont relancés ; en cas
-# d'échec, la production revient en quelques secondes au déploiement précédent (vercel rollback),
-# la créatrice est prévenue (tableau de bord Atelier, e-mail de GitHub) et un ticket est ouvert.
+# Vercel signale chaque déploiement à GitHub par un statut de commit (contexte « Vercel ») et non
+# par un « déploiement » GitHub : jusqu'au 06/12, ce contrôle n'écoutait que les déploiements et ne
+# se lançait donc jamais. Il écoute désormais les statuts : quand un commit de main vient d'être mis
+# en ligne, les parcours du site en ligne (sans rien modifier) et le contrôle de sécurité sont
+# relancés. Si les parcours échouent encore après deux nouvelles tentatives, la production revient
+# en quelques secondes au déploiement précédent (vercel rollback), la créatrice est prévenue
+# (tableau de bord Atelier, e-mail de GitHub) et un ticket est ouvert. Un défaut de sécurité seul
+# (en-tête manquant) ouvre un ticket sans retour arrière : le site fonctionne.
 #
-# Prérequis : secrets VERCEL_TOKEN, VERCEL_ORG_ID, VERCEL_PROJECT_ID et CRON_SECRET,
-# variable SITE_URL.
+# Adresse contrôlée : variable SITE_URL, sinon awrea-paris.vercel.app. Le nom de domaine
+# awreaparis.com sert aujourd'hui un autre site : une fois relié à Vercel, renseigner SITE_URL.
+# Prérequis du retour arrière : secrets VERCEL_TOKEN, VERCEL_ORG_ID, VERCEL_PROJECT_ID ;
+# CRON_SECRET pour le compte rendu dans l'Atelier.
 name: Contrôle après mise en ligne
 
 on:
+  status:
   deployment_status:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -22,18 +30,24 @@ concurrency:
 
 jobs:
   controler:
-    if: github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production'
+    if: >-
+      (github.event_name == 'status' && github.event.state == 'success' && github.event.context == 'Vercel' &&
+        contains(github.event.branches.*.name, 'main')) ||
+      (github.event_name == 'deployment_status' && github.event.deployment_status.state == 'success' &&
+        github.event.deployment.environment == 'Production') ||
+      github.event_name == 'workflow_dispatch'
     # Ubuntu 24.04 fixé : Playwright 1.56 n'installe pas Chromium sur ubuntu-latest (26.04)
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
-      SITE_URL: ${{ vars.SITE_URL || 'https://www.awreaparis.com' }}
+      SITE_URL: ${{ vars.SITE_URL || 'https://awrea-paris.vercel.app' }}
+      SHA: ${{ github.event.sha || github.event.deployment.sha || github.sha }}
       CRON_SECRET: ${{ secrets.CRON_SECRET }}
       NEXT_TELEMETRY_DISABLED: 1
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.deployment.sha }}
+          ref: ${{ env.SHA }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -42,14 +56,18 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - name: Laisser le domaine basculer sur le nouveau déploiement
         run: sleep 45
-      - name: Parcours et sécurité du site en ligne
+      - name: Parcours du site en ligne
         id: controle
         continue-on-error: true
-        run: |
-          BASE_URL="$SITE_URL" npx playwright test production-smoke --project=desktop --reporter=line
-          node scripts/security-check.mjs "$SITE_URL"
+        run: BASE_URL="$SITE_URL" npx playwright test production-smoke --project=desktop --retries=2 --trace off --reporter=line
+      - name: Sécurité du site en ligne
+        id: securite
+        continue-on-error: true
+        run: node scripts/security-check.mjs "$SITE_URL"
       - name: Retour à la version précédente
+        id: retour
         if: steps.controle.outcome == 'failure'
+        continue-on-error: true
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
           VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
@@ -58,14 +76,28 @@ jobs:
           npx --yes vercel@60.1.3 rollback --yes --token "$VERCEL_TOKEN"
           npx --yes vercel@60.1.3 rollback status --token "$VERCEL_TOKEN" || true
       - name: Prévenir la créatrice
-        if: steps.controle.outcome == 'failure'
+        if: always() && steps.controle.outcome == 'failure'
         env:
           GH_TOKEN: ${{ github.token }}
-          ROLLED_BACK: "1"
+          ROLLED_BACK: ${{ steps.retour.outcome == 'success' && '1' || '' }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           mkdir -p maintenance
           node scripts/maintenance-report.mjs
-          gh issue create --title "Mise en ligne annulée automatiquement ($(date -u +%F))" \
-            --body "Le déploiement ${{ github.event.deployment.sha }} ne passait pas les contrôles du site en ligne : la production est revenue à la version précédente. Détails : $RUN_URL" || true
+          if [ -n "$ROLLED_BACK" ]; then
+            gh issue create --title "Mise en ligne annulée automatiquement ($(date -u +%F))" \
+              --body "Le déploiement $SHA ne passait pas les contrôles du site en ligne : la production est revenue à la version précédente. Détails : $RUN_URL" || true
+          else
+            gh issue create --title "Site en ligne en échec, retour arrière impossible ($(date -u +%F))" \
+              --body "Le déploiement $SHA ne passe pas les contrôles du site en ligne et le retour automatique n'a pas abouti (clés Vercel absentes ?). Détails : $RUN_URL" || true
+          fi
+          exit 1
+      - name: Signaler un défaut de sécurité
+        if: always() && steps.controle.outcome == 'success' && steps.securite.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh issue create --title "Défaut de sécurité après la mise en ligne ($(date -u +%F))" \
+            --body "Le site en ligne fonctionne, mais le contrôle de sécurité du déploiement $SHA signale un point critique. Détails : $RUN_URL" || true
           exit 1

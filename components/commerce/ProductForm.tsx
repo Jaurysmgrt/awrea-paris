@@ -95,6 +95,9 @@ export function ProductForm({ product, stickyBar = false, aide }: { product: Pro
           {t.taille.trouver}
         </button>
       </div>
+      {/* taille et mesures de la mannequin, données par la Maison (jamais inventées) : sous le choix
+          de la taille, là où la cliente hésite (06/12) ; rien tant que la ligne est vide */}
+      {product.model ? <p className="t-note t-left">{product.model}</p> : null}
       {/* vide tant qu'il n'y a rien à dire (retour du 01/11 : trop de texte sur la fiche) ; toujours
           présent pour que les lecteurs d'écran annoncent la taille choisie ou l'oubli */}
       {/* taille oubliée : dite comme les autres erreurs des formulaires (filet, couleur du texte) */}

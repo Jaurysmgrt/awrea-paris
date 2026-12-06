@@ -135,11 +135,6 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--spacing-xl) var(--spacing-s);
   }
-  @media (max-width: 29.99rem) {
-    .editorial-grid {
-      grid-template-columns: minmax(0, 1fr);
-    }
-  }
   @media (min-width: 48rem) {
     .editorial-grid {
       grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -166,11 +161,6 @@
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--spacing-xl) var(--spacing-s);
-  }
-  @media (max-width: 29.99rem) {
-    .shop-grid {
-      grid-template-columns: minmax(0, 1fr);
-    }
   }
   @media (min-width: 64rem) {
     .shop-grid {

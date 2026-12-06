@@ -27,7 +27,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  SITE_URL: ${{ vars.SITE_URL || 'https://www.awreaparis.com' }}
+  SITE_URL: ${{ vars.SITE_URL || 'https://awrea-paris.vercel.app' }}
   NEXT_TELEMETRY_DISABLED: 1
 
 jobs:
