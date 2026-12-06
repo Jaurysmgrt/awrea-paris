@@ -6,8 +6,10 @@
  *   Logo entier centré, puis les cinq entrées centrées dans la police des textes : Accueil, Savoir-faire ⌄,
  *   Collections ⌄, Contact, Mon Panier ⌄. Les menus déroulants sont des boutons de divulgation
  *   (aria-expanded) : ouverture au clic, au clavier (Entrée, Espace), au survol en confort ;
- *   Échap, un clic ailleurs ou le focus qui s'en va les referment. Au défilement, l'en-tête
- *   devient compact : le monogramme et la même navigation (styles/layout.css).
+ *   Échap, un clic ailleurs ou le focus qui s'en va les referment. Ils s'ouvrent en une bande
+ *   pleine largeur sous la navigation, sur une ligne, sans cadre (refonte du 05/12). « Rechercher »
+ *   reste à droite, en mots. Au défilement, l'en-tête devient compact : le monogramme à gauche, la
+ *   même navigation au centre, « Rechercher » à droite (styles/layout.css).
  * - Menu : le menu plein écran du téléphone, un dialogue modal (<dialog>) qui reprend les cinq
  *   entrées et leurs sous-entrées.
  * - Aucun sélecteur de langue (brief du 09/11) : le site suit la langue de l'appareil (proxy.ts,
@@ -80,11 +82,11 @@ function usePieces() {
   };
 }
 
-/** Compteur discret à côté d'un libellé (masqué aux lecteurs d'écran : le nom du bouton le dit). */
+/** Compteur discret à côté d'un libellé, « (2) » (masqué aux lecteurs d'écran : le nom du bouton le dit). */
 const Compteur = ({ n }: { n: number }) =>
   n > 0 ? (
     <span className="site-header__count" aria-hidden="true">
-      {n}
+      ({n})
     </span>
   ) : null;
 
@@ -323,6 +325,22 @@ export function HeaderBar({ nav }: { nav: NavigationDoc }) {
               </ul>
             </nav>
 
+            {/* « Rechercher » toujours à portée, en mots (tablette et ordinateur ; dans le menu sur téléphone) */}
+            <button
+              type="button"
+              className="site-header__search link link--quiet"
+              aria-haspopup="dialog"
+              aria-keyshortcuts="/"
+              onClick={() => {
+                setOuvert(null);
+                openSearch();
+              }}
+              onPointerEnter={warmSearch}
+              onFocus={warmSearch}
+            >
+              {t.rechercher}
+            </button>
+
             <button type="button" className="site-header__cart link link--quiet" aria-haspopup="dialog" aria-label={pieces.nom(t.panierCourt, count)} onClick={openCart}>
               {t.panierCourt}
               <Compteur n={count} />
@@ -331,7 +349,7 @@ export function HeaderBar({ nav }: { nav: NavigationDoc }) {
           </div>
         </div>
       </header>
-      <Menu open={menuOpen} onClose={closeMenu} nav={nav} actions={{ ...actions, onDone: closeMenu }} />
+      <Menu open={menuOpen} onClose={closeMenu} nav={nav} actions={{ ...actions, onDone: closeMenu }} onSearch={openSearch} />
       {searchMounted ? <SearchOverlay open={searchOpen} onClose={closeSearch} /> : null}
     </>
   );
@@ -343,7 +361,7 @@ export function HeaderBar({ nav }: { nav: NavigationDoc }) {
  * Menu plein écran du téléphone : dialogue modal natif (focus gardé dans le menu, Échap le
  * referme, le focus revient au bouton Menu). Les entrées à sous-menu se déplient sur place.
  */
-export function Menu({ open, onClose, nav, actions }: { open: boolean; onClose: () => void; nav: NavigationDoc; actions: Actions }) {
+export function Menu({ open, onClose, nav, actions, onSearch }: { open: boolean; onClose: () => void; nav: NavigationDoc; actions: Actions; onSearch: () => void }) {
   const t = useTexts<SiteTexts>("site");
   const ref = useRef<HTMLDialogElement>(null);
   const uid = useId();
@@ -413,6 +431,9 @@ export function Menu({ open, onClose, nav, actions }: { open: boolean; onClose: 
             {t.menu.fermer}
           </button>
           <Logo className="site-menu__logo" decorative />
+          <button type="button" className="site-menu__search link link--quiet" aria-haspopup="dialog" onClick={onSearch} onPointerEnter={warmSearch} onFocus={warmSearch}>
+            {t.entete.rechercher}
+          </button>
         </div>
         <nav aria-label={t.entete.navigation} className="site-menu__nav">
           <ul className="site-menu__list">

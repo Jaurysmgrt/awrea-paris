@@ -4,6 +4,7 @@
     "navigation": "Navigation principale",
     "menu": "Menu",
     "panierCourt": "Panier",
+    "rechercher": "Rechercher",
     "compteur": "{libelle} : {nombre}",
     "pieces": {
       "une": "{n} pièce",

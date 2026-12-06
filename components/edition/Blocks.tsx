@@ -7,7 +7,7 @@ import Link from "@/components/ui/Link";
 import { Media } from "@/components/ui/Media";
 import { VideoLazy } from "@/components/ui/VideoLazy";
 import { NewsletterForm } from "@/components/ui/NewsletterForm";
-import { ProductCard } from "@/components/commerce/ProductCard";
+import { ProductCard, ProvisionalGridNote } from "@/components/commerce/ProductCard";
 import { OutfitAdd } from "@/components/commerce/OutfitAdd";
 import { ProvisionalNote } from "@/components/commerce/ProvisionalNote";
 import { getProductsByHandles } from "@/lib/commerce";
@@ -178,13 +178,16 @@ async function Bloc({ b, first }: { b: Block; first: boolean }) {
             ) : null}
           </header>
           {products.length ? (
-            <ul className="editorial-grid">
-              {products.map((p, i) => (
-                <li key={p.handle} className={`editorial-grid__item editorial-grid__item--${i % 4}`}>
-                  <ProductCard product={p} sizes="(min-width: 64rem) 33vw, (min-width: 48rem) 50vw, 100vw" />
-                </li>
-              ))}
-            </ul>
+            <>
+              <ul className="editorial-grid">
+                {products.map((p, i) => (
+                  <li key={p.handle} className={`editorial-grid__item editorial-grid__item--${i % 4}`}>
+                    <ProductCard product={p} sizes="(min-width: 64rem) 33vw, (min-width: 48rem) 50vw, 100vw" />
+                  </li>
+                ))}
+              </ul>
+              <ProvisionalGridNote products={products} />
+            </>
           ) : (
             <p className="t-note bloc-vide">Aucune pièce choisie pour l’instant.</p>
           )}

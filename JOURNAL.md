@@ -1204,3 +1204,11 @@ couverts par des tests (`tests/unit/rapprochement.test.ts`, règles du rapproche
 - Jargon retiré et parcours en simulation expliqués, éditeur visuel et éditeur d’e-mails lisibles sans code, confirmations dans la page, liens nommés dans les e-mails.
 - Menu toujours lisible, interrupteurs centrés, commandes et clientes sur téléphone et tablette, cartes de commandes allégées, cibles tactiles sans effet de bord ; facture dans un nouvel onglet. L’éditeur visuel garde la police système de l’Atelier.
 - Parcours Playwright de l’Atelier : 40 sur 40 après mise à jour de la phrase des notifications pas encore branchées.
+
+## Refonte visuelle « luxe discret » (cahier de la créatrice du 05/12)
+
+- Protection : rien de modifié sur `main` ni en ligne ; travail sur `claude/refonte-luxe`, sauvegarde `sauvegarde/original-2026-12-05`.
+- Veille : The Row, Khaite, Totême, Locomotive (principes seulement) ; audit du site par captures, ordinateur et téléphone.
+- Fond qui glisse du blanc cassé au noir au moment du soir, pied de page noir, photos aux angles droits qui se posent une fois, cartes nom et prix, « Visuels provisoires » une fois par grille, en-tête avec « Rechercher » et « Panier (n) », menus en bande, recherche en panneau léger, menu du téléphone en Fraunces, survols plus vifs.
+- Tests mis à jour pour le nouveau comportement (pied de page, mode Nuit, animations de l'accueil, cartes) ; parcours du site public verts ; l'Atelier n'est pas touché.
+- À valider par la créatrice : écarts aux maquettes (angles droits, « Nouveau » retiré des cartes, pied de page noir, animations au défilement), voir `docs/DIRECTION-ARTISTIQUE-LUXE.md`.

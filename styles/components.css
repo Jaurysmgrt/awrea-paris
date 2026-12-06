@@ -328,11 +328,12 @@
     line-height: var(--leading-label);
     cursor: pointer;
     transition:
-      background-color var(--dur) var(--ease),
-      border-color var(--dur) var(--ease);
+      background-color var(--dur-vif) var(--ease),
+      border-color var(--dur-vif) var(--ease);
   }
   /* survol : le fond s'adoucit à peine (dossier de la créatrice du 02/11 : « une transition très
-     subtile et élégante, sans animation excessive ») ; ni aplat qui monte, ni inversion */
+     subtile et élégante, sans animation excessive ») ; ni aplat qui monte, ni inversion ; réponse
+     rapide au geste (refonte du 05/12) */
   @media (hover: hover) {
     .btn:hover:not([disabled], [aria-disabled="true"]) {
       background-color: color-mix(in oklab, var(--btn-bg) 86%, var(--btn-fg));
@@ -430,7 +431,7 @@
     background-size: 100% var(--border-width-hair);
     background-position: 0 100%;
     background-repeat: no-repeat;
-    transition: background-size var(--dur) var(--ease);
+    transition: background-size var(--dur-vif) var(--ease);
   }
   @media (hover: hover) {
     .link:hover {
@@ -788,13 +789,13 @@
   .media--wide {
     aspect-ratio: 16 / 9;
   }
-  /* photos des cartes (pièces, collections) : angles arrondis, comme sur les maquettes ;
+  /* photos des cartes (pièces, collections) et vignettes : angles droits (refonte du 05/12) ;
      .media--soft pour les vignettes */
   .media--card {
-    border-radius: var(--radius-card);
+    border-radius: var(--radius-photo);
   }
   .media--soft {
-    border-radius: var(--radius-soft);
+    border-radius: var(--radius-photo);
   }
   .media__caption {
     margin-top: var(--spacing-2xs);

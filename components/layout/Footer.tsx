@@ -3,7 +3,7 @@
  * simplifié « AW » puis un filet fin centré, quatre colonnes aux intitulés en capitales (La marque,
  * Service client, Légal, Nous suivre ; Instagram dans une pastille noire), « © Awrea Paris 2026 »
  * centré dessous. Liens sans soulignement, un filet n'apparaît qu'au survol (cahier des
- * modifications du 27/10). Le mode sombre et les animations apaisées suivent le réglage de
+ * modifications du 27/10). Refonte du 05/12 : sur fond noir, la page finit le soir (Ambiance). Le mode sombre et les animations apaisées suivent le réglage de
  * l'appareil (lib/prefs.ts).
  * Liens : document « navigation » (partie « pied ») ; libellés : document « site » (partie « pied »).
  */
@@ -56,7 +56,7 @@ export async function Footer() {
   };
 
   return (
-    <footer className="site-footer scene" data-theme="ivory">
+    <footer className="site-footer scene" data-theme="ink">
       <div className="container site-footer__inner">
         <section className="site-footer__news" aria-labelledby="pied-lettre-titre">
           <NewsletterBlock source="footer" compact titleId="pied-lettre-titre" />

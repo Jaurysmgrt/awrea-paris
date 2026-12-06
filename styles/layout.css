@@ -142,6 +142,7 @@
 
   /* bande de navigation : la seule partie visible une fois l'en-tête compact */
   .site-header__band {
+    position: relative; /* repère des menus déroulants, qui occupent toute la largeur */
     height: var(--header-h);
     border-bottom: var(--border-width-hair) solid transparent;
     transition:
@@ -179,11 +180,10 @@
     min-height: var(--spacing-touch);
     white-space: nowrap;
   }
+  /* « Panier (2) » : le nombre entre parenthèses, à la taille du libellé (refonte du 05/12) */
   .site-header__count {
-    align-self: flex-start;
-    font-size: var(--text-step--2);
-    line-height: var(--leading-label);
-    font-variant-numeric: lining-nums;
+    margin-left: var(--spacing-3xs);
+    font-variant-numeric: lining-nums tabular-nums;
   }
 
   /* logo de la bande : entier sur téléphone, monogramme une fois compact */
@@ -203,15 +203,16 @@
   }
 
   /* navigation (tablette et ordinateur) */
-  .site-nav {
+  .site-nav,
+  .site-header__search {
     display: none;
   }
   @media (min-width: 48rem) {
-    /* le logo à gauche, la navigation au centre ; la colonne de droite reste vide (plus de
-       sélecteur de langue, brief du 09/11) et garde la navigation exactement au centre */
+    /* le monogramme à gauche, la navigation exactement au centre, « Rechercher » à droite : la
+       bande compacte est équilibrée (refonte du 05/12) */
     .site-header__inner {
       grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-      grid-template-areas: "mark nav .";
+      grid-template-areas: "mark nav search";
     }
     .site-header__menu,
     .site-header__cart {
@@ -220,6 +221,12 @@
     .site-nav {
       display: block;
       grid-area: nav;
+      height: 100%;
+    }
+    .site-header__search {
+      display: inline-flex;
+      grid-area: search;
+      justify-self: end;
     }
     /* le monogramme n'apparaît qu'une fois le logo entier sorti de l'écran */
     .site-header__mark {
@@ -239,6 +246,7 @@
     }
   }
   .site-nav__list {
+    height: 100%;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -259,8 +267,12 @@
       gap: calc(var(--spacing-m) + var(--spacing-3xs)); /* 32 px, l'écart de la maquette */
     }
   }
+  /* chaque entrée occupe toute la hauteur de la bande : le survol passe de l'entrée à son menu
+     sans le refermer */
   .site-nav__item {
-    position: relative;
+    height: 100%;
+    display: flex;
+    align-items: center;
   }
   /* une sous-page en cours : l'entrée qui la contient reste soulignée */
   .site-nav__trigger[data-current="true"] {
@@ -276,38 +288,38 @@
   [aria-expanded="true"] > .chevron {
     rotate: 180deg;
   }
-  /* menu déroulant : un panneau droit au filet fin, centré sous son entrée ; collé à l'entrée
-     (aucun vide entre les deux) pour que le survol passe de l'un à l'autre sans le refermer */
+  /* menu déroulant (refonte du 05/12) : une bande pleine largeur juste sous la navigation, sur le
+     fond de la page, les sous-entrées sur une seule ligne centrée ; aucun cadre, un seul filet en
+     bas. Elle se déplie vers le bas en un geste rapide. */
   .site-nav__sub {
     position: absolute;
     top: 100%;
-    left: 50%;
-    width: max-content;
-    display: grid;
-    padding: var(--spacing-xs) var(--spacing-m);
+    left: 0;
+    right: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--spacing-3xs) var(--spacing-xl);
+    padding: var(--spacing-xs) var(--spacing-gutter);
     background: var(--bg);
     color: var(--fg);
-    border: var(--border-width-hair) solid var(--line);
-    translate: -50% 0;
+    border-bottom: var(--border-width-hair) solid var(--line);
     opacity: 0;
     visibility: hidden;
-    transform: translateY(calc(-1 * var(--spacing-3xs)));
+    clip-path: inset(0 0 100% 0);
     transition:
-      opacity var(--dur) var(--ease),
-      transform var(--dur) var(--ease),
-      visibility 0s linear var(--dur);
+      opacity var(--dur-vif) var(--ease),
+      clip-path var(--dur-vif) var(--ease),
+      visibility 0s linear var(--dur-vif);
   }
   .site-nav__sub[data-open="true"] {
     opacity: 1;
     visibility: visible;
-    transform: none;
+    clip-path: inset(0 0 0 0);
     transition:
-      opacity var(--dur) var(--ease),
-      transform var(--dur) var(--ease),
+      opacity var(--dur-vif) var(--ease),
+      clip-path var(--dur-vif) var(--ease),
       visibility 0s;
-  }
-  .site-nav__sub .link {
-    width: 100%;
   }
 
   /* ============================================================== MENU
@@ -370,11 +382,13 @@
   .site-menu__logo {
     --logo-h: var(--size-logo);
   }
-  .site-menu__list {
-    border-top: var(--border-width-hair) solid var(--line);
+  .site-menu__search {
+    justify-self: end;
+    min-height: var(--spacing-touch);
   }
+  /* entrées du menu en grands titres, sans filets entre elles : de l'air plutôt que des traits
+     (refonte du 05/12) */
   .site-menu__list > li {
-    border-bottom: var(--border-width-hair) solid var(--line);
     transition:
       opacity var(--dur) var(--ease),
       transform var(--dur) var(--ease);
@@ -393,13 +407,13 @@
     align-items: center;
     gap: var(--spacing-xs);
     min-height: var(--spacing-touch);
-    padding-block: var(--spacing-xs);
-    font-family: var(--font-body);
-    font-style: normal;
-    font-weight: var(--font-weight-regular);
-    font-size: var(--text-step-2);
-    line-height: var(--lh-step-2);
-    letter-spacing: var(--tracking-snug);
+    padding-block: var(--spacing-2xs);
+    font-family: var(--font-display);
+    font-style: var(--font-style-title);
+    font-weight: var(--font-weight-title);
+    font-size: var(--text-step-3);
+    line-height: var(--lh-step-3);
+    letter-spacing: var(--tracking-display);
     text-align: left;
     color: inherit;
   }
@@ -409,12 +423,12 @@
     text-underline-offset: 0.2em;
   }
   .site-menu__entry .chevron {
-    width: var(--spacing-m);
-    height: var(--spacing-m);
+    width: var(--spacing-s);
+    height: var(--spacing-s);
   }
   .site-menu__sub {
     display: grid;
-    padding-bottom: var(--spacing-xs);
+    padding-bottom: var(--spacing-s);
   }
   .site-menu__sub[hidden] {
     display: none;
@@ -427,40 +441,50 @@
   }
 
   /* ======================================================= RECHERCHE
-     Plein écran, fond blanc cassé (noir en mode Nuit) ; un très grand champ en Fraunces posé sur
-     un filet, des résultats qui s'écrivent à chaque lettre. */
+     Refonte du 05/12 : un panneau qui descend du haut de l'écran, sur le fond de la page, au-dessus
+     d'un voile qui assourdit la page ; un seul champ souligné dans la police des textes, des
+     pistes en mots, des résultats en vignettes (nom et prix, comme les cartes). */
   .search {
     position: fixed;
     inset: 0;
     z-index: calc(var(--z-header) + 3);
-    background: var(--bg);
     color: var(--fg);
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    clip-path: inset(0 0 100% 0);
+    background: color-mix(in oklab, var(--color-ink) 40%, transparent);
+    opacity: 0;
     visibility: hidden;
     transition:
-      clip-path var(--dur) var(--ease),
+      opacity var(--dur-vif) var(--ease),
       visibility 0s linear var(--dur);
   }
   .search[data-open="true"] {
-    clip-path: inset(0 0 0 0);
+    opacity: 1;
     visibility: visible;
     transition:
-      clip-path var(--dur) var(--ease),
+      opacity var(--dur-vif) var(--ease),
       visibility 0s;
   }
+  .search__panel {
+    max-height: 100dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--bg);
+    border-bottom: var(--border-width-hair) solid var(--line);
+    clip-path: inset(0 0 100% 0);
+    transition: clip-path var(--dur) var(--ease);
+  }
+  .search[data-open="true"] .search__panel {
+    clip-path: inset(0 0 0 0);
+  }
   @starting-style {
-    .search[data-open="true"] {
+    .search[data-open="true"] .search__panel {
       clip-path: inset(0 0 100% 0);
     }
   }
   .search__inner {
     display: grid;
     align-content: start;
-    gap: var(--spacing-xl);
-    min-height: 100%;
-    padding-block: var(--spacing-m) var(--spacing-2xl);
+    gap: var(--spacing-l);
+    padding-block: var(--spacing-xs) var(--spacing-xl);
   }
   .search__bar {
     position: relative;
@@ -491,21 +515,16 @@
     border-radius: 0;
     background: transparent;
     color: var(--fg);
-    font-family: var(--font-display);
-    font-style: var(--font-style-title);
-    font-weight: var(--font-weight-title);
-    font-size: var(--text-step-3);
-    line-height: var(--lh-step-3);
-    letter-spacing: var(--tracking-display);
+    font-family: var(--font-body);
+    font-style: normal;
+    font-weight: var(--font-weight-regular);
+    font-size: var(--text-step-1);
+    line-height: var(--lh-step-1);
+    letter-spacing: var(--tracking-text);
     appearance: none;
   }
-  @media (min-width: 48rem) {
-    .search__input {
-      font-size: var(--text-step-5);
-    }
-  }
   .search__input::placeholder {
-    color: color-mix(in oklab, var(--fg) 30%, transparent);
+    color: var(--fg-soft);
   }
   .search__input::-webkit-search-cancel-button {
     appearance: none;
@@ -521,7 +540,7 @@
   .search__chips {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--spacing-2xs);
+    gap: 0 var(--spacing-m);
   }
   .search__empty {
     max-width: var(--container-prose);
@@ -544,10 +563,16 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--spacing-l) var(--spacing-s);
   }
-  @media (min-width: 64rem) {
+  @media (min-width: 48rem) {
     .search__pieces,
     .search__skeleton {
       grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 64rem) {
+    .search__pieces,
+    .search__skeleton {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
       column-gap: var(--spacing-m);
     }
     .search__results {
@@ -565,12 +590,13 @@
   .search__piece .media {
     margin-bottom: var(--spacing-2xs);
   }
+  /* titres des résultats dans la police des textes, comme les cartes de la boutique */
   .search__piece-title,
   .search__row-title {
-    font-family: var(--font-display);
-    font-style: var(--font-style-display);
-    font-size: var(--text-step-1);
-    line-height: var(--lh-step-1);
+    font-family: var(--font-body);
+    font-style: normal;
+    font-size: var(--text-step-0);
+    line-height: var(--leading-label);
   }
   .search__price {
     margin-top: var(--spacing-3xs);
@@ -586,11 +612,14 @@
   @media (hover: hover) {
     .search__piece-title,
     .search__row-title {
-      transition: color var(--dur) var(--ease);
+      text-decoration: underline transparent;
+      text-decoration-thickness: var(--border-width-hair);
+      text-underline-offset: 0.2em;
+      transition: text-decoration-color var(--dur-vif) var(--ease);
     }
     .search__piece:hover .search__piece-title,
     .search__row:hover .search__row-title {
-      color: var(--accent);
+      text-decoration-color: currentColor;
     }
   }
 
@@ -598,9 +627,6 @@
     display: grid;
     gap: var(--spacing-2xs);
     max-width: var(--container-text);
-  }
-  .search-page__form .search__input {
-    font-size: var(--text-step-3);
   }
 
   /* ======================================================== PIED DE PAGE

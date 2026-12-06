@@ -13,8 +13,22 @@
  * 8 px : chaque espacement est un multiple de 8. Texte courant : 18 px sur 32 px, chapeaux 20 px sur
  * 32 px (1,6), 60 à 70 caractères par ligne ; jamais de texte sous 16 px.
  * Langage des maquettes : filets noirs très fins, champs soulignés, boutons et pastilles noirs en
- * pilule, photos des cartes aux angles arrondis.
+ * pilule. Refonte « luxe » du 05/12 : photos à angles droits, deux ambiances (blanc cassé, noir)
+ * entre lesquelles le fond glisse au défilement (components/signature/Ambiance.tsx).
  */
+
+/* Couleurs d'ambiance (refonte du 05/12) : déclarées comme couleurs pour que le navigateur sache
+   les faire glisser de l'une à l'autre ; tout le site public les hérite de <html>. */
+@property --ambiance-bg {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #f7f6f3;
+}
+@property --ambiance-fg {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #0a0a0a;
+}
 
 @theme {
   /* --------------------------------------------------------------- COULEURS
@@ -163,13 +177,14 @@
   --container-chapeau: 40.5rem; /* 648 px : chapeau centré sous son titre (environ 650 px) */
 
   /* ------------------------------------------------------------------ BORDS
-     Langage des maquettes : boutons et pastilles en pilule, photos des cartes aux angles
-     arrondis ; les sections, les grandes photos et les champs restent droits. Aucune ombre.
+     Langage des maquettes : boutons et pastilles en pilule. Refonte du 05/12 : toutes les photos,
+     vignettes comprises, à angles droits, comme les sections et les champs. Aucune ombre.
      Un seul trait : le filet, noir et très fin. */
   --radius-*: initial;
   --radius-none: 0;
-  --radius-soft: 0.5rem; /* 8 px : vignettes (panier, liste d'envies, recherche) */
-  --radius-card: 1rem; /* 16 px : photos des cartes de pièces */
+  --radius-soft: 0.5rem; /* 8 px : vignettes de l'Atelier */
+  --radius-card: 1rem; /* 16 px : cartes de l'Atelier */
+  --radius-photo: 0; /* site public : photos et vignettes à angles droits (refonte du 05/12) */
   --radius-pill: 9999px; /* boutons, pastilles, options */
   --radius-full: 9999px; /* points (shop the look, loupe) */
   --shadow-*: initial;
@@ -199,6 +214,8 @@
   --ease: cubic-bezier(0.22, 0.61, 0.24, 1);
   --dur-breath: calc(var(--dur) * 3); /* respirations ambiantes (points du shop the look, défilement) */
   --dur-stagger: calc(var(--dur) / 12); /* décalage entre éléments d’une même apparition */
+  --dur-vif: calc(var(--dur) * 0.4); /* survols, menus, recherche : la réponse d'un geste, 0,32 s */
+  --dur-ambiance: calc(var(--dur) * 1.25); /* glissement du fond d'une ambiance à l'autre, 1 s */
 
   /* grands titres (28 px et plus) : Fraunces 120pt Light, droite et fine (cahier des modifications
      du 27/10) ; petits titres (25 px) : Fraunces 72pt Italic, la face d'origine. Seules les règles

@@ -8,7 +8,7 @@ import { pageMetadata } from "@/lib/seo/metadata";
 import { Section } from "@/components/ui/Section";
 import { SplitTitle } from "@/components/ui/SplitTitle";
 import { NewsletterForm } from "@/components/ui/NewsletterForm";
-import { ProductCard } from "@/components/commerce/ProductCard";
+import { ProductCard, ProvisionalGridNote } from "@/components/commerce/ProductCard";
 import { Visuel } from "@/components/home/Visuel";
 import { SortieFilm } from "@/components/home/SortieFilm";
 import { VideoLazy } from "@/components/ui/VideoLazy";
@@ -140,6 +140,7 @@ export default async function HomePage() {
                 </li>
               ))}
             </ul>
+            <ProvisionalGridNote products={selection} />
             <div className={`${ed.action} ${ed.centre}`}>
               <Link href={t.selection.cta.href} className="btn">
                 {t.selection.cta.label}

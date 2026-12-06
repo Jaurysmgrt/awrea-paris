@@ -9,11 +9,11 @@
     display: grid;
     gap: var(--spacing-2xs);
   }
-  /* photo de la carte aux angles arrondis (maquette PAGE PRODUIT) */
+  /* photo de la carte à angles droits (refonte du 05/12) */
   .product-card__media {
     position: relative;
     overflow: hidden;
-    border-radius: var(--radius-card);
+    border-radius: var(--radius-photo);
   }
   .product-card__img--alt {
     position: absolute;
@@ -48,32 +48,41 @@
     height: 100%;
     object-fit: cover;
   }
-  /* sous la photo, au fer à gauche (maquette PAGE PRODUIT) : la pastille noire « Nouveau »
-     (.badge), le nom dans la police des textes (.t-body, jamais Fraunces sous 25 px), puis le prix à la
-     ligne */
+  /* sous la photo, sur une ligne : le nom au fer à gauche (police des textes, jamais Fraunces sous
+     25 px), le prix au fer à droite ; sur une carte étroite, le prix passe dessous */
   .product-card__body {
-    display: grid;
-    justify-items: start;
-    gap: var(--spacing-3xs);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0 var(--spacing-s);
     padding-top: var(--spacing-2xs);
-  }
-  .product-card__badge {
-    margin-bottom: var(--spacing-3xs);
   }
   .product-card__title {
     text-align: left;
     letter-spacing: var(--tracking-text);
     text-wrap: pretty;
   }
-  /* délai de fabrication de la pièce créée sur demande, sous le prix */
-  .product-card__lead {
-    margin: 0;
+  .product-card__body .price {
+    white-space: nowrap;
   }
+  /* « Garder » : le cœur au trait, sans pastille ; sur ordinateur, il n'apparaît qu'au survol de la
+     carte ou au clavier, et reste visible une fois la pièce gardée */
   .product-card__wish {
     position: absolute;
     top: var(--spacing-3xs);
     right: var(--spacing-3xs);
     z-index: 2;
+    transition: opacity var(--dur-vif) var(--ease);
+  }
+  @media (hover: hover) {
+    .product-card:not(:hover, :focus-within) .product-card__wish:not(:has([aria-pressed="true"])) {
+      opacity: 0;
+    }
+  }
+  /* mention unique sous une grille de cartes (ProvisionalGridNote) */
+  .visuels-provisoires {
+    margin-top: var(--spacing-l);
   }
 
   /* bouton liste d'envies */

@@ -59,8 +59,9 @@ test.describe("Collection Hypnotic Lace (ordinateur)", () => {
     for (const label of [boutique.categories.robe, boutique.categories.body, boutique.categories.top]) await expect(option(page, label)).toBeVisible();
 
     for (const handle of [...ROBES, ...MOINS_DE_100]) await expect(card(page, handle)).toBeVisible();
-    await expect(page.locator("main .product-card__badge").first()).toHaveText(catalogue.nouveau);
-    await expect(page.locator("main .product-card__lead").first()).toContainText(/Sur demande, \d/);
+    // cartes épurées (refonte du 05/12) : photo, nom et prix ; les visuels provisoires dits une fois
+    await expect(page.locator("main .product-card .badge")).toHaveCount(0);
+    await expect(page.locator("main .visuels-provisoires")).toHaveText(catalogue.visuelsProvisoires);
     await expect(status(page)).toContainText(/\d+ pièces/);
     await expect(page.getByRole("button", { name: f.bouton, exact: true })).toBeHidden();
   });
@@ -257,9 +258,9 @@ test.describe("Fiche d'une pièce", () => {
     await page.keyboard.press("Escape");
     await expect(main.getByText(catalogue.visuelProvisoire).first()).toBeVisible();
 
-    // photos aux angles arrondis, comme les cartes de la collection
+    // photos à angles droits, comme les cartes de la collection (refonte du 05/12)
     const radius = await main.locator(".gallery .media").first().evaluate((el) => parseFloat(getComputedStyle(el).borderTopLeftRadius));
-    expect(radius).toBeGreaterThan(0);
+    expect(radius).toBe(0);
 
     // plus de numéro d'édition, de série ni de stock
     await expect(main.getByText(/N° \d+ \/ \d+|édition limitée|série numérotée|pièces? restantes?|en stock|épuisée?|liste d’attente/i)).toHaveCount(0);
