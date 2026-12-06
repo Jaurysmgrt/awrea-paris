@@ -154,6 +154,19 @@
       line-height: var(--leading-line);
     }
   }
+  /* Repli (accueil, 06/12) : un long texte sur quatre lignes, puis « Lire la suite » ; le texte entier
+     reste dans la page et se déplie sur place (components/ui/Repli.tsx) */
+  .repli[data-replie] {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+    line-clamp: 4;
+    overflow: hidden;
+  }
+  .repli__bouton {
+    justify-self: start;
+    align-self: flex-start;
+  }
   .t-body {
     font-family: var(--font-body);
     font-style: normal;

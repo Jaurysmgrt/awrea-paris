@@ -81,5 +81,9 @@
   "filAriane": {
     "nom": "Breadcrumb",
     "accueil": "Home"
+  },
+  "repli": {
+    "plus": "Read more",
+    "moins": "Read less"
   }
 }

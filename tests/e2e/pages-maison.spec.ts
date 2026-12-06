@@ -34,6 +34,15 @@ test.describe("Pages de la Maison", () => {
     const official = await officialText(page);
     const t = accueil.maison.texte;
     for (const part of [t.accroche, t.paragraphe, ...t.chute]) expect(official).toContain(plain(part));
+    // moins de texte à l'écran (06/12) : le texte de la Maison tient en quatre lignes, entier dans la page
+    const repli = page.locator("main p.repli");
+    await expect(repli).toHaveAttribute("data-replie", "");
+    expect(await repli.evaluate((el) => el.scrollHeight > el.clientHeight)).toBeTruthy();
+    const suite = page.getByRole("button", { name: "Lire la suite" });
+    await expect(suite).toHaveAttribute("aria-expanded", "false");
+    await suite.click();
+    await expect(page.getByRole("button", { name: "Réduire" })).toHaveAttribute("aria-expanded", "true");
+    await expect(repli).not.toHaveAttribute("data-replie", "");
     // texte de collection officiel, dans l'ordre
     const c = accueil.collection.texte;
     expect(official).toContain(plain(c.accroche));

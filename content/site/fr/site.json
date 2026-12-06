@@ -81,5 +81,9 @@
   "filAriane": {
     "nom": "Fil d’Ariane",
     "accueil": "Accueil"
+  },
+  "repli": {
+    "plus": "Lire la suite",
+    "moins": "Réduire"
   }
 }
