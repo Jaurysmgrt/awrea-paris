@@ -5,7 +5,7 @@ import { getDoc } from "@/lib/edition/read";
 import { fill } from "@/lib/edition/fill";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Section } from "@/components/ui/Section";
-import { ProductCard } from "@/components/commerce/ProductCard";
+import { ProductCard, ProvisionalGridNote } from "@/components/commerce/ProductCard";
 import { getProductsByHandles } from "@/lib/commerce";
 import { getSharedWishlist } from "@/lib/customers";
 
@@ -32,13 +32,16 @@ export default async function SharedWishlistPage({ params }: { params: Promise<{
       <Section theme="ivory" className="section section--flush-top">
         <div className="container stack-l">
           {products.length ? (
-            <ul className="shop-grid">
-              {products.map((product) => (
-                <li key={product.handle}>
-                  <ProductCard product={product} sizes="(min-width: 64rem) 30vw, (min-width: 30rem) 50vw, 100vw" />
-                </li>
-              ))}
-            </ul>
+            <>
+              <ul className="shop-grid">
+                {products.map((product) => (
+                  <li key={product.handle}>
+                    <ProductCard product={product} sizes="(min-width: 64rem) 30vw, (min-width: 30rem) 50vw, 100vw" />
+                  </li>
+                ))}
+              </ul>
+              <ProvisionalGridNote products={products} />
+            </>
           ) : (
             <p className="t-lead">{p.vide}</p>
           )}

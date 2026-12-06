@@ -145,13 +145,13 @@ test.describe("Parcours d’achat complet (mode test)", () => {
     await expect(page.locator("main a[href='/rendez-vous']").first()).toBeAttached();
 
     // la collection Hypnotic Lace : ses sept pièces (l'agent Catalogue peut en ajouter d'autres
-    // pendant les essais), la pastille « Nouveau » et le délai sur chaque carte
+    // pendant les essais), des cartes épurées : ni pastille ni délai, les visuels provisoires dits une fois
     await page.goto("/collections/hypnotic-lace");
     for (const handle of ["body-aura", "robe-odessa", "robe-aria", "robe-sienna", "body-gaia", "top-evina", "top-kira"]) {
       await expect(page.locator(`.product-card a[href="/boutique/${handle}"]`).first()).toBeVisible();
     }
-    await expect(page.locator(".product-card__badge").first()).toHaveText("Nouveau");
-    await expect(page.locator(".product-card__lead").first()).toContainText(/Sur demande, \d/);
+    await expect(page.locator(".product-card .badge")).toHaveCount(0);
+    await expect(page.locator("main .visuels-provisoires")).toHaveText(/Visuels provisoires/);
     // l'ancienne collection mène à la nouvelle, les fiches retirées à la boutique (308)
     const old = await page.request.get("/collections/lace-is-more", { maxRedirects: 0 });
     expect(old.status()).toBe(308);

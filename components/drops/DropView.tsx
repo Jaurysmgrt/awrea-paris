@@ -12,7 +12,7 @@ import Link from "@/components/ui/Link";
 import { Section } from "@/components/ui/Section";
 import { Media } from "@/components/ui/Media";
 import { PageHeader } from "@/components/ui/PageHeader";
-import { ProductCard } from "@/components/commerce/ProductCard";
+import { ProductCard, ProvisionalGridNote } from "@/components/commerce/ProductCard";
 import { ProvisionalNote } from "@/components/commerce/ProvisionalNote";
 import { getDoc } from "@/lib/edition/read";
 import { fill } from "@/lib/edition/fill";
@@ -166,6 +166,7 @@ export async function DropView({ drop, notice, onBientot = false }: { drop: Drop
                 </li>
               ))}
             </ul>
+            <ProvisionalGridNote products={products} />
           </div>
         </Section>
       ) : null}

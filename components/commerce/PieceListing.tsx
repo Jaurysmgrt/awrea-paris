@@ -1,7 +1,7 @@
 /**
  * Liste filtrable des pièces, commune à la page d'une collection et à toutes les pièces (maquette
- * PAGE PRODUIT) : la colonne « Filtrer par » (CollectionFilters), puis les cartes (ProductCard)
- * à photo aux angles arrondis, pastille « Nouveau », nom, prix et délai de fabrication.
+ * PAGE PRODUIT) : la colonne « Filtrer par » (CollectionFilters), puis les cartes (ProductCard) :
+ * photo à angles droits, nom et prix ; la mention des visuels provisoires une fois sous la grille.
  *
  * La sélection est lue dans l'adresse et appliquée ici, côté serveur : une adresse filtrée se
  * partage et s'affiche telle quelle. Textes : documents « boutique » (filtres, liste vide) et
@@ -11,7 +11,7 @@ import Link from "@/components/ui/Link";
 import { getDoc } from "@/lib/edition/read";
 import type { CatalogueTexts } from "@/lib/commerce/texts";
 import type { Collection, Product } from "@/lib/commerce/types";
-import { ProductCard } from "./ProductCard";
+import { ProductCard, ProvisionalGridNote } from "./ProductCard";
 import { CollectionFilters } from "./CollectionFilters";
 import { applyFilters, facets, readFilters, type FilterGroup, type FilterOption, type SearchParams } from "./piece-filters";
 import s from "./PieceListing.module.css";
@@ -83,13 +83,16 @@ export async function PieceListing({
     <CollectionFilters action={action} groups={groups} count={found.length} texts={f}>
       <h2 className="sr-only">{heading}</h2>
       {found.length ? (
-        <ul className={s.grid}>
-          {found.map((p, i) => (
-            <li key={p.handle}>
-              <ProductCard product={p} priority={i < 2} sizes="(min-width: 90rem) 25vw, (min-width: 64rem) 33vw, (min-width: 30rem) 50vw, 100vw" />
-            </li>
-          ))}
-        </ul>
+        <>
+          <ul className={s.grid}>
+            {found.map((p, i) => (
+              <li key={p.handle}>
+                <ProductCard product={p} priority={i < 2} sizes="(min-width: 90rem) 25vw, (min-width: 64rem) 33vw, (min-width: 30rem) 50vw, 100vw" />
+              </li>
+            ))}
+          </ul>
+          <ProvisionalGridNote products={found} />
+        </>
       ) : (
         <div className={s.empty}>
           <p className="t-lead t-left">{t.vide.texte}</p>

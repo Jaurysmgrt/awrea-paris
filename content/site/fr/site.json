@@ -4,6 +4,7 @@
     "navigation": "Navigation principale",
     "menu": "Menu",
     "panierCourt": "Panier",
+    "rechercher": "Rechercher",
     "compteur": "{libelle} : {nombre}",
     "pieces": {
       "une": "{n} pièce",
@@ -80,5 +81,9 @@
   "filAriane": {
     "nom": "Fil d’Ariane",
     "accueil": "Accueil"
+  },
+  "repli": {
+    "plus": "Lire la suite",
+    "moins": "Réduire"
   }
 }

@@ -154,6 +154,19 @@
       line-height: var(--leading-line);
     }
   }
+  /* Repli (accueil, 06/12) : un long texte sur quatre lignes, puis « Lire la suite » ; le texte entier
+     reste dans la page et se déplie sur place (components/ui/Repli.tsx) */
+  .repli[data-replie] {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+    line-clamp: 4;
+    overflow: hidden;
+  }
+  .repli__bouton {
+    justify-self: start;
+    align-self: flex-start;
+  }
   .t-body {
     font-family: var(--font-body);
     font-style: normal;
@@ -328,11 +341,21 @@
     line-height: var(--leading-label);
     cursor: pointer;
     transition:
-      background-color var(--dur) var(--ease),
-      border-color var(--dur) var(--ease);
+      background-color var(--dur-vif) var(--ease),
+      border-color var(--dur-vif) var(--ease),
+      transform var(--dur-vif) var(--ease);
+  }
+  /* sous le doigt, la pilule s'enfonce à peine et revient (finitions du 06/12) : le geste répond,
+     sans rien ajouter à l'écran ; immobile en animations apaisées */
+  .btn:not(.btn--link, [disabled], [aria-disabled="true"]):active {
+    transform: scale(var(--appui));
+  }
+  html[data-motion="reduce"] .btn:active {
+    transform: none;
   }
   /* survol : le fond s'adoucit à peine (dossier de la créatrice du 02/11 : « une transition très
-     subtile et élégante, sans animation excessive ») ; ni aplat qui monte, ni inversion */
+     subtile et élégante, sans animation excessive ») ; ni aplat qui monte, ni inversion ; réponse
+     rapide au geste (refonte du 05/12) */
   @media (hover: hover) {
     .btn:hover:not([disabled], [aria-disabled="true"]) {
       background-color: color-mix(in oklab, var(--btn-bg) 86%, var(--btn-fg));
@@ -430,7 +453,7 @@
     background-size: 100% var(--border-width-hair);
     background-position: 0 100%;
     background-repeat: no-repeat;
-    transition: background-size var(--dur) var(--ease);
+    transition: background-size var(--dur-vif) var(--ease);
   }
   @media (hover: hover) {
     .link:hover {
@@ -788,13 +811,13 @@
   .media--wide {
     aspect-ratio: 16 / 9;
   }
-  /* photos des cartes (pièces, collections) : angles arrondis, comme sur les maquettes ;
+  /* photos des cartes (pièces, collections) et vignettes : angles droits (refonte du 05/12) ;
      .media--soft pour les vignettes */
   .media--card {
-    border-radius: var(--radius-card);
+    border-radius: var(--radius-photo);
   }
   .media--soft {
-    border-radius: var(--radius-soft);
+    border-radius: var(--radius-photo);
   }
   .media__caption {
     margin-top: var(--spacing-2xs);

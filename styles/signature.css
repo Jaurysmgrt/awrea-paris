@@ -27,6 +27,58 @@
   html[data-mode="dark"] .page-fade {
     background: var(--color-night);
   }
+  /* le voile prend la couleur de l'ambiance du moment : on quitte une page du soir dans le noir */
+  html[data-ambiance] .page-fade {
+    background: var(--ambiance-bg);
+  }
+
+  /* ===================================== AMBIANCES DU DÉFILEMENT (refonte du 05/12)
+     Le fond glisse du blanc cassé au noir, et inversement, quand un moment du soir passe le
+     milieu de l'écran (components/signature/Ambiance.tsx). Les sections gérées et le corps de la
+     page prennent les couleurs d'ambiance, que <html> fait glisser ; tout ce qui lit --bg, --fg,
+     --fg-soft ou --line (en-tête, textes, filets, boutons, champs) suit sans autre règle. Le grain
+     du papier s'efface : deux ambiances, rien d'autre. */
+  html[data-ambiance="clair"] {
+    --ambiance-bg: var(--color-ivory);
+    --ambiance-fg: var(--color-ink);
+  }
+  html[data-ambiance="sombre"] {
+    --ambiance-bg: var(--color-ink);
+    --ambiance-fg: var(--color-ivory);
+  }
+  html[data-ambiance-anime] {
+    transition:
+      --ambiance-bg var(--dur-ambiance) var(--ease),
+      --ambiance-fg var(--dur-ambiance) var(--ease);
+  }
+  html[data-ambiance] body,
+  html[data-ambiance] .scene[data-ambiance-scene] {
+    --bg: var(--ambiance-bg);
+    --fg: var(--ambiance-fg);
+    --fg-soft: color-mix(in oklab, var(--ambiance-fg) 68%, var(--ambiance-bg));
+    --line: color-mix(in oklab, var(--ambiance-fg) 22%, transparent);
+    --accent: var(--ambiance-fg);
+    --media-bg: color-mix(in oklab, var(--ambiance-fg) 8%, var(--ambiance-bg));
+    background-color: var(--bg);
+    background-image: none;
+    /* la couleur glisse déjà par <html> : une seconde transition la ferait traîner */
+    transition: none;
+  }
+
+  /* apparition des photos (components/signature/ApparitionPhotos.tsx) : fondu lent et léger recul
+     de l'image dans son cadre, une seule fois ; le fond gris du cadre tient la place en attendant */
+  .media[data-apparition] > :is(img, video),
+  .media[data-apparition] > picture > img {
+    transition:
+      opacity calc(var(--dur) * 1.5) var(--ease),
+      scale calc(var(--dur) * 2) var(--ease),
+      transform var(--dur) var(--ease);
+  }
+  .media[data-apparition="attente"] > :is(img, video),
+  .media[data-apparition="attente"] > picture > img {
+    opacity: 0;
+    scale: 1.04;
+  }
 
   /* ================================================ 5. CERTIFICAT */
   .certificate {
@@ -552,9 +604,7 @@
     gap: var(--spacing-xs);
     min-height: var(--spacing-touch);
     padding: var(--spacing-2xs) var(--spacing-s);
-    background: var(--bg);
     color: var(--fg);
-    border: var(--border-width-hair) solid var(--fg);
     border-radius: var(--radius-pill);
     font-family: var(--font-body);
     font-style: normal;
@@ -563,14 +613,97 @@
     letter-spacing: var(--tracking-text);
     transition:
       background-color var(--dur) var(--ease),
+      border-color var(--dur) var(--ease),
       color var(--dur) var(--ease),
+      transform var(--dur-vif) var(--ease),
       opacity var(--dur) var(--ease),
       visibility var(--dur) var(--ease);
   }
-  /* bouton discret, au filet comme les boutons secondaires ; survol : plein, comme tous les boutons */
+  /* =============================================== VERRE LIQUIDE (demandes de la créatrice du 06/12)
+     Deux boutons seulement, ceux qui flottent. La bulle « Une question ? », sur toutes les pages, en
+     vrai verre liquide : presque transparente, la page se voit dessous ; le dessous est adouci puis
+     éclairci sous un libellé noir, fumé sous un libellé ivoire (data-ton, posé par AssistantLauncher
+     selon ce qui passe sous la bulle : sections claires ou noires, pied de page, Jour, Nuit,
+     ambiances), pour que le libellé reste lisible partout.
+     Le cœur posé sur la photo des cartes, en calque d'atelier : voile clair et flou. Ni dégradé ni
+     ombre : le reflet et l'arête sont les deux couleurs du filet. */
+  .assistant-launcher {
+    --verre-filtre: var(--verre-liquide-clair);
+    --verre-teinte: var(--bg); /* avant que le ton soit lu : les couleurs de la page */
+    --verre-reflet-c: color-mix(in oklab, var(--color-ivory) var(--verre-reflet), transparent);
+    --verre-arete-c: color-mix(in oklab, var(--color-ink) var(--verre-arete), transparent);
+    --verre-voile-c: var(--verre-voile-bulle);
+    background-color: color-mix(in oklab, var(--verre-teinte) var(--verre-voile-c), transparent);
+    -webkit-backdrop-filter: var(--verre-filtre);
+    backdrop-filter: var(--verre-filtre);
+    border: var(--border-width-hair) solid;
+    border-color: var(--verre-reflet-c) var(--verre-arete-c) var(--verre-arete-c) var(--verre-reflet-c);
+  }
+  .assistant-launcher[data-ton="clair"] {
+    --verre-teinte: var(--color-ivory);
+    color: var(--color-ink);
+  }
+  .assistant-launcher[data-ton="sombre"] {
+    --verre-teinte: var(--color-ink);
+    --verre-filtre: var(--verre-liquide-sombre);
+    color: var(--color-ivory);
+    --verre-reflet-c: color-mix(in oklab, var(--color-ivory) var(--verre-reflet-sombre), transparent);
+    --verre-arete-c: color-mix(in oklab, var(--color-ivory) var(--verre-arete-sombre), transparent);
+  }
+  /* survol : le verre se densifie un peu, il reste transparent */
   .assistant-launcher:hover {
-    background: var(--fg);
-    color: var(--bg);
+    --verre-voile-c: var(--verre-voile-bulle-survol);
+  }
+  /* sous le doigt, la bulle s'écrase comme une goutte puis reprend sa forme */
+  .assistant-launcher:active {
+    --verre-voile-c: var(--verre-voile-bulle-survol);
+    transform: scale(var(--goutte-x), var(--goutte-y));
+  }
+  .product-card__wish .wish--icon {
+    --verre-fond: var(--color-ivory);
+    --accent: var(--color-ink); /* cœur choisi : plein, noir sur le verre clair */
+    background-color: color-mix(in oklab, var(--verre-fond) var(--verre-voile), transparent);
+    -webkit-backdrop-filter: var(--verre-filtre);
+    backdrop-filter: var(--verre-filtre);
+    border: var(--border-width-hair) solid color-mix(in oklab, var(--color-ivory) var(--verre-filet-photo), transparent);
+    border-radius: var(--radius-full);
+    transition:
+      background-color var(--dur-vif) var(--ease),
+      transform var(--dur-vif) var(--ease);
+  }
+  .product-card__wish .wish--icon:hover {
+    background-color: color-mix(in oklab, var(--verre-fond) var(--verre-voile-survol), transparent);
+  }
+  /* sous le doigt, le cœur s'enfonce à peine, comme toutes les pilules (components.css) */
+  .product-card__wish .wish--icon:active {
+    transform: scale(var(--appui));
+  }
+  html[data-motion="reduce"] :is(.assistant-launcher, .product-card__wish .wish--icon):active {
+    transform: none;
+  }
+  /* sans flou possible, ou si l'appareil demande moins de transparence : un aplat plein, la bulle
+     reprend son filet de la couleur du texte */
+  @supports not ((backdrop-filter: blur(0)) or (-webkit-backdrop-filter: blur(0))) {
+    .assistant-launcher {
+      background-color: var(--verre-teinte);
+      border-color: currentColor;
+    }
+    .product-card__wish .wish--icon {
+      background-color: var(--verre-fond);
+    }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    .assistant-launcher {
+      background-color: var(--verre-teinte);
+      border-color: currentColor;
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+    .product-card__wish .wish--icon {
+      background-color: var(--verre-fond);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
   }
   /* il ne recouvre jamais le contenu (parcours UX du 23/11) : il s'efface pendant la saisie d'un
      champ (clavier du téléphone, fin des lignes), et sur la fiche tant que la colonne de la pièce

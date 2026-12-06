@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "@/components/ui/Link";
-import { getDoc } from "@/lib/edition/read";
+import { getDoc, isEditing } from "@/lib/edition/read";
 import { fill } from "@/lib/edition/fill";
 import { getCurrentCollection, getProducts, getProductsByHandles } from "@/lib/commerce";
 import { delaiText, type CatalogueTexts } from "@/lib/commerce/texts";
@@ -8,7 +8,8 @@ import { pageMetadata } from "@/lib/seo/metadata";
 import { Section } from "@/components/ui/Section";
 import { SplitTitle } from "@/components/ui/SplitTitle";
 import { NewsletterForm } from "@/components/ui/NewsletterForm";
-import { ProductCard } from "@/components/commerce/ProductCard";
+import { Repli } from "@/components/ui/Repli";
+import { ProductCard, ProvisionalGridNote } from "@/components/commerce/ProductCard";
 import { Visuel } from "@/components/home/Visuel";
 import { SortieFilm } from "@/components/home/SortieFilm";
 import { VideoLazy } from "@/components/ui/VideoLazy";
@@ -25,6 +26,7 @@ import styles from "./accueil.module.css";
  * Textes : content/site/fr/accueil.json (éditeur visuel « Édition »).
  */
 type Accueil = typeof import("@/content/site/fr/accueil.json");
+type Site = typeof import("@/content/site/fr/site.json");
 
 export const revalidate = 300;
 
@@ -36,7 +38,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function HomePage() {
-  const [t, catalogue, collection, pieces] = await Promise.all([getDoc<Accueil>("accueil"), getDoc<CatalogueTexts>("catalogue"), getCurrentCollection(), getProducts()]);
+  const [t, catalogue, collection, pieces, site, editing] = await Promise.all([getDoc<Accueil>("accueil"), getDoc<CatalogueTexts>("catalogue"), getCurrentCollection(), getProducts(), getDoc<Site>("site"), isEditing()]);
   // la sélection choisie dans l'éditeur ; à défaut, les premières pièces de la collection en cours
   const choisies = (await getProductsByHandles(t.selection.pieces)).filter((p) => p.variants.length > 0);
   const selection = choisies.length ? choisies : pieces.filter((p) => !collection || p.collection === collection.handle).slice(0, 3);
@@ -74,8 +76,11 @@ export default async function HomePage() {
           </header>
           <div className={`${ed.split} ${styles.grande} ${ed.apresTete}`}>
             <Visuel image={maison.image} sizes="(min-width: 64rem) 55vw, (min-width: 48rem) 31rem, 100vw" />
-            <div className={ed.texte} data-officiel>
-              <p className="t-body">{maison.texte.paragraphe}</p>
+            {/* le texte de la Maison sur quatre lignes, « Lire la suite » le déplie (06/12) */}
+            <div className={ed.texte}>
+              <Repli actif={!editing} plus={site.repli.plus} moins={site.repli.moins} officiel>
+                {maison.texte.paragraphe}
+              </Repli>
             </div>
           </div>
           <div className={`${ed.chute} ${ed.centre}`} data-officiel>
@@ -140,6 +145,7 @@ export default async function HomePage() {
                 </li>
               ))}
             </ul>
+            <ProvisionalGridNote products={selection} />
             <div className={`${ed.action} ${ed.centre}`}>
               <Link href={t.selection.cta.href} className="btn">
                 {t.selection.cta.label}

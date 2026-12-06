@@ -124,6 +124,17 @@ Inchangées : noir `#0A0A0A`, blanc cassé `#F7F6F3`, gris pierre `#E4E2DD`, gri
 La dorure fait partie de l'identité dans les mots, les photos et les bijoux, jamais comme couleur de
 l'interface.
 
+### Refonte « luxe discret » du 05/12 (branche `claude/refonte-luxe`)
+
+Validée par la créatrice le 06/12 ; prime sur les lignes ci-dessous quand elles diffèrent : ambiances qui glissent du blanc cassé au noir au
+défilement, photos aux angles droits qui se posent une fois, cartes réduites au nom et au prix, mention
+« Visuels provisoires » une fois par grille, « Rechercher » en toutes lettres, menus déroulants en bande,
+pied de page noir. Détail, références et écarts aux maquettes : `docs/DIRECTION-ARTISTIQUE-LUXE.md`.
+Demande du 06/12 : calque d'atelier (voile et flou, tokens `--verre-*`) sur le cœur des cartes, vrai
+verre liquide transparent sur la bulle « Une question ? » (`--verre-liquide-*`, ton selon ce qui passe
+dessous), et nulle part ailleurs ; pilules qui s'enfoncent sous le doigt (`--appui`), cœur qui bat une
+fois (`--battement`), barre de défilement fine à la couleur du texte.
+
 ### Langage des maquettes : les primitives
 
 | Maquette | Primitive | Détail |

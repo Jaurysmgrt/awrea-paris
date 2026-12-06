@@ -210,7 +210,8 @@ test.describe("Téléphone : Menu, logo au centre, panier ; menu plein écran", 
 });
 
 test.describe("Pied de page de la maquette et lettre de la Maison", () => {
-  test("filet centré, quatre colonnes, Instagram en pastille noire, © Awrea Paris 2026", async ({ page }) => {
+  // depuis le 05/12, le pied de page est noir (chaque page finit le soir) : la pastille Instagram s'inverse
+  test("filet centré, quatre colonnes, Instagram en pastille claire sur le pied de page noir, © Awrea Paris 2026", async ({ page }) => {
     await acceptCookies(page);
     await page.goto("/boutique");
     const footer = page.locator("footer.site-footer");
@@ -233,7 +234,8 @@ test.describe("Pied de page de la maquette et lettre de la Maison", () => {
     await expect(insta).toHaveAttribute("target", "_blank");
     await expect(insta).toHaveAttribute("rel", /noopener/);
     await insta.scrollIntoViewIfNeeded();
-    await expect.poll(() => insta.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe("rgb(10, 10, 10)");
+    await expect.poll(() => footer.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe("rgb(10, 10, 10)");
+    await expect.poll(() => insta.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe("rgb(247, 246, 243)");
     const copy = footer.getByText("© Awrea Paris 2026", { exact: true });
     await expect(copy).toBeVisible();
     expect(await copy.evaluate((el) => getComputedStyle(el).textAlign)).toBe("center");
@@ -298,21 +300,26 @@ test.describe("Pied de page de la maquette et lettre de la Maison", () => {
     await expect(page.locator("html")).toHaveAttribute("data-mode", "light");
   });
 
-  // depuis le 01/11 (animations au strict minimum), la page ne glisse plus d'une couleur à l'autre au
-  // défilement : c'est la section elle-même qui porte l'inversion
-  test("mode Nuit : l'alternance s'inverse, une section noire du mode Jour passe en ivoire", async ({ page }) => {
+  // depuis le 05/12 (cahier de la créatrice : « le fond peut évoluer progressivement du blanc vers le noir
+  // et inversement »), la page glisse d'une ambiance à l'autre ; en mode Nuit, le moment du soir s'inverse
+  test("mode Nuit : les ambiances s'inversent, la section noire du mode Jour passe en ivoire", async ({ page }) => {
     await acceptCookies(page);
     await page.emulateMedia({ colorScheme: "dark" });
     await page.goto("/");
     await waitForHydration(page);
+    const html = page.locator("html");
+    await expect(html).toHaveAttribute("data-ambiance", "sombre");
     expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).not.toBe("rgb(247, 246, 243)");
-    // la section de la collection (noire en mode Jour) : ivoire en mode Nuit, texte noir
+    // la section de la collection (noire en mode Jour) au milieu de l'écran : toute la page passe en ivoire, texte noir
     const section = page.locator("main section", { has: page.locator("#accueil-collection") });
-    await section.scrollIntoViewIfNeeded();
+    await section.evaluate((el) => el.scrollIntoView({ block: "center" }));
+    await expect(html).toHaveAttribute("data-ambiance", "clair");
     await expect.poll(() => section.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe("rgb(247, 246, 243)");
     await expect.poll(() => page.locator("#accueil-collection").evaluate((el) => getComputedStyle(el).color)).toBe("rgb(10, 10, 10)");
-    // et la page autour reste dans les noirs
-    expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).not.toBe("rgb(247, 246, 243)");
+    // de retour en haut, la page retrouve les noirs
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await expect(html).toHaveAttribute("data-ambiance", "sombre");
+    await expect.poll(() => page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe("rgb(10, 10, 10)");
   });
 
   test("animations apaisées quand l’appareil le demande", async ({ page }) => {

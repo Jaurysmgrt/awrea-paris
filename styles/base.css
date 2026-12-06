@@ -8,6 +8,11 @@
     -webkit-text-size-adjust: 100%;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
+    /* finitions (06/12) : pas de voile gris au toucher sur iPhone, le bouton répond lui-même ; barre
+       de défilement fine, à la couleur du texte, qui suit le Jour, la Nuit et les ambiances */
+    -webkit-tap-highlight-color: transparent;
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in oklab, var(--fg) var(--verre-filet), transparent) transparent;
     -moz-osx-font-smoothing: grayscale;
     /* une seule face par police : le navigateur n'invente ni gras ni italique (les textes n'ont que
        leur face Regular ; l'italique des titres est la vraie face de Fraunces) */
@@ -110,6 +115,11 @@
   ::selection {
     background: var(--fg);
     color: var(--bg);
+  }
+  /* curseur de saisie à la couleur du texte (finitions du 06/12) */
+  input,
+  textarea {
+    caret-color: var(--fg);
   }
 
   /* titres : Fraunces, jamais sous 25 px (dessinée pour le grand format) ; un titre sans classe de

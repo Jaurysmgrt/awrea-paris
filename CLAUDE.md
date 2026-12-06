@@ -54,7 +54,10 @@ base, compilation et parcours Playwright doivent être verts.
   lisible (choix de la créatrice du 09/11, `DESIGN.md` › Atelier).
 - Langage des maquettes (`ressources-awrea/DA PRÉSENTATION`, référence) étendu à tout le site : filets
   noirs très fins, champs sans cadre soulignés d'un filet, boutons noirs en pilule (`.btn`), pastille
-  « Nouveau » (`.badge`), photos des cartes aux angles arrondis ; détail dans `DESIGN.md`.
+  « Nouveau » (`.badge`) sur la fiche seulement ; détail dans `DESIGN.md`. Choix de la créatrice du
+  06/12 (`docs/DIRECTION-ARTISTIQUE-LUXE.md`) : photos aux angles droits, cartes réduites au nom et au
+  prix, pied de page noir, fond qui glisse du blanc cassé au noir au moment du soir et photos qui se
+  posent une fois (jamais en animations apaisées).
 - Textes officiels de la créatrice (À propos, collection, teasing) repris mot pour mot, marqués
   `officiel` : le contrôle d'écriture ne s'y applique pas. Mentions légales (réécrites le 11/11) et
   CGV (corrigées le 12/11, version 2026-11) : textes de la Maison à la demande de la créatrice,
