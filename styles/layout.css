@@ -299,7 +299,7 @@
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: var(--spacing-3xs) var(--spacing-xl);
+    gap: var(--spacing-3xs) var(--spacing-l);
     padding: var(--spacing-xs) var(--spacing-gutter);
     background: var(--bg);
     color: var(--fg);
@@ -311,6 +311,18 @@
       opacity var(--dur-vif) var(--ease),
       clip-path var(--dur-vif) var(--ease),
       visibility 0s linear var(--dur-vif);
+  }
+  /* sous-entrées d'un cran plus discrètes que les entrées (finitions du 06/12) : 16 px et gris,
+     l'encre au survol, au clavier et pour la page en cours ; la bande se lit comme un second niveau */
+  .site-nav__sub .link {
+    font-size: var(--text-step--1);
+    color: var(--fg-soft);
+    transition:
+      color var(--dur-vif) var(--ease),
+      background-size var(--dur-vif) var(--ease);
+  }
+  .site-nav__sub .link:is(:hover, :focus-visible, [aria-current="page"]) {
+    color: var(--fg);
   }
   .site-nav__sub[data-open="true"] {
     opacity: 1;
@@ -438,6 +450,21 @@
   }
   .site-menu__prefs {
     align-self: end;
+  }
+  /* bas du menu (finitions du 06/12) : sous un filet fin, quelques liens utiles en petit et en
+     gris, pour que le menu ne s'arrête pas au milieu de l'écran ; les grandes entrées gardent
+     tout l'air au-dessus */
+  .site-menu__raccourcis {
+    align-self: end;
+    display: grid;
+    justify-items: start;
+    padding-top: var(--spacing-xs);
+    border-top: var(--border-width-hair) solid var(--line);
+    color: var(--fg-soft);
+  }
+  .site-menu__raccourcis .link {
+    min-height: var(--spacing-touch);
+    font-size: var(--text-step--1);
   }
 
   /* ======================================================= RECHERCHE
@@ -780,9 +807,6 @@
   .newsletter--compact {
     max-width: var(--container-text);
     margin-inline: auto;
-  }
-  .newsletter--compact .newsletter__submit {
-    justify-self: center;
   }
 
   /* ========================================================= COOKIES
@@ -1146,7 +1170,5 @@
     display: grid;
     gap: var(--spacing-xs);
   }
-  .drawer__pay {
-    letter-spacing: var(--tracking-snug);
-  }
+
 }

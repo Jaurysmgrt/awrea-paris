@@ -179,7 +179,7 @@ export function NewsletterForm({ source = "site", compact = false }: { source?: 
 
       <Turnstile action="newsletter" />
 
-      <button type="submit" className={`btn newsletter__submit ${compact ? "" : "btn--block"}`} aria-disabled={etat === "envoi" || undefined}>
+      <button type="submit" className="btn btn--block newsletter__submit" aria-disabled={etat === "envoi" || undefined}>
         {etat === "envoi" ? t.envoi : t.bouton}
       </button>
 
