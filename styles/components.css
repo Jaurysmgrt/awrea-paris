@@ -422,6 +422,42 @@
     width: var(--spacing-m);
     height: var(--spacing-m);
   }
+  /* « Fermer » des panneaux et des fenêtres (components/ui/BoutonFermer.tsx, revue du 06/12) : le
+     mot puis une croix au fil, à la taille des notes, au même dessin partout ; le mot se souligne
+     au survol comme un lien discret. Zone sensible de 48 px, l'encre alignée sur le bord du panneau */
+  .fermer {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: var(--spacing-2xs);
+    min-height: var(--spacing-touch);
+    padding-inline: var(--spacing-2xs);
+    margin-inline-end: calc(-1 * var(--spacing-2xs));
+    border-radius: var(--radius-pill);
+    font-family: var(--font-body);
+    font-style: normal;
+    font-weight: var(--font-weight-regular);
+    font-size: var(--text-step--1);
+    letter-spacing: var(--tracking-snug);
+    line-height: var(--leading-label);
+    color: var(--fg);
+  }
+  .fermer__mot {
+    text-decoration-line: underline;
+    text-decoration-thickness: var(--border-width-hair);
+    text-decoration-color: transparent;
+    text-underline-offset: 0.2em;
+    transition: text-decoration-color var(--dur-vif) var(--ease);
+  }
+  @media (hover: hover) {
+    .fermer:hover .fermer__mot {
+      text-decoration-color: currentColor;
+    }
+  }
+  .fermer:focus-visible {
+    outline: var(--border-width-focus) solid var(--fg);
+    outline-offset: 0;
+  }
   /* icônes au fil à côté d'un texte (components/ui/Icon.tsx, cahier du 23/11) : à la couleur du
      texte, jamais plus grandes que lui ; 20 px, 24 px en tête d'une étape */
   .icone {
@@ -579,12 +615,10 @@
       outline-color: Highlight;
     }
   }
+  /* en erreur : le filet passe à l'encre, et le message dit quoi corriger (revue du 06/12 : ni
+     pointillés ni barre épaisse, le texte suffit et se lit) */
   .field__input[aria-invalid="true"] {
     border-bottom-color: var(--fg);
-    border-bottom-style: dashed;
-  }
-  .field__input[aria-invalid="true"]:focus {
-    border-bottom-style: solid;
   }
   .field__input:disabled {
     border-bottom-style: dotted;
@@ -615,8 +649,6 @@
     font-size: var(--text-step--1);
     line-height: var(--leading-note);
     color: var(--fg);
-    border-left: var(--border-width-focus) solid var(--fg);
-    padding-left: var(--spacing-2xs);
   }
   /* deux champs côte à côte (Prénom, Nom), un seul sous 768 px */
   .field-row {
@@ -649,6 +681,11 @@
     display: grid;
     place-items: center;
     cursor: pointer;
+  }
+  /* la case prend la hauteur d'une ligne de son libellé (32 px en texte courant, 24 px en note) :
+     le carré tombe au milieu de la première ligne (revue du 06/12 ; l'Atelier garde ses réglages) */
+  .check:not(:is(.admin, .admin-login-shell) .check) input {
+    height: max(var(--spacing-m), 1lh);
   }
   .check input::before,
   .check input::after {

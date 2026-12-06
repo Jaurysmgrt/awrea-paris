@@ -7,6 +7,7 @@ import { SizeFinder } from "./SizeFinder";
 import { TableauTailles } from "./TableauTailles";
 import { WishlistButton } from "./WishlistButton";
 import { Icon } from "@/components/ui/Icon";
+import { BoutonFermer } from "@/components/ui/BoutonFermer";
 import { useTexts } from "@/components/content/Texts";
 import { useLocale } from "@/components/providers/LocaleProvider";
 import { formatPrice } from "@/lib/format";
@@ -130,12 +131,10 @@ export function ProductForm({ product, stickyBar = false, aide }: { product: Pro
       <dialog ref={guide} className="modal scene" data-theme="ivory" aria-labelledby="size-guide-title" onClick={(e) => e.target === guide.current && guide.current?.close()}>
         <div className="modal__inner stack-m">
           <header className="modal__head">
-            <h2 id="size-guide-title" className="t-h3">
+            <h2 id="size-guide-title" className="t-h4">
               {t.taille.guideTitre}
             </h2>
-            <button type="button" className="icon-btn" onClick={() => guide.current?.close()} aria-label={t.taille.fermerGuide}>
-              <Icon name="close" />
-            </button>
+            <BoutonFermer onClick={() => guide.current?.close()} nom={t.taille.fermerGuide} />
           </header>
           {/* le calculateur d'abord, comme le promet le bouton ; le tableau et l'aide ensuite
               (parcours UX du 23/11) */}

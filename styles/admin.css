@@ -2357,3 +2357,19 @@
     --dur: calc(var(--dur-stagger) * 4);
   }
 }
+
+/* Revue du 06/12 du site public : les erreurs de champ y perdent leur barre et leurs pointillés, la
+   case à cocher s'aligne sur la ligne de son libellé. L'Atelier, outil privé, garde ses repères
+   d'avant (choix de la créatrice : ne pas toucher à l'Atelier). */
+@layer components {
+  :is(.admin, .admin-login-shell) .field__error {
+    border-left: var(--border-width-focus) solid var(--fg);
+    padding-left: var(--spacing-2xs);
+  }
+  :is(.admin, .admin-login-shell) .field__input[aria-invalid="true"] {
+    border-bottom-style: dashed;
+  }
+  :is(.admin, .admin-login-shell) .field__input[aria-invalid="true"]:focus {
+    border-bottom-style: solid;
+  }
+}

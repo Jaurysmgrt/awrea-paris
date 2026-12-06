@@ -521,7 +521,6 @@
     position: absolute;
     top: 0;
     right: 0;
-    min-height: var(--spacing-touch);
   }
   .search__form {
     display: grid;
@@ -885,26 +884,30 @@
   .consent__title {
     color: var(--accent);
   }
+  /* nom d'une catégorie : en bas de casse, à la taille du texte (revue du 06/12) */
+  .consent__nom {
+    font-size: var(--text-step-0);
+    line-height: var(--leading-label);
+  }
   .consent__text {
     max-width: var(--container-prose);
   }
+  /* « Tout refuser » et « Tout accepter » : deux pilules au filet identiques, l'une sous l'autre
+     (CNIL : refuser aussi simple qu'accepter) ; « Personnaliser » : un lien souligné dessous ;
+     dans le détail, « Enregistrer mes choix » est la seule pilule pleine (choix de la créatrice
+     du 06/12, d'après la veille des maisons : la « carte discrète ») */
   .consent__actions {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: center;
-    gap: var(--spacing-2xs) var(--spacing-xs);
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--spacing-2xs);
+    max-width: var(--container-text);
   }
   .consent__btn {
     min-height: var(--spacing-touch);
     padding-inline: var(--spacing-s);
   }
-  .consent__more,
-  .consent__save {
-    grid-column: 1 / -1;
+  .consent__more {
     justify-self: center;
-  }
-  .consent__save {
-    justify-self: stretch;
   }
   .consent__choices {
     border: 0;
@@ -923,36 +926,33 @@
   .consent__desc {
     color: var(--fg-soft);
   }
+  /* ordinateur : une carte en bas à gauche, cernée d'un filet, la page reste visible sous le voile ;
+     le détail des catégories l'élargit, en deux colonnes */
   @media (min-width: 64rem) {
-    .consent__inner {
-      grid-template-columns: minmax(0, 1fr) auto;
-      align-items: center;
-      column-gap: var(--spacing-xl);
+    .consent {
+      inset: auto auto var(--spacing-m) var(--spacing-m);
+      width: min(var(--container-panel), calc(100vw - 2 * var(--spacing-m)));
+      max-height: calc(100dvh - 2 * var(--spacing-m));
+      border: var(--border-width-hair) solid var(--accent);
+      /* en bas, le lien « Personnaliser » porte déjà sa zone de 48 px */
+      padding-block: var(--spacing-l) var(--spacing-s);
     }
-    .consent__intro {
-      grid-template-columns: auto minmax(0, 1fr);
-      align-items: baseline;
-      column-gap: var(--spacing-m);
+    .consent .consent__inner {
+      gap: var(--spacing-m);
+      padding-inline: var(--spacing-l);
     }
-    .consent__actions {
-      grid-template-columns: repeat(2, minmax(var(--container-label), 1fr)) auto;
-    }
-    .consent__more,
-    .consent__save {
-      grid-column: auto;
-    }
-    .consent__choices {
-      grid-column: 1 / -1;
-      grid-row: 2;
-    }
-    .consent[data-details="true"] .consent__actions {
-      grid-column: 1 / -1;
-      grid-template-columns: repeat(3, minmax(var(--container-label), auto));
-      justify-content: end;
+    .consent[data-details="true"] {
+      width: min(var(--container-sheet), calc(100vw - 2 * var(--spacing-m)));
     }
     .consent__list {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       column-gap: var(--spacing-l);
+    }
+    /* refuser et accepter à parts égales, « Enregistrer mes choix » sur une seule ligne */
+    .consent[data-details="true"] .consent__actions {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
+      max-width: none;
+      padding-bottom: var(--spacing-s);
     }
   }
   /* l'assistante s'efface tant que le bandeau est présent */
@@ -967,8 +967,9 @@
     visibility: hidden;
   }
 
-  /* interrupteur (catégories de cookies, préférences) : un filet et un losange qui glisse
-     et se dore, dans l'esprit du bouton « Garder » */
+  /* interrupteur (catégories de cookies, préférences du compte) : une pilule au filet et une
+     pastille ronde qui glisse ; ouvert, la pilule se remplit d'encre et la pastille passe à droite
+     (revue du 06/12, à la place du losange : le sens se lit à la position, pas à la couleur seule) */
   .switch {
     position: relative;
     display: inline-flex;
@@ -986,41 +987,51 @@
     opacity: 0;
     cursor: inherit;
   }
+  /* 40 × 24 px ; la pastille de 16 px garde 3 px de marge dans le filet et glisse de 16 px */
   .switch__track {
     position: relative;
     flex: none;
-    width: var(--spacing-l);
-    height: var(--spacing-s);
-  }
-  .switch__track::before {
-    content: "";
-    position: absolute;
-    inset: 50% 0 auto 0;
-    border-top: var(--border-width-hair) solid var(--fg);
-    transition: border-color var(--dur) var(--ease);
+    width: calc(var(--spacing-l) + var(--spacing-2xs));
+    height: var(--spacing-m);
+    border: var(--border-width-hair) solid var(--fg);
+    border-radius: var(--radius-pill);
+    background: transparent;
+    transition:
+      background-color var(--dur-vif) var(--ease),
+      border-color var(--dur-vif) var(--ease);
   }
   .switch__track::after {
     content: "";
     position: absolute;
-    left: 0;
     top: 50%;
-    width: var(--spacing-xs);
-    height: var(--spacing-xs);
-    border: var(--border-width-hair) solid var(--fg);
-    background: var(--bg);
-    transform: translateY(-50%) rotate(45deg) scale(0.8);
+    left: calc((var(--spacing-m) - var(--spacing-s)) / 2 - var(--border-width-hair));
+    width: var(--spacing-s);
+    height: var(--spacing-s);
+    border-radius: var(--radius-pill);
+    background: var(--fg);
+    transform: translateY(-50%);
     transition:
-      transform var(--dur) var(--ease),
-      background-color var(--dur) var(--ease),
-      border-color var(--dur) var(--ease);
+      transform var(--dur-vif) var(--ease),
+      background-color var(--dur-vif) var(--ease);
   }
-  .switch input:checked + .switch__track::before {
+  .switch input:checked + .switch__track {
+    background: var(--accent);
     border-color: var(--accent);
   }
   .switch input:checked + .switch__track::after {
-    background: var(--accent);
-    border-color: var(--accent);
-    transform: translate(calc(var(--spacing-l) - var(--spacing-xs)), -50%) rotate(45deg) scale(0.8);
+    background: var(--bg);
+    transform: translate(var(--spacing-s), -50%);
+  }
+  @media (forced-colors: active) {
+    .switch__track::after {
+      background: CanvasText;
+    }
+    .switch input:checked + .switch__track {
+      background: Highlight;
+    }
+    .switch input:checked + .switch__track::after {
+      background: Canvas;
+    }
   }
   .switch input:focus-visible + .switch__track {
     outline: var(--border-width-hair) solid var(--fg);
