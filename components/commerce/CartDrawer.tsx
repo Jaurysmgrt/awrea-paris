@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useCart } from "./CartProvider";
 import { Media } from "@/components/ui/Media";
 import { Icon } from "@/components/ui/Icon";
+import { BoutonFermer } from "@/components/ui/BoutonFermer";
 import { useTexts } from "@/components/content/Texts";
 import { useLocale } from "@/components/providers/LocaleProvider";
 import { formatPrice } from "@/lib/format";
@@ -104,9 +105,7 @@ export function CartDrawer() {
           <h2 id="cart-title" className="t-h4">
             {cart?.totalQuantity ? fill(t.titreNombre, { n: cart.totalQuantity }) : t.titre}
           </h2>
-          <button type="button" className="icon-btn" onClick={close} aria-label={t.fermer}>
-            <Icon name="close" />
-          </button>
+          <BoutonFermer onClick={close} nom={t.fermer} />
         </header>
 
         {lines.length === 0 ? (

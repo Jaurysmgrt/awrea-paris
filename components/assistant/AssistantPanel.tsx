@@ -8,7 +8,7 @@
 import Link from "@/components/ui/Link";
 import { usePathname } from "next/navigation";
 import { Fragment, useCallback, useEffect, useRef, useState } from "react";
-import { Icon } from "@/components/ui/Icon";
+import { BoutonFermer } from "@/components/ui/BoutonFermer";
 import { useTexts } from "@/components/content/Texts";
 import { imageAt } from "@/lib/media";
 import { delaiText, fill, type CatalogueTexts } from "@/lib/commerce/texts";
@@ -165,9 +165,7 @@ export default function AssistantPanel({ open, onClose }: { open: boolean; onClo
             </h2>
             <p className="t-label t-soft">{t.sousTitre}</p>
           </div>
-          <button type="button" className="icon-btn" onClick={onClose} aria-label={t.fermer}>
-            <Icon name="close" />
-          </button>
+          <BoutonFermer onClick={onClose} nom={t.fermer} />
         </header>
 
         <ol ref={listRef} className="assistant__log" role="log" aria-live="polite" aria-relevant="additions text">

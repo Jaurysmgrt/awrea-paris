@@ -582,18 +582,16 @@
       opacity: 0;
     }
   }
+  /* « Fermer » sur sa propre ligne, en haut à droite : le titre garde toute la largeur
+     (revue du 06/12) ; 64 px réservés au-dessus du titre */
   .privilege__panel {
     position: relative;
-    padding: var(--spacing-l) var(--spacing-m) var(--spacing-m);
+    padding: calc(var(--spacing-touch) + var(--spacing-s)) var(--spacing-m) var(--spacing-m);
   }
   .privilege__fermer {
     position: absolute;
     top: var(--spacing-2xs);
-    right: var(--spacing-2xs);
-  }
-  /* le titre ne passe jamais sous la croix */
-  .privilege__titre {
-    padding-right: var(--spacing-l);
+    right: var(--spacing-m);
   }
   .privilege__conditions {
     color: var(--fg-soft);
@@ -613,12 +611,10 @@
       border-width: var(--border-width-hair) 0 0;
     }
     .privilege__panel {
-      padding: var(--spacing-l) var(--spacing-gutter) calc(var(--spacing-m) + env(safe-area-inset-bottom));
+      padding: calc(var(--spacing-touch) + var(--spacing-s)) var(--spacing-gutter) calc(var(--spacing-m) + env(safe-area-inset-bottom));
     }
-    /* la croix et son anneau de focus restent dans l'écran */
     .privilege__fermer {
-      top: var(--spacing-xs);
-      right: var(--spacing-xs);
+      right: var(--spacing-gutter);
     }
     .privilege__deplier {
       display: inline-flex;

@@ -12,6 +12,7 @@ import { useLocalize } from "@/components/providers/LocaleProvider";
 import Link from "@/components/ui/Link";
 import { groupByKind, search, type SearchEntry } from "@/lib/search/match";
 import { useTexts } from "@/components/content/Texts";
+import { BoutonFermer } from "@/components/ui/BoutonFermer";
 import { fill } from "@/lib/edition/fill";
 import { isolate } from "@/lib/dom/isolate";
 import { loadSearchIndex } from "./load";
@@ -115,9 +116,7 @@ export default function SearchOverlay({ open, onClose }: Props) {
                 className="search__input"
               />
             </form>
-            <button type="button" className="link link--quiet search__close" onClick={onClose}>
-              {t.fermer}
-            </button>
+            <BoutonFermer onClick={onClose} libelle={t.fermer} className="search__close" />
           </div>
 
           <p id="search-status" className="sr-only" aria-live="polite">

@@ -52,7 +52,7 @@ export function CookieBanner({ blocking, details, current, onDetails, onAcceptAl
     >
       <div className="consent__inner container">
         <div className="consent__intro">
-          <h2 id="consent-title" className="t-label consent__title">
+          <h2 id="consent-title" className="t-h4 consent__title">
             Cookies
           </h2>
           <p className="t-note consent__text">
@@ -82,7 +82,7 @@ export function CookieBanner({ blocking, details, current, onDetails, onAcceptAl
                         onChange={(e) => setDraft((d) => ({ ...d, [c.key]: e.target.checked }))}
                       />
                       <span className="switch__track" aria-hidden="true" />
-                      <span className="t-label">{c.label}</span>
+                      <span className="consent__nom">{c.label}</span>
                     </label>
                     <p id={`consent-${c.key}`} className="t-note consent__desc">
                       {c.summary}
@@ -95,10 +95,11 @@ export function CookieBanner({ blocking, details, current, onDetails, onAcceptAl
         ) : null}
 
         <div className="consent__actions">
-          <button type="button" className="btn consent__btn" onClick={onRefuseAll}>
+          {/* refuser et accepter : toujours le même bouton au filet, de même taille (CNIL) */}
+          <button type="button" className="btn btn--outline consent__btn" onClick={onRefuseAll}>
             Tout refuser
           </button>
-          <button type="button" className="btn consent__btn" onClick={onAcceptAll}>
+          <button type="button" className="btn btn--outline consent__btn" onClick={onAcceptAll}>
             Tout accepter
           </button>
           {details ? (
@@ -106,7 +107,7 @@ export function CookieBanner({ blocking, details, current, onDetails, onAcceptAl
               Enregistrer mes choix
             </button>
           ) : (
-            <button type="button" className="btn btn--outline consent__btn consent__more" aria-expanded="false" onClick={onDetails}>
+            <button type="button" className="btn btn--link consent__btn consent__more" aria-expanded="false" onClick={onDetails}>
               Personnaliser
             </button>
           )}

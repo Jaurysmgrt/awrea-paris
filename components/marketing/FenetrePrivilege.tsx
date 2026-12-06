@@ -19,7 +19,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import Link from "@/components/ui/Link";
-import { Icon } from "@/components/ui/Icon";
+import { BoutonFermer } from "@/components/ui/BoutonFermer";
 import { Turnstile } from "@/components/security/Turnstile";
 import { useTexts } from "@/components/content/Texts";
 import { useConsent } from "@/components/consent/ConsentProvider";
@@ -162,9 +162,7 @@ export function FenetrePrivilege() {
     >
       {ouverte ? (
         <div className="privilege__panel stack-m">
-          <button type="button" className="icon-btn privilege__fermer" onClick={fermer} aria-label={t.fermer}>
-            <Icon name="close" />
-          </button>
+          <BoutonFermer onClick={fermer} nom={t.fermer} className="privilege__fermer" />
           {etat === "merci" ? (
             <div className="stack-m" role="status">
               <h2 id={`${id}-titre`} ref={merciRef} tabIndex={-1} className="t-h3 privilege__titre">
