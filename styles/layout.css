@@ -661,11 +661,11 @@
      pastille noire (blanc cassé en mode Nuit), « © Awrea Paris 2026 » centré dessous. Deux
      colonnes sur téléphone, quatre dès la tablette. */
   .site-footer {
-    padding-block: var(--spacing-2xl) var(--spacing-l);
+    padding-block: var(--space-section) var(--spacing-l);
   }
   .site-footer__inner {
     display: grid;
-    gap: var(--spacing-xl);
+    gap: var(--space-block);
   }
   .site-footer__news {
     width: 100%;

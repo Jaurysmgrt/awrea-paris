@@ -179,7 +179,7 @@ export default async function HomePage() {
 
       {/* ------------------------------------------------ LA LETTRE DE LA MAISON */}
       <Section theme="paper" className="section--tall" labelledBy="accueil-lettre">
-        <div className={`container-text ${ed.centre}`}>
+        <div className={`container ${ed.centre}`}>
           <div className={ed.tete}>
             <h2 id="accueil-lettre" className="t-h2">
               {lettre.titre}

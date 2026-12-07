@@ -54,18 +54,21 @@
     background-blend-mode: multiply;
   }
 
-  .section {
-    padding-block: var(--spacing-2xl);
-  }
+  /* toutes les sections au même rythme (06/12) : la grande section ne creuse plus davantage */
+  .section,
   .section--tall {
-    padding-block: var(--spacing-3xl);
+    padding-block: var(--space-section);
   }
   .section--flush-top {
     padding-top: 0;
   }
+  /* une section restée vide (avis d'une pièce qui n'en a pas encore…) ne laisse aucun blanc */
+  .section:has(> .container:empty) {
+    display: none;
+  }
 
   .page-top {
-    padding-top: calc(var(--header-h) + var(--spacing-xl));
+    padding-top: calc(var(--header-h) + var(--space-block));
   }
 
   .stack-s > * + * {
@@ -217,10 +220,11 @@
   .t-left {
     text-align: left;
   }
-  /* texte centré : même mesure de lecture que le texte courant (60 à 70 caractères) */
+  /* texte centré : toute la largeur de la page, en lignes équilibrées (demande du 06/12) */
   p.t-center {
-    max-width: var(--measure);
+    max-width: var(--measure-centre);
     text-align: center;
+    text-wrap: balance;
     hyphens: manual;
     margin-inline: auto;
   }
