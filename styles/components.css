@@ -107,6 +107,12 @@
     font-size: var(--text-step-5);
     line-height: var(--lh-step-5);
   }
+  /* titre qui s'ouvre sur « : le guillemet reste au bord du texte et les lignes suivantes s'alignent sur
+     le premier mot (« Hypnotic » au-dessus de « Lace », 07/12) ; sans effet quand le titre tient sur une ligne */
+  .t-guillemet {
+    padding-inline-start: var(--indent-guillemet);
+    text-indent: calc(-1 * var(--indent-guillemet));
+  }
   .t-h1 {
     font-size: var(--text-step-4);
     line-height: var(--lh-step-4);

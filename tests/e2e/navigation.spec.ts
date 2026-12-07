@@ -297,6 +297,29 @@ test.describe("Pied de page de la maquette et lettre de la Maison", () => {
     await expect(page.locator(".site-footer__news")).toBeHidden();
   });
 
+  test("accueil : « Hypnotic » au-dessus de « Lace », le guillemet au bord du texte (07/12)", async ({ page }) => {
+    await acceptCookies(page);
+    await page.goto("/");
+    const titre = page.locator("#accueil-collection");
+    for (const width of [1280, 1490, 820, 390]) {
+      await page.setViewportSize({ width, height: 900 });
+      const m = await titre.evaluate((h) => {
+        const texte = h.firstChild as Text;
+        const x = (mot: string) => {
+          const r = document.createRange();
+          const i = texte.data.indexOf(mot);
+          r.setStart(texte, i);
+          r.setEnd(texte, i + mot.length);
+          return r.getBoundingClientRect();
+        };
+        const corps = h.closest("section")!.querySelector("p.t-body")!.getBoundingClientRect();
+        return { guillemet: x("«").left, hypnotic: x("Hypnotic"), lace: x("Lace"), corps: corps.left };
+      });
+      expect(Math.abs(m.guillemet - m.corps), `« au bord du texte à ${width} px`).toBeLessThanOrEqual(2);
+      if (m.lace.top > m.hypnotic.top + 1) expect(Math.abs(m.lace.left - m.hypnotic.left), `Lace sous Hypnotic à ${width} px`).toBeLessThanOrEqual(2);
+    }
+  });
+
   test("lettre compacte du pied de page : e-mail et consentement, erreurs signalées, puis inscription", async ({ page }) => {
     await acceptCookies(page);
     await page.goto("/boutique");

@@ -107,7 +107,7 @@ export default async function HomePage() {
           <div className={ed.texte}>
             <div className={ed.tete}>
               <div className={ed.tete} data-officiel>
-                <h2 id="accueil-collection" className="t-display">
+                <h2 id="accueil-collection" className={col.texte.titre.startsWith("«") ? "t-display t-guillemet" : "t-display"}>
                   {col.texte.titre}
                 </h2>
                 <p className="t-lead t-left">

@@ -107,7 +107,9 @@ export function auditInPage(): DesignAudit {
       ["margin-bottom", parseFloat(cs.marginBottom)],
       ["padding-top", parseFloat(cs.paddingTop)],
       ["padding-bottom", parseFloat(cs.paddingBottom)],
-      ["padding-left", parseFloat(cs.paddingLeft)],
+      // un retrait suspendu (padding compensé par un text-indent négatif, titre ouvert par « ) aligne des
+      // lettres, ce n'est pas un espacement
+      ...(Math.abs(parseFloat(cs.paddingLeft) + parseFloat(cs.textIndent)) < 0.5 ? [] : [["padding-left", parseFloat(cs.paddingLeft)] as [string, number]]),
       ["padding-right", parseFloat(cs.paddingRight)],
     ];
     const ml = parseFloat(cs.marginLeft);

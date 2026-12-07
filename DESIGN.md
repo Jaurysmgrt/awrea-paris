@@ -90,6 +90,9 @@ l'œil sur les captures de la page Livraison et retours, de la fiche et de l'acc
 | `.t-h3` | 28 / 32 | 32 / 40 | 32 / 40 | 32 / 40 |
 | `.t-h4` | 25 / 32 | 25 / 32 | 25 / 32 | 25 / 32 |
 
+Un titre qui s’ouvre sur « prend `.t-guillemet` : le guillemet reste au bord du texte et les lignes suivantes
+s’alignent sur le premier mot (`--indent-guillemet`, 07/12).
+
 - Interlignages toujours sur la grille de 8 px : 18 × 1,6 = 28,8 px en sortirait, le texte courant
   prend donc la ligne de 32 px (1,78), comme les notes de 18 px le faisaient avant lui ; le chapeau,
   20 px sur 32 px, tient le 1,6 exact ; les notes de 16 px, 24 px (1,5). À l'œil, 32 px laisse au
