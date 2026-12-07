@@ -76,11 +76,10 @@ export default async function HomePage() {
           </header>
           <div className={`${ed.split} ${styles.grande} ${ed.apresTete}`}>
             <Visuel image={maison.image} sizes="(min-width: 64rem) 55vw, (min-width: 48rem) 31rem, 100vw" />
-            {/* le texte de la Maison sur quatre lignes, « Lire la suite » le déplie (06/12) */}
+            {/* le texte de la Maison par ses deux premières phrases entières, « Lire la suite » le
+                déplie (06/12 ; 07/12 : plus de texte coupé par « … ») */}
             <div className={ed.texte}>
-              <Repli actif={!editing} plus={site.repli.plus} moins={site.repli.moins} officiel>
-                {maison.texte.paragraphe}
-              </Repli>
+              <Repli texte={maison.texte.paragraphe} phrases={2} actif={!editing} plus={site.repli.plus} moins={site.repli.moins} officiel />
             </div>
           </div>
           <div className={`${ed.chute} ${ed.centre}`} data-officiel>

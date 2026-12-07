@@ -157,14 +157,11 @@
       line-height: var(--leading-line);
     }
   }
-  /* Repli (accueil, 06/12) : un long texte sur quatre lignes, puis « Lire la suite » ; le texte entier
-     reste dans la page et se déplie sur place (components/ui/Repli.tsx) */
-  .repli[data-replie] {
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 4;
-    line-clamp: 4;
-    overflow: hidden;
+  /* Repli (accueil, 06/12) : un long texte montré par ses premières phrases entières, puis « Lire la
+     suite » ; la suite reste dans la page et se déplie sur place (components/ui/Repli.tsx). Plus de
+     coupure au milieu d'une phrase ni de « … » (07/12) */
+  .repli__suite[hidden] {
+    display: none;
   }
   .repli__bouton {
     justify-self: start;
