@@ -162,7 +162,11 @@ test.describe("Fenêtre « Profitez de votre privilège »", () => {
     expect(outbox().filter((m) => m.to === email && m.subject === "La lettre de la Maison")).toHaveLength(0);
     await confirmer.click();
     await expect(page.getByRole("heading", { level: 2, name: "Votre inscription est confirmée" })).toBeVisible();
-    await expect(page.getByText(/Votre privilège de bienvenue vous attend jusqu’au .* depuis cet appareil ou en vous connectant à votre compte/)).toBeVisible();
+    // lu sans les traits d'union conditionnels que la césure (components/ui/Justification.tsx) pose un
+    // instant après l'affichage dans les paragraphes justifiés : sinon le test dépend de la machine
+    await expect
+      .poll(async () => ((await page.locator("main").textContent()) ?? "").replace(/\u00ad/g, ""))
+      .toMatch(/Votre privilège de bienvenue vous attend jusqu’au .* depuis cet appareil ou en vous connectant à votre compte/);
     // la bienvenue de la lettre part après la confirmation, une fois
     await expect.poll(() => outbox().filter((m) => m.to === email && m.subject === "La lettre de la Maison").length).toBe(1);
     // le lien rouvert ne change rien

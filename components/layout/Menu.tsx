@@ -8,7 +8,8 @@
  *   (aria-expanded) : ouverture au clic, au clavier (Entrée, Espace), au survol en confort ;
  *   Échap, un clic ailleurs ou le focus qui s'en va les referment. Ils s'ouvrent en une bande
  *   pleine largeur sous la navigation, sur une ligne, sans cadre (refonte du 05/12). « Rechercher »
- *   reste à droite, en mots. Au défilement, l'en-tête devient compact : le monogramme à gauche, la
+ *   reste à droite (la loupe seule jusqu'à 1440 px, faute de place, le mot au-delà), suivi de la
+ *   petite icône de compte (demande du 07/12) ; sur téléphone, l'icône de compte et « Panier ». Au défilement, l'en-tête devient compact : le monogramme à gauche, la
  *   même navigation au centre, « Rechercher » à droite (styles/layout.css).
  * - Menu : le menu plein écran du téléphone, un dialogue modal (<dialog>) qui reprend les cinq
  *   entrées et leurs sous-entrées.
@@ -327,27 +328,37 @@ export function HeaderBar({ nav }: { nav: NavigationDoc }) {
               </ul>
             </nav>
 
-            {/* « Rechercher » toujours à portée, en mots (tablette et ordinateur ; dans le menu sur téléphone) */}
-            <button
-              type="button"
-              className="site-header__search link link--quiet"
-              aria-haspopup="dialog"
-              aria-keyshortcuts="/"
-              onClick={() => {
-                setOuvert(null);
-                openSearch();
-              }}
-              onPointerEnter={warmSearch}
-              onFocus={warmSearch}
-            >
-              {t.rechercher}
-            </button>
+            {/* à droite : « Rechercher » (tablette et ordinateur ; dans le menu sur téléphone), la petite
+                icône de compte partout (demande du 07/12), « Panier » sur téléphone */}
+            <div className="site-header__outils">
+              {/* la loupe seule tant que la navigation laisse peu de place, le mot sur grand écran */}
+              <button
+                type="button"
+                className="site-header__search link link--quiet"
+                aria-label={t.rechercher}
+                aria-haspopup="dialog"
+                aria-keyshortcuts="/"
+                onClick={() => {
+                  setOuvert(null);
+                  openSearch();
+                }}
+                onPointerEnter={warmSearch}
+                onFocus={warmSearch}
+              >
+                <Icon name="search" className="icone site-header__loupe" />
+                <span className="site-header__search-mot">{t.rechercher}</span>
+              </button>
 
-            <button type="button" className="site-header__cart link link--quiet" aria-haspopup="dialog" aria-label={pieces.nom(t.panierCourt, count)} onClick={openCart}>
-              {t.panierCourt}
-              <Compteur n={count} />
-            </button>
+              {/* la petite icône de compte, seule ; son nom, « Compte », est lu par les lecteurs d'écran */}
+              <Link href="/compte" className="site-header__account link link--quiet" aria-label={t.compte} aria-current={isCurrent(pathname, "/compte") ? "page" : undefined}>
+                <Icon name="user" className="icone" />
+              </Link>
 
+              <button type="button" className="site-header__cart link link--quiet" aria-haspopup="dialog" aria-label={pieces.nom(t.panierCourt, count)} onClick={openCart}>
+                {t.panierCourt}
+                <Compteur n={count} />
+              </button>
+            </div>
           </div>
         </div>
       </header>

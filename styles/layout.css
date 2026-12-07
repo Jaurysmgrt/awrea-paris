@@ -165,9 +165,26 @@
     grid-area: menu;
     justify-self: start;
   }
-  .site-header__cart {
+  /* à droite : l'icône de compte et « Panier » sur téléphone, « Rechercher » et l'icône de compte
+     sur tablette et ordinateur (demande du 07/12 : l'accès au compte en haut, en petite icône) */
+  .site-header__outils {
     grid-area: cart;
     justify-self: end;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-s);
+  }
+  /* la petite icône de compte, seule et sans filet : elle n'occupe que ses 20 px (la place manque à
+     768 px et entre 1024 et 1280 px), la zone sensible s'élargit de 8 px de chaque côté sans rien
+     déplacer ; de même pour « Rechercher » (la loupe seule jusqu'aux grands écrans) */
+  .site-header__account {
+    background-image: none;
+  }
+  .site-header__account::after,
+  .site-header__search::after {
+    content: "";
+    position: absolute;
+    inset: 0 calc(-1 * var(--spacing-3xs));
   }
   .site-header__burger {
     width: var(--spacing-m);
@@ -218,6 +235,9 @@
     .site-header__cart {
       display: none;
     }
+    .site-header__outils {
+      grid-area: search;
+    }
     .site-nav {
       display: block;
       grid-area: nav;
@@ -225,8 +245,6 @@
     }
     .site-header__search {
       display: inline-flex;
-      grid-area: search;
-      justify-self: end;
     }
     /* le monogramme n'apparaît qu'une fois le logo entier sorti de l'écran */
     .site-header__mark {
@@ -252,8 +270,29 @@
     align-items: center;
     gap: var(--spacing-m);
   }
+  /* « Rechercher » : la loupe seule tant que la navigation laisse peu de place à droite (16 px
+     jusqu'à 1408 px de large avec le mot, contre 32 px entre deux entrées), le mot seul sur grand
+     écran, où la place ne manque plus (demande du 07/12) */
+  .site-header__search {
+    background-image: none;
+  }
+  .site-header__search-mot {
+    display: none;
+  }
+  @media (min-width: 90rem) {
+    .site-header__search {
+      background-image: linear-gradient(currentColor, currentColor);
+    }
+    .site-header__loupe {
+      display: none;
+    }
+    .site-header__search-mot {
+      display: inline;
+    }
+  }
   /* tablette portrait : la navigation, toujours au centre, laisse au monogramme de la bande compacte
-     sa place entière (il touchait « Accueil » à 768 px, parcours UX du 23/11) */
+     sa place entière (il touchait « Accueil » à 768 px, parcours UX du 23/11) ; à droite, la loupe
+     et l'icône de compte tiennent dans la place qui reste (demande du 07/12) */
   @media (min-width: 48rem) and (max-width: 63.99rem) {
     .site-nav__list {
       gap: var(--spacing-s);

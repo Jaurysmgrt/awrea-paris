@@ -36,6 +36,35 @@ test.describe("En-tête de la maquette : logo centré, navigation centrée desso
     expect(logo.width).toBeGreaterThan(logo.height * 2);
   });
 
+  test("à droite, « Rechercher » puis la petite icône de compte (demande du 07/12)", async ({ page }) => {
+    await acceptCookies(page);
+    for (const [largeur, mot] of [
+      [1440, true],
+      [1024, false],
+      [768, false],
+    ] as const) {
+      await page.setViewportSize({ width: largeur, height: 900 });
+      await page.goto("/la-maison");
+      const header = page.locator(".site-header");
+      const rechercher = header.getByRole("button", { name: "Rechercher" });
+      const compte = header.getByRole("link", { name: "Compte", exact: true });
+      await expect(compte).toHaveAttribute("href", "/compte");
+      // l'icône seule, au fil, à la couleur du texte ; le mot « Rechercher » sur grand écran, la loupe ailleurs
+      await expect(compte.locator("svg")).toBeVisible();
+      await expect(compte).not.toContainText(/\S/);
+      await expect(rechercher.locator(".site-header__search-mot")).toBeVisible({ visible: mot });
+      await expect(rechercher.locator("svg")).toBeVisible({ visible: !mot });
+      // dans l'ordre, sans toucher la navigation : la même respiration au moins qu'entre deux entrées
+      const ecart = await mainNav(page).locator(".site-nav__list").evaluate((el) => parseFloat(getComputedStyle(el).columnGap));
+      const [n, r, c] = await Promise.all([mainNav(page).locator(".site-nav__list > li").last().boundingBox(), rechercher.boundingBox(), compte.boundingBox()]);
+      expect(r!.x - (n!.x + n!.width), `${largeur} px`).toBeGreaterThanOrEqual(ecart);
+      expect(c!.x).toBeGreaterThan(r!.x + r!.width);
+      expect(await page.locator(".site-header__inner").evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
+    }
+    await page.locator(".site-header").getByRole("link", { name: "Compte", exact: true }).click();
+    await expect(page).toHaveURL(/\/compte$/);
+  });
+
   test("menus déroulants au clavier : Entrée ouvre, Tab parcourt, Échap referme et rend le focus", async ({ page }) => {
     await acceptCookies(page);
     await page.goto("/contact");
@@ -165,19 +194,23 @@ test.describe("En-tête de la maquette : logo centré, navigation centrée desso
   });
 });
 
-test.describe("Téléphone : Menu, logo au centre, panier ; menu plein écran", () => {
+test.describe("Téléphone : Menu, logo au centre, compte et panier ; menu plein écran", () => {
   test.use({ viewport: { width: 360, height: 740 } });
 
-  test("bouton Menu à gauche, logo au centre, panier à droite ; le menu reprend les cinq entrées", async ({ page }) => {
+  test("bouton Menu à gauche, logo au centre, compte et panier à droite ; le menu reprend les cinq entrées", async ({ page }) => {
     await acceptCookies(page);
     await page.goto("/la-maison");
     await waitForHydration(page);
     const menuButton = page.getByRole("button", { name: "Menu" });
     const mark = page.locator(".site-header__mark");
     const cart = page.getByRole("button", { name: /^Panier\s*: 0 pièce/ });
-    const [m, l, c] = await Promise.all([menuButton.boundingBox(), mark.boundingBox(), cart.boundingBox()]);
+    // la petite icône de compte, entre le logo et le panier (demande du 07/12)
+    const account = page.locator(".site-header").getByRole("link", { name: "Compte", exact: true });
+    await expect(account).toHaveAttribute("href", "/compte");
+    const [m, l, a, c] = await Promise.all([menuButton.boundingBox(), mark.boundingBox(), account.boundingBox(), cart.boundingBox()]);
     expect(m!.x + m!.width).toBeLessThan(l!.x);
-    expect(l!.x + l!.width).toBeLessThan(c!.x);
+    expect(l!.x + l!.width).toBeLessThan(a!.x);
+    expect(a!.x + a!.width).toBeLessThan(c!.x);
     const width = await page.evaluate(() => document.documentElement.clientWidth);
     expect(Math.abs(l!.x + l!.width / 2 - width / 2)).toBeLessThan(2);
     await expect(mainNav(page)).toBeHidden();

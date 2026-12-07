@@ -5,6 +5,7 @@
     "menu": "Menu",
     "panierCourt": "Bag",
     "rechercher": "Search",
+    "compte": "Account",
     "compteur": "{libelle}: {nombre}",
     "pieces": {
       "une": "{n} piece",
