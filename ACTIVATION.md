@@ -243,8 +243,9 @@ La fiche de chaque pièce s'ouvre ensuite à l'adresse `https://www.awreaparis.c
 de son handle (par exemple `/boutique/body-aura`). Le site, ses redirections, ses liens et les
 essais automatiques reposent sur ces sept adresses.
 
-Également à confirmer : les **tailles proposées** (XS, S, M, L et XL pour chaque pièce, en
-attendant), et toutes les **photos**, provisoires jusqu'aux prises de vue (`RESSOURCES.md`).
+Également à confirmer : les **tailles proposées** (XS, S, M, L, XL et XXL pour chaque pièce,
+en attendant ; XXL ajoutée le 06/12 à la demande de la créatrice, ligne du guide des tailles à
+confirmer comme les autres), et toutes les **photos**, provisoires jusqu'aux prises de vue (`RESSOURCES.md`).
 Compositions, doublures, entretien et taille du mannequin restent à fournir :
 `LEGAL-A-COMPLETER.md`.
 

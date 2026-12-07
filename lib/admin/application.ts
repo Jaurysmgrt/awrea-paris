@@ -20,7 +20,7 @@ export const NOTIFICATIONS = {
   anomalie: { titre: "Anomalie détectée", aide: "Confection en retard, paiement en attente." },
   taches: { titre: "Passage des agents terminé", aide: "Chaque agent a fini son tour planifié, avec ce qui reste à valider. Non coché d’emblée." },
   erreur: { titre: "Erreur", aide: "Une tâche ou un service n’a pas abouti." },
-  securite: { titre: "Alerte de sécurité", aide: "Connexion à l’Atelier, Face ID ajouté, compte bloqué." },
+  securite: { titre: "Alerte de sécurité", aide: "Connexion à l’Atelier, Face ID ou empreinte ajouté, compte bloqué." },
 } as const;
 export type TypeNotification = keyof typeof NOTIFICATIONS;
 export const TYPES_NOTIFICATION = Object.keys(NOTIFICATIONS) as TypeNotification[];

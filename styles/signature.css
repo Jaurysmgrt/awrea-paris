@@ -625,8 +625,7 @@
      éclairci sous un libellé noir, fumé sous un libellé ivoire (data-ton, posé par AssistantLauncher
      selon ce qui passe sous la bulle : sections claires ou noires, pied de page, Jour, Nuit,
      ambiances), pour que le libellé reste lisible partout.
-     Le cœur posé sur la photo des cartes, en calque d'atelier : voile clair et flou. Ni dégradé ni
-     ombre : le reflet et l'arête sont les deux couleurs du filet. */
+     Ni dégradé ni ombre : le reflet et l'arête sont les deux couleurs du filet. */
   .assistant-launcher {
     --verre-filtre: var(--verre-liquide-clair);
     --verre-teinte: var(--bg); /* avant que le ton soit lu : les couleurs de la page */
@@ -659,20 +658,15 @@
     --verre-voile-c: var(--verre-voile-bulle-survol);
     transform: scale(var(--goutte-x), var(--goutte-y));
   }
+  /* le cœur des cartes, seul sur la photo (demande de la créatrice du 06/12 : « juste le cœur en
+     transparence avec l'image, que ça reste discret ») : ni pastille ni voile, le trait noir et un
+     liseré clair à peine visible, qui le garde lisible sur une photo sombre ; choisi, il se remplit */
   .product-card__wish .wish--icon {
-    --verre-fond: var(--color-ivory);
-    --accent: var(--color-ink); /* cœur choisi : plein, noir sur le verre clair */
-    background-color: color-mix(in oklab, var(--verre-fond) var(--verre-voile), transparent);
-    -webkit-backdrop-filter: var(--verre-filtre);
-    backdrop-filter: var(--verre-filtre);
-    border: var(--border-width-hair) solid color-mix(in oklab, var(--color-ivory) var(--verre-filet-photo), transparent);
-    border-radius: var(--radius-full);
-    transition:
-      background-color var(--dur-vif) var(--ease),
-      transform var(--dur-vif) var(--ease);
+    --accent: var(--color-ink);
+    transition: transform var(--dur-vif) var(--ease);
   }
-  .product-card__wish .wish--icon:hover {
-    background-color: color-mix(in oklab, var(--verre-fond) var(--verre-voile-survol), transparent);
+  .product-card__wish .wish__mark {
+    filter: var(--coeur-lisere);
   }
   /* sous le doigt, le cœur s'enfonce à peine, comme toutes les pilules (components.css) */
   .product-card__wish .wish--icon:active {
@@ -688,19 +682,11 @@
       background-color: var(--verre-teinte);
       border-color: currentColor;
     }
-    .product-card__wish .wish--icon {
-      background-color: var(--verre-fond);
-    }
   }
   @media (prefers-reduced-transparency: reduce) {
     .assistant-launcher {
       background-color: var(--verre-teinte);
       border-color: currentColor;
-      -webkit-backdrop-filter: none;
-      backdrop-filter: none;
-    }
-    .product-card__wish .wish--icon {
-      background-color: var(--verre-fond);
       -webkit-backdrop-filter: none;
       backdrop-filter: none;
     }

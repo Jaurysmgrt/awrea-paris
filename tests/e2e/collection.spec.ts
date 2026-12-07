@@ -112,7 +112,7 @@ test.describe("Collection Hypnotic Lace (ordinateur)", () => {
     await expect(page).toHaveURL(/\/collections\/hypnotic-lace$/);
     for (const handle of ROBES) await expect(card(page, handle)).toBeVisible();
 
-    await page.goto("/collections/hypnotic-lace?categorie=inconnue&taille=XXL&prix=gratuit");
+    await page.goto("/collections/hypnotic-lace?categorie=inconnue&taille=XXXL&prix=gratuit");
     for (const handle of [...ROBES, ...MOINS_DE_100]) await expect(card(page, handle)).toBeVisible();
     await expect(filters(page).getByRole("radio", { name: f.tout.categorie, exact: true })).toBeChecked();
   });

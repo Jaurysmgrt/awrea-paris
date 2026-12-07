@@ -130,9 +130,10 @@ Validée par la créatrice le 06/12 ; prime sur les lignes ci-dessous quand elle
 défilement, photos aux angles droits qui se posent une fois, cartes réduites au nom et au prix, mention
 « Visuels provisoires » une fois par grille, « Rechercher » en toutes lettres, menus déroulants en bande,
 pied de page noir. Détail, références et écarts aux maquettes : `docs/DIRECTION-ARTISTIQUE-LUXE.md`.
-Demande du 06/12 : calque d'atelier (voile et flou, tokens `--verre-*`) sur le cœur des cartes, vrai
-verre liquide transparent sur la bulle « Une question ? » (`--verre-liquide-*`, ton selon ce qui passe
-dessous), et nulle part ailleurs ; pilules qui s'enfoncent sous le doigt (`--appui`), cœur qui bat une
+Demande du 06/12 : vrai verre liquide transparent sur la bulle « Une question ? » (`--verre-liquide-*`,
+ton selon ce qui passe dessous), et nulle part ailleurs ; le cœur des cartes seul sur la photo, sans
+pastille ni voile, un liseré clair à peine visible (`--coeur-lisere`, seconde demande du 06/12 :
+« juste le cœur en transparence avec l'image ») ; pilules qui s'enfoncent sous le doigt (`--appui`), cœur qui bat une
 fois (`--battement`), barre de défilement fine à la couleur du texte.
 
 Revue du 06/12 (codes des grandes maisons) : les grilles de pièces passent à deux colonnes dès le

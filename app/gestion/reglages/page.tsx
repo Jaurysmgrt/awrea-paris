@@ -231,8 +231,8 @@ export default async function ReglagesPage() {
         </div>
       </section>
       <section className="panel" id="face-id" aria-labelledby="faceid-title">
-        <h2 id="faceid-title" className="t-h3">Face ID</h2>
-        <p className="t-note t-left">Vos appareils qui ouvrent l’Atelier d’un geste.</p>
+        <h2 id="faceid-title" className="t-h3">Face ID et empreinte</h2>
+        <p className="t-note t-left">Vos appareils qui ouvrent l’Atelier d’un geste : Face ID sur iPhone, l’empreinte sur Android, l’un ou l’autre sur une tablette ou un ordinateur.</p>
         <FaceIdManager cles={(accounts.find((a) => a.email === me)?.passkeys ?? []).map(({ id, label, createdAt, lastUsedAt }) => ({ id, label, createdAt, lastUsedAt }))} />
       </section>
       <section className="panel" aria-labelledby="sec-title">

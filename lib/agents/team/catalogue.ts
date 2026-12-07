@@ -33,7 +33,7 @@ export interface CatalogueInput {
   leadTime?: { min: number; max: number };
   leadTimeProvisional?: boolean;
   /** tailles proposées (toutes se commandent) */
-  sizes: ("XS" | "S" | "M" | "L" | "XL" | "TU")[];
+  sizes: ("XS" | "S" | "M" | "L" | "XL" | "XXL" | "TU")[];
   /** identifiants de médias déposés dans le tableau de bord (/api/media/<id>) */
   mediaIds: string[];
 }

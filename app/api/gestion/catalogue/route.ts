@@ -20,7 +20,7 @@ const Body = z
     priceProvisional: z.boolean().optional(),
     leadTime: z.object({ min: Weeks, max: Weeks }).refine((t) => t.min <= t.max, "le délai minimal dépasse le délai maximal").optional(),
     leadTimeProvisional: z.boolean().optional(),
-    sizes: z.array(z.enum(["XS", "S", "M", "L", "XL", "TU"])).min(1).max(6),
+    sizes: z.array(z.enum(["XS", "S", "M", "L", "XL", "XXL", "TU"])).min(1).max(7),
     mediaIds: z.array(z.string().regex(/^[a-z0-9]{6,40}$/)).min(1).max(PHOTOS_MAX),
   })
   .strict();

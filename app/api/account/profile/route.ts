@@ -8,7 +8,7 @@ import { accountCopy } from "@/content/fr/account";
 import { abonnerDepuisCompte } from "@/lib/crm";
 import { unsubscribe } from "@/lib/marketing/unsubscribe";
 
-const size = z.enum(["XS", "S", "M", "L", "XL", "TU"]);
+const size = z.enum(["XS", "S", "M", "L", "XL", "XXL", "TU"]);
 const cm = z.number().int().min(40).max(220);
 const Patch = z
   .object({

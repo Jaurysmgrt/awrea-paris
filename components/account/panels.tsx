@@ -24,7 +24,7 @@ type CertificatTexts = typeof import("@/content/site/fr/certificat.json");
 
 export type AccountOrder = Order & { statusLabel: string; trackingUrl: string | null; followUrl?: string; timeline: OrderTimeline };
 
-const SIZES = ["XS", "S", "M", "L", "XL"] as const;
+const SIZES = ["XS", "S", "M", "L", "XL", "XXL"] as const;
 const COUNTRIES = shop.countries;
 
 async function send<T>(url: string, method: string, body?: unknown): Promise<{ ok: boolean; data: T & { error?: string } }> {

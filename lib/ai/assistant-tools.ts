@@ -100,7 +100,7 @@ export function assistantTools(ctx: AssistantContext) {
     inputSchema: z.object({
       query: z.string().max(120).optional().describe("Mots-clés libres : matière, occasion, nom de pièce (ex. « dentelle », « dîner », « Odessa »)"),
       category: z.enum(["robe", "body", "top", "jupe", "accessoire"]).optional(),
-      size: z.enum(["XS", "S", "M", "L", "XL"]).optional().describe("Ne garder que les pièces proposées dans cette taille"),
+      size: z.enum(["XS", "S", "M", "L", "XL", "XXL"]).optional().describe("Ne garder que les pièces proposées dans cette taille"),
       max_price_eur: z.number().positive().optional(),
     }),
     run: async ({ query, category, size, max_price_eur }) => {

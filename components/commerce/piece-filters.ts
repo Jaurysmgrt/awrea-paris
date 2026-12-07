@@ -41,7 +41,7 @@ export interface FilterGroup {
 }
 
 export const CATEGORY_ORDER: Category[] = ["robe", "body", "top", "jupe", "accessoire"];
-export const SIZE_ORDER: Size[] = ["XS", "S", "M", "L", "XL", "TU"];
+export const SIZE_ORDER: Size[] = ["XS", "S", "M", "L", "XL", "XXL", "TU"];
 
 const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) ?? "";
 
