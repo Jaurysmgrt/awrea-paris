@@ -223,10 +223,8 @@ test.describe("Pages de la Maison", () => {
       await expect(etapes.nth(i)).toContainText(e.numero);
       await expect(etapes.nth(i).locator("svg[aria-hidden='true']")).toHaveCount(1);
     }
-    // leurs photographies, toujours là : en séquence sous la frise, dans l'ordre des étapes
-    const photos = page.getByRole("list", { name: surCommande.parcours.photos }).locator("img");
-    await expect(photos).toHaveCount(5);
-    for (const [i, e] of surCommande.etapes.frise.entries()) await expect(photos.nth(i)).toHaveAttribute("alt", e.image.alt);
+    // les icônes seules, sans photographies (demande du 07/12 : l'un ou l'autre, pas les deux)
+    await expect(section.locator("img")).toHaveCount(0);
     // le temps de la création : trois temps séparés, le délai de confection jamais pris pour le total
     const temps = page.locator("#delais");
     await expect(page.getByRole("heading", { level: 2, name: surCommande.delais.titre })).toBeVisible();
@@ -307,33 +305,35 @@ test.describe("Pages de la Maison", () => {
 });
 
 test.describe("les cinq étapes de confection", () => {
-  test("ordinateur : les cinq étapes côte à côte, reliées par une ligne fine ; les photographies sur une rangée", async ({ page, isMobile }) => {
-    test.skip(isMobile, "mise en page de l'ordinateur");
-    await page.setViewportSize({ width: 1440, height: 900 });
-    await open(page, "/sur-commande");
-    const etapes = page.locator("#frise-etapes > li");
-    await etapes.first().scrollIntoViewIfNeeded();
-    const boites = await etapes.evaluateAll((els) => els.map((el) => el.getBoundingClientRect().toJSON() as DOMRect));
-    // de gauche à droite, alignées en haut, sans chevauchement
-    for (let i = 1; i < boites.length; i++) {
-      expect(Math.abs(boites[i].top - boites[0].top)).toBeLessThan(2);
-      expect(boites[i].left).toBeGreaterThanOrEqual(boites[i - 1].right - 1);
-    }
-    // la ligne va d'une icône à l'autre : visible entre deux étapes, absente après la dernière
-    const traits = await etapes.evaluateAll((els) => els.map((el) => (el.querySelector("[aria-hidden] > span:last-child") as HTMLElement).getBoundingClientRect().width));
-    for (const w of traits.slice(0, -1)) expect(w).toBeGreaterThan(80);
-    // photographies en noir et blanc, à la même hauteur, sur une seule rangée qui ne défile pas
-    const sequence = page.getByRole("list", { name: surCommande.parcours.photos });
-    const imgs = await sequence.locator("img").evaluateAll((els) => els.map((el) => el.getBoundingClientRect().toJSON() as DOMRect));
-    for (const b of imgs) {
-      expect(Math.abs(b.top - imgs[0].top)).toBeLessThan(2);
-      expect(Math.abs(b.height - imgs[0].height)).toBeLessThan(2);
-    }
-    expect(await sequence.evaluate((el) => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
-    await expect(sequence.locator("img").first()).toHaveCSS("filter", "grayscale(1)");
-  });
+  for (const largeur of [1280, 1440]) {
+    test(`ordinateur (${largeur} px) : les étapes l'une sous l'autre, avec de l'air ; le nom à gauche, la phrase et le texte à droite`, async ({ page, isMobile }) => {
+      test.skip(isMobile, "mise en page de l'ordinateur");
+      await page.setViewportSize({ width: largeur, height: 900 });
+      await open(page, "/sur-commande");
+      const etapes = page.locator("#frise-etapes > li");
+      await etapes.first().scrollIntoViewIfNeeded();
+      const boites = await etapes.evaluateAll((els) => els.map((el) => el.getBoundingClientRect().toJSON() as DOMRect));
+      for (let i = 1; i < boites.length; i++) expect(boites[i].top).toBeGreaterThanOrEqual(boites[i - 1].bottom);
+      for (let i = 0; i < boites.length; i++) {
+        const etape = etapes.nth(i);
+        const nom = (await etape.locator(".t-label").boundingBox())!;
+        const titre = (await etape.locator("h3").boundingBox())!;
+        const texte = (await etape.locator("p.t-note").boundingBox())!;
+        // le nom à gauche ; à droite, la phrase puis le texte, au même bord, sur une vraie mesure de
+        // lecture (plus de colonne de 160 px)
+        expect(titre.x).toBeGreaterThanOrEqual(nom.x + nom.width);
+        expect(Math.abs(texte.x - titre.x)).toBeLessThanOrEqual(2);
+        expect(texte.y).toBeGreaterThanOrEqual(titre.y + titre.height - 1);
+        expect(texte.width).toBeGreaterThan(400);
+      }
+      // la ligne descend du repère de chaque étape vers la suivante
+      const trait = await etapes.first().evaluate((el) => (el.querySelector("[aria-hidden] > span:last-child") as HTMLElement).getBoundingClientRect().toJSON() as DOMRect);
+      expect(trait.height).toBeGreaterThan(trait.width * 10);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(largeur);
+    });
+  }
 
-  test("téléphone : les étapes l'une sous l'autre, la ligne le long des numéros ; les photographies défilent au doigt, sans déborder", async ({ page }) => {
+  test("téléphone : les étapes l'une sous l'autre, la ligne le long des numéros, sans déborder", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await open(page, "/sur-commande");
     const etapes = page.locator("#frise-etapes > li");
@@ -342,12 +342,6 @@ test.describe("les cinq étapes de confection", () => {
     // la ligne descend du repère de chaque étape (verticale : plus haute que large)
     const trait = await etapes.first().evaluate((el) => (el.querySelector("[aria-hidden] > span:last-child") as HTMLElement).getBoundingClientRect().toJSON() as DOMRect);
     expect(trait.height).toBeGreaterThan(trait.width * 10);
-    // la séquence défile horizontalement, au doigt ou au clavier, et la photo suivante dépasse au bord
-    const sequence = page.getByRole("list", { name: surCommande.parcours.photos });
-    expect(await sequence.evaluate((el) => el.scrollWidth > el.clientWidth)).toBe(true);
-    await expect(sequence).toHaveAttribute("tabindex", "0");
-    const seconde = (await sequence.locator("li").nth(1).boundingBox())!;
-    expect(seconde.x).toBeLessThan(390);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
   });
 

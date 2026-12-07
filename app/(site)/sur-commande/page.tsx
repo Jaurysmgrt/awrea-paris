@@ -7,7 +7,7 @@ import { PageHeader } from "@/components/ui/PageHeader";
 import { Section } from "@/components/ui/Section";
 import ed from "@/components/home/editorial.module.css";
 import styles from "./sur-commande.module.css";
-import { Frise, SequencePhotos } from "./Frise";
+import { Frise } from "./Frise";
 import { Delais } from "./Delais";
 import { Espaces } from "./Espaces";
 
@@ -17,7 +17,7 @@ import { Espaces } from "./Espaces";
  * (lien « Voir comment votre pièce est faite » des fiches), « Le parcours d'une création
  * singulière » : une introduction, les cinq étapes numérotées avec leur icône (Frise.tsx : la
  * sélection, la préparation, la confection, les finitions, l'expédition, textes officiels mot pour
- * mot) et leurs photographies en séquence ; « Le temps de la création », trois temps bien séparés
+ * mot ; les icônes seules, sans photographies) ; « Le temps de la création », trois temps bien séparés
  * (confection, préparation et expédition, livraison : Delais.tsx) ; puis l'engagement, le suivi et le
  * conseil en une seule composition (Espaces.tsx). Les sections suivent le mode Jour ou Nuit du
  * téléphone, comme tout le site. Cohérente avec les conditions générales de vente. Textes :
@@ -48,7 +48,6 @@ export default async function SurCommandePage() {
             <p className="t-body t-center">{t.parcours.intro}</p>
           </header>
           <Frise etapes={t.etapes.frise} officiel={t.etapes.officiel} />
-          <SequencePhotos etapes={t.etapes.frise} label={t.parcours.photos} />
         </div>
       </Section>
 
