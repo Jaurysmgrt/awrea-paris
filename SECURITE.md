@@ -442,6 +442,10 @@ automatiquement.
 | Moyenne | Audit du 07/11 : la validation d'une proposition (`decide()`) pouvait s'exécuter deux fois avec deux clics simultanés (remboursement, lettre à toute la liste) sur Upstash. | Verrou par proposition avant toute exécution, liste relue avant l'enregistrement. |
 | Faible | Audit du 07/11 : factures, export comptable, retours (remboursement) et étiquette de retour ne revérifiaient pas la session. | Vérification ajoutée ; un test unitaire refuse désormais toute route de l'Atelier sans contrôle de session, hors connexion et déconnexion. |
 | Faible | Audit du 07/11 : une réponse automatique écrite par un autre agent que le Service client échappait au filtre des adresses, liens et numéros. | Filtre appliqué dans `perform()` à toute réponse qui part seule : sinon, elle attend la créatrice. |
+| Moyenne | Attaque du 07/12 : après une connexion par Google, Apple ou un lien reçu par e-mail, l’adresse de retour `?next=//autre-site` envoyait sur un autre site (redirection ouverte, utile à l’hameçonnage). | Seul un chemin du site est accepté, tout le reste ramène au compte (`lib/security/redirect.ts`, tests unitaires). |
+| Moyenne | Attaque du 07/12 : le blocage des codes de connexion des clientes ne comptait que par adresse IP ; en changeant de réseau, on pouvait essayer plus de codes. | Blocage aussi par adresse e-mail (8 échecs en 15 minutes), compté sur une empreinte sans garder l’adresse en clair ; sur Vercel, l’adresse IP ne vient que des en-têtes posés par Vercel (`lib/security/client.ts`). |
+| Faible | Attaque du 07/12 : l’historique des e-mails envoyés gardait les codes de connexion et les jetons des liens. | Codes et jetons masqués dans l’historique (`lib/email/masque.ts`). |
+| Faible | Attaque du 07/12 : le signalement d’erreurs du navigateur acceptait des envois qui ne venaient d’aucune page du site. | Envois sans origine ignorés, 10 par quart d’heure au plus. Le rattachement d’un certificat répond de la même façon à un numéro inconnu et à un code faux. |
 
 ## 11. À faire par la maison
 

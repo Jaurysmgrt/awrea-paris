@@ -22,5 +22,6 @@ export async function POST(req: Request, { params }: { params: Promise<{ serial:
     return NextResponse.json({ ok: true });
   }
   await loginGuard.fail("certificat", ip, GUARD);
-  return NextResponse.json({ error: r === "inconnu" ? "Certificat inconnu." : "Ce code ne correspond pas à ce certificat." }, { status: r === "inconnu" ? 404 : 400 });
+  // même réponse pour un numéro inconnu et un code faux : on ne révèle pas quels certificats existent
+  return NextResponse.json({ error: "Ce code ne correspond pas à ce certificat." }, { status: 400 });
 }

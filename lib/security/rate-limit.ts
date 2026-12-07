@@ -6,9 +6,8 @@
 import { NextResponse } from "next/server";
 import { kv } from "@/lib/store";
 
-export function clientIp(req: Request): string {
-  return req.headers.get("x-real-ip") ?? req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "local";
-}
+export { clientIp, empreinte } from "./client";
+import { clientIp } from "./client";
 
 export interface LimitOptions {
   limit: number;

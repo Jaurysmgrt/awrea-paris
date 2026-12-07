@@ -15,14 +15,18 @@ async function ouvrirLesRoles(page: Page) {
 
 const ROLES = ["gardien-editeur", "avis", "retours", "logistique", "comptabilite", "rgpd", "cercle", "drops", "sur-mesure", "rendez-vous", "production", "presse", "instagram", "publicite", "accessibilite", "performance", "sauvegarde", "design"];
 
-test("Équipe : chaque rôle passe, rend un résumé, et apparaît dans l'Atelier", async ({ page, request }) => {
+test("Équipe : chaque rôle passe, rend un résumé, et apparaît dans l'Atelier", async ({ page, request, baseURL }) => {
   test.setTimeout(240_000);
   // sans session, ni l'Atelier ni le passage planifié ne s'ouvrent
   expect((await request.post(`${ATELIER}/api/equipe/avis`)).status()).toBe(404);
   expect((await request.get("/api/cron/equipe")).status()).toBe(401);
 
-  // une erreur du navigateur arrive au suivi des erreurs, sans jeton ni adresse
-  expect((await request.post("/api/erreurs", { data: { message: "Essai d’erreur pour l’Équipe, contact camille@exemple.fr", path: "/boutique?jeton=secret" } })).status()).toBe(204);
+  // une erreur du navigateur arrive au suivi des erreurs, sans jeton ni adresse ; un envoi qui ne
+  // vient pas d'une page du site (sans origine, ou d'un autre site) est ignoré
+  const origin = new URL(baseURL ?? "http://localhost:3100").origin;
+  expect((await request.post("/api/erreurs", { data: { message: "Envoi sans origine" } })).status()).toBe(204);
+  expect((await request.post("/api/erreurs", { headers: { origin: "https://ailleurs.example" }, data: { message: "Envoi d’un autre site" } })).status()).toBe(403);
+  expect((await request.post("/api/erreurs", { headers: { origin }, data: { message: "Essai d’erreur pour l’Équipe, contact camille@exemple.fr", path: "/boutique?jeton=secret" } })).status()).toBe(204);
 
   await adminLogin(page);
   for (const id of ROLES) {
@@ -35,6 +39,7 @@ test("Équipe : chaque rôle passe, rend un résumé, et apparaît dans l'Atelie
       const f = report.findings.find((x: { detail?: string }) => x.detail?.includes("Essai d’erreur"));
       expect(f, JSON.stringify(report.findings)).toBeTruthy();
       expect(f.detail).not.toContain("camille@exemple.fr");
+      expect(JSON.stringify(report.findings)).not.toMatch(/Envoi sans origine|Envoi d’un autre site/);
     }
   }
   await page.goto(`${ATELIER}/equipe`);
