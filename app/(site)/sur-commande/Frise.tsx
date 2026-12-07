@@ -1,15 +1,16 @@
-import { Icon, isIconName } from "@/components/ui/Icon";
-import { FriseApparition } from "./FriseApparition";
+import type { Image } from "@/lib/commerce/types";
+import { Media } from "@/components/ui/Media";
 import s from "./frise.module.css";
 
 /**
- * Les cinq étapes de confection, à comprendre en quelques secondes (cahier de la créatrice du
- * 23/11) : numérotées de 01 à 05, chacune avec sa petite icône au trait, son nom, sa phrase et son
- * texte, mot pour mot (textes officiels, data-officiel). Les étapes l'une sous l'autre, une ligne
- * fine descend le long des numéros ; sur ordinateur, le nom à gauche, la phrase et le texte à droite.
- * Les icônes seules, sans les photographies (demande du 07/12 : l'un ou l'autre, pas les deux).
- * Apparition douce au défilement, sur cette page seulement (FriseApparition) ; rien ne bouge en
- * animations apaisées. Textes : content/site/<langue>/sur-commande.json (etapes.frise).
+ * Les cinq étapes de confection (cahier de la créatrice du 23/11, refonte du 07/12 : « revoit le design
+ * de la page carrément », « rajoute des photos pour éviter que ça fasse trop texte ») : une chronologie
+ * verticale en images, comme les pages d'un magazine. Chaque étape a sa photographie de l'atelier en
+ * noir et blanc et, à côté, son numéro, son nom, sa phrase et son texte, mot pour mot (textes
+ * officiels, data-officiel). Sur ordinateur, la photo passe d'un côté à l'autre d'une étape à la
+ * suivante ; sur téléphone, la photo puis le texte. Les photos seules, sans les icônes (07/12 : l'un ou
+ * l'autre, pas les deux). Rien ne bouge au défilement. Textes et photos :
+ * content/site/<langue>/sur-commande.json (etapes.frise).
  */
 export interface EtapeFrise {
   numero: string;
@@ -17,31 +18,30 @@ export interface EtapeFrise {
   nom: string;
   titre: string;
   texte: string;
+  image?: Image;
 }
 
 export function Frise({ etapes, officiel, id = "frise-etapes", className }: { etapes: EtapeFrise[]; officiel?: boolean; id?: string; className?: string }) {
   return (
-    <>
-      <ol id={id} className={`${s.frise} ${className ?? ""}`}>
-        {etapes.map((e) => (
-          <li key={e.numero} className={s.etape}>
-            {/* le repère : le numéro, l'icône et la ligne qui mène à l'étape suivante ; l'ordre est
-                déjà dit par la liste numérotée */}
-            <div className={s.repere} aria-hidden="true">
-              <span className={s.numero}>{e.numero}</span>
-              {isIconName(e.icon) ? <Icon name={e.icon} className={`icone icone--l ${s.icone}`} /> : <span className={s.icone} />}
-              <span className={s.trait} />
+    <ol id={id} className={`${s.frise} ${className ?? ""}`}>
+      {etapes.map((e) => (
+        <li key={e.numero} className={s.etape}>
+          {e.image ? (
+            <div className={s.photo}>
+              <Media image={e.image} ratio="portrait" sizes="(min-width: 64rem) 40vw, 100vw" provisoire={e.image.provisoire} />
             </div>
-            <div className={s.texte} data-officiel={officiel ? "" : undefined}>
-              <p className={`t-label ${s.nom}`}>{e.nom}</p>
-              <h3 className="t-h4">{e.titre}</h3>
-              <p className="t-note t-left">{e.texte}</p>
-            </div>
-          </li>
-        ))}
-      </ol>
-      <FriseApparition id={id} />
-    </>
+          ) : null}
+          <div className={s.texte} data-officiel={officiel ? "" : undefined}>
+            {/* l'ordre est déjà dit par la liste numérotée : le grand numéro est un repère visuel */}
+            <span className={s.numero} aria-hidden="true">
+              {e.numero}
+            </span>
+            <p className={`t-label ${s.nom}`}>{e.nom}</p>
+            <h3 className="t-h2">{e.titre}</h3>
+            <p className="t-body">{e.texte}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
   );
 }
-

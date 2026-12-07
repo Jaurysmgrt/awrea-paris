@@ -214,19 +214,21 @@ test.describe("Pages de la Maison", () => {
     // une introduction humaine en tête de section (cahier du 23/11), sous l'ancre des fiches
     const section = page.locator("#etapes");
     await expect(section.getByText(surCommande.parcours.intro)).toBeVisible();
-    // les cinq étapes (brief du 09/11, cahier du 23/11) : numérotées de 01 à 05, chacune avec sa petite
-    // icône au trait, son nom, sa phrase et son texte mot pour mot
+    // les cinq étapes (brief du 09/11, cahier du 23/11) : numérotées de 01 à 05, chacune avec sa
+    // photographie de l'atelier, son nom, sa phrase et son texte mot pour mot
     const etapes = page.locator("#frise-etapes > li");
     await expect(etapes).toHaveCount(5);
     await expect(etapes.locator("h3")).toHaveText(surCommande.etapes.frise.map((e) => e.titre));
     await expect(etapes.locator(".t-label")).toHaveText(surCommande.etapes.frise.map((e) => e.nom));
     for (const [i, e] of surCommande.etapes.frise.entries()) {
-      await expect(etapes.nth(i).locator("p.t-note")).toHaveText(e.texte);
+      await expect(etapes.nth(i).locator("p.t-body")).toHaveText(e.texte);
       await expect(etapes.nth(i)).toContainText(e.numero);
-      await expect(etapes.nth(i).locator("svg[aria-hidden='true']")).toHaveCount(1);
+      await expect(etapes.nth(i).locator("img")).toHaveCount(1);
+      await expect(etapes.nth(i).locator("img")).toHaveAttribute("alt", e.image.alt);
     }
-    // les icônes seules, sans photographies (demande du 07/12 : l'un ou l'autre, pas les deux)
-    await expect(section.locator("img")).toHaveCount(0);
+    // des photographies pour que la page ne fasse pas « trop texte » (07/12), et plus d'icônes : l'un
+    // ou l'autre, pas les deux
+    await expect(section.locator("svg")).toHaveCount(0);
     // la page se termine sur les pièces (visite du 07/12)
     await expect(page.locator("main").getByRole("link", { name: surCommande.fin.label })).toHaveAttribute("href", surCommande.fin.href);
     // le temps de la création : trois temps séparés, le délai de confection jamais pris pour le total
@@ -234,13 +236,10 @@ test.describe("Pages de la Maison", () => {
     await expect(page.getByRole("heading", { level: 2, name: surCommande.delais.titre })).toBeVisible();
     await expect(temps.getByText(/n’est pas le délai total/)).toBeVisible();
     await expect(temps.locator("h3")).toHaveText([surCommande.delais.confection.titre, surCommande.delais.expedition.titre, surCommande.delais.livraison.titre]);
-    // 1. la confection : deux familles, leur délai lu dans le catalogue, tout centré
+    // 1. la confection : deux familles, leur délai lu dans le catalogue
     const delais = temps.locator("dl dd.t-h3");
     await expect(delais).toHaveCount(2);
-    for (const dd of await delais.all()) {
-      await expect(dd).toHaveText(/\d+(\s| )(à(\s| )\d+(\s| ))?semaines?/);
-      await expect(dd).toHaveCSS("text-align", "center");
-    }
+    for (const dd of await delais.all()) await expect(dd).toHaveText(/\d+(\s| )(à(\s| )\d+(\s| ))?semaines?/);
     await expect(temps.locator("dl").first().locator("dt")).toHaveText(Object.values(surCommande.delais.groupes));
     // 2. la préparation et l'expédition : ce qui est sûr, sans durée inventée
     await expect(temps.getByText(surCommande.delais.expedition.texte)).toBeVisible();
@@ -310,7 +309,7 @@ test.describe("Pages de la Maison", () => {
 
 test.describe("les cinq étapes de confection", () => {
   for (const largeur of [1280, 1440]) {
-    test(`ordinateur (${largeur} px) : les étapes l'une sous l'autre, avec de l'air ; le nom à gauche, la phrase et le texte à droite`, async ({ page, isMobile }) => {
+    test(`ordinateur (${largeur} px) : les étapes l'une sous l'autre, la photo et le texte côte à côte, la photo d'un côté puis de l'autre`, async ({ page, isMobile }) => {
       test.skip(isMobile, "mise en page de l'ordinateur");
       await page.setViewportSize({ width: largeur, height: 900 });
       await open(page, "/sur-commande");
@@ -320,32 +319,35 @@ test.describe("les cinq étapes de confection", () => {
       for (let i = 1; i < boites.length; i++) expect(boites[i].top).toBeGreaterThanOrEqual(boites[i - 1].bottom);
       for (let i = 0; i < boites.length; i++) {
         const etape = etapes.nth(i);
-        const nom = (await etape.locator(".t-label").boundingBox())!;
+        const photo = (await etape.locator("img").boundingBox())!;
         const titre = (await etape.locator("h3").boundingBox())!;
-        const texte = (await etape.locator("p.t-note").boundingBox())!;
-        // le nom à gauche ; à droite, la phrase puis le texte, au même bord, sur une vraie mesure de
-        // lecture (plus de colonne de 160 px)
-        expect(titre.x).toBeGreaterThanOrEqual(nom.x + nom.width);
+        const texte = (await etape.locator("p.t-body").boundingBox())!;
+        // côte à côte : la photo d'un côté, le texte de l'autre, sur la même hauteur
+        if (i % 2 === 0) expect(titre.x).toBeGreaterThanOrEqual(photo.x + photo.width);
+        else expect(photo.x).toBeGreaterThanOrEqual(texte.x + texte.width);
+        expect(titre.y).toBeGreaterThanOrEqual(photo.y - 1);
+        expect(texte.y + texte.height).toBeLessThanOrEqual(photo.y + photo.height + 1);
+        // la phrase puis le texte, au même bord, sur une vraie mesure de lecture
         expect(Math.abs(texte.x - titre.x)).toBeLessThanOrEqual(2);
         expect(texte.y).toBeGreaterThanOrEqual(titre.y + titre.height - 1);
         expect(texte.width).toBeGreaterThan(400);
       }
-      // la ligne descend du repère de chaque étape vers la suivante
-      const trait = await etapes.first().evaluate((el) => (el.querySelector("[aria-hidden] > span:last-child") as HTMLElement).getBoundingClientRect().toJSON() as DOMRect);
-      expect(trait.height).toBeGreaterThan(trait.width * 10);
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(largeur);
     });
   }
 
-  test("téléphone : les étapes l'une sous l'autre, la ligne le long des numéros, sans déborder", async ({ page }) => {
+  test("téléphone : les étapes l'une sous l'autre, la photo puis le texte, sans déborder", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await open(page, "/sur-commande");
     const etapes = page.locator("#frise-etapes > li");
     const boites = await etapes.evaluateAll((els) => els.map((el) => el.getBoundingClientRect().toJSON() as DOMRect));
     for (let i = 1; i < boites.length; i++) expect(boites[i].top).toBeGreaterThanOrEqual(boites[i - 1].bottom);
-    // la ligne descend du repère de chaque étape (verticale : plus haute que large)
-    const trait = await etapes.first().evaluate((el) => (el.querySelector("[aria-hidden] > span:last-child") as HTMLElement).getBoundingClientRect().toJSON() as DOMRect);
-    expect(trait.height).toBeGreaterThan(trait.width * 10);
+    for (let i = 0; i < boites.length; i++) {
+      const photo = (await etapes.nth(i).locator("img").boundingBox())!;
+      const titre = (await etapes.nth(i).locator("h3").boundingBox())!;
+      expect(titre.y).toBeGreaterThanOrEqual(photo.y + photo.height);
+      expect(Math.abs(titre.x - photo.x)).toBeLessThanOrEqual(2);
+    }
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
   });
 

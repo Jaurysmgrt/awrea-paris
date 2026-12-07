@@ -1,79 +1,78 @@
 /*
- * Les étapes de confection : « Le temps de la création » (Delais.tsx, cahier de la créatrice du
- * 23/11). La frise et les trois espaces ont leurs propres styles
- * (frise.module.css, espaces.module.css). Tokens seulement. Tout est centré (brief du 09/11) ; trois
- * temps séparés de filets fins : côte à côte dès la tablette, l'un sous l'autre sur téléphone.
+ * Les étapes de confection (refonte du 07/12). Les étapes en images sont dans frise.module.css ; les
+ * trois espaces dans espaces.module.css. Tokens seulement.
+ * Chaque section s'ouvre au fer à gauche, sur le bord de ses lignes : le surtitre, le titre, puis
+ * l'introduction sur sa mesure de lecture.
  */
-/* « Choisir ma pièce », au bout de la page, centré sous les trois espaces */
-.fin {
-  margin-top: var(--space-block);
-  text-align: center;
+.tete {
+  max-width: var(--container-text);
+}
+.tete > * + * {
+  margin-top: var(--spacing-m);
 }
 /* ancres #etapes et #delais (lien des fiches) : un peu d'air sous l'en-tête collant */
 .ancre {
   scroll-margin-top: var(--spacing-l);
 }
+/* le temps de la création : trois lignes à filet fin, le nom du temps puis son contenu */
 .temps {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  border-block: var(--border-width-hair) solid var(--line);
+  margin-top: var(--space-block);
+  border-bottom: var(--border-width-hair) solid var(--line);
 }
-.phase {
+.ligne {
   display: grid;
-  gap: var(--spacing-xs);
-  justify-items: center;
-  align-content: start;
+  gap: var(--spacing-m);
   padding-block: var(--spacing-l);
-  text-align: center;
-}
-.phase + .phase {
   border-top: var(--border-width-hair) solid var(--line);
 }
-.phase > :global(.icone) {
+.repere > h3 {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
   color: var(--fg);
 }
-.familles,
-.modes {
+.contenu {
+  display: grid;
+  gap: var(--spacing-xs);
+  max-width: var(--container-text);
+}
+@media (min-width: 64rem) {
+  .ligne {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    column-gap: calc(100% / 12);
+    align-items: baseline;
+  }
+}
+/* une valeur du temps de la création : son nom, puis sa durée, côte à côte quand la place le permet */
+.valeurs {
   display: grid;
   gap: var(--spacing-xs);
   margin: 0;
 }
-.famille,
-.mode {
-  display: grid;
-  justify-items: center;
+.valeur {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: var(--spacing-m);
 }
-.famille dd,
-.mode dd {
-  margin: 0;
-  text-align: center;
-}
-.famille dt {
+.valeur dt {
   color: var(--fg);
 }
-/* un mode de livraison : son nom, puis son délai après l'expédition */
-.mode dt,
-.mode dd {
-  font-family: var(--font-body);
-  font-style: normal;
-  font-size: var(--text-step--1);
-  line-height: var(--leading-label);
-}
-.mode dd {
+.valeur dd {
+  margin: 0;
   color: var(--fg-soft);
 }
+.valeur dd:global(.t-h3) {
+  color: var(--fg);
+}
+/* l'enveloppe des conditions générales de vente, sous les trois temps */
+.enTout {
+  margin-top: var(--spacing-m);
+  color: var(--fg-soft);
+}
+/* « Choisir ma pièce », au bout de la page, centré sous les trois espaces */
 .fin {
   margin-top: var(--space-block);
-}
-@media (min-width: 48rem) {
-  .temps {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-  .phase {
-    padding-inline: var(--spacing-s);
-  }
-  .phase + .phase {
-    border-top: 0;
-    border-left: var(--border-width-hair) solid var(--line);
-  }
+  text-align: center;
 }
