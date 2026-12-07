@@ -189,12 +189,19 @@ test.describe("Pages de la Maison", () => {
   test("étapes de confection : le chapeau centré, l'introduction, les cinq étapes, leurs photographies, le temps de la création et les trois espaces", async ({ page }) => {
     await open(page, "/sur-commande");
     await expect(page.getByRole("heading", { level: 1 })).toHaveAccessibleName(surCommande.titre);
-    // le chapeau, centré sur l'axe du titre, jamais au fer à gauche (dossier du 02/11), 650 px au plus
+    // le chapeau, centré sur l'axe du titre, jamais au fer à gauche (dossier du 02/11) ; depuis le 06/12
+    // (« que le texte remplisse la largeur de la page »), il occupe toute la largeur de la page, en
+    // lignes équilibrées, au lieu des 650 px du 02/11 : aucune limite plus étroite que la page
     const chapeau = page.locator(".page-head__lead");
     await expect(chapeau).toHaveCSS("text-align", "center");
+    await expect(chapeau).toHaveCSS("max-width", "100%");
     const [titre, texte] = await Promise.all([page.getByRole("heading", { level: 1 }).boundingBox(), chapeau.boundingBox()]);
     expect(Math.abs(titre!.x + titre!.width / 2 - (texte!.x + texte!.width / 2))).toBeLessThan(2);
-    expect(texte!.width).toBeLessThanOrEqual(650);
+    const largeurPage = await chapeau.evaluate((el) => {
+      const cs = getComputedStyle(el.parentElement!);
+      return el.parentElement!.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    });
+    expect(texte!.width).toBeLessThanOrEqual(largeurPage + 1);
     await expect(page.locator("main .eyebrow").first()).toHaveText(surCommande.etapes.surtitre);
     await expect(page.getByRole("heading", { level: 2, name: "Le parcours d’une création singulière" })).toBeVisible();
     // une introduction humaine en tête de section (cahier du 23/11), sous l'ancre des fiches
