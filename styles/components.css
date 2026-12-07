@@ -414,6 +414,15 @@
     display: flex;
     width: 100%;
   }
+  /* sur téléphone, les boutons du site prennent toute la largeur de leur colonne (choix de la
+     créatrice du 07/12) : équilibrés sous le texte, sans casser son bord, et plus faciles à toucher.
+     Ni les liens soulignés, ni les petits boutons compacts, ni l'Atelier. */
+  @media (max-width: 47.99rem) {
+    main:not(.admin__main) .btn:not(.btn--link, .btn--compact) {
+      display: flex;
+      width: 100%;
+    }
+  }
   .btn[disabled],
   .btn[aria-disabled="true"] {
     opacity: 0.45;
