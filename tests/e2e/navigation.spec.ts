@@ -297,26 +297,21 @@ test.describe("Pied de page de la maquette et lettre de la Maison", () => {
     await expect(page.locator(".site-footer__news")).toBeHidden();
   });
 
-  test("accueil : « Hypnotic » au-dessus de « Lace », le guillemet au bord du texte (07/12)", async ({ page }) => {
+  test("accueil : « Hypnotic Lace » en entier sur une ligne, dans sa colonne (07/12)", async ({ page }) => {
     await acceptCookies(page);
     await page.goto("/");
     const titre = page.locator("#accueil-collection");
-    for (const width of [1280, 1490, 820, 390]) {
+    for (const width of [360, 390, 820, 1024, 1280, 1490, 1920]) {
       await page.setViewportSize({ width, height: 900 });
       const m = await titre.evaluate((h) => {
-        const texte = h.firstChild as Text;
-        const x = (mot: string) => {
-          const r = document.createRange();
-          const i = texte.data.indexOf(mot);
-          r.setStart(texte, i);
-          r.setEnd(texte, i + mot.length);
-          return r.getBoundingClientRect();
-        };
-        const corps = h.closest("section")!.querySelector("p.t-body")!.getBoundingClientRect();
-        return { guillemet: x("«").left, hypnotic: x("Hypnotic"), lace: x("Lace"), corps: corps.left };
+        const r = document.createRange();
+        r.selectNodeContents(h);
+        const cadre = h.parentElement!.getBoundingClientRect();
+        return { lignes: r.getClientRects().length, droite: r.getBoundingClientRect().right, cadre: cadre.right, taille: parseFloat(getComputedStyle(h).fontSize) };
       });
-      expect(Math.abs(m.guillemet - m.corps), `« au bord du texte à ${width} px`).toBeLessThanOrEqual(2);
-      if (m.lace.top > m.hypnotic.top + 1) expect(Math.abs(m.lace.left - m.hypnotic.left), `Lace sous Hypnotic à ${width} px`).toBeLessThanOrEqual(2);
+      expect(m.lignes, `une ligne à ${width} px`).toBe(1);
+      expect(m.droite, `dans sa colonne à ${width} px`).toBeLessThanOrEqual(m.cadre + 1);
+      expect(m.taille, `jamais sous 28 px à ${width} px`).toBeGreaterThanOrEqual(28);
     }
   });
 

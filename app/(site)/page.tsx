@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import Link from "@/components/ui/Link";
 import { getDoc, isEditing } from "@/lib/edition/read";
@@ -106,8 +107,8 @@ export default async function HomePage() {
           <Visuel image={col.image} sizes="(min-width: 64rem) 45vw, (min-width: 48rem) 31rem, 100vw" />
           <div className={ed.texte}>
             <div className={ed.tete}>
-              <div className={ed.tete} data-officiel>
-                <h2 id="accueil-collection" className={col.texte.titre.startsWith("«") ? "t-display t-guillemet" : "t-display"}>
+              <div className={`${ed.tete} cadre-une-ligne`} data-officiel>
+                <h2 id="accueil-collection" className="t-display t-une-ligne" style={{ "--lettres": col.texte.titre.length } as CSSProperties}>
                   {col.texte.titre}
                 </h2>
                 <p className="t-lead t-left">
