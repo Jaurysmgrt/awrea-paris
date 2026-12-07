@@ -267,15 +267,23 @@
   --lh-step-6: 4rem;
 
   /* rythme vertical : les mêmes distances sur toutes les pages */
+  /* Resserré le 06/12 (demande : « réduire tous les espaces vides, un site homogène ») : une seule
+     mesure, --space-block (32 → 48 → 64), entre deux blocs d'une section ; chaque section en garde
+     autant au-dessus et au-dessous (--space-section), si bien que deux sections sont toujours
+     séparées par deux fois cette mesure (64 → 96 → 128), sur toutes les pages. */
   --space-title: var(--spacing-l); /* entre un titre et son texte : 32 → 48 */
   --space-paragraph: var(--spacing-line); /* entre deux paragraphes : une ligne, 32 */
-  --space-block: var(--spacing-xl); /* entre deux blocs d'une section */
-  --space-section: var(--spacing-2xl); /* entre deux sections */
+  --space-block: 2rem; /* entre deux blocs d'une section : 32 → 48 → 64 */
+  --space-section: var(--space-block); /* au-dessus et au-dessous de chaque section */
   /* mesure du texte courant : 60 à 70 caractères, relative à la taille du texte (522 px à 18 px,
      580 px pour un chapeau à 20 px). Chasse moyenne d'un texte français du site (mesurée le 24/11
      sur la page Livraison et retours, les CGV, La Maison et la FAQ) : 0,453 em en Mulish, soit
      64 caractères. */
   --measure: 29em;
+  /* textes courts centrés (chapeaux, introductions, notes) : toute la largeur de la page, lignes
+     équilibrées (demande du 06/12 : « que le texte remplisse la largeur de la page ») ; les longs
+     textes de lecture gardent --measure */
+  --measure-centre: 100%;
 
   /* rôles de couleur de la scène courante (bascule noir / blanc cassé) */
   --bg: var(--color-ivory);
@@ -340,6 +348,7 @@
     --spacing-3xl: 8rem;
     --spacing-gutter: 2.5rem;
     --spacing-header: 5rem;
+    --space-block: 3rem;
   }
 }
 @media (min-width: 64rem) {
@@ -356,6 +365,7 @@
     --spacing-2xl: 8rem;
     --spacing-3xl: 12rem;
     --spacing-gutter: 4rem;
+    --space-block: 4rem;
   }
 }
 @media (min-width: 90rem) {

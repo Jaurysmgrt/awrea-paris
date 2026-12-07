@@ -1,8 +1,8 @@
 /*
  * Page d'une collection (maquette PAGE PRODUIT) : sous le grand titre centré, le texte officiel de
- * la collection, son accroche puis ses paragraphes, tous centrés sur l'axe du titre dans une
- * colonne resserrée (cahier du 10/11 : « centrer, réduire la largeur, éviter les blocs imposants »).
- * Tokens seulement.
+ * la collection, son accroche puis ses paragraphes, tous centrés sur l'axe du titre. Le cahier du
+ * 10/11 les resserrait ; depuis le 06/12 (« que le texte remplisse la largeur de la page »), ils
+ * prennent toute la largeur, en lignes équilibrées. Tokens seulement.
  */
 .texte {
   width: 100%;
@@ -11,11 +11,11 @@
   gap: var(--space-paragraph);
 }
 .accroche {
-  max-width: var(--measure);
+  max-width: var(--measure-centre);
+  text-wrap: balance;
 }
-/* paragraphes du texte officiel : centrés, sur une colonne plus étroite que l'accroche, jamais
-   justifiés (un texte centré ne se justifie pas) */
+/* paragraphes du texte officiel : centrés, jamais justifiés (un texte centré ne se justifie pas) */
 .paragraphe {
-  max-width: var(--container-text);
-  text-wrap: pretty;
+  max-width: var(--measure-centre);
+  text-wrap: balance;
 }

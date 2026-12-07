@@ -75,13 +75,13 @@ export default async function GuideDesTaillesPage() {
 
       {/* ------------------------------------------------ TROUVER MA TAILLE */}
       <Section theme="ivory" className="section--tall" labelledBy="tailles-trouver">
-        <div className={`container-text ${ed.centre}`}>
+        <div className={`container ${ed.centre}`}>
           <div className={ed.tete}>
             <p className="eyebrow">{t.trouver.surtitre}</p>
             <h2 id="tailles-trouver" className="t-h2">
               {t.trouver.titre}
             </h2>
-            <p className="t-body">{t.trouver.texte}</p>
+            <p className="t-body t-center">{t.trouver.texte}</p>
           </div>
           <div className={ed.action}>
             <Link href={t.trouver.cta.href} className="btn">

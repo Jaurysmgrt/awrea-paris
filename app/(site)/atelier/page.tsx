@@ -52,7 +52,7 @@ export default async function AtelierPage() {
       </Section>
 
       <Section theme="ink" className="section--tall" labelledBy="atelier-fin">
-        <div className={`container-text ${ed.centre}`}>
+        <div className={`container ${ed.centre}`}>
           <div className={ed.tete}>
             <p className="eyebrow">{t.fin.surtitre}</p>
             <h2 id="atelier-fin" className="t-h2">

@@ -22,7 +22,9 @@
 }
 .centre > p,
 .centre > .tete > p {
+  max-width: var(--measure-centre);
   margin-inline: auto;
+  text-wrap: balance;
 }
 
 /* espace entre une tête de section et ce qui la suit */
@@ -108,8 +110,11 @@
   }
 }
 
-/* formulaire dans un bloc centré : ses champs et ses notes restent au fer à gauche */
+/* formulaire dans un bloc centré : ses champs et ses notes restent au fer à gauche, sur la
+   largeur d'une colonne de texte, au centre de la page */
 .formulaire {
+  max-width: var(--container-text);
   margin-top: var(--space-block);
+  margin-inline: auto;
   text-align: left;
 }
