@@ -107,13 +107,13 @@ async function colissimoReturnLabel(r: ReturnRequest, order: Order): Promise<{ p
 
 /**
  * Étiquette (ou bordereau) de démonstration : A4, la partie à découper en haut. Polices officielles
- * (assets/pdf) : Fraunces italique pour le titre, Cormorant Garamond pour le texte ; logo officiel.
+ * (assets/pdf) : Cormorant Garamond italique pour le titre (depuis le 07/12), Cormorant Garamond pour le texte ; logo officiel.
  */
 export async function demoLabelPdf(r: ReturnRequest, order: Order): Promise<Uint8Array> {
   const doc = await PDFDocument.create();
   doc.registerFontkit(fontkit);
   const dir = path.join(process.cwd(), "assets", "pdf");
-  const [display, regular] = await Promise.all([fs.readFile(path.join(dir, "Fraunces72pt-Italic.ttf")), fs.readFile(path.join(dir, "CormorantGaramond-Regular.ttf"))]);
+  const [display, regular] = await Promise.all([fs.readFile(path.join(dir, "CormorantGaramond-Italic.ttf")), fs.readFile(path.join(dir, "CormorantGaramond-Regular.ttf"))]);
   const serif = await doc.embedFont(display, { subset: true });
   const textFont = await doc.embedFont(regular, { subset: true });
   // logo officiel (PNG noir à fond transparent) ; s'il manque, l'étiquette reste complète sans lui
@@ -137,7 +137,7 @@ export async function demoLabelPdf(r: ReturnRequest, order: Order): Promise<Uint
     t(s.toUpperCase(), x, 9);
     page.pushOperators(setCharacterSpacing(0));
   };
-  // titre en Fraunces à 18 points (24 px) : la police des titres n'est jamais employée plus petit
+  // titre en italique à 18 points (24 px) : la police des titres n'est jamais employée plus petit
   t(prepaid ? "Retour prépayé · démonstration" : "Bordereau de retour", M + 16, 18, serif);
   y -= 20;
   t(r.label?.carrier ?? "", M + 16, 10);

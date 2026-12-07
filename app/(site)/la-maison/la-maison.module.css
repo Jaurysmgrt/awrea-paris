@@ -26,9 +26,16 @@
   }
 }
 
-/* la devise de la Maison, très grande, une phrase par ligne */
+/* la devise de la Maison, très grande, une phrase par ligne ; sur téléphone, un cran plus petite :
+   deux lignes par phrase au lieu de trois, le portrait reste dans le premier écran (07/12) */
 .devise {
   text-wrap: balance;
+}
+@media (max-width: 47.99rem) {
+  .devise {
+    font-size: var(--text-step-4);
+    line-height: var(--lh-step-4);
+  }
 }
 .ligne {
   display: block;

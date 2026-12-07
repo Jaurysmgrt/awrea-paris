@@ -20,7 +20,7 @@ import s from "./collection.module.css";
 
 /**
  * Page d'une collection, d'après la maquette PAGE PRODUIT : grand titre centré « Collection
- * « Hypnotic Lace » » en Fraunces italique, le texte officiel de la collection (TEXTE DE
+ * « Hypnotic Lace » » en Cormorant Garamond italique, le texte officiel de la collection (TEXTE DE
  * COLLECTION, mot pour mot, marqué data-officiel), puis la colonne « Filtrer par » et les cartes.
  * Textes : document « collections » ; filtres : document « boutique ».
  *

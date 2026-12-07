@@ -176,5 +176,9 @@
     "navigation": {
       "aller": "Aller à l’espace {n}"
     }
+  },
+  "fin": {
+    "label": "Choisir ma pièce",
+    "href": "/boutique"
   }
 }

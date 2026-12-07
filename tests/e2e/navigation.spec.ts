@@ -36,6 +36,35 @@ test.describe("En-tête de la maquette : logo centré, navigation centrée desso
     expect(logo.width).toBeGreaterThan(logo.height * 2);
   });
 
+  test("à droite, « Rechercher » puis la petite icône de compte (demande du 07/12)", async ({ page }) => {
+    await acceptCookies(page);
+    for (const [largeur, mot] of [
+      [1440, true],
+      [1024, false],
+      [768, false],
+    ] as const) {
+      await page.setViewportSize({ width: largeur, height: 900 });
+      await page.goto("/la-maison");
+      const header = page.locator(".site-header");
+      const rechercher = header.getByRole("button", { name: "Rechercher" });
+      const compte = header.getByRole("link", { name: "Compte", exact: true });
+      await expect(compte).toHaveAttribute("href", "/compte");
+      // l'icône seule, au fil, à la couleur du texte ; le mot « Rechercher » sur grand écran, la loupe ailleurs
+      await expect(compte.locator("svg")).toBeVisible();
+      await expect(compte).not.toContainText(/\S/);
+      await expect(rechercher.locator(".site-header__search-mot")).toBeVisible({ visible: mot });
+      await expect(rechercher.locator("svg")).toBeVisible({ visible: !mot });
+      // dans l'ordre, sans toucher la navigation : la même respiration au moins qu'entre deux entrées
+      const ecart = await mainNav(page).locator(".site-nav__list").evaluate((el) => parseFloat(getComputedStyle(el).columnGap));
+      const [n, r, c] = await Promise.all([mainNav(page).locator(".site-nav__list > li").last().boundingBox(), rechercher.boundingBox(), compte.boundingBox()]);
+      expect(r!.x - (n!.x + n!.width), `${largeur} px`).toBeGreaterThanOrEqual(ecart);
+      expect(c!.x).toBeGreaterThan(r!.x + r!.width);
+      expect(await page.locator(".site-header__inner").evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
+    }
+    await page.locator(".site-header").getByRole("link", { name: "Compte", exact: true }).click();
+    await expect(page).toHaveURL(/\/compte$/);
+  });
+
   test("menus déroulants au clavier : Entrée ouvre, Tab parcourt, Échap referme et rend le focus", async ({ page }) => {
     await acceptCookies(page);
     await page.goto("/contact");
@@ -165,19 +194,28 @@ test.describe("En-tête de la maquette : logo centré, navigation centrée desso
   });
 });
 
-test.describe("Téléphone : Menu, logo au centre, panier ; menu plein écran", () => {
+test.describe("Téléphone : Menu, logo au centre, compte et panier ; menu plein écran", () => {
   test.use({ viewport: { width: 360, height: 740 } });
 
-  test("bouton Menu à gauche, logo au centre, panier à droite ; le menu reprend les cinq entrées", async ({ page }) => {
+  test("bouton Menu à gauche, logo au centre, compte et panier à droite ; le menu reprend les cinq entrées", async ({ page }) => {
     await acceptCookies(page);
     await page.goto("/la-maison");
     await waitForHydration(page);
     const menuButton = page.getByRole("button", { name: "Menu" });
     const mark = page.locator(".site-header__mark");
     const cart = page.getByRole("button", { name: /^Panier\s*: 0 pièce/ });
-    const [m, l, c] = await Promise.all([menuButton.boundingBox(), mark.boundingBox(), cart.boundingBox()]);
+    // la petite icône de compte, entre le logo et le panier (demande du 07/12)
+    const account = page.locator(".site-header").getByRole("link", { name: "Compte", exact: true });
+    await expect(account).toHaveAttribute("href", "/compte");
+    const [m, l, a, c] = await Promise.all([menuButton.boundingBox(), mark.boundingBox(), account.boundingBox(), cart.boundingBox()]);
     expect(m!.x + m!.width).toBeLessThan(l!.x);
-    expect(l!.x + l!.width).toBeLessThan(c!.x);
+    expect(l!.x + l!.width).toBeLessThan(a!.x);
+    expect(a!.x + a!.width).toBeLessThan(c!.x);
+    // l'icône de compte se touche sur 48 px de large (07/12), sans prendre la place de « Panier »
+    for (const x of [a!.x + a!.width / 2 - 23, a!.x + a!.width / 2 + 23]) {
+      expect(await page.evaluate(([x, y]) => Boolean(document.elementFromPoint(x, y)?.closest(".site-header__account")), [x, a!.y + a!.height / 2])).toBe(true);
+    }
+    expect(await page.evaluate(([x, y]) => Boolean(document.elementFromPoint(x, y)?.closest(".site-header__cart")), [c!.x + 1, c!.y + c!.height / 2])).toBe(true);
     const width = await page.evaluate(() => document.documentElement.clientWidth);
     expect(Math.abs(l!.x + l!.width / 2 - width / 2)).toBeLessThan(2);
     await expect(mainNav(page)).toBeHidden();
@@ -188,7 +226,11 @@ test.describe("Téléphone : Menu, logo au centre, panier ; menu plein écran", 
     const menu = page.getByRole("dialog", { name: "Menu" });
     await expect(menu).toBeVisible();
     await expect(page.locator("#site-menu")).toHaveAttribute("data-open", "true");
-    await expect(menu.getByRole("link", { name: "Accueil" })).toBeFocused();
+    // ouvert au doigt ou à la souris, le menu reçoit lui-même le focus : aucun cadre sur « Accueil »
+    // (07/12) ; au clavier, la première entrée (tests/e2e/a11y.spec.ts)
+    await expect(page.locator("#site-menu")).toBeFocused();
+    await expect(menu).toHaveCSS("outline-style", "none");
+    await expect(menu.getByRole("link", { name: "Accueil" })).toHaveCSS("font-family", /^mulish, /);
     for (const name of ["Savoir-faire", "Collections", "Mon Panier"]) await expect(menu.getByRole("button", { name, exact: true })).toHaveAttribute("aria-expanded", "false");
     await expect(menu.getByRole("link", { name: "Contact" })).toHaveAttribute("href", "/contact");
     const collections = menu.getByRole("button", { name: "Collections" });
@@ -243,6 +285,34 @@ test.describe("Pied de page de la maquette et lettre de la Maison", () => {
     // « Gérer mes cookies » rouvre les préférences
     await cols.getByRole("button", { name: "Gérer mes cookies" }).click();
     await expect(page.getByRole("region", { name: "Cookies" })).toBeVisible();
+  });
+
+  test("accueil : la lettre courte, l'e-mail seul, une seule fois sur la page", async ({ page }) => {
+    await acceptCookies(page);
+    await page.goto("/");
+    await waitForHydration(page);
+    // une seule version de l'inscription sur le site (visite du 07/12) : l'e-mail et la case
+    await expect(page.locator("main form.newsletter input[name=email]")).toHaveCount(1);
+    await expect(page.locator("main form.newsletter").locator("input[name=nom], input[name=prenom], input[name=telephone]")).toHaveCount(0);
+    await expect(page.locator(".site-footer__news")).toBeHidden();
+  });
+
+  test("accueil : « Hypnotic Lace » en entier sur une ligne, dans sa colonne (07/12)", async ({ page }) => {
+    await acceptCookies(page);
+    await page.goto("/");
+    const titre = page.locator("#accueil-collection");
+    for (const width of [360, 390, 820, 1024, 1280, 1490, 1920]) {
+      await page.setViewportSize({ width, height: 900 });
+      const m = await titre.evaluate((h) => {
+        const r = document.createRange();
+        r.selectNodeContents(h);
+        const cadre = h.parentElement!.getBoundingClientRect();
+        return { lignes: r.getClientRects().length, droite: r.getBoundingClientRect().right, cadre: cadre.right, taille: parseFloat(getComputedStyle(h).fontSize) };
+      });
+      expect(m.lignes, `une ligne à ${width} px`).toBe(1);
+      expect(m.droite, `dans sa colonne à ${width} px`).toBeLessThanOrEqual(m.cadre + 1);
+      expect(m.taille, `jamais sous 28 px à ${width} px`).toBeGreaterThanOrEqual(28);
+    }
   });
 
   test("lettre compacte du pied de page : e-mail et consentement, erreurs signalées, puis inscription", async ({ page }) => {

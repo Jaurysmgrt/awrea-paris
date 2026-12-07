@@ -1,5 +1,9 @@
 {
   "fenetre": {
+    "avantage": {
+      "chiffre": "10%",
+      "offre": "off your first piece"
+    },
     "texte": {
       "titre": "Enjoy your privilege",
       "paragraphes": [

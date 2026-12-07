@@ -25,9 +25,9 @@
   gap: var(--spacing-3xs);
   justify-items: start;
 }
-/* le nom dans la police des textes, comme sur la maquette : jamais Fraunces pour un nom de pièce ;
+/* le nom dans la police des textes, comme sur la maquette : jamais la police des titres pour un nom de pièce ;
    depuis le passage à Mulish (23/11), à la taille d'un titre de bloc (28 puis 32 px) : plus
-   grand, une police au grand œil prenait l'allure d'une affiche à côté des titres en Fraunces */
+   grand, une police au grand œil prenait l'allure d'une affiche à côté des titres */
 .nom {
   margin: 0;
   font-family: var(--font-body);
@@ -49,4 +49,26 @@
 }
 .surtitre > p {
   margin: 0;
+}
+
+/* « Pour l'accompagner », faute de pièces choisies par la Maison (07/12) : trois pièces de la même
+   collection en simples cartes ; deux côte à côte sur téléphone, trois dès la tablette */
+.voisines {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-block) var(--spacing-s);
+  padding: 0;
+  list-style: none;
+}
+.voisines > li:nth-child(n + 3) {
+  display: none;
+}
+@media (min-width: 48rem) {
+  .voisines {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: var(--spacing-gutter);
+  }
+  .voisines > li:nth-child(n + 3) {
+    display: block;
+  }
 }

@@ -8,7 +8,8 @@
  *   (aria-expanded) : ouverture au clic, au clavier (Entrée, Espace), au survol en confort ;
  *   Échap, un clic ailleurs ou le focus qui s'en va les referment. Ils s'ouvrent en une bande
  *   pleine largeur sous la navigation, sur une ligne, sans cadre (refonte du 05/12). « Rechercher »
- *   reste à droite, en mots. Au défilement, l'en-tête devient compact : le monogramme à gauche, la
+ *   reste à droite (la loupe seule jusqu'à 1440 px, faute de place, le mot au-delà), suivi de la
+ *   petite icône de compte (demande du 07/12) ; sur téléphone, l'icône de compte et « Panier ». Au défilement, l'en-tête devient compact : le monogramme à gauche, la
  *   même navigation au centre, « Rechercher » à droite (styles/layout.css).
  * - Menu : le menu plein écran du téléphone, un dialogue modal (<dialog>) qui reprend les cinq
  *   entrées et leurs sous-entrées.
@@ -65,6 +66,14 @@ type SiteTexts = typeof import("@/content/site/fr/site.json");
 /* ------------------------------------------------------------------- outils */
 
 /** préchargement à l'intention : le code et l'index de la recherche arrivent pendant que la main approche */
+/**
+ * Le menu a-t-il été ouvert au clavier (Entrée ou Espace : un clic de détail 0) ? Au clavier, le
+ * focus entre sur la première entrée ; au doigt ou à la souris, il se pose sur le menu lui-même,
+ * sans cadre de focus sur « Accueil » (demande du 07/12 : le cadre blanc faisait « bizarre » sur
+ * iPhone). Tab mène ensuite aux entrées comme avant.
+ */
+let menuOuvertAuClavier = false;
+
 function warmSearch() {
   void loadSearch();
   loadSearchIndex().catch(() => undefined);
@@ -262,7 +271,10 @@ export function HeaderBar({ nav }: { nav: NavigationDoc }) {
 
         <div ref={bandRef} className="site-header__band">
           <div className="site-header__inner container">
-            <button type="button" className="site-header__menu link link--quiet" aria-haspopup="dialog" aria-expanded={menuOpen} aria-controls="site-menu" onClick={() => setMenuOpen(true)}>
+            <button type="button" className="site-header__menu link link--quiet" aria-haspopup="dialog" aria-expanded={menuOpen} aria-controls="site-menu" onClick={(e) => {
+                menuOuvertAuClavier = e.detail === 0;
+                setMenuOpen(true);
+              }}>
               <span className="site-header__burger" aria-hidden="true" />
               {t.menu}
             </button>
@@ -327,27 +339,37 @@ export function HeaderBar({ nav }: { nav: NavigationDoc }) {
               </ul>
             </nav>
 
-            {/* « Rechercher » toujours à portée, en mots (tablette et ordinateur ; dans le menu sur téléphone) */}
-            <button
-              type="button"
-              className="site-header__search link link--quiet"
-              aria-haspopup="dialog"
-              aria-keyshortcuts="/"
-              onClick={() => {
-                setOuvert(null);
-                openSearch();
-              }}
-              onPointerEnter={warmSearch}
-              onFocus={warmSearch}
-            >
-              {t.rechercher}
-            </button>
+            {/* à droite : « Rechercher » (tablette et ordinateur ; dans le menu sur téléphone), la petite
+                icône de compte partout (demande du 07/12), « Panier » sur téléphone */}
+            <div className="site-header__outils">
+              {/* la loupe seule tant que la navigation laisse peu de place, le mot sur grand écran */}
+              <button
+                type="button"
+                className="site-header__search link link--quiet"
+                aria-label={t.rechercher}
+                aria-haspopup="dialog"
+                aria-keyshortcuts="/"
+                onClick={() => {
+                  setOuvert(null);
+                  openSearch();
+                }}
+                onPointerEnter={warmSearch}
+                onFocus={warmSearch}
+              >
+                <Icon name="search" className="icone site-header__loupe" />
+                <span className="site-header__search-mot">{t.rechercher}</span>
+              </button>
 
-            <button type="button" className="site-header__cart link link--quiet" aria-haspopup="dialog" aria-label={pieces.nom(t.panierCourt, count)} onClick={openCart}>
-              {t.panierCourt}
-              <Compteur n={count} />
-            </button>
+              {/* la petite icône de compte, seule ; son nom, « Compte », est lu par les lecteurs d'écran */}
+              <Link href="/compte" className="site-header__account link link--quiet" aria-label={t.compte} aria-current={isCurrent(pathname, "/compte") ? "page" : undefined}>
+                <Icon name="user" className="icone" />
+              </Link>
 
+              <button type="button" className="site-header__cart link link--quiet" aria-haspopup="dialog" aria-label={pieces.nom(t.panierCourt, count)} onClick={openCart}>
+                {t.panierCourt}
+                <Compteur n={count} />
+              </button>
+            </div>
           </div>
         </div>
       </header>
@@ -379,7 +401,8 @@ export function Menu({ open, onClose, nav, actions, onSearch }: { open: boolean;
       document.documentElement.classList.add("is-locked");
       lenis()?.stop();
       verrou.current = true;
-      d.querySelector<HTMLElement>("a")?.focus({ preventScroll: true });
+      if (menuOuvertAuClavier) d.querySelector<HTMLElement>("a")?.focus({ preventScroll: true });
+      else d.focus({ preventScroll: true });
     } else {
       if (d.open) d.close();
       if (verrou.current) {
@@ -425,7 +448,7 @@ export function Menu({ open, onClose, nav, actions, onSearch }: { open: boolean;
   };
 
   return (
-    <dialog id="site-menu" ref={ref} className="site-menu" data-theme="ivory" data-open={open} aria-label={t.menu.titre} onClose={onClose}>
+    <dialog id="site-menu" ref={ref} className="site-menu" data-theme="ivory" data-open={open} aria-label={t.menu.titre} tabIndex={-1} onClose={onClose}>
       <div className="site-menu__inner container">
         <div className="site-menu__bar">
           <button type="button" className="site-menu__close link link--quiet" onClick={onClose}>

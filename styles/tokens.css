@@ -7,8 +7,8 @@
  *
  * Couleurs : noir, blanc cassé, gris pierre, gris taupe. La dorure vit dans les mots, les photos et
  * les bijoux, jamais dans l'interface.
- * Polices : Fraunces pour les titres (grands titres en 120pt Light droite, petits titres en 72pt
- * Italic) ; Mulish Regular pour les textes, la navigation, les menus, les boutons et les formulaires
+ * Polices : Cormorant Garamond pour les titres (grands titres en Light droite, petits titres en
+ * Italic, depuis le 07/12) ; Mulish Regular pour les textes, la navigation, les menus, les boutons et les formulaires
  * (choix de la créatrice du 28/11 : Mulish partout, Avenir Next demandant une licence web payante). Grille de
  * 8 px : chaque espacement est un multiple de 8. Texte courant : 18 px sur 32 px, chapeaux 20 px sur
  * 32 px (1,6), 60 à 70 caractères par ligne ; jamais de texte sous 16 px.
@@ -56,12 +56,12 @@
   /* ------------------------------------------------------------ TYPOGRAPHIE
      Deux piles (app/fonts.ts), aucune autre famille : ni la police du logo (jamais chargée), ni
      police système hors des replis.
-     Titres : Fraunces, servie par le site.
+     Titres : Cormorant Garamond, servie par le site (demande du 07/12, à la place de Fraunces).
      Textes : Mulish Regular (SIL OFL), servie par le site et préchargée, pour toutes les clientes ;
      puis le repli système sans empattement. Choix de la créatrice du 28/11 : Mulish partout, Avenir
      Next (demandée le 23/11) demandant une licence web payante. */
   --font-*: initial;
-  --font-display: var(--font-fraunces), "Fraunces", Georgia, "Times New Roman", serif;
+  --font-display: var(--font-cormorant), "Cormorant Garamond", Georgia, "Times New Roman", serif;
   /* var(--font-mulish) : « mulish », son repli réglé sur Arial (next/font), Arial, sans-serif */
   --font-body: var(--font-mulish);
   /* ancien nom, gardé pour les feuilles existantes : c'est la police des textes */
@@ -76,14 +76,14 @@
      sur son fichier ; 0,39 pour Cormorant Garamond, police des textes jusqu'au 22/11) : le texte
      courant passe de 20 à 18 px, à peine plus grand à l'œil qu'avant ; rien sous 16 px. Interlignages sur la grille de 8 px :
      18 × 1,6 = 28,8 px en sortirait, le texte courant prend donc 32 px, comme les notes de 18 px avant
-     lui (DESIGN.md) ; le chapeau, 20 px sur 32 px, tient le 1,6 exact. Les titres (Fraunces) ont leurs
+     lui (DESIGN.md) ; le chapeau, 20 px sur 32 px, tient le 1,6 exact. Les titres (Cormorant Garamond) ont leurs
      interlignages serrés, multiples de 8 px (--lh-step-*). */
   --text-*: initial;
   --text-step--2: 1rem; /* 16 px, le minimum : étiquettes en capitales, fil d'Ariane, pastilles */
   --text-step--1: 1rem; /* 16 px : notes, aides des champs, tableaux (interlignage 24 px) */
   --text-step-0: 1.125rem; /* 18 px : texte courant, navigation, boutons, champs, prix (32 px) */
   --text-lead: 1.25rem; /* 20 px : chapeaux (.t-lead), interlignage 1,6 (32 px) */
-  --text-step-1: 1.5625rem; /* 25 px : petits titres en Fraunces (32 px) ; Fraunces jamais en dessous */
+  --text-step-1: 1.5625rem; /* 25 px : petits titres (32 px) ; la police des titres jamais en dessous */
   --text-step-2: 1.75rem; /* titres de bloc : 28 px sur téléphone, toujours au-dessus des petits titres */
   --text-step-3: 2rem; /* titres de section */
   --text-step-4: 2.5rem; /* titres de page */
@@ -92,7 +92,7 @@
 
   /* Interlignages, toujours sur la grille de 8 px. Chapeaux : 1,6 (20 → 32). Texte courant de
      18 px : la ligne de 32 px (--leading-line), car 18 × 1,6 = 28,8 px sortirait de la grille. Notes
-     de 16 px : 24 px. Titres en Fraunces : --lh-step-* (plus bas, par palier). tight et snug
+     de 16 px : 24 px. Titres : --lh-step-* (plus bas, par palier). tight et snug
      servent aux titres de taille libre : le rapport est arrondi au multiple de 8 px supérieur. */
   --leading-*: initial;
   --leading-text: 1.6; /* chapeaux, et toute taille multiple de 5 px (20 → 32) */
@@ -108,8 +108,9 @@
      de la police ; les capitales seules (étiquettes, surtitres) gardent l'ouverture légère que leur
      dessin demande pour rester lisibles, la moitié de celle des capitales en Cormorant. */
   --tracking-*: initial;
-  --tracking-display: -0.01em; /* Fraunces 72pt est déjà dessiné serré pour le grand format */
+  --tracking-display: 0; /* Cormorant Garamond, au dessin de la police (07/12) */
   --tracking-text: 0;
+  --chasse-titre: 0.48; /* largeur moyenne d'un signe en Cormorant Garamond Light, en em (titre sur une ligne) */
   --tracking-snug: 0; /* navigation, boutons et liens en bas de casse : au dessin de la police */
   --tracking-label: 0.04em; /* capitales (étiquettes, surtitres) : ouverture légère */
   --tracking-wide: 0.08em; /* capitales plus ouvertes, rares (numéro d'un certificat) */
@@ -250,14 +251,14 @@
   --appui: 0.96;
   --battement: 1.24;
 
-  /* grands titres (28 px et plus) : Fraunces 120pt Light, droite et fine (cahier des modifications
-     du 27/10) ; petits titres (25 px) : Fraunces 72pt Italic, la face d'origine. Seules les règles
+  /* grands titres (28 px et plus) : Cormorant Garamond Light, droite et fine ; petits titres (25 px) :
+     Cormorant Garamond Italic (demande du 07/12, à la place de Fraunces). Seules les règles
      qui posent aussi --font-display s'en servent (npm run audit:tokens). */
   --font-style-title: normal;
   --font-weight-title: 300;
   --font-style-display: italic;
 
-  /* interlignages des titres en Fraunces (multiples de 8 px, serrés : taille + 8 px environ),
+  /* interlignages des titres (multiples de 8 px, serrés : taille + 8 px environ),
      suivent les paliers de l'échelle ; --lh-step-1 : petits titres de 25 px (.t-h4, questions) */
   --lh-step-1: 2rem;
   --lh-step-2: 2rem;

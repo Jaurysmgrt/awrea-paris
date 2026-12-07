@@ -16,45 +16,52 @@ CONTACT, NEWSLETTER), étendu à toutes les pages.
 
 | Rôle | Police | Fichier du site | Token CSS |
 | --- | --- | --- | --- |
-| Grands titres (h1 à h3, `.t-h3` à `.t-giant`, `.t-display`), 28 px et plus | Fraunces 120pt Light, 300, droite (choix de la créatrice du 27/10/2026) | `styles/fonts/fraunces-120pt-light-latin.woff2` | `--font-display`, `--font-style-title`, `--font-weight-title` |
-| Petits titres (h4, `.t-h4`, questions de la FAQ, lettres, signatures), 25 px | Fraunces 72pt Italic, 400, en italique | `styles/fonts/fraunces-72pt-italic-latin.woff2` | `--font-display`, `--font-style-display` |
+| Grands titres (h1 à h3, `.t-h3` à `.t-giant`, `.t-display`), 28 px et plus | Cormorant Garamond Light, 300, droite (demande du 07/12/2026, à la place de Fraunces 120pt Light) | `styles/fonts/cormorant-garamond-latin-300.woff2` | `--font-display`, `--font-style-title`, `--font-weight-title` |
+| Petits titres (h4, `.t-h4`, questions de la FAQ, lettres, signatures), 25 px | Cormorant Garamond Italic, 400, en italique (07/12, à la place de Fraunces 72pt Italic) | `styles/fonts/cormorant-garamond-latin-400-italic.woff2` | `--font-display`, `--font-style-display` |
 | Textes, navigation, menus, boutons, formulaires, prix, petits textes (choix de la créatrice du 28/11/2026 : Mulish partout, Avenir Next demandant une licence web payante) | Mulish Regular, 400, sur tous les appareils | `styles/fonts/mulish-latin-400.woff2` | `--font-body` : `var(--font-mulish)` (ancien nom gardé : `--font-sans`) |
 
-- Fraunces et Mulish chargées par `next/font/local` (`app/fonts.ts`) : les familles s'appellent
-  `fraunces` et `mulish` dans le CSS ; aucun appel extérieur ; licences OFL jointes. Toutes deux
+- Titres en Cormorant Garamond depuis le 07/12/2026 (demande : Fraunces « un peu manuscrite ça fait
+  bizarre ») : deux faces statiques tirées de la police variable de Google Fonts (graisse 300 droite,
+  graisse 400 italique), réduites aux alphabets latins, chiffres alignés compris (`lnum`, posé sur le
+  « 10 % » de la fenêtre privilège : les chiffres elzéviriens par défaut font lire « IO »).
+  Cormorant a des capitales plus petites que Fraunces (0,625 em contre 0,7) : `size-adjust: 112%`
+  (`app/fonts.ts`) garde l'échelle des titres sans toucher aux tokens ; ses accents hauts sont
+  dessinés ainsi. Approche `--tracking-display` à 0 (Cormorant est déjà serrée).
+- Cormorant Garamond et Mulish chargées par `next/font/local` (`app/fonts.ts`) : les familles
+  s'appellent `cormorant` et `mulish` dans le CSS ; aucun appel extérieur ; licences OFL jointes. Toutes deux
   préchargées : chaque page les emploie, sur tous les appareils. Mulish garde son sous-ensemble latin
   (`unicode-range`) ; après elle, le repli système sans empattement. Avenir Next, demandée le 23/11,
-  n'est plus appelée (28/11 : licence web payante). Cormorant Garamond, police des textes jusqu'au
-  22/11, n'est plus téléchargée par aucune page.
-- Deux faces de Fraunces dans une seule famille (le style et la graisse choisissent la face), une
+  n'est plus appelée (28/11 : licence web payante). Fraunces, police des titres jusqu'au 07/12, n'est
+  plus téléchargée par aucune page (ses fichiers restent dans `public/fonts` pour les e-mails déjà
+  envoyés).
+- Deux faces de Cormorant Garamond dans une seule famille (le style et la graisse choisissent la face), une
   seule face pour les textes (Regular) : `font-synthesis: none` (`styles/base.css`) interdit au
   navigateur d'inventer un gras ou un italique. Une règle qui pose `--font-style-title`, `--font-weight-title` ou
   `--font-style-display` doit aussi poser `--font-display`, et une règle qui pose `--font-body`
   remet `font-style: normal` : sans cela, un titre composé en étiquette (`<h2 class="t-label">`)
   garderait le style des titres (vérifié par `npm run audit:tokens`).
-- Fraunces 72pt est dessinée pour le grand format : elle paraît trop noire sous 25 px. Elle n'est
-  jamais employée plus petit (24 px dans les e-mails, 18 points dans les PDF) : en dessous, la police
+- La police des titres n'est jamais employée sous 25 px (24 px dans les e-mails, 18 points dans les PDF) : en dessous, la police
   des textes. Les noms de pièces dans les cartes, les lignes du panier et des commandes se composent
   dans la police des textes, comme « Le body Aura » sur la maquette PAGE PRODUIT ; sur la fiche, le
   nom prend la taille d'un titre de bloc (28 puis 32 px) : plus grand, une police au grand œil
-  prenait l'allure d'une affiche à côté des titres en Fraunces (23/11).
+  prenait l'allure d'une affiche à côté des titres (23/11).
 - La police du logo (Croisan, licence personnelle) n'est jamais chargée : le logo s'affiche à
   partir des fichiers officiels.
 - PDF (factures, étiquettes de retour) : les TTF officiels dans `assets/pdf/`
-  (`Fraunces72pt-Italic.ttf`, `CormorantGaramond-Regular.ttf`), lus par pdf-lib et intégrés au PDF,
+  (`CormorantGaramond-Italic.ttf` pour les titres depuis le 07/12, `CormorantGaramond-Regular.ttf`), lus par pdf-lib et intégrés au PDF,
   avec le logo officiel (`public/brand/awrea-logo.png`) ; `next.config.ts` les joint aux fonctions
   serveur. Inchangés depuis le passage des textes à Mulish : le texte des PDF reste en Cormorant
   Garamond (à refaire en Mulish si la Maison le souhaite).
-- E-mails : Fraunces et Mulish servies par `public/fonts/`, déclarées dans `lib/email/render.ts` et
+- E-mails : Cormorant Garamond et Mulish servies par `public/fonts/`, déclarées dans `lib/email/render.ts` et
   `lib/email/templates.ts` (Apple Mail et iOS les chargent), repli sur `Georgia, serif` et Helvetica
   (Gmail, Outlook). Même règle que le site
-  (réponse de la créatrice du 12/11) : les titres (28 px et plus) en Fraunces droite fine (300) ; la
-  signature, le nom d'une pièce et la devise du pied (24 px) en Fraunces italique (400). Le texte
+  (réponse de la créatrice du 12/11) : les titres (28 px et plus) en Cormorant Garamond droite fine (300) ;
+  la signature, le nom d'une pièce et la devise du pied (24 px) en Cormorant Garamond italique (400). Le texte
   (28/11) : « Mulish », « Helvetica Neue », Helvetica, Arial, sans-serif (`fontStacks.text`), 18 px
   sur 32, capitales de 16 px à peine ouvertes. La police d'un bloc reste au choix dans l'éditeur
   (« Mulish » pour le texte, même aperçu).
   Outlook pour Windows ne voit pas la déclaration des polices (commentaire conditionnel) et reçoit
-  Arial pour le texte et Georgia pour les textes en Fraunces (classe `e-serif`), sans quoi il
+  Arial pour le texte et Georgia pour les textes en Cormorant Garamond (classe `e-serif`), sans quoi il
   composerait en Times New Roman. Le gabarit du code de connexion de Supabase suit la même règle.
 
 ### Échelle typographique
@@ -71,8 +78,8 @@ l'œil sur les captures de la page Livraison et retours, de la fiche et de l'acc
 | `--text-step--1` | notes, aides et libellés des champs, tableaux, options | 16 px | 24 px (`--leading-note` ; `--leading-label` sur une seule ligne) |
 | `--text-step-0` | texte courant, navigation, liens, boutons, champs, prix | 18 px | 32 px (`--leading-line`, 16/9) |
 | `--text-lead` | chapeaux (`.t-lead`) | 20 px (18 px sous 480 px) | 32 px (1,6) |
-| `--text-step-1` | petits titres en Fraunces (`.t-h4`, questions de la FAQ) | 25 px | 32 px (`--lh-step-1`) |
-| `--text-step-2` à `--text-step-6` | titres en Fraunces (`.t-h3` à `.t-giant`) | 28 à 144 px selon l'écran | serré, multiples de 8 (`--lh-step-*`) |
+| `--text-step-1` | petits titres en Cormorant Garamond italique (`.t-h4`, questions de la FAQ) | 25 px | 32 px (`--lh-step-1`) |
+| `--text-step-2` à `--text-step-6` | titres en Cormorant Garamond (`.t-h3` à `.t-giant`) | 28 à 144 px selon l'écran | serré, multiples de 8 (`--lh-step-*`) |
 
 | Titre | Téléphone | Tablette | Portable | Ordinateur (1440 px) |
 | --- | --- | --- | --- | --- |
@@ -156,7 +163,7 @@ par la mannequin (`product.model`, donnée par la Maison) s'affiche sous le choi
 | Filet du pied de page | `.rule--center` | filet noir centré (blanc cassé en mode Nuit), précédé du logo simplifié « AW » (monogramme officiel, `.site-footer__mark`, 27/10/2026) ; `.rule--ink` pleine largeur ; `.rule` séparateur discret |
 | Liens du pied de page | `.link.link--quiet` | sans soulignement, un filet n'apparaît qu'au survol (27/10/2026) |
 | Envies sur les photos | `WishlistButton`, `.wish__mark` | petit cœur au fil en haut à droite de la photo, plein une fois gardé (le cœur remplace le losange le 27/10/2026) |
-| Panier latéral | `CartDrawer`, `.drawer`, `.cart-line` | photo, nom et prix ; taille et « Retirer » sur une ligne ; délai ; « Quantité » écrit en clair devant − 1 + ; détail des montants dans la zone qui défile, le pied ne garde que le total et « Commander » ; la pièce ajoutée est amenée à l'écran ; finitions du 06/12 : titre du panneau en petit titre (Fraunces italique), taille, « Quantité », moyens de paiement et total en bas de casse (le total se distingue par sa taille, 18 px), − 1 + dans une pilule au filet fin |
+| Panier latéral | `CartDrawer`, `.drawer`, `.cart-line` | photo, nom et prix ; taille et « Retirer » sur une ligne ; délai ; « Quantité » écrit en clair devant − 1 + ; détail des montants dans la zone qui défile, le pied ne garde que le total et « Commander » ; la pièce ajoutée est amenée à l'écran ; finitions du 06/12 : titre du panneau en petit titre (Cormorant Garamond italique), taille, « Quantité », moyens de paiement et total en bas de casse (le total se distingue par sa taille, 18 px), − 1 + dans une pilule au filet fin |
 | Fondu entre les pages | `PageTransition`, `.page-fade` | voile blanc cassé (noir de la nuit en mode Nuit) : couvre en 0,35 × `--dur`, s'efface en 0,6 × `--dur` ; navigation immédiate en animations apaisées |
 | Accueil : film d'ouverture et animations | `app/(site)/accueil.module.css` (§ OUVERTURE, § ANIMATIONS), `components/home/SortieFilm.tsx`, `VideoLazy` | film plein écran dès le haut de la page, en-tête posé dessus en blanc avec un voile sombre en haut, rien d'écrit, bouton pause en bas à gauche ; sur ordinateur, le film glisse plus lentement que la page et s'assombrit en la quittant, seule animation de la page ; rien en animations apaisées ni sur téléphone. L'histoire de la Maison montre une pièce en grand (7 colonnes sur 12) à côté du texte, sans le portrait de la créatrice (01/11/2026) |
 | Animations au strict minimum | `app/(site)/layout.tsx`, `styles/base.css` | choix de la créatrice du 01/11/2026 (« kitsch, vu et revu », puis « le strict minimum ») : retirés les apparitions au défilement (`RevealObserver`), le fond qui glissait d'une couleur à l'autre (`ThemeShift` : chaque section porte sa couleur), les boutons magnétiques (`Magnetic`), le halo qui suivait le curseur (`LightHalo`), la pose du film, l'ouverture animée de l'enveloppe (déjà ouverte) et les points qui pulsaient sur les silhouettes. Restent : sortie du film d'ouverture, fondu blanc entre les pages, survols discrets |
@@ -165,22 +172,23 @@ par la mannequin (`product.model`, donnée par la Maison) s'affiche sous le choi
 | Chapeau centré | `PageHeader leadCentre`, `.page-head__lead--centre` | page « À la demande » : le chapeau se centre sur l'axe du titre sur tous les écrans, jamais justifié (dossier du 02/11/2026) ; depuis le 06/12, sur toute la largeur de la page (`--measure-centre`), en lignes équilibrées |
 | Textes courts centrés | `p.t-center`, `.page-head--center .page-head__lead`, têtes de section centrées | chapeaux, introductions et notes centrés : toute la largeur de la page, lignes équilibrées (`text-wrap: balance`, `--measure-centre`, demande du 06/12 : « que le texte remplisse la largeur de la page ») ; les longs textes de lecture (CGV, FAQ, journal, colonnes à côté d'une photo) gardent leur mesure de 60 à 70 caractères ; un formulaire dans un bloc centré garde la largeur d'une colonne de texte |
 | Rythme vertical | `--space-block`, `--space-section`, `.section`, `.section--tall` | resserré le 06/12 (« réduire tous les espaces vides, un site homogène ») : 32 → 48 → 64 px entre deux blocs ; chaque section en garde autant au-dessus et au-dessous, si bien que deux sections sont séparées par 64 → 96 → 128 px partout ; la grande section (`.section--tall`) suit le même rythme ; tête de page, pied de page, fiche produit, journal et grilles sur les mêmes mesures ; une section restée vide ne laisse aucun blanc |
-| Étapes de confection (« Made to Order ») | `app/(site)/sur-commande/Frise.tsx`, `frise.module.css`, `FriseApparition.tsx`, `Delais.tsx` | cahier du 23/11/2026, sous l'ancre `#etapes` : introduction centrée, puis cinq étapes numérotées 01 à 05, chacune avec son icône au trait (24 px), son nom en étiquette, sa phrase en petit titre et son texte en note (mots officiels inchangés) ; ordinateur (dès 1024 px) : les cinq côte à côte, une ligne fine d'une icône à l'autre ; tablette et téléphone : l'une sous l'autre, la ligne descend le long des numéros, colonne centrée ; les photographies des étapes suivent en séquence noir et blanc, à leurs proportions et à la même hauteur (une rangée dès 1440 px, qui défile au doigt en dessous). « Le temps de la création » (`#delais`) : confection, préparation et expédition, livraison selon le mode (lue dans `content/settings.ts`), en trois colonnes à filets dès la tablette ; apparitions douces au défilement sur cette page seulement |
+| Étapes de confection (« Made to Order ») | `app/(site)/sur-commande/Frise.tsx`, `frise.module.css`, `Delais.tsx`, `sur-commande.module.css` | cahier du 23/11/2026, refonte du 07/12 (« revoit le design de la page carrément », « rajoute des photos pour éviter que ça fasse trop texte »), sous l'ancre `#etapes` : l'en-tête au fer à gauche (surtitre, titre, introduction), puis les cinq étapes en images, comme les pages d'un magazine : chacune sa photographie de l'atelier en noir et blanc (portrait) et, à côté, son grand numéro dans la police des titres, son nom en étiquette, sa phrase en titre et son texte (mots officiels inchangés) ; sur ordinateur (dès 1024 px), la photo et le texte côte à côte, la photo passant d'un côté à l'autre d'une étape à la suivante ; sur téléphone, la photo puis le texte ; les photos seules, sans icônes (l'un ou l'autre, pas les deux). « Le temps de la création » (`#delais`) : confection, préparation et expédition, livraison selon le mode (lue dans `content/settings.ts`), trois lignes à filet fin, l'icône et le nom à gauche, le contenu à droite. Rien ne bouge au défilement |
 | Sommaire des pages légales | `LegalView`, `.legal__toc` | deux niveaux (rubriques numérotées quand les titres ne le sont pas, intertitres en retrait) ; à gauche du texte et toujours visible sur ordinateur, au-dessus sur téléphone |
 | Cartes de la page collection | `.media--card`, `.product-card__media` | photo aux angles arrondis (16 px) ; `.media--soft` pour les vignettes (8 px) |
 | Carte « Le body Aura, 70,00 € » | `components/commerce/ProductCard.tsx`, `.product-card__body` | sous la photo, au fer à gauche : la pastille « Nouveau », le nom dans la police des textes, 18 px (`.t-body`), le prix à la ligne, puis le délai de fabrication (`.product-card__lead`) |
 | Mention « visuel provisoire » | `ProvisionalNote`, `.visuel-provisoire` | note de 16 px en texte secondaire, sur sa ligne, juste sous la photo provisoire, jamais en surimpression ; `Media` l'ajoute avec la prop `provisoire` |
-| Titres « Contact », « Collection Hypnotic Lace » | `PageHeader` (`.page-head--center`) | très grand titre en Fraunces 120pt Light, centré ; `align="left"` quand une photo ou un formulaire l'accompagne ; `giant` pour les pages éditoriales |
-| Filtres « Catégorie + », « Prix + » | `.disclosure` | intitulé en bas de casse, filet fin dessous, « + » fermé, « − » ouvert ; `.disclosure--question` (FAQ) : question en Fraunces 25 / 32 px |
+| Titres « Contact », « Collection Hypnotic Lace » | `PageHeader` (`.page-head--center`) | très grand titre en Cormorant Garamond Light, centré ; `align="left"` quand une photo ou un formulaire l'accompagne ; `giant` pour les pages éditoriales |
+| Filtres « Catégorie + », « Prix + » | `.disclosure` | intitulé en bas de casse, filet fin dessous, « + » fermé, « − » ouvert ; `.disclosure--question` (FAQ) : question en Cormorant Garamond italique 25 / 32 px |
 | Navigation « Accueil », « Collections ⌄ » | `.link`, `.t-nav` | police des textes, 18 px, en bas de casse, sans interlettrage ajouté ; la page en cours reste soulignée, `.link--quiet` ne se souligne qu'au survol |
-| En-tête du site | `components/layout/Header.tsx`, `Menu.tsx` (`HeaderBar`) | collant : le logo entier centré au-dessus des cinq entrées centrées, puis, au défilement, une bande compacte avec le monogramme et la même navigation ; navigation visible dès 768 px, menu plein écran (`<dialog>`) sur téléphone ; sur l'accueil (`data-accueil`, 01/11/2026), l'en-tête est posé en blanc sur le film d'ouverture et ne prend pas de place dans la page, et le téléphone montre aussi le logo entier (80 px) au-dessus de la bande ; entrées dans `content/site/fr/navigation.json` ; finitions du 06/12 : sous-entrées du menu déroulant en 16 px gris (l’encre au survol, au clavier et pour la page en cours), écart de 48 px ; bas du menu du téléphone : sous un filet fin, « Prendre rendez-vous », « Mon compte » et « Instagram » en petit et en gris (`raccourcis` dans `navigation.json`) |
+| En-tête du site | `components/layout/Header.tsx`, `Menu.tsx` (`HeaderBar`) | collant : le logo entier centré au-dessus des cinq entrées centrées, puis, au défilement, une bande compacte avec le monogramme et la même navigation ; navigation visible dès 768 px, menu plein écran (`<dialog>`) sur téléphone ; sur l'accueil (`data-accueil`, 01/11/2026), l'en-tête est posé en blanc sur le film d'ouverture et ne prend pas de place dans la page, et le téléphone montre aussi le logo entier (80 px) au-dessus de la bande ; entrées dans `content/site/fr/navigation.json` ; finitions du 06/12 : sous-entrées du menu déroulant en 16 px gris (l’encre au survol, au clavier et pour la page en cours), écart de 48 px ; bas du menu du téléphone : sous un filet fin, « Prendre rendez-vous », « Mon compte » et « Instagram » en petit et en gris (`raccourcis` dans `navigation.json`) ; à droite (07/12) : la petite icône de compte (lien vers `/compte`, nommée « Compte » pour les lecteurs d’écran), après la loupe de « Rechercher » sur tablette et ordinateur (le mot seul dès 1440 px, où la place ne manque plus), avant « Panier » sur téléphone ; entrées du menu du téléphone en Mulish 25 / 32 px (07/12 : la police des titres y « faisait bizarre »), sans cadre de focus quand le menu s’ouvre au doigt (le focus va au panneau ; au clavier, il va à la première entrée) |
+| Fenêtre « Profitez de votre privilège » | `components/marketing/FenetrePrivilege.tsx`, `.privilege` | feuille au filet fin, centrée sur ordinateur, posée en bas de l’écran sur téléphone ; au-dessus du titre, l’avantage en très grand dans la police des titres (« 10 % », chiffres alignés, 56 puis 96 px) et la ligne qui le précise en chapeau, sans aplat ni couleur (07/12 : « pas assez marquant », puis « reste épuré ») ; mode Nuit sur un noir à peine levé (`--color-night-soft`) ; consentement à la taille des notes ; bouton sur toute la largeur au téléphone ; aucun cadre de focus à l’ouverture |
 | Chevron « ⌄ » des menus | `components/ui/Chevron.tsx`, `.chevron` | le signe n'existe dans aucune des deux polices : trait fin en SVG, à la couleur du texte, décoratif (l'état est porté par `aria-expanded`) |
 | Icônes au fil | `components/ui/Icon.tsx` (tracés : `components/ui/icones.ts`), `.icone` (20 px), `.icone--l` (24 px), `.link--icone` | un seul jeu, sans bibliothèque (cahier du 23/11/2026) : trait de 1 px quelle que soit la taille, sans remplissage, à la couleur du texte (mode Nuit automatique), décoratives (`aria-hidden`) ; famille de couture (ciseaux, horloge, colis, coche, étoffe, règle, enveloppe, cintre, aiguille, domicile) employée seulement là où elle aide : les cinq étapes et les délais de Savoir-faire, le bloc « Créée pour vous », la règle de « Trouver ma taille », le colis de la livraison dans le panier, l'enveloppe de l'e-mail sur Contact ; jamais une icône par ligne. `.link--icone` : le filet ne souligne que les mots et la zone sensible gagne 8 px en haut et en bas |
-| Lettre « Suivez-nous » (maquette NEWSLETTER) | `NewsletterBlock`, `NewsletterForm` (`components/ui/NewsletterForm.tsx`) | surtitre, titre et formulaire complet (Nom, Prénom, E-mail, Téléphone facultatif, consentement, `.btn--block`) ; version compacte (`compact`) : e-mail et consentement, dans le pied de page ; textes dans `content/site/fr/site.json` (clé `lettre`) |
+| Lettre « Suivez-nous » (maquette NEWSLETTER) | `NewsletterBlock`, `NewsletterForm` (`components/ui/NewsletterForm.tsx`) | surtitre, titre et formulaire complet (Nom, Prénom, E-mail, Téléphone facultatif, consentement, `.btn--block`) ; version compacte (`compact`) : e-mail et consentement, dans le pied de page, sur l'accueil et dans les blocs de l'éditeur (07/12 : une seule version visible, la courte ; le formulaire complet ne sert plus qu'à la page Bientôt) ; textes dans `content/site/fr/site.json` (clé `lettre`) |
 | Intitulés « LA MARQUE », « SERVICE CLIENT » | `.t-label`, `.eyebrow` | capitales 16 px, interlettrage léger (0,04 em) |
 | Tailles, options | `.chip`, `.segmented` | pilules au filet, pleines une fois choisies |
 | Prix « 70,00 € » | `.price` | 18 px, chiffres alignés |
-| Nom de pièce « Le body Aura » (cartes, lignes) | `.t-body` ou la classe de la carte | police des textes, 18 px, comme la maquette ; jamais Fraunces sous 25 px |
+| Nom de pièce « Le body Aura » (cartes, lignes) | `.t-body` ou la classe de la carte | police des textes, 18 px, comme la maquette ; jamais la police des titres sous 25 px |
 | Logo | `components/brand/Logo.tsx`, `.logo-mask` | fichier officiel en masque, couleur du texte ; proportions du fichier (708:293 pour le logo entier, 380:325 pour le monogramme) ; le conteneur fixe la hauteur (`--logo-h` : `--size-logo`, 48 px, dans l'Atelier, le bon de livraison et le pied de page ; jamais moins, sinon « PARIS » devient illisible) ; nom accessible « Awrea Paris » ; e-mails : le fichier PNG (`awrea-logo-blanc.png` sur la bande noire), jamais une police |
 
 Chaque primitive suit le mode Nuit par les rôles de couleur (`--fg`, `--bg`, `--fg-soft`, `--line`)
@@ -189,20 +197,20 @@ et les animations apaisées par la durée unique (`--dur`).
 ### Contrôles automatiques
 
 - `npm run audit:tokens` : valeurs en dur, italique hors de la police des titres, police des
-  textes sans style droit, Fraunces sous 25 px, polices retirées (Instrument Serif, Inter Tight,
-  General Sans) et police du logo (code, contenus, gabarits d'e-mails de Supabase), Cormorant
-  Garamond ailleurs que dans les PDF, pile des textes (`var(--font-mulish)`), Mulish préchargée,
+  textes sans style droit, police des titres sous 25 px, polices retirées (Fraunces depuis le
+  07/12, Instrument Serif, Inter Tight, General Sans) et police du logo (code, contenus, gabarits
+  d'e-mails de Supabase), pile des textes (`var(--font-mulish)`), Mulish préchargée,
   Avenir ou Avenir Next appelée nulle part (piles, déclarations, code, gabarits d'e-mails), arrondis
   hors des tokens `--radius-*`, tailles de texte sous 16 px, interlignages des tokens hors de la
   grille, fichiers de `styles/fonts`.
 - `tests/e2e/homogeneite.spec.ts` (avec `tests/e2e/design-audit.ts`) : sur téléphone, tablette et
-  ordinateur, seulement deux piles de polices (Fraunces ; Mulish), l'italique
-  réservé aux titres en Fraunces, aucun texte sous 16 px, interlignages des paragraphes dans la
+  ordinateur, seulement deux piles de polices (Cormorant Garamond ; Mulish),
+  l'italique réservé aux titres en Cormorant Garamond, aucun texte sous 16 px, interlignages des paragraphes dans la
   police des textes sur la grille de 8 px, entre 1,45 et 1,8 (1,6 pour les chapeaux), grille de 8 px, paragraphes alignés à gauche sur téléphone, justifiés au-delà
   seulement sans espace de plus de 2 fois l'espace normal et avec 50 caractères par ligne au moins,
   75 caractères par ligne au plus, et
-  chaque texte aligné sur le bord de son titre (2 px près) ; et les polices téléchargées : Fraunces
-  et Mulish préchargées, jamais Cormorant Garamond ni Avenir.
+  chaque texte aligné sur le bord de son titre (2 px près) ; et les polices téléchargées : Cormorant
+  Garamond et Mulish préchargées, jamais Fraunces ni Avenir.
 
 ## Atelier : interface d'outil (09/11)
 

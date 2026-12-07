@@ -172,6 +172,19 @@ test.describe("Collection sur téléphone", () => {
 });
 
 test.describe("Fiche d'une pièce", () => {
+  // visite du 07/12 : la fiche se terminait sans rien pour continuer
+  test("fin de la fiche : « Pour l’accompagner », d’autres pièces de la collection, jamais la pièce elle-même", async ({ page, isMobile }) => {
+    await open(page, "/boutique/robe-odessa");
+    const bloc = page.locator("section", { has: page.getByRole("heading", { level: 2, name: catalogue.completer.titre }) });
+    const cartes = bloc.locator(".product-card a[href^='/boutique/']");
+    // deux cartes côte à côte sur téléphone, trois dès la tablette
+    await expect(cartes.filter({ visible: true })).toHaveCount(isMobile ? 2 : 3);
+    const liens = await cartes.evaluateAll((els) => els.map((a) => a.getAttribute("href")));
+    expect(liens).not.toContain("/boutique/robe-odessa");
+    // les autres familles d'abord : sous une robe, un body
+    expect(liens[0]).toMatch(/^\/boutique\/(body|top)-/);
+  });
+
   // cahier de la créatrice du 23/11 : la pièce faite pour vous, expliquée sans quitter la fiche
   test("bloc « Créée pour vous » : sous le bouton, trois repères, le délai de confection, le lien vers les étapes", async ({ page }) => {
     await open(page, "/boutique/robe-aria");
@@ -228,7 +241,7 @@ test.describe("Fiche d'une pièce", () => {
     await open(page, "/boutique/body-aura");
     const h1 = page.getByRole("heading", { level: 1, name: "Le body Aura" });
     await expect(h1).toBeVisible();
-    // nom de la pièce dans la police des textes, comme sur la maquette (Mulish) ; jamais Fraunces
+    // nom de la pièce dans la police des textes, comme sur la maquette (Mulish) ; jamais la police des titres
     await expect(h1).toHaveCSS("font-family", /^mulish, "mulish Fallback", /);
     await expect(h1).toHaveCSS("font-style", "normal");
     const main = page.locator("main");

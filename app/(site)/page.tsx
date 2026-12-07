@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import Link from "@/components/ui/Link";
 import { getDoc, isEditing } from "@/lib/edition/read";
@@ -74,26 +75,28 @@ export default async function HomePage() {
               {maison.texte.accroche}
             </p>
           </header>
+          {/* la pièce en grand et, à côté, le texte de la Maison, sa chute et le bouton en une seule
+              colonne qui accompagne la photo au défilement sur ordinateur (07/12 : le texte seul au
+              bas d'une colonne vide « fait vide ») */}
           <div className={`${ed.split} ${styles.grande} ${ed.apresTete}`}>
             <Visuel image={maison.image} sizes="(min-width: 64rem) 55vw, (min-width: 48rem) 31rem, 100vw" />
-            {/* le texte de la Maison sur quatre lignes, « Lire la suite » le déplie (06/12) */}
-            <div className={ed.texte}>
-              <Repli actif={!editing} plus={site.repli.plus} moins={site.repli.moins} officiel>
-                {maison.texte.paragraphe}
-              </Repli>
+            {/* le texte de la Maison par ses deux premières phrases entières, « Lire la suite » le
+                déplie (06/12 ; 07/12 : plus de texte coupé par « … ») */}
+            <div className={`${ed.texte} ${styles.maisonTexte}`}>
+              <Repli texte={maison.texte.paragraphe} phrases={2} actif={!editing} plus={site.repli.plus} moins={site.repli.moins} officiel />
+              <div className={`${ed.chute} ${styles.maisonChute}`} data-officiel>
+                {maison.texte.chute.map((ligne) => (
+                  <p key={ligne} className="t-lead">
+                    {ligne}
+                  </p>
+                ))}
+              </div>
+              <div className={`${ed.action} ${styles.maisonAction}`}>
+                <Link href={maison.cta.href} className="btn">
+                  {maison.cta.label}
+                </Link>
+              </div>
             </div>
-          </div>
-          <div className={`${ed.chute} ${ed.centre}`} data-officiel>
-            {maison.texte.chute.map((ligne) => (
-              <p key={ligne} className="t-lead t-center">
-                {ligne}
-              </p>
-            ))}
-          </div>
-          <div className={`${ed.action} ${ed.centre}`}>
-            <Link href={maison.cta.href} className="btn">
-              {maison.cta.label}
-            </Link>
           </div>
         </div>
       </Section>
@@ -104,8 +107,8 @@ export default async function HomePage() {
           <Visuel image={col.image} sizes="(min-width: 64rem) 45vw, (min-width: 48rem) 31rem, 100vw" />
           <div className={ed.texte}>
             <div className={ed.tete}>
-              <div className={ed.tete} data-officiel>
-                <h2 id="accueil-collection" className="t-display">
+              <div className={`${ed.tete} cadre-une-ligne`} data-officiel>
+                <h2 id="accueil-collection" className="t-display t-une-ligne" style={{ "--lettres": col.texte.titre.length } as CSSProperties}>
                   {col.texte.titre}
                 </h2>
                 <p className="t-lead t-left">
@@ -189,7 +192,7 @@ export default async function HomePage() {
             </p>
           </div>
           <div className={ed.formulaire}>
-            <NewsletterForm source="home" />
+            <NewsletterForm source="home" compact />
           </div>
         </div>
       </Section>

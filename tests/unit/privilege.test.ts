@@ -156,6 +156,6 @@ test("fenêtre : jamais pour une inscrite, au plus une fois tous les 30 jours, j
   assert.equal(peutAfficher({ inscrite: true }, maintenant), false);
   assert.equal(peutAfficher({ vu: jours(-29).toISOString() }, maintenant), false);
   assert.equal(peutAfficher({ vu: jours(-30).toISOString() }, maintenant), true);
-  for (const p of ["/commande", "/commande/confirmation", "/compte", "/compte/commandes", "/suivi/AW-1", "/lettres/confirmation", "/panier"]) assert.equal(pageExclue(p), true, p);
-  for (const p of ["/", "/boutique", "/boutique/robe-odessa", "/collections/hypnotic-lace", "/compteur"]) assert.equal(pageExclue(p), false, p);
+  for (const p of ["/commande", "/commande/confirmation", "/compte", "/compte/commandes", "/suivi/AW-1", "/lettres/confirmation", "/panier", "/boutique/robe-odessa"]) assert.equal(pageExclue(p), true, p);
+  for (const p of ["/", "/boutique", "/collections/hypnotic-lace", "/compteur"]) assert.equal(pageExclue(p), false, p);
 });
