@@ -1,8 +1,8 @@
 /**
  * Audit d'homogénéité d'une page, exécuté dans le navigateur (testeur « homogénéité ») :
- * piles de polices (Fraunces pour les titres ; Mulish pour les textes, choix de la créatrice du
+ * piles de polices (Cormorant Garamond pour les titres ; Mulish pour les textes, choix de la créatrice du
  * 28/11), italiques
- * (seulement les titres en Fraunces), textes sous 16 px, couleurs saturées (aucune dorure dans
+ * (seulement les titres en Cormorant Garamond), textes sous 16 px, couleurs saturées (aucune dorure dans
  * l'interface), espacements sur la grille de 8 px, interlignage 1,6 du texte courant (et notes sur
  * la grille), paragraphes justifiés seulement sur tablette et ordinateur, avec césure et assez de
  * caractères par ligne pour qu'aucun trou ne se creuse entre les mots, et mesure des paragraphes
@@ -83,8 +83,8 @@ export function auditInPage(): DesignAudit {
           .map((f) => f.replace(/["']/g, "").trim())
           .join(", "),
       );
-      // l'italique appartient aux titres en Fraunces (petits titres en Fraunces 72pt Italic)
-      if ((cs.fontStyle === "italic" || cs.fontStyle.startsWith("oblique")) && !/fraunces/i.test(cs.fontFamily)) italics.add(describe(el));
+      // l'italique appartient aux titres (petits titres en Cormorant Garamond Italic)
+      if ((cs.fontStyle === "italic" || cs.fontStyle.startsWith("oblique")) && !/cormorant/i.test(cs.fontFamily)) italics.add(describe(el));
       const size = parseFloat(cs.fontSize);
       if (size > 0 && size < 15.9) small.add(`${describe(el)} ${cs.fontSize}`);
       // interlignage des paragraphes dans la police des textes : toujours sur la grille de 8 px ; 1,6

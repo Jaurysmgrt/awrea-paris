@@ -66,6 +66,14 @@ type SiteTexts = typeof import("@/content/site/fr/site.json");
 /* ------------------------------------------------------------------- outils */
 
 /** préchargement à l'intention : le code et l'index de la recherche arrivent pendant que la main approche */
+/**
+ * Le menu a-t-il été ouvert au clavier (Entrée ou Espace : un clic de détail 0) ? Au clavier, le
+ * focus entre sur la première entrée ; au doigt ou à la souris, il se pose sur le menu lui-même,
+ * sans cadre de focus sur « Accueil » (demande du 07/12 : le cadre blanc faisait « bizarre » sur
+ * iPhone). Tab mène ensuite aux entrées comme avant.
+ */
+let menuOuvertAuClavier = false;
+
 function warmSearch() {
   void loadSearch();
   loadSearchIndex().catch(() => undefined);
@@ -263,7 +271,10 @@ export function HeaderBar({ nav }: { nav: NavigationDoc }) {
 
         <div ref={bandRef} className="site-header__band">
           <div className="site-header__inner container">
-            <button type="button" className="site-header__menu link link--quiet" aria-haspopup="dialog" aria-expanded={menuOpen} aria-controls="site-menu" onClick={() => setMenuOpen(true)}>
+            <button type="button" className="site-header__menu link link--quiet" aria-haspopup="dialog" aria-expanded={menuOpen} aria-controls="site-menu" onClick={(e) => {
+                menuOuvertAuClavier = e.detail === 0;
+                setMenuOpen(true);
+              }}>
               <span className="site-header__burger" aria-hidden="true" />
               {t.menu}
             </button>
@@ -390,7 +401,8 @@ export function Menu({ open, onClose, nav, actions, onSearch }: { open: boolean;
       document.documentElement.classList.add("is-locked");
       lenis()?.stop();
       verrou.current = true;
-      d.querySelector<HTMLElement>("a")?.focus({ preventScroll: true });
+      if (menuOuvertAuClavier) d.querySelector<HTMLElement>("a")?.focus({ preventScroll: true });
+      else d.focus({ preventScroll: true });
     } else {
       if (d.open) d.close();
       if (verrou.current) {
@@ -436,7 +448,7 @@ export function Menu({ open, onClose, nav, actions, onSearch }: { open: boolean;
   };
 
   return (
-    <dialog id="site-menu" ref={ref} className="site-menu" data-theme="ivory" data-open={open} aria-label={t.menu.titre} onClose={onClose}>
+    <dialog id="site-menu" ref={ref} className="site-menu" data-theme="ivory" data-open={open} aria-label={t.menu.titre} tabIndex={-1} onClose={onClose}>
       <div className="site-menu__inner container">
         <div className="site-menu__bar">
           <button type="button" className="site-menu__close link link--quiet" onClick={onClose}>

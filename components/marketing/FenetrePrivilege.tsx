@@ -77,6 +77,9 @@ export function FenetrePrivilege() {
     const lenis = (window as unknown as { __lenis?: { stop: () => void; start: () => void } }).__lenis;
     if (ouverte && !d.open) {
       d.showModal();
+      // la fenêtre elle-même reçoit le focus, pas « Fermer » : aucun cadre de focus à l'ouverture
+      // (iPhone, demande du 07/12) ; le premier Tab mène à « Fermer », puis au formulaire
+      d.focus({ preventScroll: true });
       lenis?.stop();
     } else if (!ouverte && d.open) {
       d.close();
@@ -150,6 +153,7 @@ export function FenetrePrivilege() {
       /* nom stable, avant comme après l'envoi : le titre de la créatrice */
       aria-label={t.texte.titre}
       aria-describedby={`${id}-texte`}
+      tabIndex={-1}
       onCancel={(e) => {
         e.preventDefault();
         fermer();
@@ -161,91 +165,99 @@ export function FenetrePrivilege() {
       data-lenis-prevent=""
     >
       {ouverte ? (
-        <div className="privilege__panel stack-m">
+        <div className="privilege__panel">
           <BoutonFermer onClick={fermer} nom={t.fermer} className="privilege__fermer" />
-          {etat === "merci" ? (
-            <div className="stack-m" role="status">
-              <h2 id={`${id}-titre`} ref={merciRef} tabIndex={-1} className="t-h3 privilege__titre">
-                {t.merci.titre}
-              </h2>
-              <p id={`${id}-texte`} className="t-body t-left">
-                {t.merci.texte}
-              </p>
-            </div>
-          ) : (
-            <>
-              <div className="stack-m" data-officiel="">
-                <h2 id={`${id}-titre`} className="t-h3 privilege__titre">
-                  {t.texte.titre}
+          {/* l'avantage, mis en avant (demande du 07/12 : « pas assez marquant », puis « reste épuré ») :
+              le chiffre en très grand dans la police des titres, la ligne qui le précise dessous */}
+          <div className="privilege__avantage">
+            <p className="privilege__chiffre">{t.avantage.chiffre}</p>
+            <p className="t-lead t-left privilege__offre">{t.avantage.offre}</p>
+          </div>
+          <div className="privilege__corps stack-m">
+            {etat === "merci" ? (
+              <div className="stack-m" role="status">
+                <h2 id={`${id}-titre`} ref={merciRef} tabIndex={-1} className="t-h3 privilege__titre">
+                  {t.merci.titre}
                 </h2>
-                <div id={`${id}-texte`} className="stack-s">
-                  {t.texte.paragraphes.map((p, i) => (
-                    <p key={i} className="t-body t-left">
-                      {p}
-                    </p>
-                  ))}
-                </div>
+                <p id={`${id}-texte`} className="t-body t-left">
+                  {t.merci.texte}
+                </p>
               </div>
-              <form className="stack-m" onSubmit={envoyer} noValidate>
-                <div className="field">
-                  <label className="field__label" htmlFor={`${id}-email`}>
-                    {t.email}
-                  </label>
-                  <input
-                    id={`${id}-email`}
-                    name="email"
-                    type="email"
-                    required
-                    autoComplete="email"
-                    maxLength={EMAIL_MAX}
-                    className="field__input"
-                    onChange={() => setErreurs((e) => e.filter((c) => c !== "email"))}
-                    {...a11y("email")}
-                  />
-                  {enErreur("email") ? (
-                    <p id={`${id}-email-erreur`} className="field__error">
-                      {t.erreurs.email}
+            ) : (
+              <>
+                <div className="stack-m" data-officiel="">
+                  <h2 id={`${id}-titre`} className="t-h3 privilege__titre">
+                    {t.texte.titre}
+                  </h2>
+                  <div id={`${id}-texte`} className="stack-s">
+                    {t.texte.paragraphes.map((p, i) => (
+                      <p key={i} className="t-body t-left">
+                        {p}
+                      </p>
+                    ))}
+                  </div>
+                </div>
+                <form className="stack-m" onSubmit={envoyer} noValidate>
+                  <div className="field">
+                    <label className="field__label" htmlFor={`${id}-email`}>
+                      {t.email}
+                    </label>
+                    <input
+                      id={`${id}-email`}
+                      name="email"
+                      type="email"
+                      required
+                      autoComplete="email"
+                      maxLength={EMAIL_MAX}
+                      className="field__input"
+                      onChange={() => setErreurs((e) => e.filter((c) => c !== "email"))}
+                      {...a11y("email")}
+                    />
+                    {enErreur("email") ? (
+                      <p id={`${id}-email-erreur`} className="field__error">
+                        {t.erreurs.email}
+                      </p>
+                    ) : null}
+                  </div>
+                  <div>
+                    <label className="check privilege__consentement" htmlFor={`${id}-consentement`}>
+                      <input id={`${id}-consentement`} type="checkbox" name="consent" required onChange={() => setErreurs((e) => e.filter((c) => c !== "consentement"))} {...a11y("consentement")} />
+                      <span>{t.consentement}</span>
+                    </label>
+                    {enErreur("consentement") ? (
+                      <p id={`${id}-consentement-erreur`} className="field__error">
+                        {t.erreurs.consentement}
+                      </p>
+                    ) : null}
+                  </div>
+                  <Turnstile action="newsletter" />
+                  <div>
+                    <button type="submit" className="btn" aria-disabled={etat === "envoi" || undefined}>
+                      {etat === "envoi" ? t.envoi : t.bouton}
+                    </button>
+                  </div>
+                  {alerte ? (
+                    <p className="field__error" role="alert">
+                      {alerte}
                     </p>
                   ) : null}
-                </div>
-                <div>
-                  <label className="check" htmlFor={`${id}-consentement`}>
-                    <input id={`${id}-consentement`} type="checkbox" name="consent" required onChange={() => setErreurs((e) => e.filter((c) => c !== "consentement"))} {...a11y("consentement")} />
-                    <span>{t.consentement}</span>
-                  </label>
-                  {enErreur("consentement") ? (
-                    <p id={`${id}-consentement-erreur`} className="field__error">
-                      {t.erreurs.consentement}
+                  <div className="privilege__pied">
+                    <button type="button" className="link link--quiet privilege__deplier" aria-expanded={conditions} aria-controls={`${id}-conditions`} onClick={() => setConditions((v) => !v)}>
+                      {t.conditionsTitre}
+                    </button>
+                    <p className="t-note t-left privilege__conditions">
+                      <span id={`${id}-conditions`} className="privilege__conditions-texte" data-replie={!conditions || undefined}>
+                        {t.conditions}
+                      </span>{" "}
+                      <Link href={t.confidentialite.href} className="text-link">
+                        {t.confidentialite.label}
+                      </Link>
                     </p>
-                  ) : null}
-                </div>
-                <Turnstile action="newsletter" />
-                <div>
-                  <button type="submit" className="btn" aria-disabled={etat === "envoi" || undefined}>
-                    {etat === "envoi" ? t.envoi : t.bouton}
-                  </button>
-                </div>
-                {alerte ? (
-                  <p className="field__error" role="alert">
-                    {alerte}
-                  </p>
-                ) : null}
-                <div className="privilege__pied">
-                  <button type="button" className="link link--quiet privilege__deplier" aria-expanded={conditions} aria-controls={`${id}-conditions`} onClick={() => setConditions((v) => !v)}>
-                    {t.conditionsTitre}
-                  </button>
-                  <p className="t-note t-left privilege__conditions">
-                    <span id={`${id}-conditions`} className="privilege__conditions-texte" data-replie={!conditions || undefined}>
-                      {t.conditions}
-                    </span>{" "}
-                    <Link href={t.confidentialite.href} className="text-link">
-                      {t.confidentialite.label}
-                    </Link>
-                  </p>
-                </div>
-              </form>
-            </>
-          )}
+                  </div>
+                </form>
+              </>
+            )}
+          </div>
         </div>
       ) : null}
     </dialog>

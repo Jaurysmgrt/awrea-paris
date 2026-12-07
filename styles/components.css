@@ -85,8 +85,8 @@
   }
 
   /* ============================================================ TYPOGRAPHIE
-     Fraunces pour les titres (très grands, interlignage serré : Fraunces 120pt Light droite pour les
-     grands titres, Fraunces 72pt Italic pour les petits titres de 25 px) ; Mulish Regular pour les
+     Cormorant Garamond pour les titres (très grands, interlignage serré : Cormorant Garamond Light droite pour les
+     grands titres, Cormorant Garamond Italic pour les petits titres de 25 px) ; Mulish Regular pour les
      textes, la navigation, les boutons et les formulaires (choix de la créatrice du 28/11 ; tailles
      du 23/11 : 18 px sur 32 px, chapeaux 20 px sur 32 px, jamais sous 16 px).
      Interlignages sur la grille de 8 px. */
@@ -120,7 +120,7 @@
     line-height: var(--lh-step-2);
     letter-spacing: 0;
   }
-  /* petits titres : 25 px, le plancher de Fraunces (dessinée pour le grand format, elle paraît
+  /* petits titres : 25 px, le plancher de la police des titres (dessinée pour le grand format, elle paraît
      trop noire en dessous) */
   .t-h4 {
     font-family: var(--font-display);
@@ -1051,7 +1051,7 @@
   .disclosure__body {
     padding-bottom: var(--spacing-m);
   }
-  /* questions de la FAQ : petits titres en Fraunces (25 px sur 32 px, souvent sur plusieurs lignes) */
+  /* questions de la FAQ : petits titres en Cormorant Garamond (25 px sur 32 px, souvent sur plusieurs lignes) */
   .disclosure--question > summary {
     font-family: var(--font-display);
     font-style: var(--font-style-display);

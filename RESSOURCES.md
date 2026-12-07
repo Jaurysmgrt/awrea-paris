@@ -20,18 +20,30 @@ un fichier.
 
 Les polices provisoires Instrument Serif, General Sans et Inter Tight sont retirées du site.
 
+### Police des titres : Cormorant Garamond (demande du 07/12/2026)
+
+Fraunces (`POLICE TITRES.ttf`, `POLICE GRANDS TITRES.ttf`) paraissait « un peu manuscrite » : les
+titres passent en Cormorant Garamond, la police de `POLICE TEXTES.ttf`, déjà fournie par la Maison.
+Deux faces statiques tirées de la police variable de Google Fonts (SIL Open Font License 1.1,
+licence jointe `styles/fonts/OFL-cormorant-garamond.txt`) : Light 300 droite pour les grands titres
+(`styles/fonts/cormorant-garamond-latin-300.woff2`, 26 Ko) et Italic 400 pour les petits titres
+(`styles/fonts/cormorant-garamond-latin-400-italic.woff2`, 29 Ko), mêmes caractères que les fichiers
+Fraunces, chiffres alignés compris ; copies dans `public/fonts` pour les e-mails et
+`assets/pdf/CormorantGaramond-Italic.ttf` pour les PDF. Les fichiers Fraunces de `public/fonts`
+restent pour les e-mails déjà envoyés.
+
 ### Police des textes : Mulish (choix de la créatrice du 28/11/2026)
 
 Le 23/11, la créatrice a demandé Avenir Next Regular pour les textes, la navigation, les menus, les
 boutons, les formulaires et les petits textes. Avenir Next est une police commerciale (Monotype) :
 l'afficher à toutes les clientes demande une licence web payante. **Choix de la créatrice du 28/11 :
 Mulish partout, Avenir Next demandant une licence web payante.** Avenir Next est abandonnée : aucun
-fichier, aucune pile ne l'appelle, aucun emplacement n'est prévu pour elle. Fraunces reste pour les
-titres.
+fichier, aucune pile ne l'appelle, aucun emplacement n'est prévu pour elle. Fraunces est restée pour les
+titres jusqu'au 07/12, remplacée alors par Cormorant Garamond (ci-dessous).
 
 | Police | Où elle s'affiche | Fichier dans le projet | Droits d'usage web |
 | --- | --- | --- | --- |
-| Mulish Regular, graisse 400 (The Mulish Project Authors) | Partout : iPhone, Mac, Windows, Android, et les e-mails qui chargent les polices (Apple Mail, iOS). Préchargée comme Fraunces (`app/fonts.ts`), puis le repli système sans empattement (`--font-body`) | `styles/fonts/mulish-latin-400.woff2` et, pour les e-mails, `public/fonts/mulish-latin-400.woff2` (13 Ko), sous-ensemble latin de Google Fonts, pris dans le paquet npm `@fontsource/mulish` 5.3.0 (version 3.603 de la police), sans l'ajouter aux dépendances | SIL Open Font License 1.1 : usage web, incorporation et réduction autorisés ; licence jointe (`styles/fonts/OFL-mulish.txt`, `public/fonts/OFL-mulish.txt`). Aucun nom réservé |
+| Mulish Regular, graisse 400 (The Mulish Project Authors) | Partout : iPhone, Mac, Windows, Android, et les e-mails qui chargent les polices (Apple Mail, iOS). Préchargée comme la police des titres (`app/fonts.ts`), puis le repli système sans empattement (`--font-body`) | `styles/fonts/mulish-latin-400.woff2` et, pour les e-mails, `public/fonts/mulish-latin-400.woff2` (13 Ko), sous-ensemble latin de Google Fonts, pris dans le paquet npm `@fontsource/mulish` 5.3.0 (version 3.603 de la police), sans l'ajouter aux dépendances | SIL Open Font License 1.1 : usage web, incorporation et réduction autorisés ; licence jointe (`styles/fonts/OFL-mulish.txt`, `public/fonts/OFL-mulish.txt`). Aucun nom réservé |
 
 - Mesures : Mulish, mesurée sur son fichier, a une hauteur d'x de 0,50 em et une chasse moyenne de
   0,453 em sur les textes français du site. Texte courant de 18 px, 16 px au plus petit, mesure de

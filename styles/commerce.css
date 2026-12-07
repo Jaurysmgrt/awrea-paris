@@ -48,7 +48,7 @@
     height: 100%;
     object-fit: cover;
   }
-  /* sous la photo, sur une ligne : le nom au fer à gauche (police des textes, jamais Fraunces sous
+  /* sous la photo, sur une ligne : le nom au fer à gauche (police des textes, jamais Cormorant Garamond sous
      25 px), le prix au fer à droite ; sur une carte étroite, le prix passe dessous */
   .product-card__body {
     display: flex;
@@ -560,6 +560,14 @@
     opacity: 1;
     transform: none;
   }
+  /* la fenêtre reçoit le focus à son ouverture (07/12) : aucun cadre autour d'elle */
+  .privilege:focus {
+    outline: none;
+  }
+  /* mode Nuit : un noir à peine levé, la feuille se détache de la page assombrie (07/12) */
+  html[data-mode="dark"] .privilege {
+    --bg: var(--color-night-soft);
+  }
   @starting-style {
     .privilege[open] {
       opacity: 0;
@@ -596,6 +604,31 @@
   .privilege__conditions {
     color: var(--fg-soft);
   }
+  /* l'avantage mis en avant (07/12 : « pas assez marquant », puis « reste épuré ») : seulement la
+     taille, sans aplat ni couleur ; le chiffre en très grand dans la police des titres, en chiffres
+     alignés (les chiffres elzéviriens de Cormorant feraient lire « IO »), la ligne qui le précise
+     dessous ; il s'adapte au mode Nuit par les rôles de couleur */
+  .privilege__avantage {
+    display: grid;
+    gap: var(--spacing-3xs);
+    margin-bottom: var(--spacing-m);
+  }
+  .privilege__chiffre {
+    font-family: var(--font-display);
+    font-style: var(--font-style-title);
+    font-weight: var(--font-weight-title);
+    font-size: var(--text-step-6);
+    line-height: var(--lh-step-6);
+    letter-spacing: var(--tracking-display);
+    font-variant-numeric: lining-nums;
+    white-space: nowrap;
+  }
+  /* le consentement à la taille des notes, comme les conditions de l'offre : la fenêtre reste
+     courte, le bouton visible sans défiler sur la plupart des téléphones (07/12) */
+  .privilege__consentement {
+    font-size: var(--text-step--1);
+    line-height: var(--leading-note);
+  }
   /* « Conditions de l'offre » : seulement sur téléphone, où les conditions sont repliées */
   .privilege__deplier {
     display: none;
@@ -611,16 +644,27 @@
       border-width: var(--border-width-hair) 0 0;
     }
     .privilege__panel {
-      padding: calc(var(--spacing-touch) + var(--spacing-s)) var(--spacing-gutter) calc(var(--spacing-m) + env(safe-area-inset-bottom));
+      padding: calc(var(--spacing-touch) + var(--spacing-2xs)) var(--spacing-gutter) calc(var(--spacing-m) + env(safe-area-inset-bottom));
     }
     .privilege__fermer {
       right: var(--spacing-gutter);
+    }
+    /* sur téléphone, le bouton sur toute la largeur, sous le pouce (07/12) */
+    .privilege .btn {
+      width: 100%;
     }
     .privilege__deplier {
       display: inline-flex;
     }
     .privilege__conditions-texte[data-replie] {
       display: none;
+    }
+  }
+  /* ordinateur : le chiffre un cran plus petit, à l'échelle de la feuille */
+  @media (min-width: 64rem) {
+    .privilege__chiffre {
+      font-size: var(--text-step-5);
+      line-height: var(--lh-step-5);
     }
   }
 }

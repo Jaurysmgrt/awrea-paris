@@ -1,6 +1,6 @@
 /**
  * Facture ou avoir en PDF (A4), dans la direction artistique de la Maison : noir sur blanc cassé,
- * logo officiel, Fraunces italique pour les titres, Cormorant Garamond pour le texte (polices
+ * logo officiel, Cormorant Garamond italique pour les titres, Cormorant Garamond pour le texte (polices
  * officielles en TTF dans assets/pdf), filets fins, marges de 48 points.
  * Mentions obligatoires : vendeuse (registre légal), acheteuse, numéro, dates, désignation,
  * quantités, prix unitaires, totaux, paiement, régime de TVA. En franchise en base (réglage de la
@@ -32,11 +32,11 @@ const payment = (m: string) => (/^(Carte|Paiement)/.test(m) ? m.charAt(0).toLowe
 const field = (k: LegalFieldKey) => legalFields[k].value || `[À COMPLÉTER : ${legalFields[k].short}]`;
 const countryName = (code?: string) => shop.countries.find((c) => c.code === code)?.name ?? code ?? "";
 
-/** Polices officielles (une seule graisse chacune) : titres en Fraunces 72pt Italic, texte en Cormorant Garamond. */
+/** Polices officielles (une seule graisse chacune) : titres en Cormorant Garamond Italic (depuis le 07/12, à la place de Fraunces), texte en Cormorant Garamond. */
 let fonts: Promise<Record<"display" | "text", Uint8Array>> | null = null;
 function loadFonts() {
   const dir = path.join(process.cwd(), "assets", "pdf");
-  fonts ??= Promise.all(["Fraunces72pt-Italic.ttf", "CormorantGaramond-Regular.ttf"].map((f) => fs.readFile(path.join(dir, f)))).then(([display, text]) => ({
+  fonts ??= Promise.all(["CormorantGaramond-Italic.ttf", "CormorantGaramond-Regular.ttf"].map((f) => fs.readFile(path.join(dir, f)))).then(([display, text]) => ({
     display: new Uint8Array(display),
     text: new Uint8Array(text),
   }));
@@ -190,7 +190,7 @@ export async function invoicePdf(inv: Invoice): Promise<Uint8Array> {
   // totaux
   ensure(140);
   y -= 20;
-  // une seule graisse, et Fraunces seulement en grand (titre) : le total se distingue par sa taille
+  // une seule graisse, et la police des titres seulement en grand : le total se distingue par sa taille
   const totalsX = W - M - 240;
   for (const t of layout.totals) {
     text(t.label, totalsX, t.strong ? 14 : 11, body);

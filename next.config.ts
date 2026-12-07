@@ -18,7 +18,7 @@ const config: NextConfig = {
   outputFileTracingIncludes: {
     // documents de contenu (content/site), relus à chaque publication de l’éditeur
     "/**": ["./content/brand/voice.md", "./content/site/**/*.json"],
-    // polices des factures et étiquettes PDF (Fraunces 72pt Italic et Cormorant Garamond en TTF,
+    // polices des factures et étiquettes PDF (Cormorant Garamond Italic et Regular en TTF,
     // assets/pdf, intégrées au PDF ; inchangées depuis le passage des textes à Mulish) et logo officiel, lus sur le
     // disque par pdf-lib
     "/api/factures/**": ["./assets/pdf/**", "./public/brand/awrea-logo.png"],

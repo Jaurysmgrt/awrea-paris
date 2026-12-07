@@ -285,18 +285,18 @@
 .police input {
   accent-color: var(--accent);
 }
-/* Fraunces jamais sous 25 px (identité) : l'échantillon est à 32 px */
+/* police des titres jamais sous 25 px (identité) : l'échantillon est à 32 px */
 .policeEchantillon {
   font-size: var(--ui-title-lg);
   line-height: var(--ui-leading-title-lg);
 }
 .police[data-police="italique"] .policeEchantillon {
-  font-family: var(--font-fraunces), "Fraunces", Georgia, serif;
+  font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
   font-style: italic;
   font-weight: var(--font-weight-regular);
 }
 .police[data-police="droite"] .policeEchantillon {
-  font-family: var(--font-fraunces), "Fraunces", Georgia, serif;
+  font-family: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
   font-style: normal;
   font-weight: var(--font-weight-title);
 }

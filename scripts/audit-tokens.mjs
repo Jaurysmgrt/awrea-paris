@@ -9,13 +9,13 @@
  * Vérifie aussi que styles/tokens.ts (miroir pour e-mails, WebGL, métadonnées) correspond au CSS,
  * et qu'il n'existe qu'une durée (--dur) et une courbe (--ease) pour toutes les animations.
  *
- * Polices (RESSOURCES.md, DESIGN.md) : Fraunces pour les titres (grands titres en 120pt Light
- * droite, petits titres en 72pt Italic) ; pour les textes, Mulish, servie par le site et préchargée
+ * Polices (RESSOURCES.md, DESIGN.md) : Cormorant Garamond pour les titres (grands titres en Light
+ * droite, petits titres en Italic, depuis le 07/12) ; pour les textes, Mulish, servie par le site et préchargée
  * (choix de la créatrice du 28/11 : Mulish partout, Avenir Next demandant une licence web payante) :
- * plus jamais Avenir ni Avenir Next dans une pile ou une déclaration, jamais Cormorant Garamond
- * chargée (ses fichiers ne servent plus qu'aux PDF et aux e-mails déjà envoyés). L'italique est réservé aux
+ * plus jamais Avenir ni Avenir Next dans une pile ou une déclaration, jamais Fraunces chargée
+ * (titres jusqu'au 07/12 : ses fichiers ne servent plus qu'aux e-mails déjà envoyés). L'italique est réservé aux
  * règles qui posent la police des titres, et toute règle qui pose la police des textes remet le
- * style droit (les titres h1 à h4 sont en italique par défaut) ; Fraunces jamais sous 25 px ; aucune
+ * style droit (les titres h1 à h4 sont en italique par défaut) ; la police des titres jamais sous 25 px ; aucune
  * police retirée (Instrument Serif, Inter Tight, General Sans) ni la police du logo (licence
  * personnelle), ni dans le code, ni dans les contenus, ni dans les gabarits d'e-mails de Supabase ;
  * arrondis par les tokens --radius-* ; aucun texte sous 16 px ; interlignages sur la grille de 8 px.
@@ -30,10 +30,9 @@ const report = (file, line, msg, text) => problems.push(`${path.relative(root, f
 // polices retirées par les ressources officielles, et police du logo (Croisan, licence personnelle :
 // jamais chargée par le site, le logo s'affiche à partir des fichiers officiels)
 const RETIRED_FONT = /instrument[ -]?serif|inter[ -]?tight|general[ -]?sans|croisan/i;
-// police des textes jusqu'au 22/11 : plus aucune page, aucun e-mail ni gabarit ne la charge ; seuls
-// les PDF (factures, étiquettes de retour) gardent son fichier TTF, qu'ils intègrent
-const CORMORANT = /cormorant/i;
-const CORMORANT_PERMIS = new Set(["lib/invoices/pdf.ts", "lib/labels.ts"]);
+// police des titres jusqu'au 07/12 (« un peu manuscrite ») : plus aucune page, aucun e-mail ni
+// gabarit ne la charge ; ses fichiers restent dans public/fonts pour les e-mails déjà envoyés
+const FRAUNCES = /fraunces/i;
 // police des textes demandée le 23/11, abandonnée le 28/11 (licence web payante) : plus aucune pile ne
 // l'appelle (la majuscule écarte les mots « aVenir » des contenus)
 const AVENIR = /Avenir|avenir[ _-]?next/;
@@ -73,7 +72,7 @@ for (const f of fs.readdirSync(cssDir).filter((f) => f.endsWith(".css") && f !==
     // l'italique passe par le token des titres (vérifié bloc par bloc plus bas)
     if (/font-style:\s*(italic|oblique)/.test(line)) report(file, i + 1, "italique en dur (utiliser var(--font-style-display) avec la police des titres)", raw);
     if (/--font-(script|serif)\b/.test(line)) report(file, i + 1, "famille hors des deux polices", raw);
-    if (CORMORANT.test(line)) report(file, i + 1, "Cormorant Garamond n'est plus la police des textes (23/11)", raw);
+    if (FRAUNCES.test(line)) report(file, i + 1, "Fraunces n'est plus la police des titres (07/12)", raw);
     // Mulish partout (28/11) : Avenir et Avenir Next ne sont plus appelées
     if (/(font-family|@font-face|--font-)[^;]*/.test(line) && AVENIR.test(line)) report(file, i + 1, "Avenir Next n'est plus appelée (Mulish partout, 28/11)", raw);
     if (RETIRED_FONT.test(line)) report(file, i + 1, "police retirée ou police du logo (deux polices officielles seulement)", raw);
@@ -84,7 +83,7 @@ for (const f of fs.readdirSync(cssDir).filter((f) => f.endsWith(".css") && f !==
       f === "signature.css" && /backdrop-filter:\s*(var\(--verre-filtre\)|none)\s*;|@supports not \(\(backdrop-filter: blur\(0\)\)/.test(line);
     if (/backdrop-filter|filter:\s*blur/.test(line) && !verrePermis) report(file, i + 1, "verre dépoli ou flou interdit", raw);
   });
-  // règle par règle : les deux polices et leur style, le plancher de Fraunces, la grille des
+  // règle par règle : les deux polices et leur style, le plancher de la police des titres, la grille des
   // interlignages
   const source = fs.readFileSync(file, "utf8");
   for (const m of source.matchAll(/\{([^{}]*)\}/g)) {
@@ -92,13 +91,13 @@ for (const f of fs.readdirSync(cssDir).filter((f) => f.endsWith(".css") && f !==
     const line = source.slice(0, m.index).split("\n").length;
     const selector = source.slice(Math.max(0, source.lastIndexOf("\n", m.index) + 1), m.index + 1);
     const display = /font-family:\s*var\(--font-display\)/.test(body);
-    // italique : seulement dans une règle qui pose aussi la police des titres (Fraunces n'existe
-    // qu'en italique ; Cormorant n'a pas de face italique, le navigateur l'imiterait)
+    // italique : seulement dans une règle qui pose aussi la police des titres (seule à avoir une vraie
+    // face italique ; Mulish n'en a pas, le navigateur l'imiterait)
     if (/font-style:\s*var\(--font-style-(display|title)\)/.test(body) && !display) report(file, line, "style des titres hors de la police des titres", selector);
     if (/font-weight:\s*var\(--font-weight-title\)/.test(body) && !display) report(file, line, "graisse des titres hors de la police des titres", selector);
     // police des textes : style droit explicite, sinon un titre (h2.t-label…) garde l'italique de base
     if (/font-family:\s*var\(--font-(body|sans)\)/.test(body) && !/font-style:\s*normal/.test(body)) report(file, line, "police des textes sans « font-style: normal » (italique hérité des titres)", selector);
-    // Fraunces 72pt est dessinée pour le grand format : jamais sous 25 px (--text-step-1)
+    // la police des titres est dessinée pour le grand format : jamais sous 25 px (--text-step-1)
     if (display && /font-size:\s*var\(--text-step-(0|-1|-2)\)/.test(body)) report(file, line, "police des titres sous 25 px (utiliser la police des textes)", selector);
     // 18 px × 1,6 = 28,8 px : hors de la grille de 8 px (les notes prennent --leading-note)
     if (/font-size:\s*var\(--text-step--1\)/.test(body) && /line-height:\s*var\(--leading-text\)/.test(body)) report(file, line, "interlignage hors de la grille (18 px × 1,6) : utiliser --leading-note", selector);
@@ -125,13 +124,12 @@ for (const m of tokensCss.matchAll(/--(text-step--?\d):\s*([\d.]+)rem/g)) {
 }
 
 // ------------------------------------------- polices du site, rien d'autre (fichiers et code)
-// Fraunces (titres), Mulish (textes) et leurs licences OFL ; Cormorant Garamond, gardée dans le
-// dépôt mais plus chargée
+// Cormorant Garamond (titres ; sa face Regular pour les PDF), Mulish (textes) et leurs licences OFL
 for (const f of fs.readdirSync(path.join(root, "styles", "fonts"))) {
-  if (!/^(fraunces-|mulish-|cormorant-garamond-|OFL-(fraunces|mulish|cormorant-garamond)\.txt$)/.test(f)) problems.push(`styles/fonts/${f}  fichier hors des polices du site`);
+  if (!/^(mulish-|cormorant-garamond-|OFL-(fraunces|mulish|cormorant-garamond)\.txt$)/.test(f)) problems.push(`styles/fonts/${f}  fichier hors des polices du site`);
 }
 // pile des textes : Mulish, puis le repli système sans empattement ; Mulish préchargée, comme
-// Fraunces (toutes les pages l'emploient, sur tous les appareils)
+// la police des titres (toutes les pages l'emploient, sur tous les appareils)
 {
   const body = tokensCss.match(/--font-body:\s*([^;]+);/)?.[1] ?? "";
   if (!/^var\(--font-mulish\)/.test(body.trim())) problems.push(`styles/tokens.css  --font-body = ${body} : la pile des textes commence par var(--font-mulish)`);
@@ -142,7 +140,7 @@ for (const f of fs.readdirSync(path.join(root, "styles", "fonts"))) {
   if (!mulish) problems.push("app/fonts.ts  Mulish absente : la pile des textes n'a plus sa police");
   else if (/preload:\s*false/.test(mulish)) problems.push("app/fonts.ts  Mulish non préchargée : elle sert à toutes les pages, sur tous les appareils (28/11)");
   if (/prop:\s*["']font-family["'][^}]*avenir/i.test(fontsTs)) problems.push("app/fonts.ts  une police chargée sous le nom d'Avenir (jamais une autre police déguisée)");
-  if (CORMORANT.test(fontsTs.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/.*$/gm, ""))) problems.push("app/fonts.ts  Cormorant Garamond chargée (plus aucune page ne la télécharge depuis le 23/11)");
+  if (FRAUNCES.test(fontsTs.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/.*$/gm, ""))) problems.push("app/fonts.ts  Fraunces chargée (titres en Cormorant Garamond depuis le 07/12)");
 }
 
 // ------------------------------------------------- composants et pages
@@ -155,22 +153,21 @@ function walk(dir, out = []) {
   }
   return out;
 }
-// polices retirées : jamais dans une chaîne du code (familles, fichiers chargés) ; Cormorant Garamond
-// seulement dans les PDF, qui intègrent son fichier
+// polices retirées : jamais dans une chaîne du code (familles, fichiers chargés), Fraunces comprise
 for (const file of [...walk(path.join(root, "app")), ...walk(path.join(root, "components")), ...walk(path.join(root, "lib")), path.join(root, "styles/tokens.ts")]) {
   const rel = path.relative(root, file);
   fs.readFileSync(file, "utf8").split("\n").forEach((raw, i) => {
     for (const str of raw.matchAll(/(["'`])((?:(?!\1).)*)\1/g)) {
       if (RETIRED_FONT.test(str[2])) report(file, i + 1, "police retirée ou police du logo dans le code", raw);
-      if (CORMORANT.test(str[2]) && !CORMORANT_PERMIS.has(rel)) report(file, i + 1, "Cormorant Garamond chargée (plus la police des textes depuis le 23/11)", raw);
+      if (FRAUNCES.test(str[2])) report(file, i + 1, "Fraunces chargée (titres en Cormorant Garamond depuis le 07/12)", raw);
       if (AVENIR.test(str[2])) report(file, i + 1, "Avenir Next n'est plus appelée (Mulish partout, 28/11)", raw);
     }
   });
 }
-// feuilles de style des composants : ni Cormorant, ni Avenir
+// feuilles de style des composants : ni Fraunces, ni Avenir
 for (const file of [...walkAll(path.join(root, "app"), /\.css$/), ...walkAll(path.join(root, "components"), /\.css$/)]) {
   fs.readFileSync(file, "utf8").split("\n").forEach((raw, i) => {
-    if (CORMORANT.test(raw)) report(file, i + 1, "Cormorant Garamond n'est plus la police des textes (23/11)", raw);
+    if (FRAUNCES.test(raw)) report(file, i + 1, "Fraunces n'est plus la police des titres (07/12)", raw);
     if (/(font-family|@font-face)/.test(raw) && AVENIR.test(raw)) report(file, i + 1, "Avenir Next n'est plus appelée (Mulish partout, 28/11)", raw);
   });
 }
@@ -197,7 +194,7 @@ for (const file of [...walkAll(path.join(root, "content"), /\.(json|ts|md)$/), .
   }
   for (const [line, raw] of hits) report(file, line, "police retirée ou police du logo", raw);
   fs.readFileSync(file, "utf8").split("\n").forEach((raw, i) => {
-    if (rel.startsWith("supabase") && CORMORANT.test(raw)) report(file, i + 1, "Cormorant Garamond dans un gabarit d'e-mail (texte en Mulish)", raw);
+    if (rel.startsWith("supabase") && FRAUNCES.test(raw)) report(file, i + 1, "Fraunces dans un gabarit d'e-mail (titres en Cormorant Garamond depuis le 07/12)", raw);
     if (rel.startsWith("supabase") && AVENIR.test(raw)) report(file, i + 1, "Avenir Next dans un gabarit d'e-mail (Mulish partout, 28/11)", raw);
   });
 }

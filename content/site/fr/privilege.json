@@ -1,5 +1,9 @@
 {
   "fenetre": {
+    "avantage": {
+      "chiffre": "10 %",
+      "offre": "sur votre première pièce"
+    },
     "texte": {
       "officiel": true,
       "titre": "Profitez de votre privilège",

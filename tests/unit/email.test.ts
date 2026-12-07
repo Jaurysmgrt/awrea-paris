@@ -73,7 +73,7 @@ test("bibliothèque et validation : blocs neufs valides, forme inconnue refusée
 const mis = (blocs: EmailDoc["blocs"]): EmailDoc => ({ ...doc, blocs });
 
 test("mise en forme : police de la Maison, taille, alignement, espaces ; sans réglage, l'allure d'origine", () => {
-  // sans réglage, un titre suit la règle du site (12/11) : grand titre en Fraunces droite fine
+  // sans réglage, un titre suit la règle du site (12/11) : grand titre en Cormorant Garamond droite fine
   const origine = renderEmail(mis([{ id: "b-test0101", type: "titre", titre: "Bonjour" }]), ctx).html;
   assert.match(origine, /font-style:normal;font-weight:300;font-size:40px;line-height:48px;[^"]*text-align:center/);
   assert.match(origine, /padding:0px 48px 32px/);
@@ -81,7 +81,7 @@ test("mise en forme : police de la Maison, taille, alignement, espaces ; sans r�
   const regle = renderEmail(mis([{ id: "b-test0102", type: "titre", titre: "Bonjour", police: "italique", taille: "grande", align: "gauche", avant: 16, apres: 64 }]), ctx).html;
   assert.match(regle, /font-style:italic;font-weight:400;font-size:48px;line-height:56px;[^"]*text-align:left/);
   assert.match(regle, /padding:16px 48px 64px/);
-  assert.match(regle, /fraunces-72pt-italic-latin\.woff2/);
+  assert.match(regle, /cormorant-garamond-latin-400-italic\.woff2/);
   const texte = renderEmail(mis([{ id: "b-test0103", type: "texte", texte: "Petit mot.", taille: "petite", align: "droite", police: "texte" }]), ctx).html;
   assert.match(texte, /font-size:16px;line-height:24px;[^"]*text-align:right/);
 });
@@ -95,7 +95,7 @@ test("typographie du site : grands titres droits et fins, petits titres en itali
     assert.deepEqual([m[1], m[2]], ["normal", "300"], taille);
     assert.ok(Number(m[3]) >= 28, taille);
   }
-  // signature, nom d'une pièce, devise du pied : petits titres, Fraunces italique 400
+  // signature, nom d'une pièce, devise du pied : petits titres, Cormorant Garamond italique 400
   const petits = renderEmail(
     mis([
       { id: "b-test0112", type: "signature", texte: "La Maison" },
@@ -104,17 +104,17 @@ test("typographie du site : grands titres droits et fins, petits titres en itali
     ]),
     { ...ctx, products: { "body-aura": { title: "Le body Aura", href: "/produits/body-aura" } } },
   ).html;
-  assert.match(petits, /<p class="e-ink e-serif" style="margin:0;font-family:'Fraunces', Georgia, serif;font-style:italic;font-weight:400;font-size:24px/);
+  assert.match(petits, /<p class="e-ink e-serif" style="margin:0;font-family:'Cormorant Garamond', Georgia, serif;font-style:italic;font-weight:400;font-size:24px/);
   assert.match(petits, /font-style:italic;font-weight:400;font-size:24px;line-height:32px;[^"]*">Le body Aura</);
   assert.match(petits, /font-style:italic;font-weight:400;font-size:24px;line-height:32px;[^"]*">Consommer plus juste</);
-  // les deux faces de Fraunces sont déclarées, avec leur style et leur graisse
-  assert.match(petits, /font-family:'Fraunces';font-weight:300;font-style:normal;src:url\('https:\/\/www\.exemple\.fr\/fonts\/fraunces-120pt-light-latin\.woff2'\)/);
-  assert.match(petits, /font-family:'Fraunces';font-weight:400;font-style:italic;src:url\('https:\/\/www\.exemple\.fr\/fonts\/fraunces-72pt-italic-latin\.woff2'\)/);
+  // les deux faces de Cormorant Garamond sont déclarées, avec leur style et leur graisse
+  assert.match(petits, /font-family:'Cormorant Garamond';font-weight:300;font-style:normal;src:url\('https:\/\/www\.exemple\.fr\/fonts\/cormorant-garamond-latin-300\.woff2'\)/);
+  assert.match(petits, /font-family:'Cormorant Garamond';font-weight:400;font-style:italic;src:url\('https:\/\/www\.exemple\.fr\/fonts\/cormorant-garamond-latin-400-italic\.woff2'\)/);
   // texte (choix de la créatrice du 28/11) : Mulish, servie par le site et déclarée dans l'e-mail,
-  // sinon Helvetica ou Arial, à 18 px sur 32 ; plus jamais Cormorant Garamond ni Avenir
+  // sinon Helvetica ou Arial, à 18 px sur 32 ; plus jamais Fraunces (titres jusqu’au 07/12) ni Avenir
   const texte = renderEmail(mis([{ id: "b-test0115", type: "texte", texte: "Bonjour." }]), ctx).html;
   assert.match(texte, /<p class="e-ink" lang="fr" style="margin:0 0 0px;font-family:'Mulish', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-style:normal;font-weight:400;font-size:18px;line-height:32px;/);
-  assert.doesNotMatch(texte + petits, /Cormorant|Avenir|letter-spacing:0\.4px/);
+  assert.doesNotMatch(texte + petits, /Fraunces|Avenir|letter-spacing:0\.4px/);
   assert.equal((texte.match(/@font-face/g) ?? []).length, 3);
   assert.match(texte, /font-family:'Mulish';font-weight:400;font-style:normal;src:url\('https:\/\/www\.exemple\.fr\/fonts\/mulish-latin-400\.woff2'\)/);
 });
@@ -122,12 +122,12 @@ test("typographie du site : grands titres droits et fins, petits titres en itali
 test("repli sans police du site : Georgia et Arial, jamais Times New Roman dans Outlook pour Windows", () => {
   const envoi = renderEmail(mis([{ id: "b-test0121", type: "titre", titre: "Bonjour" }]), ctx).html;
   // les polices du site, cachées à Outlook pour Windows ; Arial pour le texte et Georgia pour les
-  // textes en Fraunces (classe e-serif) imposés à Outlook seul
+  // textes en Cormorant Garamond (classe e-serif) imposés à Outlook seul
   assert.match(envoi, /<!--\[if !mso\]><!--><style>@font-face/);
   assert.match(envoi, /<\/style><!--<!\[endif\]-->/);
   assert.match(envoi, /<!--\[if mso\]><style>h1,p,div,td,a,span\{font-family:Arial,sans-serif!important\}\.e-serif\{font-family:Georgia,serif!important\}<\/style><!\[endif\]-->/);
-  // chaque texte garde son repli dans la pile de polices ; le titre en Fraunces porte la classe e-serif
-  assert.match(envoi, /<h1 class="e-ink e-title e-serif" style="margin:0;font-family:'Fraunces', Georgia, serif;font-style:normal;font-weight:300/);
+  // chaque texte garde son repli dans la pile de polices ; le titre en Cormorant Garamond porte la classe e-serif
+  assert.match(envoi, /<h1 class="e-ink e-title e-serif" style="margin:0;font-family:'Cormorant Garamond', Georgia, serif;font-style:normal;font-weight:300/);
   // un titre mis dans la police des textes n'est plus composé en Georgia par Outlook
   assert.match(renderEmail(mis([{ id: "b-test0123", type: "titre", titre: "Bonjour", police: "texte" }]), ctx).html, /<h1 class="e-ink e-title" style="margin:0;font-family:'Mulish'/);
   // aperçus Gmail et Outlook : Georgia directement, la graisse et le style du titre gardés ; Arial pour le texte
@@ -138,14 +138,14 @@ test("repli sans police du site : Georgia et Arial, jamais Times New Roman dans 
 
 test("gabarit des e-mails du site (retours, alertes, suivi) : la même typographie", () => {
   const m = brandEmail({ preheader: "Aperçu", title: "Votre retour est enregistré", paragraphs: ["Bonjour."], signature: "La Maison" });
-  assert.match(m.html, /<h1 class="e-serif" style="margin:0 0 32px;font-family:'Fraunces', Georgia, serif;font-style:normal;font-weight:300;font-size:40px/);
+  assert.match(m.html, /<h1 class="e-serif" style="margin:0 0 32px;font-family:'Cormorant Garamond', Georgia, serif;font-style:normal;font-weight:300;font-size:40px/);
   assert.match(m.html, /font-style:italic;font-weight:400;font-size:24px;line-height:32px;[^"]*white-space:pre-line;">La Maison</);
-  assert.match(m.html, /fraunces-120pt-light-latin\.woff2/);
+  assert.match(m.html, /cormorant-garamond-latin-300\.woff2/);
   assert.match(m.html, /<!--\[if mso\]><style>h1,p,div,td,a,span\{font-family:Arial,sans-serif!important\}\.e-serif\{font-family:Georgia,serif!important\}<\/style><!\[endif\]-->/);
   // le texte en Mulish (sinon Helvetica ou Arial) à 18 px, Mulish déclarée et servie par le site
   assert.match(m.html, /font-family:'Mulish', 'Helvetica Neue', Helvetica, Arial, sans-serif;font-weight:400;font-size:18px;line-height:32px;/);
   assert.match(m.html, /mulish-latin-400\.woff2/);
-  assert.doesNotMatch(m.html, /Cormorant|Avenir/);
+  assert.doesNotMatch(m.html, /Fraunces|Avenir/);
 });
 
 test("photo : largeur et alignement dans un tableau aligné ; photo et texte côte à côte, empilés sur téléphone", () => {

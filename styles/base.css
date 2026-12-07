@@ -15,7 +15,7 @@
     scrollbar-color: color-mix(in oklab, var(--fg) var(--verre-filet), transparent) transparent;
     -moz-osx-font-smoothing: grayscale;
     /* une seule face par police : le navigateur n'invente ni gras ni italique (les textes n'ont que
-       leur face Regular ; l'italique des titres est la vraie face de Fraunces) */
+       leur face Regular ; l'italique des titres est la vraie face de Cormorant Garamond) */
     font-synthesis: none;
     scroll-padding-top: var(--header-h);
   }
@@ -122,9 +122,9 @@
     caret-color: var(--fg);
   }
 
-  /* titres : Fraunces, jamais sous 25 px (dessinée pour le grand format) ; un titre sans classe de
-     taille prend au moins celle des petits titres. Grands titres (h1 à h3) en Fraunces 120pt Light,
-     droite ; petits titres (h4) en Fraunces 72pt Italic. Les étiquettes (h2.t-label…) posent leur
+  /* titres : Cormorant Garamond, jamais sous 25 px (dessinée pour le grand format) ; un titre sans classe de
+     taille prend au moins celle des petits titres. Grands titres (h1 à h3) en Cormorant Garamond Light,
+     droite ; petits titres (h4) en Cormorant Garamond Italic. Les étiquettes (h2.t-label…) posent leur
      police, leur taille et le style droit. */
   h1,
   h2,
@@ -186,7 +186,7 @@
     text-decoration: none;
   }
 
-  /* l'italique n'existe que pour les titres (Fraunces) : les éléments que le navigateur penche ou
+  /* l'italique n'existe que pour les titres (Cormorant Garamond) : les éléments que le navigateur penche ou
      passe en chasse fixe gardent la typographie du texte courant */
   address,
   cite,

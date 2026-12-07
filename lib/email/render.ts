@@ -1,7 +1,7 @@
 /**
  * Rendu d'un e-mail composé de blocs (lib/email/blocks.ts) en HTML compatible avec les messageries :
  * tableaux, styles en ligne, logo officiel en image (public/brand), polices comme sur le site (grands
- * titres en Fraunces 120pt Light, droite, 300 ; petits titres, signature et devise en Fraunces 72pt
+ * titres en Cormorant Garamond Light, droite, 300 ; petits titres, signature et devise en Cormorant Garamond
  * Italic, 400, jamais sous 24 px ; repli sur Georgia, puis serif) ; texte en Mulish Regular (choix de
  * la créatrice du 28/11), repli sur Helvetica Neue, Helvetica ou Arial ; les deux servies par /fonts
  * (Outlook pour Windows compris, qui sinon prendrait Times New Roman), bouton en pilule « à toute
@@ -134,12 +134,12 @@ function fonts(ctx: EmailContext) {
   return fontStacks;
 }
 
-/** Classe des textes en Fraunces (titres, signature, devise) : Outlook pour Windows les compose en Georgia. */
+/** Classe des textes en Cormorant Garamond (titres, signature, devise) : Outlook pour Windows les compose en Georgia. */
 const serif = (police: Police) => (police === "texte" ? "" : " e-serif");
 
 /**
  * Petits titres (nom d'une pièce, devise du pied, 24 px) : l'italique de la police officielle
- * (Fraunces 72pt Italic), repris par l'italique de Georgia en repli. Les grands titres sont droits.
+ * (Cormorant Garamond Italic), repris par l'italique de Georgia en repli. Les grands titres sont droits.
  */
 // ecriture-ok : style CSS en ligne, jamais d'espace avant « : » ni « ; »
 const italic = "font-style:italic;font-weight:400;";
@@ -148,7 +148,7 @@ const italic = "font-style:italic;font-weight:400;";
  * Outlook pour Windows (moteur de Word) ignore les polices en ligne : s'il voit leur déclaration, il
  * compose tout en Times New Roman au lieu du repli. Il ne la voit donc pas (commentaire
  * conditionnel), et ses propres règles lui imposent Arial pour le texte et Georgia pour les textes en
- * Fraunces (classe e-serif), l'italique et la graisse gardés.
+ * Cormorant Garamond (classe e-serif), l'italique et la graisse gardés.
  */
 export const msoRepli = `<!--[if mso]><style>h1,p,div,td,a,span{font-family:Arial,sans-serif!important}.e-serif{font-family:Georgia,serif!important}</style><![endif]-->`;
 
@@ -156,13 +156,13 @@ export const msoRepli = `<!--[if mso]><style>h1,p,div,td,a,span{font-family:Aria
 const marksCss = `tbody[data-bloc]{cursor:pointer}tbody[data-bloc]:hover>tr>td{box-shadow:inset 0 0 0 1px ${palette.taupe}}tbody[data-choisi]>tr>td,tbody[data-choisi]:hover>tr>td{box-shadow:inset 0 0 0 2px ${palette.taupeDeep}}tbody[data-a-ecrire] :is(p,h1){color:${palette.taupeDeep}!important}`;
 
 function head(ctx: EmailContext, title: string) {
-  // les deux faces de Fraunces (droite fine 300 pour les grands titres, italique 400 pour les petits)
+  // les deux faces de Cormorant Garamond (droite fine 300 pour les grands titres, italique 400 pour les petits)
   // et Mulish pour le texte, servies par le site ; Gmail les ignore et prend Georgia et Helvetica
   const fontFace =
     ctx.client === "gmail" || ctx.client === "outlook"
       ? ""
-      : `<!--[if !mso]><!--><style>@font-face{font-family:'Fraunces';font-weight:300;font-style:normal;src:url('${ctx.assets ?? ctx.site}/fonts/fraunces-120pt-light-latin.woff2') format('woff2');}
-@font-face{font-family:'Fraunces';font-weight:400;font-style:italic;src:url('${ctx.assets ?? ctx.site}/fonts/fraunces-72pt-italic-latin.woff2') format('woff2');}
+      : `<!--[if !mso]><!--><style>@font-face{font-family:'Cormorant Garamond';font-weight:300;font-style:normal;src:url('${ctx.assets ?? ctx.site}/fonts/cormorant-garamond-latin-300.woff2') format('woff2');}
+@font-face{font-family:'Cormorant Garamond';font-weight:400;font-style:italic;src:url('${ctx.assets ?? ctx.site}/fonts/cormorant-garamond-latin-400-italic.woff2') format('woff2');}
 @font-face{font-family:'Mulish';font-weight:400;font-style:normal;src:url('${ctx.assets ?? ctx.site}/fonts/mulish-latin-400.woff2') format('woff2');}</style><!--<![endif]-->`;
   const darkRules = `.e-page{background:${dark.page}!important}.e-card{background:${dark.card}!important}.e-ink{color:${dark.ink}!important}.e-soft{color:${dark.soft}!important}.e-line{border-color:${dark.line}!important}.e-btn{background:${dark.btn}!important;border-color:${dark.btn}!important}.e-btn a{color:${dark.onBtn}!important}.e-ink a{color:${dark.ink}!important}.e-logo-day{display:none!important}.e-logo-night{display:block!important;max-height:none!important;overflow:visible!important}`;
   const prefix = (sel: string) => darkRules.replace(/\.e-/g, `${sel} .e-`);

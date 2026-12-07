@@ -36,10 +36,10 @@ export interface EmailStyle {
   /** alignement du texte, de la photo ou du bouton */
   align: Alignement;
   /**
-   * police de la Maison : Fraunces droite (fine), Fraunces italique ou Mulish (texte, choix de la
+   * police de la Maison : Cormorant Garamond droite (fine), Cormorant Garamond italique ou Mulish (texte, choix de la
    * créatrice du 28/11 ; Helvetica ou Arial dans les messageries qui ignorent les polices). Sans
    * réglage, la règle du site (réponse de la créatrice du 12/11) : grands titres (28 px et plus) en
-   * Fraunces droite fine (300), petits titres et signature en Fraunces italique (400)
+   * Cormorant Garamond droite fine (300), petits titres et signature en Cormorant Garamond italique (400)
    */
   police: Police;
   taille: Taille;
@@ -68,8 +68,8 @@ export const ALIGNEMENTS: { value: Alignement; label: string }[] = [
   { value: "droite", label: "À droite" },
 ];
 export const POLICES: { value: Police; label: string; usage: string }[] = [
-  { value: "droite", label: "Fraunces droite", usage: "grands titres, en fin, comme sur le site" },
-  { value: "italique", label: "Fraunces italique", usage: "petits titres et signature" },
+  { value: "droite", label: "Titre droit", usage: "grands titres, en fin, comme sur le site" },
+  { value: "italique", label: "Titre italique", usage: "petits titres et signature" },
   { value: "texte", label: "Mulish", usage: "texte, comme sur le site" },
 ];
 export const TAILLES: { value: Taille; label: string }[] = [
@@ -101,7 +101,7 @@ export const REGLAGES: Record<string, Reglage[]> = {
 /**
  * Allure d'origine de chaque bloc : ce que donne un bloc sans réglage. La typographie suit celle du
  * site : un titre d'e-mail fait toujours 28 px ou plus (TAILLES_PX, lib/email/render.ts), c'est donc
- * un grand titre, en Fraunces droite fine ; la signature, petit titre, reste en Fraunces italique.
+ * un grand titre, en Cormorant Garamond droite fine ; la signature, petit titre, reste en Cormorant Garamond italique.
  */
 export const STYLE_PAR_DEFAUT: Record<string, Partial<EmailStyle>> = {
   titre: { police: "droite", taille: "normale", align: "centre", avant: 0, apres: 32 },

@@ -40,7 +40,7 @@ cassé et le noir. Rien n'est ajouté pour décorer ; ce qui reste est dessiné 
    pleine largeur sous l'en-tête, filet fin, sans cadre.
 5. **Recherche** : panneau qui descend du haut sur un voile léger, champ souligné dans la police des
    textes, suggestions en liens simples, résultats en petites vignettes (4 puis 6 par ligne).
-6. **Menu du téléphone** : entrées en Fraunces Light, sans filets entre elles, « Rechercher » dans la
+6. **Menu du téléphone** : entrées en Mulish 25 px (07/12 : la police des titres y « faisait bizarre »), sans filets entre elles, « Rechercher » dans la
    barre du menu.
 7. **Pied de page noir**, Instagram en pastille claire.
 8. **Survols rapides** : boutons et liens réagissent en 0,32 s (`--dur-vif`, dérivé de `--dur`).

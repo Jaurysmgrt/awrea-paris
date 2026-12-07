@@ -1,6 +1,6 @@
 "use client";
 /**
- * Lettre de la Maison, d'après la maquette NEWSLETTER : « Suivez-nous », grand titre en Fraunces
+ * Lettre de la Maison, d'après la maquette NEWSLETTER : « Suivez-nous », grand titre en Cormorant Garamond
  * italique, champs soulignés d'un filet (Nom *, Prénom *, E-mail *, Téléphone), case de
  * consentement, bouton noir en pilule. Version compacte (pied de page, présent sur toutes les
  * pages) : l'e-mail et le consentement seulement, pour rester léger et ne jamais doubler les champs
@@ -193,7 +193,7 @@ export function NewsletterForm({ source = "site", compact = false }: { source?: 
 }
 
 /**
- * Bloc complet de la maquette NEWSLETTER : « Suivez-nous », le grand titre en Fraunces italique,
+ * Bloc complet de la maquette NEWSLETTER : « Suivez-nous », le grand titre en Cormorant Garamond italique,
  * puis le formulaire. `compact` : version du pied de page (titre plus petit, e-mail et
  * consentement seulement).
  */

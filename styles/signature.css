@@ -436,7 +436,7 @@
     height: auto;
     overflow: visible;
   }
-  /* lettre en Fraunces italique, de la couleur du texte de la scène (blanc cassé en mode Nuit) */
+  /* lettre en Cormorant Garamond italique, de la couleur du texte de la scène (blanc cassé en mode Nuit) */
   .hw-line text,
   .hw-sign text {
     font-family: var(--font-display);

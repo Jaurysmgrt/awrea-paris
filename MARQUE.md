@@ -242,15 +242,15 @@ pastille « Nouveau » (sur la fiche). Depuis le 06/12, photos aux angles droits
 - Mode Nuit : version noire complète, toujours automatique selon le réglage de l'appareil (aucun interrupteur). Boutons
   et pastilles s'y inversent (blanc cassé, texte noir).
 
-### Typographie — Fraunces pour les titres, Mulish pour les textes
+### Typographie — Cormorant Garamond pour les titres, Mulish pour les textes
 
-- **Fraunces**, police officielle de la Maison (`ressources-awrea/TYPO`, `RESSOURCES.md`), **servie
-  par le site** (WOFF2 dans `styles/fonts`, licence libre OFL) : aucun appel à Google Fonts.
-- **Fraunces 120pt Light** (300), **droite** : les grands titres (28 px et plus), en très grand
-  format, interlignage serré (choix de la créatrice du 27/10/2026 : la police variable Fraunces,
-  licence OFL, figée à la taille optique 120 et à la graisse 300).
-- **Fraunces 72pt Italic** (400), **en italique** : les petits titres de 25 px (questions de la
-  FAQ, lettres, signatures). Fraunces n'est **jamais employée sous 25 px** : les noms de pièces des
+- **Cormorant Garamond** pour les titres depuis le **07/12/2026** (demande : Fraunces, police des
+  titres jusque-là, « un peu manuscrite ça fait bizarre »), **servie par le site** (WOFF2 dans
+  `styles/fonts`, licence libre OFL) : aucun appel à Google Fonts.
+- **Cormorant Garamond Light** (300), **droite** : les grands titres (28 px et plus), en très grand
+  format, interlignage serré.
+- **Cormorant Garamond Italic** (400), **en italique** : les petits titres de 25 px (questions de la
+  FAQ, lettres, signatures). La police des titres n'est **jamais employée sous 25 px** : les noms de pièces des
   cartes et des lignes de commande se composent dans la police des textes, comme sur la maquette
   PAGE PRODUIT.
 - **Mulish Regular** (400), pour toutes les clientes (iPhone, Mac, Windows, Android) : textes
@@ -258,10 +258,10 @@ pastille « Nouveau » (sur la fiche). Depuis le 06/12, photos aux angles droits
   boutons, formulaires, prix. **Choix de la créatrice du 28/11/2026 : Mulish partout, Avenir Next
   demandant une licence web payante** (Avenir Next, demandée le 23/11 à la place de Cormorant
   Garamond, n'est plus appelée nulle part). Police libre (SIL OFL), servie par le site (WOFF2 dans
-  `styles/fonts`), préchargée comme Fraunces. Pas de faux italique ni de faux gras (une seule
+  `styles/fonts`), préchargée comme la police des titres. Pas de faux italique ni de faux gras (une seule
   face) : l'emphase passe par l'échelle, la police des titres ou le soulignement.
-- Cormorant Garamond n'est plus chargée par aucune page ni aucun e-mail ; les factures et étiquettes
-  PDF la gardent (elles intègrent le fichier de leur police).
+- Fraunces n'est plus chargée par aucune page ; ses fichiers restent dans `public/fonts` pour les
+  e-mails déjà envoyés. Les factures et étiquettes PDF intègrent leurs polices (Cormorant Garamond).
 - La police du logo (Croisan, licence personnelle) n'est **jamais chargée** : le logo s'affiche à
   partir des fichiers officiels (`content/brand/assets.ts`). Instrument Serif, Inter Tight et
   General Sans sont retirées.
@@ -425,3 +425,4 @@ du site et de l'Atelier pour la créatrice : `GUIDE-CREATRICE.md`.
 | 06/12/2026 | Créatrice | Refonte « luxe discret » validée : photos aux angles droits, pastille « Nouveau » retirée des cartes (gardée sur la fiche), pied de page noir, fond qui glisse du blanc cassé au noir au moment du soir et photos qui se posent une fois (`docs/DIRECTION-ARTISTIQUE-LUXE.md`) |
 | 06/12/2026 | Créatrice | « Liquid glass » sur quelques boutons, « sans que ça fasse site qui vend des téléphones » : un calque d'atelier (voile et flou, ni couleurs ravivées ni ombre) sur la bulle « Une question ? » et le cœur des cartes seulement ; finitions discrètes : pilules qui s'enfoncent sous le doigt, cœur qui bat une fois, barre de défilement fine, aucun voile gris au toucher sur iPhone |
 | 06/12/2026 | Créatrice | La bulle « Une question ? » « vraiment » en verre liquide transparent : invisible sur le fond, le dessous se voit au travers, adouci pour garder le libellé lisible (contraste AA mesuré sur noir, blanc, photo et texte) ; le ton suit ce qui passe dessous |
+| 07/12/2026 | Maison | Titres en Cormorant Garamond (Light droite pour les grands, Italic pour les petits) à la place de Fraunces, « un peu manuscrite ça fait bizarre » ; entrées du menu en Mulish ; fenêtre privilège épurée, l’avantage « 10 % » en très grand, sans aplat (« reste épuré »). |

@@ -228,7 +228,7 @@ test.describe("Fiche d'une pièce", () => {
     await open(page, "/boutique/body-aura");
     const h1 = page.getByRole("heading", { level: 1, name: "Le body Aura" });
     await expect(h1).toBeVisible();
-    // nom de la pièce dans la police des textes, comme sur la maquette (Mulish) ; jamais Fraunces
+    // nom de la pièce dans la police des textes, comme sur la maquette (Mulish) ; jamais la police des titres
     await expect(h1).toHaveCSS("font-family", /^mulish, "mulish Fallback", /);
     await expect(h1).toHaveCSS("font-style", "normal");
     const main = page.locator("main");

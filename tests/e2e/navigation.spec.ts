@@ -221,7 +221,11 @@ test.describe("Téléphone : Menu, logo au centre, compte et panier ; menu plein
     const menu = page.getByRole("dialog", { name: "Menu" });
     await expect(menu).toBeVisible();
     await expect(page.locator("#site-menu")).toHaveAttribute("data-open", "true");
-    await expect(menu.getByRole("link", { name: "Accueil" })).toBeFocused();
+    // ouvert au doigt ou à la souris, le menu reçoit lui-même le focus : aucun cadre sur « Accueil »
+    // (07/12) ; au clavier, la première entrée (tests/e2e/a11y.spec.ts)
+    await expect(page.locator("#site-menu")).toBeFocused();
+    await expect(menu).toHaveCSS("outline-style", "none");
+    await expect(menu.getByRole("link", { name: "Accueil" })).toHaveCSS("font-family", /^mulish, /);
     for (const name of ["Savoir-faire", "Collections", "Mon Panier"]) await expect(menu.getByRole("button", { name, exact: true })).toHaveAttribute("aria-expanded", "false");
     await expect(menu.getByRole("link", { name: "Contact" })).toHaveAttribute("href", "/contact");
     const collections = menu.getByRole("button", { name: "Collections" });
