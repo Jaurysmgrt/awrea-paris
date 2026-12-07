@@ -155,7 +155,11 @@ test.describe("Pages légales", () => {
     await page.getByRole("button", { name: "Se rétracter du contrat ici" }).click();
     await expect(page.getByText("Vérifiez votre demande avant de la confirmer")).toBeVisible();
     await page.getByRole("button", { name: "Confirmer la rétractation" }).click();
-    await expect(page.getByText("Rétractation enregistrée")).toBeVisible();
-    await expect(page.getByText(/référence RET-[0-9A-F]{6}/)).toBeVisible();
+    const accuse = page.getByRole("status").filter({ hasText: "Rétractation enregistrée" });
+    await expect(accuse).toBeVisible();
+    // la césure de la Maison (components/ui/Justification.tsx) pose, un instant après l'affichage,
+    // des traits d'union conditionnels dans « référence » quand le paragraphe est justifié : le texte
+    // est lu sans eux, sinon le test dépend de la vitesse de la machine
+    await expect.poll(async () => ((await accuse.textContent()) ?? "").replace(/\u00ad/g, "")).toMatch(/référence RET-[0-9A-F]{6}/);
   });
 });

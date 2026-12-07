@@ -62,7 +62,7 @@ function Installation({ env }: { env: Environnement }) {
       <li>Ouvrez cette page dans Chrome.</li>
       <li>Touchez le menu, les trois points en haut à droite.</li>
       <li>Choisissez « Installer l’application » (ou « Ajouter à l’écran d’accueil »), puis confirmez.</li>
-      <li>Ouvrez l’Atelier depuis sa nouvelle icône et connectez-vous une fois.</li>
+      <li>Ouvrez l’Atelier depuis sa nouvelle icône, connectez-vous une fois, puis acceptez d’ajouter votre empreinte.</li>
     </ol>
   );
   const ordinateur = (

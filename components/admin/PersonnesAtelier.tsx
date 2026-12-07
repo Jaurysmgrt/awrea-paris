@@ -146,7 +146,7 @@ export function GestePersonne({ email, action }: { email: string; action: "nouve
           {
             retirer: `${email} ne pourra plus entrer : ses sessions, son mot de passe, son code, son Face ID et les notifications de ses appareils seront supprimés.`,
             "nouveau-code": `L’accès actuel de ${email} ne servira plus : cette personne entrera de nouveau avec le code d’invitation, puis refera son mot de passe et son code.`,
-            "remettre-a-zero": `Le mot de passe, le code et le Face ID de ${email} seront effacés : cette personne entrera de nouveau avec le mot de passe d’installation.`,
+            "remettre-a-zero": `Le mot de passe, le code, le Face ID et l’empreinte de ${email} seront effacés : cette personne entrera de nouveau avec le mot de passe d’installation.`,
           }[action]
         }{" "}
         Les autres sessions ouvertes se fermeront, sauf la vôtre.

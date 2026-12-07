@@ -113,7 +113,7 @@ l’Atelier dit alors qui a fait quoi, et un téléphone perdu se coupe sans gê
    pendant trois jours, et ne s’affichera plus.
 4. Sur son téléphone, la personne ouvre l’adresse, écrit son adresse e-mail et, dans « Mot de
    passe », le code d’invitation. Elle choisit ensuite son mot de passe, installe son propre code à
-   six chiffres, puis accepte **Ajouter Face ID**.
+   six chiffres, puis accepte **Ajouter Face ID** (sur Android, **Ajouter votre empreinte**).
 
 Dans la même liste, sur la ligne de l’autre personne : **Nouveau code d’invitation** si son code a
 expiré ou si elle a perdu son téléphone (son ancien accès ne sert plus), **Retirer** pour lui fermer
@@ -130,22 +130,36 @@ connaître.
 Sur un téléphone où l’empreinte n’a pas encore été ajoutée, l’Atelier demande d’abord l’adresse et
 le mot de passe : c’est normal. Si vous touchez quand même « Entrer avec Face ID ou l’empreinte », le
 téléphone répond « Aucune clé d’accès disponible » : entrez avec l’adresse et le mot de passe, puis
-acceptez **Ajouter Face ID**.
+acceptez **Ajouter Face ID** (sur iPhone) ou **Ajouter votre empreinte** (sur Android).
 
 ### Les fois suivantes : Face ID ou l’empreinte
 
-Après le code, l’Atelier vous propose **Ajouter Face ID** sur l’appareil où vous êtes (téléphone,
-Mac, ordinateur avec empreinte). Acceptez : les fois suivantes, il suffit de
+Après le code, l’Atelier vous propose d’ajouter Face ID sur un iPhone, votre empreinte sur un
+téléphone Android, l’un ou l’autre sur une tablette ou un ordinateur. Acceptez : les fois suivantes,
+il suffit de
 
 1. ouvrir l’adresse secrète ;
-2. toucher **Entrer avec Face ID ou l’empreinte**, puis regarder votre téléphone ou poser le doigt.
+2. toucher **Entrer avec Face ID** (ou **Entrer avec votre empreinte** sur Android), puis regarder
+   votre téléphone ou poser le doigt.
 
 C’est tout : ni mot de passe ni code. C’est aussi la façon la plus sûre d’entrer, car la clé ne
 quitte jamais votre appareil et ne fonctionne que sur l’adresse de l’Atelier.
 
-Ajoutez Face ID sur chaque appareil (Atelier › **Réglages** › **Face ID** › **Ajouter Face ID sur
-cet appareil**). Au même endroit, **Retirer** un appareil perdu, vendu ou changé. Un e-mail vous
-prévient à chaque ajout.
+**Sur vos autres appareils** (un deuxième téléphone, Android ou iPhone, une tablette, un
+ordinateur), faites-le une fois sur chacun :
+
+1. ouvrez sur cet appareil l’adresse secrète de l’Atelier, dans Chrome sur Android ou dans Safari
+   sur iPhone et iPad ;
+2. entrez avec votre adresse, votre mot de passe et le code à six chiffres ;
+3. acceptez **Ajouter votre empreinte** ou **Ajouter Face ID**.
+
+Si vous aviez touché « Plus tard », le même bouton vous attend dans Atelier › **Réglages** ›
+**Face ID et empreinte**. Un iPad ou un Mac liés au même compte Apple que votre iPhone, avec le
+trousseau iCloud activé, reçoivent votre clé tout seuls : touchez directement **Entrer avec Face ID
+ou l’empreinte**. De même entre appareils Android liés au même compte Google.
+
+Au même endroit, **Retirer** un appareil perdu, vendu ou changé. Un e-mail vous prévient à chaque
+ajout.
 
 En secours, ou sur un appareil sans Face ID :
 

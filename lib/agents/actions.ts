@@ -54,7 +54,7 @@ const refresh = () => {
 
 /* ------------------------------------------------------------------ SCHÉMAS */
 
-const Size = z.enum(["XS", "S", "M", "L", "XL", "TU"]);
+const Size = z.enum(["XS", "S", "M", "L", "XL", "XXL", "TU"]);
 const ImageSchema = z.object({ src: z.string().min(1), alt: z.string().min(3).max(240), width: z.number().int().positive(), height: z.number().int().positive() });
 
 export const ProductDraftSchema = z.object({

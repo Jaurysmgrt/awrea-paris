@@ -28,7 +28,7 @@ test("Face ID : ajouter cet appareil, entrer d'un geste, retirer", async ({ page
 
   // après le code, l'Atelier propose Face ID sur cet appareil
   await adminLogin(page, { faceId: "ajouter" });
-  await expect.poll(() => outbox().some((m) => m.subject === "Face ID ajouté à l’Atelier")).toBeTruthy();
+  await expect.poll(() => outbox().some((m) => m.subject === "Face ID ou empreinte ajouté à l’Atelier")).toBeTruthy();
   await page.goto(`${ATELIER}/reglages`);
   const section = page.locator("#face-id");
   await expect(section.locator(".faceid-cle")).toHaveCount(1);
@@ -61,4 +61,23 @@ test("Face ID : ajouter cet appareil, entrer d'un geste, retirer", async ({ page
   await page.goto(ATELIER);
   await page.getByRole("button", { name: "Entrer avec Face ID ou l’empreinte" }).click();
   await expect(page.locator(".field__error")).toContainText("Cette clé n’ouvre pas l’Atelier");
+});
+
+test.describe("sur un téléphone Android", () => {
+  test.use({ userAgent: "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36", viewport: { width: 412, height: 915 } });
+
+  test("les boutons parlent d'empreinte, et les Réglages expliquent l'ajout sur un autre appareil", async ({ page, browserName }) => {
+    test.skip(browserName !== "chromium", "authentificateur virtuel de Chromium");
+    test.setTimeout(120_000);
+    await page.goto(ATELIER);
+    await expect(page.getByRole("button", { name: "Entrer avec votre empreinte" })).toBeVisible();
+    await expect(page.getByRole("button", { name: /Face ID/ })).toHaveCount(0);
+    await adminLogin(page);
+    await page.goto(`${ATELIER}/reglages`);
+    const section = page.locator("#face-id");
+    await expect(section.getByRole("heading", { level: 2, name: "Face ID et empreinte" })).toBeVisible();
+    await expect(section.getByRole("button", { name: "Ajouter votre empreinte sur cet appareil" })).toBeVisible();
+    await expect(section.getByRole("heading", { name: "Sur un autre téléphone, une tablette ou un ordinateur" })).toBeVisible();
+    await expect(section.locator("ol li")).toHaveCount(3);
+  });
 });

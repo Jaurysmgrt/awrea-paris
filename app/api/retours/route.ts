@@ -8,7 +8,7 @@ import { getProduct } from "@/lib/commerce";
 import { rateLimit } from "@/lib/security/rate-limit";
 import type { Size } from "@/lib/commerce/types";
 
-const SizeEnum = z.enum(["XS", "S", "M", "L", "XL", "TU"]);
+const SizeEnum = z.enum(["XS", "S", "M", "L", "XL", "XXL", "TU"]);
 const Body = z.object({
   number: z.string().min(3).max(20),
   t: z.string().min(10).max(400),

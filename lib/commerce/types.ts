@@ -8,7 +8,7 @@
 
 import type { Paiement } from "@/lib/paiement/types";
 
-export type Size = "XS" | "S" | "M" | "L" | "XL" | "TU";
+export type Size = "XS" | "S" | "M" | "L" | "XL" | "XXL" | "TU";
 export type Category = "robe" | "body" | "top" | "jupe" | "accessoire";
 
 export interface Image {

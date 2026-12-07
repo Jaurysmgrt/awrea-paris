@@ -218,16 +218,16 @@
   --dur-ambiance: calc(var(--dur) * 1.25); /* glissement du fond d'une ambiance à l'autre, 1 s */
 
   /* VERRE LIQUIDE, en calque d'atelier (demandes de la créatrice du 06/12 : « liquid glass » sur
-     quelques boutons, « sans que ça fasse site qui vend des téléphones ») : réservé aux deux boutons
-     qui flottent sur les photos et le texte, la bulle « Une question ? » et le cœur des cartes. Un
-     voile du fond de la page et un flou, comme le papier calque des patrons ; ni couleurs ravivées,
+     quelques boutons, « sans que ça fasse site qui vend des téléphones ») : réservé à la bulle
+     « Une question ? », qui flotte sur les photos et le texte (le cœur des cartes s'en passe depuis
+     le 06/12). Un voile du fond de la page et un flou, comme le papier calque des patrons ; ni couleurs ravivées,
      ni dégradé, ni ombre. Le voile garde le contraste AA du texte sur une photo très sombre ou très
      claire. Plein si l'appareil demande moins de transparence. */
-  --verre-voile: 64%; /* part du fond dans le voile */
-  --verre-voile-survol: 84%;
   --verre-filtre: blur(1rem); /* 16 px de flou */
   --verre-filet: 40%; /* filet du bord, de la couleur du texte */
-  --verre-filet-photo: 64%; /* filet clair du bord, sur une photo */
+  /* le cœur des cartes, sans verre depuis le 06/12 : un liseré clair autour du trait, invisible sur
+     un fond clair, qui détache le cœur d'une photo sombre */
+  --coeur-lisere: drop-shadow(0 0 0.0625rem color-mix(in oklab, var(--color-ivory) 88%, transparent));
   /* la bulle « Une question ? » en vrai verre liquide (seconde demande du 06/12 : « vraiment
      transparent ») : un voile presque nul et un flou léger, la page se voit dessous ; le dessous est
      adouci puis éclairci (texte noir) ou fumé (texte ivoire), pour que le libellé garde le contraste

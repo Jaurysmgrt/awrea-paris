@@ -6,6 +6,7 @@
 import { useState, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
 import { browserSupportsWebAuthn, startAuthentication, startRegistration } from "@simplewebauthn/browser";
+import { GESTE_INCONNU, gesteDeLAppareil, type Geste } from "@/lib/auth/geste";
 import { useAtelier } from "./AtelierContext";
 import { useConfirmation } from "./Confirmation";
 
@@ -14,6 +15,11 @@ const rien = () => () => {};
 /** L'appareil sait-il utiliser Face ID, l'empreinte ou son code ? (faux au rendu serveur) */
 export function useFaceIdPossible(): boolean {
   return useSyncExternalStore(rien, () => browserSupportsWebAuthn(), () => false);
+}
+
+/** Face ID sur iPhone, l'empreinte sur Android, les deux ailleurs (lib/auth/geste.ts). */
+export function useGeste(): Geste {
+  return useSyncExternalStore(rien, () => gesteDeLAppareil(navigator.userAgent), () => GESTE_INCONNU);
 }
 
 /**
@@ -66,7 +72,7 @@ const ANNULE = "Face ID ou l’empreinte n’a pas ouvert l’Atelier. Première
 /** Connexion : renvoie null si l'Atelier est ouvert, sinon le message à afficher. */
 export async function entrerAvecFaceId(api: (p: string) => string): Promise<string | null> {
   const o = await post(api("/login/passkey/options"), {});
-  if (!o.ok) return o.json.error ?? "Face ID n’est pas disponible pour le moment.";
+  if (!o.ok) return o.json.error ?? "L’entrée d’un geste n’est pas disponible pour le moment.";
   let reponse: unknown;
   try {
     reponse = await startAuthentication({ optionsJSON: o.json });
@@ -76,7 +82,7 @@ export async function entrerAvecFaceId(api: (p: string) => string): Promise<stri
   const v = await post(api("/login/passkey"), reponse);
   // une clé refusée (retirée, compte retiré) : l'adresse et le mot de passe repassent d'abord
   noterCleIci(v.ok);
-  return v.ok ? null : (v.json.error ?? "Face ID n’a pas pu vous reconnaître.");
+  return v.ok ? null : (v.json.error ?? "L’appareil n’a pas pu vous reconnaître.");
 }
 
 /** Ajout de cet appareil (session ouverte) : renvoie null si c'est fait, sinon le message. */
@@ -89,7 +95,7 @@ export async function ajouterCetAppareil(api: (p: string) => string): Promise<st
   } catch (e) {
     if (e instanceof Error && e.name === "InvalidStateError") {
       noterCleIci(true);
-      return "Cet appareil ouvre déjà l’Atelier avec Face ID.";
+      return "Cet appareil ouvre déjà l’Atelier d’un geste.";
     }
     return "L’ajout a été annulé.";
   }
@@ -100,11 +106,12 @@ export async function ajouterCetAppareil(api: (p: string) => string): Promise<st
 
 const date = (iso: string) => new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Paris" }).format(new Date(iso));
 
-/** Réglages › Sécurité : les appareils qui ouvrent l'Atelier avec Face ID, en ajouter, en retirer. */
+/** Réglages › Face ID et empreinte : les appareils qui ouvrent l'Atelier d'un geste, en ajouter, en retirer. */
 export function FaceIdManager({ cles }: { cles: { id: string; label: string; createdAt: string; lastUsedAt?: string }[] }) {
   const atelier = useAtelier();
   const router = useRouter();
   const possible = useFaceIdPossible();
+  const geste = useGeste();
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<{ ok: boolean; texte: string } | null>(null);
   const { confirmer, fenetre } = useConfirmation();
@@ -125,7 +132,7 @@ export function FaceIdManager({ cles }: { cles: { id: string; label: string; cre
                 className="btn btn--link"
                 disabled={busy}
                 onClick={async () => {
-                  if (!(await confirmer(`Retirer Face ID pour « ${c.label} » ? Cet appareil devra de nouveau entrer avec le mot de passe et le code.`, "Retirer Face ID"))) return;
+                  if (!(await confirmer(`Retirer l’appareil « ${c.label} » ? Il devra de nouveau entrer avec le mot de passe et le code.`, "Retirer cet appareil"))) return;
                   setBusy(true);
                   const r = await post(atelier.api("/securite/passkey/retirer"), { id: c.id });
                   setBusy(false);
@@ -151,11 +158,11 @@ export function FaceIdManager({ cles }: { cles: { id: string; label: string; cre
             setMessage(null);
             const erreur = await ajouterCetAppareil(atelier.api);
             setBusy(false);
-            setMessage(erreur ? { ok: false, texte: erreur } : { ok: true, texte: "C’est fait : la prochaine fois, entrez avec Face ID." });
+            setMessage(erreur ? { ok: false, texte: erreur } : { ok: true, texte: `C’est fait : la prochaine fois, entrez avec ${geste}.` });
             router.refresh();
           }}
         >
-          {busy ? "Un instant…" : "Ajouter Face ID sur cet appareil"}
+          {busy ? "Un instant…" : `Ajouter ${geste} sur cet appareil`}
         </button>
       ) : (
         <p className="t-note t-left">Ce navigateur ne sait pas utiliser Face ID ou l’empreinte : ouvrez l’Atelier dans Safari ou Chrome, sur votre téléphone ou votre ordinateur.</p>
@@ -165,6 +172,18 @@ export function FaceIdManager({ cles }: { cles: { id: string; label: string; cre
           {message.texte}
         </p>
       ) : null}
+      <div className="stack-s">
+        <h3 className="t-label">Sur un autre téléphone, une tablette ou un ordinateur</h3>
+        <ol className="application-etapes t-body t-left">
+          <li>Ouvrez sur cet appareil l’adresse secrète de l’Atelier, dans Chrome sur Android ou dans Safari sur iPhone et iPad.</li>
+          <li>Entrez une fois avec votre adresse, votre mot de passe et le code à six chiffres.</li>
+          <li>L’Atelier vous propose alors d’ajouter l’empreinte ou Face ID : acceptez. Les fois suivantes, un geste suffit.</li>
+        </ol>
+        <p className="t-note t-left">
+          Un iPad ou un Mac liés au même compte Apple que votre iPhone, avec le trousseau iCloud activé, reçoivent votre clé tout seuls : touchez directement « Entrer avec Face ID
+          ou l’empreinte ». De même entre appareils Android liés au même compte Google. Chaque appareil ajouté ici vous est signalé par e-mail.
+        </p>
+      </div>
     </div>
   );
 }

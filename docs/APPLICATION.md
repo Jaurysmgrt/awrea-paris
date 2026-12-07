@@ -44,7 +44,7 @@ Vous choisissez ensuite, pour chaque téléphone, ce qui vous prévient :
 | Approbation demandée | Un agent propose une action qui attend votre accord |
 | Anomalie détectée | Une confection approche de sa date annoncée ou la dépasse |
 | Erreur | Un agent n'a pas pu tout faire |
-| Alerte de sécurité | Connexion à l'Atelier, Face ID ajouté, compte bloqué |
+| Alerte de sécurité | Connexion à l'Atelier, Face ID ou empreinte ajouté, compte bloqué |
 | Passage des agents terminé | Chaque agent a fini son tour planifié (non coché d'emblée) |
 
 **Envoyer une notification d'essai** vérifie que tout fonctionne. Toucher une notification ouvre la

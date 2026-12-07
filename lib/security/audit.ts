@@ -142,11 +142,11 @@ async function loginEmail(email: string, ev: SecurityEvent, unusual: boolean, re
 /** Face ID ou l'empreinte ajouté sur un appareil : la titulaire est prévenue, avec le lien « Ce n'était pas moi ». */
 export async function alertPasskeyAdded(email: string, req: Request, ip: string) {
   const ev = await logSecurityEvent("admin_passkey_added", req, ip, email);
-  await signaler({ type: "securite", titre: "Face ID ajouté", texte: `Un appareil (${ev.device}) ouvre maintenant l’Atelier par Face ID ou empreinte.`, chemin: "/reglages", etiquette: "cle-acces" });
+  await signaler({ type: "securite", titre: "Face ID ou empreinte ajouté", texte: `Un appareil (${ev.device}) ouvre maintenant l’Atelier par Face ID ou empreinte.`, chemin: "/reglages", etiquette: "cle-acces" });
   const link = await revokeLink(email);
   const { html, text } = brandEmail({
     preheader: "Face ID ou l’empreinte d’un appareil ouvre maintenant l’Atelier avec votre compte.",
-    title: "Face ID ajouté à l’Atelier",
+    title: "Face ID ou empreinte ajouté à l’Atelier",
     paragraphs: [
       `Le ${when(ev.at)}, Face ID ou l’empreinte de l’appareil ${ev.device} (réseau ${ev.network}${place(req)}) a été ajouté à votre compte ${email}. Cet appareil ouvre maintenant l’Atelier d’un geste.`,
       "Si c’est bien vous, il n’y a rien à faire.",
@@ -155,7 +155,7 @@ export async function alertPasskeyAdded(email: string, req: Request, ip: string)
     cta: { label: "Ce n’était pas moi", href: link },
     signature: "La sécurité du site Awrea Paris",
   });
-  await sendEmail({ to: recipients(email).join(","), subject: "Face ID ajouté à l’Atelier", html, text, tag: "securite" }).catch((e) => console.error("[sécurité] alerte d’ajout de clé non envoyée", e));
+  await sendEmail({ to: recipients(email).join(","), subject: "Face ID ou empreinte ajouté à l’Atelier", html, text, tag: "securite" }).catch((e) => console.error("[sécurité] alerte d’ajout de clé non envoyée", e));
 }
 
 /**

@@ -88,6 +88,7 @@ export const shop = {
       ["M", "38", "88 cm", "70 cm", "96 cm"],
       ["L", "40", "92 cm", "74 cm", "100 cm"],
       ["XL", "42", "96 cm", "78 cm", "104 cm"],
+      ["XXL", "44", "100 cm", "82 cm", "108 cm"],
     ],
     note: "Mesures du corps, en centimètres. Votre pièce est confectionnée dans la taille choisie ; entre deux tailles, « Trouver ma taille » vous conseille selon la coupe de la pièce, et la créatrice vous répond sur rendez-vous.",
   },

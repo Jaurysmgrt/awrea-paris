@@ -9,7 +9,7 @@
 import { useState } from "react";
 import { Turnstile } from "@/components/security/Turnstile";
 import { useAtelier } from "./AtelierContext";
-import { ajouterCetAppareil, entrerAvecFaceId, useCleIci, useFaceIdPossible } from "./FaceId";
+import { ajouterCetAppareil, entrerAvecFaceId, useCleIci, useFaceIdPossible, useGeste } from "./FaceId";
 
 type Step = "password" | "setup" | "totp" | "enroll" | "recovery" | "faceid";
 
@@ -54,6 +54,8 @@ export function LoginForm({ next }: { next: string }) {
   const faceIdPossible = useFaceIdPossible();
   // Face ID en premier seulement sur un appareil où il a déjà servi (FaceId.tsx, useCleIci)
   const cleIci = useCleIci();
+  // Face ID sur iPhone, l'empreinte sur Android (lib/auth/geste.ts)
+  const geste = useGeste();
 
   const startEnroll = async () => {
     const res = await fetch(api("/login/enroll")).catch(() => null);
@@ -186,7 +188,7 @@ export function LoginForm({ next }: { next: string }) {
     return (
       <div key="faceid" className="stack-m admin-login__form">
         <h2 className="t-label">Entrer plus vite la prochaine fois</h2>
-        <p className="t-body t-left">Ajoutez Face ID ou l’empreinte sur cet appareil : vous entrerez d’un geste, sans mot de passe ni code.</p>
+        <p className="t-body t-left">Ajoutez {geste} sur cet appareil : vous entrerez d’un geste, sans mot de passe ni code.</p>
         <ErrorLine error={error} />
         <button
           type="button"
@@ -202,7 +204,7 @@ export function LoginForm({ next }: { next: string }) {
             window.location.href = next;
           }}
         >
-          {busy ? "Un instant…" : "Ajouter Face ID"}
+          {busy ? "Un instant…" : `Ajouter ${geste}`}
         </button>
         <button
           type="button"
@@ -305,7 +307,7 @@ export function LoginForm({ next }: { next: string }) {
       <div className="stack-m">
         <div className="stack-s admin-login__form">
           <button type="button" className="btn btn--block" disabled={busy} onClick={entrerFaceId}>
-            Entrer avec Face ID ou l’empreinte
+            Entrer avec {geste}
           </button>
           <p className="t-note t-center">ou avec votre adresse et votre mot de passe</p>
         </div>
@@ -322,7 +324,7 @@ export function LoginForm({ next }: { next: string }) {
       {faceIdPossible ? (
         <div className="stack-s admin-login__form">
           <button type="button" className="btn btn--link" disabled={busy} onClick={entrerFaceId}>
-            Entrer avec Face ID ou l’empreinte
+            Entrer avec {geste}
           </button>
         </div>
       ) : null}

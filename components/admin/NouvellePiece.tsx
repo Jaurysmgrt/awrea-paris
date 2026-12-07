@@ -17,7 +17,7 @@ import type { LeadTime } from "@/lib/commerce/types";
 
 type Photo = { id: string; url: string; name: string };
 type Categorie = "" | "robe" | "body" | "top" | "jupe" | "accessoire";
-const TAILLES = ["XS", "S", "M", "L", "XL", "TU"] as const;
+const TAILLES = ["XS", "S", "M", "L", "XL", "XXL", "TU"] as const;
 const ETAPES = ["Les photos", "La pièce", "Prix et délai", "Vos notes"] as const;
 const DELAIS = DEFAULT_LEAD_TIME as Record<string, LeadTime>;
 
@@ -31,7 +31,7 @@ export function NouvellePiece({ collections }: { collections: { handle: string; 
   const [nom, setNom] = useState("");
   const [categorie, setCategorie] = useState<Categorie>("");
   const [collection, setCollection] = useState(collections[0]?.handle ?? "");
-  const [tailles, setTailles] = useState<Record<string, boolean>>(Object.fromEntries(TAILLES.map((t) => [t, t !== "XL" && t !== "TU"])));
+  const [tailles, setTailles] = useState<Record<string, boolean>>(Object.fromEntries(TAILLES.map((t) => [t, t !== "TU"])));
   const [prix, setPrix] = useState("");
   const [prixProvisoire, setPrixProvisoire] = useState(false);
   const [delai, setDelai] = useState<LeadTime>(DELAIS.robe);
