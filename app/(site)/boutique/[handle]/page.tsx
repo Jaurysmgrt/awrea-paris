@@ -1,7 +1,8 @@
 import { notFound } from "next/navigation";
 import Link from "@/components/ui/Link";
 import { OuvrirAssistante } from "@/components/assistant/OuvrirAssistante";
-import { getAllProducts, getCollection, getProduct, getProductsByHandles } from "@/lib/commerce";
+import { getAllProducts, getCollection, getProduct, getProductsByHandles, getPublicProducts } from "@/lib/commerce";
+import { piecesVoisines } from "@/lib/commerce/voisines";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { productSchema } from "@/lib/seo/schema";
 import { getLocale } from "@/lib/i18n/server";
@@ -12,6 +13,7 @@ import { Price } from "@/components/ui/Price";
 import { ProductGallery } from "@/components/commerce/ProductGallery";
 import { ProductForm } from "@/components/commerce/ProductForm";
 import { QuickAdd } from "@/components/commerce/QuickAdd";
+import { ProductCard, ProvisionalGridNote } from "@/components/commerce/ProductCard";
 import { ViewTracker } from "@/components/commerce/ViewTracker";
 import { shop } from "@/content/settings";
 import { getDoc } from "@/lib/edition/read";
@@ -70,7 +72,12 @@ export default async function ProductPage({ params }: { params: Promise<{ handle
   const apercu = enLigne ? null : await pieceEnApercu(handle);
   const product = enLigne ?? apercu?.product;
   if (!product) notFound();
-  const [collection, look, drop] = await Promise.all([getCollection(product.collection), getProductsByHandles(product.completeTheLook), dropOfProduct(product.handle)]);
+  const [collection, choisies, drop] = await Promise.all([getCollection(product.collection), getProductsByHandles(product.completeTheLook), dropOfProduct(product.handle)]);
+  // les pièces choisies par la Maison pour compléter le look, à ajouter sur place ; à défaut, trois de
+  // la même collection, en simples cartes (visite du 07/12 : la fiche se terminait sans rien pour
+  // continuer)
+  const look = choisies;
+  const voisines = choisies.length ? [] : piecesVoisines(product, await getPublicProducts());
   const dropInfo: DropInfo | null = drop ? { slug: drop.slug, title: drop.title, earlyAccessAt: drop.earlyAccessAt, publicAt: drop.publicAt, privateSale: drop.privateSale } : null;
   // textes du document « catalogue » : affichés (marques du mode Édition) et sans marques (données structurées)
   const [t, tPlain, tf] = await Promise.all([getDoc<CatalogueTexts>("catalogue"), getDoc<CatalogueTexts>("catalogue", undefined, { plain: true }), getDoc<FicheTexts>("fiche-piece")]);
@@ -227,7 +234,7 @@ export default async function ProductPage({ params }: { params: Promise<{ handle
         </div>
       </Section>
 
-      {look.length ? (
+      {look.length || voisines.length ? (
         <Section theme="pearl" className="section" labelledBy="look-title">
           <div className="container">
             <header className="section-head">
@@ -236,13 +243,26 @@ export default async function ProductPage({ params }: { params: Promise<{ handle
                 {t.completer.titre}
               </h2>
             </header>
-            <ul className="complete-look">
-              {look.map((p) => (
-                <li key={p.handle}>
-                  <QuickAdd product={p} />
-                </li>
-              ))}
-            </ul>
+            {look.length ? (
+              <ul className="complete-look">
+                {look.map((p) => (
+                  <li key={p.handle}>
+                    <QuickAdd product={p} />
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <>
+                <ul className={s.voisines}>
+                  {voisines.map((p) => (
+                    <li key={p.handle}>
+                      <ProductCard product={p} sizes="(min-width: 48rem) 30vw, 50vw" />
+                    </li>
+                  ))}
+                </ul>
+                <ProvisionalGridNote products={voisines} />
+              </>
+            )}
           </div>
         </Section>
       ) : null}

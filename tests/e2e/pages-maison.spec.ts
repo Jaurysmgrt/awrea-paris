@@ -180,7 +180,9 @@ test.describe("Pages de la Maison", () => {
       last = at;
     }
     await expect(page.locator('main img[src*="creatrice-portrait"]')).toBeVisible();
-    await expect(page.locator("main figcaption")).toContainText("[À COMPLÉTER");
+    // la légende sans crédit à compléter (07/12 : la mention du photographe retirée)
+    await expect(page.locator("main figcaption")).toContainText(laMaison.legende);
+    await expect(page.locator("main figcaption")).not.toContainText("À COMPLÉTER");
   });
 
   test("L'Atelier : les phrases officielles du teasing, sans fait inventé", async ({ page }) => {
@@ -225,6 +227,8 @@ test.describe("Pages de la Maison", () => {
     }
     // les icônes seules, sans photographies (demande du 07/12 : l'un ou l'autre, pas les deux)
     await expect(section.locator("img")).toHaveCount(0);
+    // la page se termine sur les pièces (visite du 07/12)
+    await expect(page.locator("main").getByRole("link", { name: surCommande.fin.label })).toHaveAttribute("href", surCommande.fin.href);
     // le temps de la création : trois temps séparés, le délai de confection jamais pris pour le total
     const temps = page.locator("#delais");
     await expect(page.getByRole("heading", { level: 2, name: surCommande.delais.titre })).toBeVisible();

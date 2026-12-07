@@ -50,3 +50,25 @@
 .surtitre > p {
   margin: 0;
 }
+
+/* « Pour l'accompagner », faute de pièces choisies par la Maison (07/12) : trois pièces de la même
+   collection en simples cartes ; deux côte à côte sur téléphone, trois dès la tablette */
+.voisines {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-block) var(--spacing-s);
+  padding: 0;
+  list-style: none;
+}
+.voisines > li:nth-child(n + 3) {
+  display: none;
+}
+@media (min-width: 48rem) {
+  .voisines {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: var(--spacing-gutter);
+  }
+  .voisines > li:nth-child(n + 3) {
+    display: block;
+  }
+}

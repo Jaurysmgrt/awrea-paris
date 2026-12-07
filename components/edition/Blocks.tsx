@@ -206,7 +206,7 @@ async function Bloc({ b, first }: { b: Block; first: boolean }) {
         <div className="bloc container-text letter-card stack-m t-center">
           <Title value={b.titre} first={first} />
           <Paragraphes value={b.texte} className="t-body t-center" />
-          <NewsletterForm source="page" />
+          <NewsletterForm source="page" compact />
         </div>
       );
     default:

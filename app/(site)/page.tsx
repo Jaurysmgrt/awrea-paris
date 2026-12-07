@@ -188,7 +188,7 @@ export default async function HomePage() {
             </p>
           </div>
           <div className={ed.formulaire}>
-            <NewsletterForm source="home" />
+            <NewsletterForm source="home" compact />
           </div>
         </div>
       </Section>

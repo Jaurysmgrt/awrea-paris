@@ -4,6 +4,7 @@ import { getProducts } from "@/lib/commerce";
 import type { CatalogueTexts } from "@/lib/commerce/texts";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { PageHeader } from "@/components/ui/PageHeader";
+import Link from "@/components/ui/Link";
 import { Section } from "@/components/ui/Section";
 import ed from "@/components/home/editorial.module.css";
 import styles from "./sur-commande.module.css";
@@ -15,13 +16,13 @@ import { Espaces } from "./Espaces";
  * Les étapes de confection (« Savoir-faire » dans le menu ; briefs de la créatrice du 02/11 et du
  * 09/11, cahier du 23/11 « Made to Order ») : le titre et le chapeau ; puis, sous l'ancre #etapes
  * (lien « Voir comment votre pièce est faite » des fiches), « Le parcours d'une création
- * singulière » : une introduction, les cinq étapes numérotées avec leur icône (Frise.tsx : la
- * sélection, la préparation, la confection, les finitions, l'expédition, textes officiels mot pour
- * mot ; les icônes seules, sans photographies) ; « Le temps de la création », trois temps bien séparés
- * (confection, préparation et expédition, livraison : Delais.tsx) ; puis l'engagement, le suivi et le
- * conseil en une seule composition (Espaces.tsx). Les sections suivent le mode Jour ou Nuit du
- * téléphone, comme tout le site. Cohérente avec les conditions générales de vente. Textes :
- * content/site/<langue>/sur-commande.json.
+ * singulière » : une introduction, les cinq étapes numérotées avec leur icône (Frise.tsx : la sélection, la
+ * préparation, la confection, les finitions, l'expédition, textes officiels mot pour mot ; les
+ * icônes seules, sans photographies) ; « Le temps de la création », trois temps bien séparés
+ * (confection, préparation et expédition, livraison : Delais.tsx) ; puis l'engagement, le suivi et
+ * le conseil en une seule composition (Espaces.tsx), et pour finir « Choisir ma pièce ». Les
+ * sections suivent le mode Jour ou Nuit du téléphone, comme tout le site. Cohérente avec les
+ * conditions générales de vente. Textes : content/site/<langue>/sur-commande.json.
  */
 type SurCommande = typeof import("@/content/site/fr/sur-commande.json");
 
@@ -73,6 +74,12 @@ export default async function SurCommandePage() {
             {t.espaces.titre}
           </h2>
           <Espaces liste={t.espaces.liste} titre={t.espaces.titre} navigation={t.espaces.navigation} officiel={t.espaces.officiel} />
+          {/* la page se termine sur les pièces (visite du 07/12 : aucun bouton n'y menait) */}
+          <div className={styles.fin}>
+            <Link href={t.fin.href} className="btn">
+              {t.fin.label}
+            </Link>
+          </div>
         </div>
       </Section>
     </>

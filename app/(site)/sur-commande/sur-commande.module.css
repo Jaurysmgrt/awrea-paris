@@ -1,9 +1,14 @@
 /*
  * Les étapes de confection : « Le temps de la création » (Delais.tsx, cahier de la créatrice du
- * 23/11). La frise, la séquence de photographies et les trois espaces ont leurs propres styles
+ * 23/11). La frise et les trois espaces ont leurs propres styles
  * (frise.module.css, espaces.module.css). Tokens seulement. Tout est centré (brief du 09/11) ; trois
  * temps séparés de filets fins : côte à côte dès la tablette, l'un sous l'autre sur téléphone.
  */
+/* « Choisir ma pièce », au bout de la page, centré sous les trois espaces */
+.fin {
+  margin-top: var(--space-block);
+  text-align: center;
+}
 /* ancres #etapes et #delais (lien des fiches) : un peu d'air sous l'en-tête collant */
 .ancre {
   scroll-margin-top: var(--spacing-l);

@@ -186,6 +186,13 @@
     position: absolute;
     inset: 0 calc(-1 * var(--spacing-3xs));
   }
+  /* sur téléphone, l'icône de compte se touche sur 48 px de large, comme « Menu » et « Panier »
+     (07/12) : ses seuls voisins sont le logo, loin, et « Panier », à 16 px */
+  @media (max-width: 47.99rem) {
+    .site-header__account::after {
+      inset: 0 calc((var(--size-icon) - var(--spacing-touch)) / 2);
+    }
+  }
   .site-header__burger {
     width: var(--spacing-m);
     height: var(--spacing-2xs);
@@ -717,8 +724,8 @@
     max-width: var(--container-prose);
     margin-inline: auto;
   }
-  /* une page qui porte déjà la lettre en entier (accueil, Bientôt…) : pas de seconde lettre au pied */
-  body:has(main :is(.newsletter:not(.newsletter--compact), .newsletter__merci)) .site-footer__news {
+  /* une page qui porte déjà la lettre (accueil, Bientôt…) : pas de seconde lettre au pied */
+  body:has(main :is(.newsletter, .newsletter__merci)) .site-footer__news {
     display: none;
   }
   /* la commande : rien qui détourne du paiement, la lettre du pied de page s'efface (parcours UX du

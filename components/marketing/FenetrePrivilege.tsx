@@ -6,10 +6,12 @@
  * en bas de l'écran, à la hauteur de son contenu, les conditions repliées derrière « Conditions de
  * l'offre » (parcours UX du 23/11 : la fenêtre couvrait tout l'écran).
  *
- * Sobre et rare : quelques secondes après l'arrivée, au plus une fois tous les 30 jours après une
- * fermeture, jamais pour une personne inscrite depuis ce navigateur, jamais tant que le bandeau
- * cookies attend un choix, jamais sur le panier, le paiement, le compte, la confirmation ou le suivi
- * d'une commande (l'Atelier a son propre gabarit). Le souvenir vit dans le stockage local
+ * Sobre et rare : quelques secondes après l'arrivée sur une deuxième page (visite du 07/12 : jamais
+ * dès la première), au plus une fois tous les 30 jours après une fermeture, jamais pour une personne
+ * inscrite depuis ce navigateur, jamais tant que le bandeau cookies attend un choix, jamais sur la
+ * fiche d'une pièce, le panier, le paiement, le compte, la confirmation ou le suivi d'une commande
+ * (l'Atelier a son propre gabarit). Les pages vues ne sont comptées qu'en mémoire, le temps de la
+ * visite : rien n'est écrit pour cela. Le souvenir vit dans le stockage local
  * (« awrea_privilege », cookie nécessaire).
  *
  * Accessibilité : <dialog> modal nommé par le titre de la créatrice (le même après l'envoi), le reste de la page inerte, focus gardé dans la
@@ -36,6 +38,8 @@ type Champ = "email" | "consentement";
 const DELAI_MS = 8000;
 /** une autre fenêtre est ouverte (menu, panier, assistante) : on attend qu'elle se ferme */
 const NOUVEL_ESSAI_MS = 3000;
+/** la fenêtre attend la deuxième page de la visite */
+const PAGES_AVANT = 2;
 
 export function FenetrePrivilege() {
   const t = useTexts<{ fenetre: Texts }>("privilege").fenetre;
@@ -52,10 +56,13 @@ export function FenetrePrivilege() {
   // téléphone : conditions repliées (dès la tablette, toujours lisibles : le bouton est masqué)
   const [conditions, setConditions] = useState(false);
   const dejaVue = useRef(false);
+  const pagesVues = useRef(new Set<string>());
 
-  // le moment de se présenter : choix des cookies fait, page permise, aucune autre fenêtre ouverte
+  // le moment de se présenter : choix des cookies fait, deuxième page de la visite, page permise,
+  // aucune autre fenêtre ouverte
   useEffect(() => {
-    if (dejaVue.current || !consent || pageExclue(chemin) || !peutAfficher(lireMemoire(), Date.now())) return;
+    pagesVues.current.add(chemin);
+    if (dejaVue.current || !consent || pagesVues.current.size < PAGES_AVANT || pageExclue(chemin) || !peutAfficher(lireMemoire(), Date.now())) return;
     let minuterie = 0;
     const essayer = () => {
       if (document.querySelector("dialog[open], .consent") || document.documentElement.classList.contains("consent-bloque")) {

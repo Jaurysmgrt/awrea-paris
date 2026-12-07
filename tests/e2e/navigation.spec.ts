@@ -211,6 +211,11 @@ test.describe("Téléphone : Menu, logo au centre, compte et panier ; menu plein
     expect(m!.x + m!.width).toBeLessThan(l!.x);
     expect(l!.x + l!.width).toBeLessThan(a!.x);
     expect(a!.x + a!.width).toBeLessThan(c!.x);
+    // l'icône de compte se touche sur 48 px de large (07/12), sans prendre la place de « Panier »
+    for (const x of [a!.x + a!.width / 2 - 23, a!.x + a!.width / 2 + 23]) {
+      expect(await page.evaluate(([x, y]) => Boolean(document.elementFromPoint(x, y)?.closest(".site-header__account")), [x, a!.y + a!.height / 2])).toBe(true);
+    }
+    expect(await page.evaluate(([x, y]) => Boolean(document.elementFromPoint(x, y)?.closest(".site-header__cart")), [c!.x + 1, c!.y + c!.height / 2])).toBe(true);
     const width = await page.evaluate(() => document.documentElement.clientWidth);
     expect(Math.abs(l!.x + l!.width / 2 - width / 2)).toBeLessThan(2);
     await expect(mainNav(page)).toBeHidden();
@@ -280,6 +285,16 @@ test.describe("Pied de page de la maquette et lettre de la Maison", () => {
     // « Gérer mes cookies » rouvre les préférences
     await cols.getByRole("button", { name: "Gérer mes cookies" }).click();
     await expect(page.getByRole("region", { name: "Cookies" })).toBeVisible();
+  });
+
+  test("accueil : la lettre courte, l'e-mail seul, une seule fois sur la page", async ({ page }) => {
+    await acceptCookies(page);
+    await page.goto("/");
+    await waitForHydration(page);
+    // une seule version de l'inscription sur le site (visite du 07/12) : l'e-mail et la case
+    await expect(page.locator("main form.newsletter input[name=email]")).toHaveCount(1);
+    await expect(page.locator("main form.newsletter").locator("input[name=nom], input[name=prenom], input[name=telephone]")).toHaveCount(0);
+    await expect(page.locator(".site-footer__news")).toBeHidden();
   });
 
   test("lettre compacte du pied de page : e-mail et consentement, erreurs signalées, puis inscription", async ({ page }) => {

@@ -10,8 +10,16 @@ import { adminLogin, ATELIER } from "./admin-auth";
 
 /** la fenêtre garde le même nom avant et après l'envoi : le titre de la créatrice */
 const fenetre = (page: Page) => page.getByRole("dialog", { name: "Profitez de votre privilège" });
-/** la fenêtre se présente quelques secondes après l'arrivée */
+/** la fenêtre se présente quelques secondes après l'arrivée sur la deuxième page de la visite */
 const ATTENTE = 15_000;
+
+/** La deuxième page de la visite : l'accueil, puis « Toutes les pièces » (navigation sans rechargement). */
+async function versLaBoutique(page: Page) {
+  await page.goto("/");
+  await waitForHydration(page);
+  await page.locator('main a[href="/boutique"]').first().click();
+  await expect(page).toHaveURL(/\/boutique$/);
+}
 const unique = (nom: string) => `${nom}.${Date.now().toString(36)}${Math.random().toString(36).slice(2, 5)}@exemple.fr`;
 const euros = (c: number) => new RegExp(`${Math.floor(c / 100)},${String(c % 100).padStart(2, "0")}\\s€`);
 
@@ -54,8 +62,7 @@ test.describe("Fenêtre « Profitez de votre privilège »", () => {
   test("affichage, consentement obligatoire, fermeture, pas de réaffichage", async ({ page }) => {
     test.setTimeout(90_000);
     await acceptCookies(page, { privilege: true });
-    await page.goto("/boutique");
-    await waitForHydration(page);
+    await versLaBoutique(page);
     const f = fenetre(page);
     await expect(f).toBeVisible({ timeout: ATTENTE });
     // le titre de la créatrice, en minuscules comme les autres titres, et son texte mot pour mot
@@ -88,7 +95,7 @@ test.describe("Fenêtre « Profitez de votre privilège »", () => {
   test("sur téléphone : un panneau en bas de l’écran, à la hauteur de son contenu, conditions repliées", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await acceptCookies(page, { privilege: true });
-    await page.goto("/boutique");
+    await versLaBoutique(page);
     const f = fenetre(page);
     await expect(f).toBeVisible({ timeout: ATTENTE });
     await expect.poll(async () => {
@@ -107,19 +114,28 @@ test.describe("Fenêtre « Profitez de votre privilège »", () => {
     await expect(f).toBeHidden();
   });
 
-  test("absente du paiement, du compte et tant que le panier est ouvert ; la croix ferme", async ({ page }) => {
-    test.setTimeout(120_000);
+  test("jamais dès la première page, ni sur la fiche d'une pièce, ni au compte, ni tant que le panier est ouvert ; la croix ferme", async ({ page }) => {
+    test.setTimeout(150_000);
     await acceptCookies(page, { privilege: true });
-    for (const chemin of ["/commande", "/compte"]) {
-      await page.goto(chemin);
-      await waitForHydration(page);
-      await page.waitForTimeout(ATTENTE - 4000);
-      await expect(fenetre(page)).toBeHidden();
-    }
+    // la première page de la visite : rien (visite du 07/12)
+    await page.goto("/");
+    await waitForHydration(page);
+    await page.waitForTimeout(ATTENTE - 4000);
+    await expect(fenetre(page)).toBeHidden();
+    // deuxième et troisième pages, sans rechargement : la fiche d'une pièce (elle tombait pendant le
+    // choix de la taille), puis le compte ; le paiement et le suivi sont couverts par la règle
+    // (tests/unit/privilege.test.ts)
+    await page.locator('main a[href^="/boutique/"]').first().click();
+    await expect(page).toHaveURL(/\/boutique\/[^/]+$/);
+    await page.waitForTimeout(ATTENTE - 4000);
+    await expect(fenetre(page)).toBeHidden();
+    await page.locator(".site-header").getByRole("link", { name: "Compte", exact: true }).click();
+    await expect(page).toHaveURL(/\/compte$/);
+    await page.waitForTimeout(ATTENTE - 4000);
+    await expect(fenetre(page)).toBeHidden();
     // le panier ouvert (« Mon Panier » ouvre un sous-menu, son entrée « Mon panier » ouvre le tiroir) :
     // la fenêtre attend qu'il se ferme
-    await page.goto("/boutique");
-    await waitForHydration(page);
+    await versLaBoutique(page);
     const nav = page.locator(".site-header").getByRole("navigation", { name: "Navigation principale" });
     const menu = nav.getByRole("button", { name: /Mon Panier\s*: 0 pièce/ });
     await menu.click();
@@ -138,8 +154,7 @@ test.describe("Fenêtre « Profitez de votre privilège »", () => {
     const email = unique("confirmation");
     await acceptCookies(page, { privilege: true });
     await page.setExtraHTTPHeaders(ipUnique());
-    await page.goto("/");
-    await waitForHydration(page);
+    await versLaBoutique(page);
     const f = fenetre(page);
     await expect(f).toBeVisible({ timeout: ATTENTE });
     await f.getByLabel("Votre adresse e-mail").fill(email);

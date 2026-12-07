@@ -3,7 +3,8 @@
  * Lettre de la Maison, d'après la maquette NEWSLETTER : « Suivez-nous », grand titre en Cormorant Garamond
  * italique, champs soulignés d'un filet (Nom *, Prénom *, E-mail *, Téléphone), case de
  * consentement, bouton noir en pilule. Version compacte (pied de page, présent sur toutes les
- * pages) : l'e-mail et le consentement seulement, pour rester léger et ne jamais doubler les champs
+ * pages, accueil et blocs de l'éditeur depuis le 07/12 : une seule version de l'inscription sur le
+ * site) : l'e-mail et le consentement seulement, pour rester léger et ne jamais doubler les champs
  * Nom et Prénom des formulaires de commande, de compte ou de contact affichés au-dessus.
  *
  * Textes : document « site » (content/site/fr/site.json, partie « lettre »), transmis à tout le

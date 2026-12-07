@@ -15,8 +15,11 @@ export interface MemoirePrivilege {
   inscrite?: boolean;
 }
 
-/** Pages où la fenêtre ne paraît jamais : panier, paiement, compte, confirmation, suivi, lettres. */
-const EXCLUES = [/^\/commande(\/|$)/, /^\/panier(\/|$)/, /^\/compte(\/|$)/, /^\/suivi(\/|$)/, /^\/lettres(\/|$)/, /^\/liste-envies(\/|$)/, /^\/avis(\/|$)/, /^\/certificat(\/|$)/];
+/**
+ * Pages où la fenêtre ne paraît jamais : panier, paiement, compte, confirmation, suivi, lettres, et
+ * la fiche d'une pièce (visite du 07/12 : elle tombait pendant le choix de la taille).
+ */
+const EXCLUES = [/^\/boutique\/[^/]+/, /^\/commande(\/|$)/, /^\/panier(\/|$)/, /^\/compte(\/|$)/, /^\/suivi(\/|$)/, /^\/lettres(\/|$)/, /^\/liste-envies(\/|$)/, /^\/avis(\/|$)/, /^\/certificat(\/|$)/];
 
 export const pageExclue = (chemin: string) => EXCLUES.some((r) => r.test(chemin));
 
