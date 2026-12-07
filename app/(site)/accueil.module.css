@@ -51,10 +51,34 @@
 }
 
 /* l'histoire de la Maison : une pièce en grand à côté du texte, comme une page de magazine (choix de
-   la créatrice du 01/11, à la place de son portrait) ; la photo prend plus de place que le texte */
+   la créatrice du 01/11, à la place de son portrait) ; la photo prend plus de place que le texte.
+   La chute (« Porter Awrea… ») et le bouton rejoignent le texte : centrés sur téléphone et tablette,
+   au fer à gauche de la colonne sur ordinateur, où la colonne accompagne la photo au défilement,
+   sous l'en-tête (07/12 : le texte seul au bas d'une colonne vide « fait vide ») */
+.maisonChute,
+.maisonAction {
+  text-align: center;
+}
+.maisonChute > p {
+  max-width: var(--measure-centre);
+  margin-inline: auto;
+  text-wrap: balance;
+}
 @media (min-width: 64rem) {
   .grande {
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: start;
+  }
+  .maisonTexte {
+    position: sticky;
+    top: calc(var(--header-h) + var(--space-block));
+  }
+  .maisonChute,
+  .maisonAction {
+    text-align: left;
+  }
+  .maisonChute > p {
+    margin-inline: 0;
   }
 }
 
