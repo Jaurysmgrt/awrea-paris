@@ -39,7 +39,16 @@
     "surDemande": "Each piece is made to order. Your order leaves the atelier as soon as the last piece is ready, in about {delai}.",
     "commander": "Place my order",
     "moyens": "No account needed · Card · Apple Pay · Google Pay · PayPal",
-    "erreur": "Something went wrong. Please try again in a moment."
+    "erreur": "Something went wrong. Please try again in a moment.",
+    "refus": {
+      "quantite": "For more than {n} identical pieces, write to the Maison and we will talk it through together.",
+      "piece": "This piece is no longer available.",
+      "code": "This code is not valid.",
+      "carteCadeau": "This gift card is not recognised.",
+      "date": "This date is not valid.",
+      "dateTot": "Delivery possible from {date}.",
+      "dateTard": "Choose a date within the next six months."
+    }
   },
   "commande": {
     "chargement": "Loading…",
@@ -90,6 +99,12 @@
     "retrait": "Collection from the atelier: as soon as your piece is ready, we will write to you to arrange an appointment. You can also {lien} now.",
     "retraitLien": "choose a time",
     "relaisManquant": "Please choose a pick-up point.",
+    "refus": {
+      "champs": "Please complete all required fields and accept the general terms of sale.",
+      "livraisonPays": "This delivery method is not available for this country.",
+      "carteRefusee": "Payment declined by the bank (the “declined” test card). Try 4242 4242 4242 4242.",
+      "carteIncomplete": "Incomplete card number."
+    },
     "manquants": {
       "email": "Enter a complete email address, for example name@example.com.",
       "firstName": "Enter your first name.",

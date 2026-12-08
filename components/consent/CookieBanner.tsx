@@ -5,11 +5,12 @@
  * (blocking : voile sur la page, ConsentProvider) dont il faut sortir par un choix ;
  * « Tout refuser » et « Tout accepter » ont exactement le même poids visuel, « Personnaliser » est un
  * bouton à part entière (cahier du 10/11 : trois choix également accessibles). Seules les catégories
- * qui déposent réellement quelque chose sont proposées (content/fr/cookies.ts).
+ * qui déposent réellement quelque chose sont proposées (content/fr/cookies.ts). Textes en français
+ * et en anglais, selon la langue de la page (content/cookies-bandeau.ts).
  */
 import { useEffect, useRef, useState } from "react";
 import Link from "@/components/ui/Link";
-import { categoriesActives } from "@/content/fr/cookies";
+import { bandeauCookies, categoriesDuBandeau } from "@/content/cookies-bandeau";
 import { useLocale } from "@/components/providers/LocaleProvider";
 import type { ConsentChoices } from "@/lib/consent";
 
@@ -32,8 +33,9 @@ export function CookieBanner({ blocking, details, current, onDetails, onAcceptAl
     setDraft(current);
   }
   const listRef = useRef<HTMLUListElement>(null);
-  // bandeau écrit en français (content/fr/cookies.ts) : signalé comme tel sous /en
-  const lang = useLocale() !== "fr" ? "fr" : undefined;
+  const locale = useLocale();
+  const t = bandeauCookies[locale];
+  const categories = categoriesDuBandeau(locale);
   // à l'ouverture du détail, le focus va à la première catégorie modifiable
   useEffect(() => {
     if (details) listRef.current?.querySelector<HTMLInputElement>("input:not([disabled])")?.focus({ preventScroll: true });
@@ -48,27 +50,25 @@ export function CookieBanner({ blocking, details, current, onDetails, onAcceptAl
       aria-labelledby="consent-title"
       tabIndex={blocking ? -1 : undefined}
       data-lenis-prevent=""
-      lang={lang}
     >
       <div className="consent__inner container">
         <div className="consent__intro">
           <h2 id="consent-title" className="t-h4 consent__title">
-            Cookies
+            {t.titre}
           </h2>
           <p className="t-note consent__text">
-            Les cookies nécessaires font fonctionner le site. Avec votre accord, d’autres mesurent l’audience, personnalisent votre visite et nous aident à faire
-            connaître la maison. Vous pouvez changer d’avis à tout moment depuis « Gérer mes cookies », en bas de chaque page.{" "}
+            {t.texte}{" "}
             <Link href="/cookies" className="text-link">
-              Politique cookies
+              {t.politique}
             </Link>
           </p>
         </div>
 
         {details ? (
           <fieldset className="consent__choices">
-            <legend className="sr-only">Choisir les cookies par catégorie</legend>
+            <legend className="sr-only">{t.legende}</legend>
             <ul ref={listRef} className="consent__list">
-              {categoriesActives.map((c) => {
+              {categories.map((c) => {
                 const checked = c.always ? true : draft[c.key as keyof ConsentChoices];
                 return (
                   <li key={c.key} className="consent__row">
@@ -97,18 +97,18 @@ export function CookieBanner({ blocking, details, current, onDetails, onAcceptAl
         <div className="consent__actions">
           {/* refuser et accepter : toujours le même bouton au filet, de même taille (CNIL) */}
           <button type="button" className="btn btn--outline consent__btn" onClick={onRefuseAll}>
-            Tout refuser
+            {t.refuser}
           </button>
           <button type="button" className="btn btn--outline consent__btn" onClick={onAcceptAll}>
-            Tout accepter
+            {t.accepter}
           </button>
           {details ? (
             <button type="button" className="btn consent__btn consent__save" onClick={() => onSave(draft)}>
-              Enregistrer mes choix
+              {t.enregistrer}
             </button>
           ) : (
             <button type="button" className="btn btn--link consent__btn consent__more" aria-expanded="false" onClick={onDetails}>
-              Personnaliser
+              {t.personnaliser}
             </button>
           )}
         </div>

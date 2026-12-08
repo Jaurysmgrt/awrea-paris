@@ -76,7 +76,7 @@
     "titre": "Votre pièce, étape par étape",
     "texte": "De la commande à la livraison, chaque étape de la confection se suit dans votre compte.",
     "cta": {
-      "label": "Voir comment se passe une commande",
+      "label": "Voir les étapes",
       "href": "/sur-commande"
     }
   }

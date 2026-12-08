@@ -6,6 +6,7 @@ import { track } from "@/lib/analytics/track";
 import { prefersReducedMotion } from "@/lib/motion";
 import { useTexts } from "@/components/content/Texts";
 import type { CommerceTexts } from "@/lib/commerce/texts";
+import { useLocale } from "@/components/providers/LocaleProvider";
 
 /** Retour haptique discret sur mobile (ajout au panier), absent si l'appareil ne le permet pas. */
 function haptic() {
@@ -27,6 +28,8 @@ type CartCtx = {
   open: () => void;
   close: () => void;
   dispatch: (action: CartAction, opts?: { openAfter?: boolean; announce?: string }) => Promise<boolean>;
+  /** relit le panier du serveur (après un paiement, le serveur l'a déjà vidé) */
+  recharger: () => Promise<void>;
 };
 
 const Ctx = createContext<CartCtx | null>(null);
@@ -45,6 +48,16 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const [announce, setAnnounce] = useState("");
   const [lastAdded, setLastAdded] = useState<CartCtx["lastAdded"]>(null);
   const erreur = useTexts<CommerceTexts>("commerce").panier.erreur;
+  const locale = useLocale();
+
+  const recharger = useCallback(async () => {
+    try {
+      const j = await fetch("/api/cart", { cache: "no-store" }).then((r) => r.json());
+      setCart(j.cart);
+    } catch {
+      /* panier laissé tel quel */
+    }
+  }, []);
 
   useEffect(() => {
     fetch("/api/cart", { cache: "no-store" })
@@ -57,7 +70,8 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     setBusy(true);
     setError(null);
     try {
-      const res = await fetch("/api/cart", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(action) });
+      // la langue de la page : un refus (code, quantité, date) se dit dans cette langue
+      const res = await fetch(`/api/cart?langue=${locale}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(action) });
       const json = await res.json();
       if (!res.ok) throw new Error(json.error ?? erreur);
       setCart(json.cart);
@@ -79,11 +93,11 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     } finally {
       setBusy(false);
     }
-  }, [erreur]);
+  }, [erreur, locale]);
 
   const value = useMemo(
-    () => ({ cart, isOpen, busy, error, announce, lastAdded, open: () => setOpen(true), close: () => setOpen(false), dispatch }),
-    [cart, isOpen, busy, error, announce, lastAdded, dispatch],
+    () => ({ cart, isOpen, busy, error, announce, lastAdded, open: () => setOpen(true), close: () => setOpen(false), dispatch, recharger }),
+    [cart, isOpen, busy, error, announce, lastAdded, dispatch, recharger],
   );
 
   return (

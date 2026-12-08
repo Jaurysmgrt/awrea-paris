@@ -19,7 +19,7 @@ import type { Cart, Product } from "./types";
 export const CART_COOKIE = "awrea_cart";
 const MAX_AGE = 60 * 60 * 24 * 30;
 export { MAX_PER_LINE };
-const tooMany = () => new CartError(`Pour plus de ${MAX_PER_LINE} pièces identiques, écrivez à la Maison : nous en parlerons ensemble.`);
+const tooMany = () => new CartError("quantite", { n: MAX_PER_LINE });
 
 interface DemoState {
   l: { v: string; q: number }[];
@@ -48,7 +48,21 @@ export type CartAction =
   /** passage au paiement : preuve d'acceptation des CGV, canal d'origine, e-mail de la cliente connectée */
   | { type: "clear" };
 
-export class CartError extends Error {}
+/**
+ * Refus d'une action du panier : la clé d'un texte du document « commerce » (`panier.refus`) et ses
+ * valeurs. La route le dit dans la langue de la page (les messages étaient écrits ici, en français,
+ * et s'affichaient tels quels sous /en, visite du 08/12).
+ */
+export type RefusPanier = "quantite" | "piece" | "code" | "carteCadeau" | "date" | "dateTot" | "dateTard";
+export class CartError extends Error {
+  readonly cle: RefusPanier;
+  readonly valeurs: Record<string, string | number>;
+  constructor(cle: RefusPanier, valeurs: Record<string, string | number> = {}) {
+    super(cle);
+    this.cle = cle;
+    this.valeurs = valeurs;
+  }
+}
 
 /* ------------------------------------------------------------------- DÉMO */
 
@@ -125,7 +139,7 @@ async function demoApply(state: DemoState, action: CartAction): Promise<DemoStat
   // chaque pièce est créée sur demande : toutes les tailles se commandent, sans stock à vérifier
   const addOne = (variantId: string, qty: number) => {
     const found = findVariant(products, variantId);
-    if (!found) throw new CartError("Cette pièce n’existe plus.");
+    if (!found) throw new CartError("piece");
     const existing = s.l.find((l) => l.v === variantId);
     const nextQty = (existing?.q ?? 0) + qty;
     if (overLineLimit(() => existing?.q ?? 0, [{ variantId, quantity: qty }]).length) throw tooMany();
@@ -159,7 +173,7 @@ async function demoApply(state: DemoState, action: CartAction): Promise<DemoStat
         s.d = null;
         break;
       }
-      if (boutiqueReelle() || !shop.demoDiscounts.some((d) => d.code === code)) throw new CartError("Ce code n’est pas valable.");
+      if (boutiqueReelle() || !shop.demoDiscounts.some((d) => d.code === code)) throw new CartError("code");
       s.d = code;
       break;
     }
@@ -169,7 +183,7 @@ async function demoApply(state: DemoState, action: CartAction): Promise<DemoStat
         s.g = null;
         break;
       }
-      if (boutiqueReelle() || !shop.demoGiftCards.some((g) => g.code === code)) throw new CartError("Cette carte cadeau n’est pas reconnue.");
+      if (boutiqueReelle() || !shop.demoGiftCards.some((g) => g.code === code)) throw new CartError("carteCadeau");
       s.g = code;
       break;
     }
@@ -188,11 +202,11 @@ async function demoApply(state: DemoState, action: CartAction): Promise<DemoStat
 /** Date de livraison souhaitée : vide, ou au plus tôt après fabrication et expédition, au plus tard dans six mois. */
 function checkGiftDate(date: string | null, products: Product[], lines: { v: string }[]): string | null {
   if (!date) return null;
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) throw new CartError("Cette date n’est pas valable.");
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) throw new CartError("date");
   // la commande part quand sa dernière pièce est prête : délai maximal de la plus longue fabrication
   const weeks = longestLeadTime(lines.map((l) => findVariant(products, l.v)?.p.leadTime).filter((t) => t !== undefined))?.max ?? 0;
-  if (date < earliestGiftDate(weeks)) throw new CartError(`Livraison possible à partir du ${new Date(earliestGiftDate(weeks)).toLocaleDateString("fr-FR", { day: "numeric", month: "long" })}.`);
-  if (date > latestGiftDate()) throw new CartError("Choisissez une date dans les six prochains mois.");
+  if (date < earliestGiftDate(weeks)) throw new CartError("dateTot", { date: earliestGiftDate(weeks) });
+  if (date > latestGiftDate()) throw new CartError("dateTard");
   return date;
 }
 

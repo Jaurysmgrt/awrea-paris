@@ -89,7 +89,8 @@ test("facture, suivi sans compte, étapes de la confection, expédition, livrais
   expect((await label.body()).subarray(0, 5).toString("latin1")).toBe("%PDF-");
   await expect.poll(() => outbox().some((m) => m.to === email && /Votre retour R-/.test(m.subject))).toBeTruthy();
   // la même pièce ne peut pas être retournée deux fois
-  await expect(page.getByText("Toutes les pièces de cette commande font déjà l’objet d’un retour.")).toBeVisible();
+  // (dans sa section : pendant l'actualisation de la page, l'ancienne version peut coexister un instant)
+  await expect(page.getByRole("region", { name: "Retourner ou échanger une pièce" }).getByText("Toutes les pièces de cette commande font déjà l’objet d’un retour.")).toBeVisible();
 
   // Atelier : colis reçu, remboursement confirmé, avoir émis
   await page.goto(`${ATELIER}/retours`);
@@ -102,4 +103,10 @@ test("facture, suivi sans compte, étapes de la confection, expédition, livrais
   await expect.poll(() => outbox().some((m) => m.to === email && /Remboursement de votre retour/.test(m.subject))).toBeTruthy();
   await page.goto(`${ATELIER}/factures`);
   await expect(page.locator("tr").filter({ hasText: number }).filter({ hasText: /avoir de F-/ })).toBeVisible();
+
+  // le suivi d'une commande remboursée le dit, au lieu d'attendre une expédition déjà faite (08/12)
+  await page.goto(follow);
+  const retour = page.getByRole("region", { name: "Retourner ou échanger une pièce" });
+  await expect(retour.getByText("Cette commande a déjà été remboursée. Pour toute question, écrivez à la Maison.")).toBeVisible();
+  await expect(retour.getByText("Le retour s’ouvre dès l’expédition de la commande.")).toHaveCount(0);
 });

@@ -263,6 +263,11 @@ test.describe("Pages de la Maison", () => {
     for (const [i, r] of shop.sizeGuide.rows.entries()) await expect(rows.nth(i).locator("th")).toHaveText(r[0]);
     await expect(page.locator("main").getByText(/à confirmer par la Maison/i)).toHaveCount(shop.sizeGuide.confirme ? 0 : 1);
     await expect(page.locator("main").getByRole("link", { name: /Trouver ma taille/ })).toBeVisible();
+    // sur téléphone, le tableau s'empile : rien n'est coupé à droite (visite du 07/12)
+    await page.setViewportSize({ width: 360, height: 740 });
+    const zone = page.locator("main .table-scroll");
+    await expect.poll(() => zone.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
+    await expect(rows.first().locator("td").nth(1)).toBeVisible();
   });
 
   test("contact : la maquette, les champs obligatoires, l'envoi et l'accusé de réception", async ({ page, request }) => {

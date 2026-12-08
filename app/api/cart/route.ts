@@ -5,13 +5,22 @@ import { getCustomerSession } from "@/lib/auth/customer";
 import { saveCartSnapshot } from "@/lib/customers";
 import { getAllProducts } from "@/lib/commerce";
 import { assertCanBuy } from "@/lib/drops";
+import { getDoc } from "@/lib/edition/read";
+import { fill, type CommerceTexts } from "@/lib/commerce/texts";
+import { INTL_LOCALE, type Locale } from "@/lib/i18n/routing";
 
 export const dynamic = "force-dynamic";
 
+/**
+ * Quantités : la limite de dix pièces identiques se juge dans le panier, qui dit la phrase de la
+ * Maison ; le schéma ne refuse que l'absurde (une onzième pièce donnait un message technique, 08/12).
+ */
+const QUANTITE = z.number().int().max(99);
+
 const Action = z.discriminatedUnion("type", [
-  z.object({ type: z.literal("add"), variantId: z.string().min(1), quantity: z.number().int().min(1).max(10).optional() }),
+  z.object({ type: z.literal("add"), variantId: z.string().min(1), quantity: QUANTITE.min(1).optional() }),
   z.object({ type: z.literal("addMany"), variantIds: z.array(z.string().min(1)).min(1).max(10) }),
-  z.object({ type: z.literal("update"), lineId: z.string().min(1), quantity: z.number().int().min(0).max(10) }),
+  z.object({ type: z.literal("update"), lineId: z.string().min(1), quantity: QUANTITE.min(0) }),
   z.object({ type: z.literal("remove"), lineId: z.string().min(1) }),
   z.object({ type: z.literal("discount"), code: z.string().max(60) }),
   z.object({ type: z.literal("giftCard"), code: z.string().max(60) }),
@@ -24,8 +33,11 @@ export async function GET() {
 }
 
 export async function POST(req: Request) {
+  // langue de la page (?langue=en, posé par le panier) : les routes d'API sont en français par défaut
+  const locale: Locale = new URL(req.url).searchParams.get("langue") === "en" ? "en" : "fr";
+  const t = (await getDoc<CommerceTexts>("commerce", locale, { plain: true })).panier;
   const parsed = Action.safeParse(await req.json().catch(() => null));
-  if (!parsed.success) return NextResponse.json({ error: "Cette demande n’a pas pu être lue. Merci de réessayer." }, { status: 400 });
+  if (!parsed.success) return NextResponse.json({ error: t.erreur }, { status: 400 });
   // avant-premières : une pièce pas encore dévoilée ne se commande qu'avec le lien de l'avant-première
   // ou le mot de passe d'une présentation privée
   const action = parsed.data;
@@ -50,8 +62,17 @@ export async function POST(req: Request) {
     });
     return NextResponse.json({ cart });
   } catch (e) {
-    const message = e instanceof CartError ? e.message : "Le panier n’a pas pu être mis à jour. Merci de réessayer.";
+    const message = e instanceof CartError ? refus(t, e, locale) : t.erreur;
     if (!(e instanceof CartError)) console.error("[cart]", e);
     return NextResponse.json({ error: message, cart: await readCart() }, { status: 422 });
   }
+}
+
+/** Phrase d'un refus du panier, dans la langue de la page (dates écrites « 12 janvier », « 12 January »). */
+function refus(t: CommerceTexts["panier"], e: CartError, locale: Locale): string {
+  const valeurs = { ...e.valeurs };
+  if (e.cle === "dateTot" && typeof valeurs.date === "string") {
+    valeurs.date = new Date(valeurs.date).toLocaleDateString(INTL_LOCALE[locale], { day: "numeric", month: "long", timeZone: "UTC" });
+  }
+  return fill(t.refus[e.cle], valeurs);
 }

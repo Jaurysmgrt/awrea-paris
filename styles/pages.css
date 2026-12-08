@@ -1049,10 +1049,11 @@
   .legal__toc-list > li {
     counter-increment: rubrique;
   }
-  /* numéro de la rubrique, dans la marge, aligné sur la première ligne du titre */
+  /* numéro de la rubrique, dans la marge, aligné sur la première ligne du titre ; la colonne laisse
+     de l'air après « 10. » (visite du 07/12 : « 10.Les textes » collait) */
   .legal__toc-list--numbered > li {
     display: grid;
-    grid-template-columns: var(--spacing-m) minmax(0, 1fr);
+    grid-template-columns: var(--spacing-l) minmax(0, 1fr);
   }
   .legal__toc-list--numbered > li::before {
     content: counter(rubrique) ".";
@@ -1061,7 +1062,7 @@
     font-size: var(--text-step--1);
     line-height: var(--leading-note);
     color: var(--fg-soft);
-    font-variant-numeric: lining-nums;
+    font-variant-numeric: lining-nums tabular-nums;
   }
   .legal__toc-list--numbered > li > ol {
     grid-column: 2;

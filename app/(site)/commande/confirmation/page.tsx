@@ -16,7 +16,8 @@ import { AtelierNote, type CoulissesTexts } from "@/components/ui/AtelierNote";
 import { certificatesOfOrder } from "@/lib/certificates";
 import { orderAccessToken, orderLink } from "@/lib/commerce/order-access";
 import { confirmerRetour } from "@/lib/paiement/suivi";
-import { ViderPanier } from "@/components/commerce/ViderPanier";
+import { RelirePanier, ViderPanier } from "@/components/commerce/ViderPanier";
+import { OrderTotals } from "@/components/commerce/OrderTotals";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = (await getDoc<CommerceTexts>("commerce", { plain: true })).confirmation;
@@ -57,8 +58,9 @@ export default async function ConfirmationPage({
   return (
     <>
       <Section theme="paper" className="confirmation">
-        {/* retour de la page de Stripe, paiement réussi ou en cours de validation : le panier se vide */}
-        {sp.s && order && !echec ? <ViderPanier /> : null}
+        {/* retour de la page de Stripe, paiement réussi ou en cours de validation : le panier se vide ;
+            paiement enregistré directement : le panier, déjà vidé par le serveur, est relu */}
+        {sp.s && order && !echec ? <ViderPanier /> : order ? <RelirePanier /> : null}
         {paye && order ? (
           <PurchaseTracker
             number={order.number}
@@ -104,23 +106,7 @@ export default async function ConfirmationPage({
                     </li>
                   ))}
                 </ul>
-                <dl className="totals">
-                  {/* remise (privilège de bienvenue ou code) : une ligne, sans prix barré, comme l'e-mail et la facture */}
-                  {order.discount?.amount ? (
-                    <div className={order.privilege ? "totals__privilege" : undefined}>
-                      <dt>{order.discount.label}</dt>
-                      <dd>− {formatPrice(order.discount.amount, locale)}</dd>
-                    </div>
-                  ) : null}
-                  <div>
-                    <dt>{fill(t.livraison, { mode: order.shipping.method })}</dt>
-                    <dd>{order.shipping.price ? formatPrice(order.shipping.price, locale) : t.offerte}</dd>
-                  </div>
-                  <div className="totals__total">
-                    <dt>{t.total}</dt>
-                    <dd>{formatPrice(order.total, locale)}</dd>
-                  </div>
-                </dl>
+                <OrderTotals order={order} t={commerce} locale={locale} />
                 {suite ? (
                   <div className="stack-s">
                     <OrderStages timeline={suite.timeline} t={suivi.frise} delai={suite.timeline.leadTime ? delaiText(catalogue, suite.timeline.leadTime) : null} locale={locale} />

@@ -6,6 +6,7 @@
 import { kv } from "@/lib/store";
 import { identity } from "@/content/brand/identity";
 import { providerOf } from "@/lib/config/providers";
+import { masquerSecrets } from "./masque";
 
 export interface OutgoingEmail {
   to: string;
@@ -31,7 +32,7 @@ export async function sendEmail(mail: OutgoingEmail): Promise<{ id: string; deli
   if (!key) {
     const id = `outbox-${Date.now()}`;
     await kv.push("email:outbox", { id, ...record, delivered: false }, 300);
-    console.info(`[email] (simulation) → ${mail.to} : ${mail.subject}`);
+    console.info(`[email] (simulation) → ${mail.to.replace(/^(.).*@/, "$1…@")} : ${mail.subject}`);
     return { id, delivered: false };
   }
   const res = await fetch("https://api.resend.com/emails", {
@@ -50,7 +51,10 @@ export async function sendEmail(mail: OutgoingEmail): Promise<{ id: string; deli
     }),
   });
   const json = (await res.json().catch(() => ({}))) as { id?: string };
-  await kv.push("email:outbox", { id: json.id ?? "", ...record, delivered: res.ok }, 300);
+  // l'historique garde le message, jamais le code de connexion ni les jetons des liens (lib/email/masque.ts)
+  const html = masquerSecrets(record.html, mail.tag);
+  const text = masquerSecrets(record.text, mail.tag);
+  await kv.push("email:outbox", { id: json.id ?? "", ...record, html, text, delivered: res.ok }, 300);
   if (!res.ok) throw new Error(`Resend : ${res.status}`);
   return { id: json.id ?? "", delivered: true };
 }

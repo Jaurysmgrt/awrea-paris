@@ -36,6 +36,50 @@ test.describe("Version anglaise (/en)", () => {
     }
   });
 
+  test("bandeau cookies en anglais : les mêmes trois choix, dans la langue de la page (07/12)", async ({ page }) => {
+    await page.goto("/en/boutique");
+    await waitForHydration(page);
+    const bandeau = page.getByRole("dialog", { name: "Cookies" });
+    await expect(bandeau).toBeVisible();
+    await expect(bandeau).toContainText("Essential cookies keep the site working.");
+    await expect(bandeau.getByRole("link", { name: "Cookie policy" })).toHaveAttribute("href", "/en/cookies");
+    await bandeau.getByRole("button", { name: "Customise" }).click();
+    await expect(bandeau.getByRole("switch", { name: "Essential" })).toBeChecked();
+    await expect(bandeau.getByText(/Tout accepter|Tout refuser|Personnaliser|Nécessaires/)).toHaveCount(0);
+    await bandeau.getByRole("button", { name: "Refuse all" }).click();
+    await expect(bandeau).toBeHidden();
+  });
+
+  test("panier et paiement sous /en : chaque refus dans la langue de la page (08/12)", async ({ page }) => {
+    // la cliente mystère lisait « Ce code n’est pas valable. » et le refus de carte en français
+    await acceptCookies(page);
+    await page.goto("/en/boutique/body-aura");
+    await waitForHydration(page);
+    await page.locator(".product-form .chip").first().click();
+    await page.locator(".product-form__actions").getByRole("button", { name: "Add to bag" }).click();
+    const drawer = page.locator("dialog.drawer");
+    await expect(drawer).toBeVisible();
+    await drawer.getByText("Offer code or gift card").click();
+    await drawer.getByLabel("Offer code").fill("WELCOME");
+    await drawer.getByRole("button", { name: "Apply" }).first().click();
+    await expect(drawer.getByRole("alert")).toHaveText("This code is not valid.");
+    // une onzième pièce identique : la phrase de la Maison, en anglais
+    const cart = (await (await page.request.get("/api/cart")).json()).cart as { lines: { id: string }[] };
+    const onzieme = await page.request.post("/api/cart?langue=en", { data: { type: "update", lineId: cart.lines[0].id, quantity: 11 } });
+    expect((await onzieme.json()).error).toMatch(/^For more than 10 identical pieces, write to the Maison/);
+    // paiement : formulaire incomplet, carte de test refusée
+    const commande = { email: "en.refus@exemple.fr", firstName: "Ann", lastName: "Test", address1: "12 rue de la Paix", zip: "75002", city: "Paris", country: "FR", shippingRateId: "fr-colissimo", paymentMethod: "card", acceptTerms: true, langue: "en" };
+    const incomplet = await page.request.post("/api/checkout", { data: { ...commande, firstName: "" } });
+    expect((await incomplet.json()).error).toBe("Please complete all required fields and accept the general terms of sale.");
+    const refusee = await page.request.post("/api/checkout", { data: { ...commande, testOutcome: "declined" } });
+    expect(refusee.status()).toBe(402);
+    expect((await refusee.json()).error).toMatch(/^Payment declined by the bank/);
+    // la version française garde ses phrases
+    const fr = await page.request.post("/api/checkout", { data: { ...commande, langue: "fr", testOutcome: "declined" } });
+    expect((await fr.json()).error).toMatch(/^Paiement refusé par la banque/);
+    await page.request.post("/api/cart", { data: { type: "clear" } });
+  });
+
   test("aucun sélecteur de langue, ni dans l'en-tête ni dans le menu du téléphone", async ({ page }) => {
     await acceptCookies(page);
     await page.goto("/boutique");
