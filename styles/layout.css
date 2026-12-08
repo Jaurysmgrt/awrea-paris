@@ -1036,11 +1036,13 @@
     opacity: 0;
     cursor: inherit;
   }
-  /* 40 × 24 px ; la pastille de 16 px garde 3 px de marge dans le filet et glisse de 16 px */
+  /* 40 × 24 px sur tous les écrans (pas de --spacing-l, qui grandit sur ordinateur : la pastille
+     s'arrêtait au milieu, 08/12) ; la pastille de 16 px garde 3 px de marge dans le filet et glisse
+     de 16 px */
   .switch__track {
     position: relative;
     flex: none;
-    width: calc(var(--spacing-l) + var(--spacing-2xs));
+    width: calc(var(--spacing-m) + var(--spacing-s));
     height: var(--spacing-m);
     border: var(--border-width-hair) solid var(--fg);
     border-radius: var(--radius-pill);

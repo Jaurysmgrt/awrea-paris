@@ -1356,32 +1356,24 @@
     font-size: var(--text-step-0);
     line-height: var(--leading-label);
   }
-  .admin .switch__track {
-    position: relative;
-    width: calc(var(--spacing-m) * 2);
-    height: var(--spacing-m);
-    border: var(--border-width-hair) solid var(--fg);
-    border-radius: var(--radius-pill);
-    transition: background-color var(--dur) var(--ease);
-  }
-  .admin .switch__track::after {
-    content: "";
-    position: absolute;
-    inset-block: calc(var(--spacing-3xs) / 2);
-    inset-inline-start: calc(var(--spacing-3xs) / 2);
-    aspect-ratio: 1;
-    border-radius: var(--radius-pill);
-    background: var(--fg);
-    transition:
-      translate var(--dur) var(--ease),
-      background-color var(--dur) var(--ease);
-  }
+  /* la piste et sa pastille sont celles du site (styles/layout.css : 40 × 24 px, pastille de 16 px
+     centrée qui glisse de 16 px) ; seul l'état change de porteur : aria-checked du bouton (08/12 :
+     la pastille, déplacée deux fois vers le haut, dépassait de la piste) */
   .admin .switch[aria-checked="true"] .switch__track {
-    background: var(--fg);
+    background: var(--accent);
+    border-color: var(--accent);
   }
   .admin .switch[aria-checked="true"] .switch__track::after {
     background: var(--bg);
-    translate: var(--spacing-m) 0;
+    transform: translate(var(--spacing-s), -50%);
+  }
+  @media (forced-colors: active) {
+    .admin .switch[aria-checked="true"] .switch__track {
+      background: Highlight;
+    }
+    .admin .switch[aria-checked="true"] .switch__track::after {
+      background: Canvas;
+    }
   }
   .admin .switch:focus-visible {
     outline: var(--border-width-focus) solid var(--fg);
@@ -2192,19 +2184,6 @@
     .admin .admin-nav__compte .btn {
       min-height: var(--spacing-touch);
     }
-  }
-  /* pastille des interrupteurs « Seul / Avec vous » : centrée dans sa piste (règles de l'Atelier
-     seulement ; le dessin de .switch ne change pas) */
-  .admin .switch__track::after {
-    inset-block: auto;
-    inset-block-start: 50%;
-    inline-size: calc(var(--spacing-m) - var(--border-width-hair) * 2 - var(--spacing-3xs));
-    block-size: calc(var(--spacing-m) - var(--border-width-hair) * 2 - var(--spacing-3xs));
-    aspect-ratio: auto;
-    translate: 0 -50%;
-  }
-  .admin .switch[aria-checked="true"] .switch__track::after {
-    translate: var(--spacing-m) -50%;
   }
   /* cases à cocher : un espace entre voisines, le libellé à la taille de l'outil */
   .admin .check {

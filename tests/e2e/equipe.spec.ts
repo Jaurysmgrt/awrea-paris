@@ -125,8 +125,31 @@ test("Réglages : ce que les agents font seuls se coupe et se rallume", async ({
   // l'argent reste sa décision, et c'est écrit
   await expect(section).toContainText(/Toujours votre décision.*rembourser une commande/);
   const avis = section.getByRole("switch", { name: "Publier les avis vérifiés" });
+  // la pastille reste dans sa piste, centrée en hauteur, et va au bout de la piste dans les deux
+  // positions, sur ordinateur aussi (08/12 : elle dépassait en haut et s'arrêtait au milieu)
+  const pastille = () =>
+    avis.locator(".switch__track").evaluate((piste) => {
+      const rond = getComputedStyle(piste, "::after");
+      const m = new DOMMatrix(rond.transform);
+      const haut = parseFloat(rond.top) + m.m42;
+      const gauche = parseFloat(rond.left) + m.m41;
+      return {
+        haut,
+        bas: piste.clientHeight - haut - parseFloat(rond.height),
+        gauche,
+        droite: piste.clientWidth - gauche - parseFloat(rond.width),
+      };
+    });
+  const auBout = async (cote: "gauche" | "droite") => {
+    await expect.poll(async () => {
+      const p = await pastille();
+      return Math.abs(p[cote] - p.haut) < 1 && Math.abs(p.haut - p.bas) < 1 && p.haut > 0;
+    }, { message: `pastille centrée en hauteur et au bout, à ${cote}` }).toBe(true);
+  };
+  await auBout("droite");
   await avis.click();
   await expect(avis).toHaveAttribute("aria-checked", "false");
+  await auBout("gauche");
   await page.reload();
   await expect(section.getByRole("switch", { name: "Publier les avis vérifiés" })).toHaveAttribute("aria-checked", "false");
   // une autonomie inconnue ou une valeur invalide : refusé
