@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
-import { acceptCookies, waitForHydration } from "./helpers";
+import { acceptCookies, ipUnique, outbox, waitForHydration } from "./helpers";
 import { adminLogin } from "./admin-auth";
 
 const GOOGLEBOT = "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)";
@@ -78,6 +78,51 @@ test.describe("Version anglaise (/en)", () => {
     const fr = await page.request.post("/api/checkout", { data: { ...commande, langue: "fr", testOutcome: "declined" } });
     expect((await fr.json()).error).toMatch(/^Paiement refusé par la banque/);
     await page.request.post("/api/cart", { data: { type: "clear" } });
+  });
+
+  test("commande passée sous /en : noms des pièces, livraison, étape et e-mail en anglais (08/12)", async ({ page }) => {
+    // la cliente mystère lisait « Le top Kira », « Colissimo suivi en France » et un e-mail en français
+    const email = `en.commande.${Date.now()}@exemple.fr`;
+    await acceptCookies(page);
+    await page.goto("/en/boutique/top-kira");
+    await waitForHydration(page);
+    await page.locator(".product-form .chip").first().click();
+    await page.locator(".product-form__actions").getByRole("button", { name: "Add to bag" }).click();
+    const drawer = page.locator("dialog.drawer");
+    await expect(drawer.getByText("The Kira top", { exact: true })).toBeVisible();
+    await expect(drawer.getByText("Le top Kira")).toHaveCount(0);
+    // modes de livraison et délais dans la langue de la page
+    await page.goto("/en/commande");
+    await waitForHydration(page);
+    await expect(page.getByText("Tracked Colissimo in France")).toBeVisible();
+    await expect(page.getByText("2 to 3 working days after dispatch")).toBeVisible();
+    await expect(page.getByText(/Colissimo suivi|jours ouvrés/)).toHaveCount(0);
+    // commande enregistrée en français pour l'Atelier, montrée et écrite en anglais à la cliente
+    // une adresse à part : la limite de commandes par adresse reste aux autres parcours
+    const res = await page.request.post("/api/checkout", {
+      headers: ipUnique(),
+      data: { email, firstName: "Ann", lastName: "Test", address1: "12 rue de la Paix", zip: "75002", city: "Paris", country: "FR", shippingRateId: "fr-colissimo", paymentMethod: "card", testOutcome: "accepted", acceptTerms: true, langue: "en" },
+    });
+    expect(res.ok(), await res.text()).toBeTruthy();
+    const { number, token } = (await res.json()) as { number: string; token: string };
+    await page.goto(`/en/commande/confirmation?n=${encodeURIComponent(number)}&t=${encodeURIComponent(token)}`);
+    const recap = page.locator(".confirmation__details");
+    await expect(recap.locator("p.t-label").first()).toHaveText("Order received");
+    await expect(recap.getByText("The Kira top", { exact: true })).toBeVisible();
+    await expect(recap.getByText("Delivery · Tracked Colissimo in France")).toBeVisible();
+    await expect(recap.getByText(/Le top Kira|Commande reçue|Colissimo suivi/)).toHaveCount(0);
+    // suivi : la même commande, en anglais
+    await page.locator(".confirmation__actions").getByRole("link", { name: "Track my order" }).click();
+    await expect(page).toHaveURL(/\/en\/suivi\//);
+    await expect(page.getByText("The Kira top", { exact: true })).toBeVisible();
+    await expect(page.getByText(/Le top Kira|Colissimo suivi/)).toHaveCount(0);
+    // e-mail « Order received » : objet, pièce, livraison et lien de suivi en anglais
+    await expect.poll(() => outbox().filter((m) => m.to === email).map((m) => m.subject)).toContain(`Your order ${number} has been received`);
+    const mail = outbox().find((m) => m.to === email && m.subject.startsWith("Your order"))!;
+    expect(mail.text).toContain("The Kira top");
+    expect(mail.text).toContain("Tracked Colissimo in France");
+    expect(mail.text).toMatch(/\/en\/suivi\//);
+    expect(mail.text).not.toMatch(/Le top Kira|Colissimo suivi|Bonjour/);
   });
 
   test("aucun sélecteur de langue, ni dans l'en-tête ni dans le menu du téléphone", async ({ page }) => {

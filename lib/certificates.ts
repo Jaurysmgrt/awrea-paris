@@ -240,10 +240,10 @@ export async function certificatesOfOrder(order: Pick<Order, "id">): Promise<Pub
  * Certificats d'une commande avec leur lien et leur code de rattachement en clair, pour l'e-mail
  * « Commande reçue » (le code n'est jamais montré sur la page publique).
  */
-export async function certificateCodesOfOrder(order: Pick<Order, "id">): Promise<{ productTitle: string; url: string; code: string | null }[]> {
+export async function certificateCodesOfOrder(order: Pick<Order, "id">): Promise<{ productHandle: string; productTitle: string; url: string; code: string | null }[]> {
   const serials = (await kv.get<string[]>(orderKey(order.id))) ?? [];
   const list = await Promise.all(serials.map((s) => getCertificate(s)));
-  return list.filter((c): c is Certificate => Boolean(c)).map((c) => ({ productTitle: c.productTitle, url: certificateUrl(c.serial), code: claimCodeOf(c) }));
+  return list.filter((c): c is Certificate => Boolean(c)).map((c) => ({ productHandle: c.productHandle, productTitle: c.productTitle, url: certificateUrl(c.serial), code: claimCodeOf(c) }));
 }
 
 /** Rattache un certificat au compte de la cliente connectée, avec le code du certificat papier. */

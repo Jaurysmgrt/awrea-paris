@@ -30,6 +30,8 @@ import { JOURNAL_KEY } from "@/lib/content/journal";
 import type { Article } from "@/content/fr/journal";
 import type { ActionType } from "./policy";
 import { sendDocEmail } from "@/lib/email/documents";
+import { langueDe } from "@/lib/commerce/langue";
+import { localizePath, type Locale } from "@/lib/i18n/routing";
 import { absolute } from "@/lib/seo/metadata";
 import { orderLink } from "@/lib/commerce/order-access";
 import { getReturn } from "@/lib/returns";
@@ -436,8 +438,11 @@ export const EXECUTORS: { [T in ActionType]: (params: ActionParams<T>) => Promis
     if (!o) throw new Error("Commande introuvable");
     const sujet = `retard:${o.id}`;
     if ((await envoisFaits())[`sujet:${sujet}`]) throw new Error(`${o.name} a déjà été prévenue de ce retard.`);
+    // dans la langue de la commande, comme les autres e-mails qui la suivent
+    const langue = langueDe(o);
     await sendDocEmail("email-retard-confection", o.email, {
-      vars: { prenom: o.name.trim().split(/\s+/)[0] ?? "", commande: o.number, suivi: absolute(orderLink(o)) },
+      vars: { prenom: o.name.trim().split(/\s+/)[0] ?? "", commande: o.number, suivi: absolute(localizePath(orderLink(o), langue)) },
+      locale: langue,
       replyTo: atelierEmail(),
       tag: "retard-confection",
     });
@@ -479,7 +484,7 @@ export const EXECUTORS: { [T in ActionType]: (params: ActionParams<T>) => Promis
     const cible = await destinataireRelance(kind, id);
     const now = new Date();
     if (!envoiPermis(await envoisFaits(), cible.email, `${kind}:${id}`, now)) throw new Error(`${cible.nom} a déjà reçu un e-mail cette semaine, ou celui-ci : rien n’est envoyé.`);
-    await sendDocEmail(cible.document, cible.email, { vars: cible.vars, replyTo: atelierEmail(), tag: `relance-${kind}` });
+    await sendDocEmail(cible.document, cible.email, { vars: cible.vars, locale: cible.locale, replyTo: atelierEmail(), tag: `relance-${kind}` });
     await noterEnvoi(cible.email, `${kind}:${id}`, now);
     if (cible.apres) await cible.apres();
     return { summary: `${cible.quoi} envoyé à ${cible.nom}`, target: cible.target };
@@ -492,6 +497,8 @@ interface Destinataire {
   quoi: string;
   document: string;
   vars: Record<string, string>;
+  /** langue de l'e-mail : celle de la commande pour un retour, le français sinon */
+  locale?: Locale;
   target: NonNullable<ActionResult["target"]>;
   apres: (() => Promise<void>) | null;
 }
@@ -503,12 +510,14 @@ async function destinataireRelance(kind: "retour" | "sur-mesure" | "cercle", id:
     const r = await getReturn(id);
     if (!r || r.status !== "demande") throw new Error("Retour introuvable ou déjà reçu.");
     const o = await getOrder(r.orderId);
+    const langue = o ? langueDe(o) : undefined;
     return {
       email: r.email,
       nom: r.name,
       quoi: `Rappel du retour ${r.id}`,
       document: "email-relance-retour",
-      vars: { prenom: prenom(r.name), commande: r.orderNumber, retour: r.id, suivi: o ? absolute(orderLink(o)) : absolute("/suivi") },
+      locale: langue,
+      vars: { prenom: prenom(r.name), commande: r.orderNumber, retour: r.id, suivi: absolute(localizePath(o ? orderLink(o) : "/suivi", langue ?? "fr")) },
       target: { type: "return", id: r.id, label: r.id, href: "atelier:/retours" },
       apres: null,
     };

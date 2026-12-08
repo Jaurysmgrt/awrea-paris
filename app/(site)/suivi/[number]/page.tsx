@@ -14,13 +14,15 @@ import { Section } from "@/components/ui/Section";
 import Link from "@/components/ui/Link";
 import { OrderStages, type SuiviTexts } from "@/components/commerce/OrderStages";
 import { orderFromAccess } from "@/lib/commerce/order-access";
-import { statusLabel, trackingUrl } from "@/lib/commerce/orders";
-import { getProduct } from "@/lib/commerce";
+import { trackingUrl } from "@/lib/commerce/orders";
+import { catalogueTranslations, getProduct } from "@/lib/commerce";
+import { commandeEnLangue } from "@/lib/commerce/langue";
+import { pieceTitle } from "@/lib/commerce/translations";
 import { delaiText, fill, type CatalogueTexts, type CommerceTexts } from "@/lib/commerce/texts";
 import { timelineOf } from "@/lib/store/order-stages";
 import { isOrderStage } from "@/lib/customers/order-timeline";
 import { formatDate, formatPrice } from "@/lib/format";
-import { returnable, returnsOf, statusLabel as returnStatus, returnDeadline } from "@/lib/returns";
+import { returnable, returnsOf, returnDeadline } from "@/lib/returns";
 import { certificatesOfOrder } from "@/lib/certificates";
 import { shop } from "@/content/settings";
 import { ReturnForm, type ReturnableLine } from "@/components/orders/ReturnForm";
@@ -39,7 +41,7 @@ export default async function CommandeSuivie({ params, searchParams }: { params:
   const [{ number }, { t: token }] = await Promise.all([params, searchParams]);
   const found = await orderFromAccess(decodeURIComponent(number), token);
   if (!found || !token) notFound();
-  const [{ order, timeline }, returns, eligibility, certificates, suivi, catalogue, tc, commerce] = await Promise.all([
+  const [{ order: enregistree, timeline }, returns, eligibility, certificates, suivi, catalogue, tc, commerce, traductions] = await Promise.all([
     timelineOf(found),
     returnsOf(found.number),
     returnable(found),
@@ -48,17 +50,21 @@ export default async function CommandeSuivie({ params, searchParams }: { params:
     getDoc<CatalogueTexts>("catalogue"),
     getDoc<CertificatTexts>("certificat"),
     getDoc<CommerceTexts>("commerce"),
+    catalogueTranslations(locale),
   ]);
+  // la commande dans la langue de la page : noms des pièces, livraison, remise
+  const order = await commandeEnLangue(enregistree, locale);
+  const nom = (handle: string, titre: string) => pieceTitle(traductions, handle, titre);
   const t = suivi.commande;
   const url = trackingUrl(order.shipping.carrier, order.shipping.tracking);
   const access = encodeURIComponent(token);
-  const etape = isOrderStage(order.status) ? suivi.frise.etapes[order.status] : statusLabel[order.status];
+  const etape = isOrderStage(order.status) ? suivi.frise.etapes[order.status] : suivi.statuts[order.status];
   const lines: ReturnableLine[] = await Promise.all(
     eligibility.lines.map(async (l, index) => {
       const p = await getProduct(l.handle);
       // pièces créées sur demande : toutes les autres tailles se commandent
       const sizes = (p?.variants ?? []).filter((v) => v.size !== l.size).map((v) => v.size);
-      return { index, title: l.title, size: l.size, price: formatPrice(l.unitPrice, locale), sizes };
+      return { index, title: nom(l.handle, l.title), size: l.size, price: formatPrice(l.unitPrice, locale), sizes };
     }),
   );
   // mode de livraison (et point relais), puis le retrait à l'atelier et la date de remise souhaitée
@@ -129,7 +135,7 @@ export default async function CommandeSuivie({ params, searchParams }: { params:
               {certificates.map((c) => (
                 <li key={c.serial}>
                   <Link className="link" href={`/certificat/${c.serial}`}>
-                    {fill(t.certificat, { piece: c.productTitle })}
+                    {fill(t.certificat, { piece: nom(c.productHandle, c.productTitle) })}
                     {c.creation ? ` · ${fill(tc.creation, { numero: c.creation })}` : ""}
                   </Link>
                 </li>
@@ -146,8 +152,8 @@ export default async function CommandeSuivie({ params, searchParams }: { params:
                 {returns.map((r) => (
                   <li key={r.id} className="stack-s">
                     <p className="t-body">
-                      <span className="t-label">{r.id}</span> · {returnStatus[r.status]} ·{" "}
-                      {r.items.map((i) => `${i.title} (${i.wish === "echange" ? fill(t.echange, { taille: i.exchangeSize ?? "" }) : t.remboursement})`).join(", ")}
+                      <span className="t-label">{r.id}</span> · {suivi.statutsRetour[r.status]} ·{" "}
+                      {r.items.map((i) => `${nom(i.handle, i.title)} (${i.wish === "echange" ? fill(t.echange, { taille: i.exchangeSize ?? "" }) : t.remboursement})`).join(", ")}
                     </p>
                     {r.labelPending ? (
                       <p className="t-note">{t.etiquetteAVenir}</p>

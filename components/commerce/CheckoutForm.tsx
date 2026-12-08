@@ -20,6 +20,7 @@ import { useLocale } from "@/components/providers/LocaleProvider";
 import { shop } from "@/content/settings";
 import { formatPrice } from "@/lib/format";
 import { longestLeadTime } from "@/lib/commerce/availability";
+import { delaiLivraisonTexte } from "@/lib/commerce/delais-livraison";
 import { delaiText, fill, type CatalogueTexts, type CommerceTexts } from "@/lib/commerce/texts";
 import { TermsCheckbox } from "@/components/account/TermsCheckbox";
 import { readSource } from "@/components/analytics/source";
@@ -464,8 +465,8 @@ export function CheckoutForm({ paiement = "essai", stripeTest = false }: { paiem
                         }}
                       />
                       <span className="option__body">
-                        <span className="option__title">{r.label}</span>
-                        <span className="t-note">{r.delay}</span>
+                        <span className="option__title">{(t.modes as Record<string, string | undefined>)[r.id] || r.label}</span>
+                        <span className="t-note">{delaiLivraisonTexte(r.delay, t.delaiModes)}</span>
                       </span>
                       <span className="price">{r.price === 0 || free ? p.offerte : formatPrice(r.price, locale)}</span>
                     </label>

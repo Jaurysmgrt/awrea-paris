@@ -98,6 +98,17 @@
     "surDemande": "Each piece is made to order by French artisans. Your order is dispatched as soon as the last piece is ready, in about {delai}, then delivered by the method you have chosen.",
     "retrait": "Collection from the atelier: as soon as your piece is ready, we will write to you to arrange an appointment. You can also {lien} now.",
     "retraitLien": "choose a time",
+    "modes": {
+      "fr-colissimo": "Tracked Colissimo in France",
+      "fr-relay": "Mondial Relay pick-up point in France",
+      "fr-express": "Chronopost express in France"
+    },
+    "delaiModes": {
+      "plage": "{min} to {max} working days after dispatch",
+      "fixe": "{n} working days after dispatch",
+      "un": "1 working day after dispatch",
+      "heures": "{n} hours after dispatch"
+    },
     "relaisManquant": "Please choose a pick-up point.",
     "refus": {
       "champs": "Please complete all required fields and accept the general terms of sale.",

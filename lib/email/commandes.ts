@@ -6,6 +6,9 @@
  *
  * Un e-mail ne part qu'une fois par commande et par étape, même si l'étape est consignée deux fois
  * (double clic, appels simultanés, demande reçue deux fois).
+ *
+ * Chaque e-mail suit la langue de la commande (celle de la page où elle a été passée) : textes,
+ * noms des pièces, mode de livraison, dates, prix et lien de suivi (lib/commerce/langue.ts).
  */
 import "server-only";
 import { kv } from "@/lib/store";
@@ -23,6 +26,10 @@ import { sendDocEmail } from "@/lib/email/documents";
 import type { EmailItem } from "@/lib/email/render";
 import type { OutgoingEmail } from "@/lib/email/send";
 import { fill } from "@/lib/edition/fill";
+import { catalogueTranslations } from "@/lib/commerce";
+import { pieceTitle } from "@/lib/commerce/translations";
+import { commandeEnLangue, langueDe } from "@/lib/commerce/langue";
+import { localizePath, type Locale } from "@/lib/i18n/routing";
 import type { Order, OrderStage } from "@/lib/commerce/types";
 
 /** Étapes qui envoient un e-mail de suivi, et le document de chacune. */
@@ -45,26 +52,33 @@ const firstName = (o: Pick<Order, "name">) => o.name.trim().split(/\s+/)[0] ?? "
 /** Repères communs aux e-mails de suivi (prénom, commande, délai, fin de confection prévue, liens). */
 export async function stageEmailVars(order: Order, stage: MailedStage): Promise<Record<string, string>> {
   const full = await withStage(order);
-  const catalogue = (await readDoc("catalogue", "fr").catch(() => null)) as Pick<CatalogueTexts, "delai"> | null;
+  const langue = langueDe(full);
+  const catalogue = (await readDoc("catalogue", langue).catch(() => null)) as Pick<CatalogueTexts, "delai"> | null;
   // franchise en base de TVA (réglage de la Maison) : mention légale en note sous le détail de la
   // commande (document « commerce », commande.mentionTva) ; vide au régime de TVA à 20 %
-  const commerce = vatFranchise() ? ((await readDoc("commerce", "fr").catch(() => null)) as Pick<CommerceTexts, "commande"> | null) : null;
+  const commerce = vatFranchise() ? ((await readDoc("commerce", langue).catch(() => null)) as Pick<CommerceTexts, "commande"> | null) : null;
   const lead = full.leadTime ?? null;
   // la fin de confection prévue n'a de sens qu'avant que la pièce soit prête
   const estimate = stage === "paid" || stage === "in_production" ? estimatedReady(full, lead) : null;
   const url = trackingUrl(full.shipping.carrier, full.shipping.tracking);
   // « Commande reçue » : le lien de chaque certificat, et son code de rattachement si la pièce est offerte
   const certificates = stage === "paid" ? await certificateCodesOfOrder(full).catch(() => []) : [];
-  const list = (items: string[]) => items.join("\u00a0; ");
+  const traductions = certificates.length && langue !== "fr" ? await catalogueTranslations(langue) : null;
+  const nom = (c: (typeof certificates)[number]) => pieceTitle(traductions, c.productHandle, c.productTitle);
+  // la page du certificat dans la langue de la commande
+  const lien = (c: (typeof certificates)[number]) => (langue === "fr" ? c.url : absolute(localizePath(new URL(c.url).pathname, langue)));
+  // en anglais, ni espace avant les deux-points ni point-virgule à la française
+  const [point, deuxPoints] = langue === "fr" ? ["\u00a0; ", "\u00a0: "] : ["; ", ": "];
+  const list = (items: string[]) => items.join(point);
   return {
-    certificats: list(certificates.map((c) => `${c.productTitle}, ${c.url}`)),
-    codes: list(certificates.flatMap((c) => (c.code ? [`${c.productTitle}\u00a0: ${c.code}`] : []))),
+    certificats: list(certificates.map((c) => `${nom(c)}, ${lien(c)}`)),
+    codes: list(certificates.flatMap((c) => (c.code ? [`${nom(c)}${deuxPoints}${c.code}`] : []))),
     prenom: firstName(full),
     commande: full.number,
-    suivi: absolute(orderLink(full)),
+    suivi: absolute(localizePath(orderLink(full), langue)),
     delai: lead && catalogue?.delai ? delaiText(catalogue, lead) : "",
-    debut: estimate ? formatDate(estimate.from) : "",
-    fin: estimate ? formatDate(estimate.to) : "",
+    debut: estimate ? formatDate(estimate.from, langue) : "",
+    fin: estimate ? formatDate(estimate.to, langue) : "",
     retrait: full.shipping.pickup ? "oui" : "",
     transporteur: full.shipping.carrier ?? "",
     numeroSuivi: full.shipping.tracking ?? "",
@@ -80,18 +94,19 @@ type DetailTexts = { taille: string; quantite: string; livraison: string; offert
  * Détail de la commande pour le bloc « Détail de la commande » de l'e-mail « Commande reçue »
  * (libellés du document « suivi-commande », clé `detail`).
  */
-async function orderDetail(order: Order): Promise<{ items: EmailItem[]; totals: { label: string; value: string }[] }> {
-  const t = ((await readDoc("suivi-commande", "fr").catch(() => null)) as { detail?: DetailTexts } | null)?.detail;
+async function orderDetail(order: Order, langue: Locale): Promise<{ items: EmailItem[]; totals: { label: string; value: string }[] }> {
+  const t = ((await readDoc("suivi-commande", langue).catch(() => null)) as { detail?: DetailTexts } | null)?.detail;
   if (!t) return { items: [], totals: [] };
+  const vue = await commandeEnLangue(order, langue);
   return {
-    items: order.lines.map((l) => ({
+    items: vue.lines.map((l) => ({
       title: l.title,
       meta: [fill(t.taille, { taille: l.size }), l.quantity > 1 ? fill(t.quantite, { n: l.quantity }) : null].filter(Boolean).join(" · "),
-      price: formatPrice(l.unitPrice * l.quantity),
+      price: formatPrice(l.unitPrice * l.quantity, langue),
     })),
     totals: [
-      { label: t.livraison, value: order.shipping.price ? formatPrice(order.shipping.price) : t.offerte },
-      { label: t.total, value: formatPrice(order.total) },
+      { label: t.livraison, value: vue.shipping.price ? formatPrice(vue.shipping.price, langue) : t.offerte },
+      { label: t.total, value: formatPrice(vue.total, langue) },
     ],
   };
 }
@@ -117,9 +132,10 @@ export async function sendOrderStageEmail(order: Order, stage: MailedStage, opts
   // verrou de quelques minutes : deux appels simultanés n'envoient jamais deux e-mails
   if ((await kv.incr(`${key}:verrou`, 300)) > 1) return false;
   try {
+    const langue = langueDe(order);
     const vars = { ...(await stageEmailVars(order, stage)), ...opts.vars };
-    const detail = stage === "paid" ? { ...(await orderDetail(order)), ...(opts.items ? { items: opts.items } : {}), ...(opts.totals ? { totals: opts.totals } : {}) } : {};
-    await sendDocEmail(STAGE_EMAILS[stage], order.email, { vars, ...detail, attachments: opts.attachments, tag: STAGE_EMAILS[stage] });
+    const detail = stage === "paid" ? { ...(await orderDetail(order, langue)), ...(opts.items ? { items: opts.items } : {}), ...(opts.totals ? { totals: opts.totals } : {}) } : {};
+    await sendDocEmail(STAGE_EMAILS[stage], order.email, { vars, ...detail, locale: langue, attachments: opts.attachments, tag: STAGE_EMAILS[stage] });
     await kv.set(key, new Date().toISOString());
     return true;
   } finally {

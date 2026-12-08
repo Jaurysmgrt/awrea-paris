@@ -2,7 +2,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { estRobot, isLocalizable, localizeHref, localizePath, preferredLocale, splitLocale, stripLocale, switchLocale } from "@/lib/i18n/routing";
-import { translateCollection, translatePiece, translatePieces } from "@/lib/commerce/translations";
+import { pieceTitle, translateCollection, translatePiece, translatePieces } from "@/lib/commerce/translations";
+import { delaiLivraisonTexte } from "@/lib/commerce/delais-livraison";
+import { shop } from "@/content/settings";
+import { readFileSync } from "node:fs";
 import { formatDate, formatPrice } from "@/lib/format";
 import { fill } from "@/lib/edition/fill";
 import { parisDate } from "@/components/drops/regles";
@@ -115,4 +118,22 @@ test("photos et vidéos : le fichier vient toujours du français, seule la descr
   });
   // description anglaise vide : celle du français
   assert.deepEqual(withFallback({ image: { ...en.image, alt: " " } }, { image: fr.image }), { image: fr.image });
+});
+
+test("commande sous /en : modes de livraison et délais en anglais, nom de pièce traduit, repli sur le français", () => {
+  const lire = (lang: string) => JSON.parse(readFileSync(new URL(`../../content/site/${lang}/commerce.json`, import.meta.url), "utf8")).commande as { modes: Record<string, string>; delaiModes: { plage: string; fixe: string; un: string; heures: string } };
+  const [fr, en] = [lire("fr"), lire("en")];
+  for (const r of shop.shippingRates) {
+    // le nom français du document est celui des réglages : la commande enregistrée garde ce nom
+    assert.equal(fr.modes[r.id], r.label, r.id);
+    assert.ok(en.modes[r.id]?.trim(), `${r.id} traduit`);
+    assert.doesNotMatch(delaiLivraisonTexte(r.delay, en.delaiModes), /jour|ouvr|exp[ée]dition/, `${r.id} : délai en anglais`);
+  }
+  assert.equal(delaiLivraisonTexte("2 à 3 jours ouvrés après expédition", en.delaiModes), `2${NB}to${NB}3${NB}working days after dispatch`);
+  assert.equal(delaiLivraisonTexte("24 h après expédition", en.delaiModes), `24${NB}hours after dispatch`);
+  assert.equal(delaiLivraisonTexte("2 à 3 jours ouvrés après expédition", fr.delaiModes), `2${NB}à${NB}3${NB}jours ouvrés après expédition`);
+  const doc = { pieces: { "top-kira": { title: "The Kira top" } } };
+  assert.equal(pieceTitle(doc as never, "top-kira", "Le top Kira"), "The Kira top");
+  assert.equal(pieceTitle(doc as never, "robe-aria", "La robe Aria"), "La robe Aria");
+  assert.equal(pieceTitle(null, "top-kira", "Le top Kira"), "Le top Kira");
 });

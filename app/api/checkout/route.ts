@@ -29,6 +29,7 @@ import { orderTaxes, ratesFor, shippingPrice as priceOf } from "@/lib/commerce/i
 import { findRelay } from "@/lib/commerce/relays";
 import { orderAccessToken } from "@/lib/commerce/order-access";
 import { finaliserCommande } from "@/lib/commerce/finalisation";
+import { commandeEnLangue } from "@/lib/commerce/langue";
 import { avecEvenement, paiementEnAttente } from "@/lib/paiement/types";
 import { ouvrirPaiement, paiementNonOuvert } from "@/lib/paiement/suivi";
 import { prendreVerrou, rendreVerrou } from "@/lib/store/verrou";
@@ -233,7 +234,7 @@ export async function POST(req: Request) {
       // lignes de la page de Stripe : vues par la cliente, dans la langue de sa page
       const ts = tPage.commande.stripe;
       try {
-        const url = await ouvrirPaiement(order, {
+        const url = await ouvrirPaiement(await commandeEnLangue(order, locale), {
           locale,
           retour: `${origine}${localizePath(`/commande/confirmation?n=${encodeURIComponent(order.number)}&t=${encodeURIComponent(token)}`, locale)}&s={CHECKOUT_SESSION_ID}`,
           abandon: `${origine}${localizePath("/commande?paiement=annule", locale)}`,

@@ -40,6 +40,24 @@
       "refunded": "Cette commande a été remboursée."
     }
   },
+  "statuts": {
+    "pending": "En attente de paiement",
+    "paid": "Commande reçue",
+    "in_production": "En confection",
+    "ready": "Prête",
+    "shipped": "Expédiée",
+    "delivered": "Livrée",
+    "returned": "Retour en cours",
+    "refunded": "Remboursée",
+    "blocked": "En attente, la Maison vous contacte"
+  },
+  "statutsRetour": {
+    "demande": "Retour demandé, en attente du colis",
+    "recu": "Colis reçu à l’atelier",
+    "rembourse": "Remboursée",
+    "echange-expedie": "Nouvelle taille expédiée",
+    "refuse": "Retour refusé"
+  },
   "commande": {
     "seo": {
       "title": "Votre commande | Awrea Paris",

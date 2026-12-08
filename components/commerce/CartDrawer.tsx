@@ -48,14 +48,14 @@ export function CartDrawer() {
   useEffect(() => {
     if (!isOpen || !lineKey) return;
     let cancelled = false;
-    fetch("/api/cart/suggestions", { cache: "no-store" })
+    fetch(`/api/cart/suggestions?langue=${locale}`, { cache: "no-store" })
       .then((r) => r.json())
       .then((j) => !cancelled && setSuggestions(j.suggestions ?? []))
       .catch(() => {});
     return () => {
       cancelled = true;
     };
-  }, [isOpen, lineKey]);
+  }, [isOpen, lineKey, locale]);
 
   useEffect(() => {
     const d = ref.current;

@@ -23,5 +23,9 @@
   "email-commande-expediee": {
     "label": "Commande expédiée",
     "kind": "email"
+  },
+  "email-commande-livree": {
+    "label": "Commande livrée",
+    "kind": "email"
   }
 }
