@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { acceptCookies, waitForHydration } from "./helpers";
+import { acceptCookies, outbox, waitForHydration } from "./helpers";
 
 test.describe("Parcours d’achat complet (mode test)", () => {
   test("fiche produit → panier → code → emballage → commande → enveloppe", async ({ page }) => {
@@ -69,6 +69,14 @@ test.describe("Parcours d’achat complet (mode test)", () => {
     await expect(page.getByText(/Commande AW-\d+ est confirmée|Votre commande AW-\d+ est confirmée/)).toBeVisible();
     await expect(page.locator(".envelope")).toHaveAttribute("data-state", "open", { timeout: 8000 });
 
+    // le panier de l'en-tête suit la commande, sans recharger la page (« Panier (1) » restait
+    // affiché sur la confirmation, visite de la cliente mystère du 08/12)
+    await expect(page.getByRole("button", { name: /Panier\s*: 0 pièce/ })).toBeVisible();
+    // un retour arrière ne ramène pas le récapitulatif de la commande payée
+    await page.goBack();
+    await expect(page).toHaveURL(/\/commande$/);
+    await expect(page.locator("main").getByText("Votre panier est vide.")).toBeVisible();
+
     // le panier est vidé
     await page.goto("/");
     await expect(page.getByRole("button", { name: /Panier\s*: 0 pièce/ })).toBeVisible();
@@ -127,6 +135,49 @@ test.describe("Parcours d’achat complet (mode test)", () => {
     await expect(ligne.locator(".price")).toHaveText(/^200,00\s€$/);
     await expect(page.locator(".confirmation .totals__total dd")).toHaveText(/^209,00\s€$/);
     await expect(page.locator(".assistant-launcher")).toHaveCount(0);
+  });
+
+  test("confirmation, suivi et e-mail : chaque montant y est, le total se retrouve (emballage, code, carte cadeau)", async ({ page }) => {
+    // visite de la cliente mystère du 08/12 : l'emballage et la carte cadeau manquaient sur la
+    // confirmation, la remise et la livraison sur le suivi, la carte cadeau dans l'e-mail
+    await acceptCookies(page);
+    const products = (await (await page.request.get("/api/products?handles=robe-odessa")).json()).products as { variants: { id: string }[] }[];
+    expect((await page.request.post("/api/cart", { data: { type: "clear" } })).ok()).toBeTruthy();
+    for (const action of [
+      { type: "add", variantId: products[0].variants[0].id },
+      { type: "gift", wrap: true, message: "" },
+      { type: "discount", code: "ATELIER" },
+      { type: "giftCard", code: "CADEAU-AWREA-100" },
+    ]) {
+      const r = await page.request.post("/api/cart", { data: action });
+      expect(r.ok(), await r.text()).toBeTruthy();
+    }
+    const email = `montants.${Date.now().toString(36)}@exemple.fr`;
+    const res = await page.request.post("/api/checkout", {
+      data: { email, firstName: "Margaux", lastName: "Essai", address1: "12 rue de la Paix", zip: "75002", city: "Paris", country: "FR", shippingRateId: "fr-colissimo", paymentMethod: "card", testOutcome: "accepted", acceptTerms: true },
+    });
+    expect(res.ok(), await res.text()).toBeTruthy();
+    const { number, token, access } = (await res.json()) as { number: string; token: string; access: string };
+
+    /** Montants d'une page : pièces, puis chaque ligne des totaux (« − » retranche, « Offerte » vaut zéro). */
+    const euros = (s: string) => (/Offerte/.test(s) ? 0 : Math.round(Number(s.replace(/[^\d,]/g, "").replace(",", ".")) * 100) * (/−/.test(s) ? -1 : 1));
+    async function verifier(scope: import("@playwright/test").Locator) {
+      const lignes = await scope.locator(".confirmation__line .price").allInnerTexts();
+      const totaux = scope.locator(".totals > div:not(.totals__total)");
+      const libelles = await totaux.locator("dt").allInnerTexts();
+      const montants = await totaux.locator("dd").allInnerTexts();
+      expect(libelles).toEqual(["Atelier, 30 €", "Emballage cadeau", "Carte cadeau", expect.stringMatching(/^Livraison · /)]);
+      const total = euros(await scope.locator(".totals__total dd").innerText());
+      expect([...lignes, ...montants].map(euros).reduce((a, b) => a + b, 0)).toBe(total);
+    }
+    await page.goto(`/commande/confirmation?n=${encodeURIComponent(number)}&t=${encodeURIComponent(token)}`);
+    await verifier(page.locator(".confirmation"));
+    await page.goto(`/suivi/${encodeURIComponent(number)}?t=${encodeURIComponent(access)}`);
+    await verifier(page.getByRole("region", { name: "Pièces" }));
+    // l'e-mail de la commande : la carte cadeau, comme l'emballage et la remise
+    await expect.poll(() => outbox().find((m) => m.to === email)?.text ?? "").toMatch(/Carte cadeau/);
+    const mail = outbox().find((m) => m.to === email)!.text;
+    for (const libelle of ["Atelier, 30 €", "Emballage cadeau", "Carte cadeau"]) expect(mail).toContain(libelle);
   });
 
   test("pièce créée sur demande : toutes les tailles, délai annoncé, jamais épuisée", async ({ page }) => {
@@ -195,9 +246,14 @@ test.describe("Parcours d’achat complet (mode test)", () => {
       expect(tooMany.status()).toBe(422);
       expect((await tooMany.json()).error).toMatch(/écrivez à la Maison/);
       // rien n'a été ajouté : le panier garde dix body Aura et une robe Odessa
-      const after = (await (await page.request.get("/api/cart")).json()).cart as { lines: { productHandle: string; quantity: number }[] };
+      const after = (await (await page.request.get("/api/cart")).json()).cart as { lines: { id: string; productHandle: string; quantity: number }[] };
       expect(after.lines.find((l) => l.productHandle === "body-aura")?.quantity).toBe(10);
       expect(after.lines.find((l) => l.productHandle === "robe-odessa")?.quantity).toBe(1);
+      // une onzième depuis le panier : la phrase de la Maison, pas un message technique (08/12)
+      const ligneAura = after.lines.find((l) => l.productHandle === "body-aura")!;
+      const onzieme = await page.request.post("/api/cart", { data: { type: "update", lineId: ligneAura.id, quantity: 11 } });
+      expect(onzieme.status()).toBe(422);
+      expect((await onzieme.json()).error).toMatch(/^Pour plus de 10 pièces identiques, écrivez à la Maison/);
     } finally {
       await page.request.post("/api/cart", { data: { type: "clear" } });
     }

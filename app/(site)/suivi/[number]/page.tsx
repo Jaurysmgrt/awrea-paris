@@ -16,7 +16,7 @@ import { OrderStages, type SuiviTexts } from "@/components/commerce/OrderStages"
 import { orderFromAccess } from "@/lib/commerce/order-access";
 import { statusLabel, trackingUrl } from "@/lib/commerce/orders";
 import { getProduct } from "@/lib/commerce";
-import { delaiText, fill, type CatalogueTexts } from "@/lib/commerce/texts";
+import { delaiText, fill, type CatalogueTexts, type CommerceTexts } from "@/lib/commerce/texts";
 import { timelineOf } from "@/lib/store/order-stages";
 import { isOrderStage } from "@/lib/customers/order-timeline";
 import { formatDate, formatPrice } from "@/lib/format";
@@ -24,6 +24,7 @@ import { returnable, returnsOf, statusLabel as returnStatus, returnDeadline } fr
 import { certificatesOfOrder } from "@/lib/certificates";
 import { shop } from "@/content/settings";
 import { ReturnForm, type ReturnableLine } from "@/components/orders/ReturnForm";
+import { OrderTotals } from "@/components/commerce/OrderTotals";
 
 type CertificatTexts = typeof import("@/content/site/fr/certificat.json");
 
@@ -38,7 +39,7 @@ export default async function CommandeSuivie({ params, searchParams }: { params:
   const [{ number }, { t: token }] = await Promise.all([params, searchParams]);
   const found = await orderFromAccess(decodeURIComponent(number), token);
   if (!found || !token) notFound();
-  const [{ order, timeline }, returns, eligibility, certificates, suivi, catalogue, tc] = await Promise.all([
+  const [{ order, timeline }, returns, eligibility, certificates, suivi, catalogue, tc, commerce] = await Promise.all([
     timelineOf(found),
     returnsOf(found.number),
     returnable(found),
@@ -46,6 +47,7 @@ export default async function CommandeSuivie({ params, searchParams }: { params:
     getDoc<SuiviTexts>("suivi-commande"),
     getDoc<CatalogueTexts>("catalogue"),
     getDoc<CertificatTexts>("certificat"),
+    getDoc<CommerceTexts>("commerce"),
   ]);
   const t = suivi.commande;
   const url = trackingUrl(order.shipping.carrier, order.shipping.tracking);
@@ -109,7 +111,7 @@ export default async function CommandeSuivie({ params, searchParams }: { params:
                 </li>
               ))}
             </ul>
-            <p className="t-label">{fill(t.total, { total: formatPrice(order.total, locale) })}</p>
+            <OrderTotals order={order} t={commerce} locale={locale} />
           </section>
 
           <section className="stack-s" aria-labelledby="documents">
@@ -172,7 +174,7 @@ export default async function CommandeSuivie({ params, searchParams }: { params:
                 <ReturnForm number={order.number} token={token} lines={lines} returnDays={shop.returnDays} t={suivi.retour} />
               </>
             ) : (
-              <p className="t-body">{eligibility.reason}</p>
+              <p className="t-body">{eligibility.raison ? fill(t.sansRetour[eligibility.raison], { jours: shop.returnDays }) : eligibility.reason}</p>
             )}
           </section>
         </div>

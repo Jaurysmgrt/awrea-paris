@@ -103,4 +103,10 @@ test("facture, suivi sans compte, étapes de la confection, expédition, livrais
   await expect.poll(() => outbox().some((m) => m.to === email && /Remboursement de votre retour/.test(m.subject))).toBeTruthy();
   await page.goto(`${ATELIER}/factures`);
   await expect(page.locator("tr").filter({ hasText: number }).filter({ hasText: /avoir de F-/ })).toBeVisible();
+
+  // le suivi d'une commande remboursée le dit, au lieu d'attendre une expédition déjà faite (08/12)
+  await page.goto(follow);
+  const retour = page.getByRole("region", { name: "Retourner ou échanger une pièce" });
+  await expect(retour.getByText("Cette commande a déjà été remboursée. Pour toute question, écrivez à la Maison.")).toBeVisible();
+  await expect(retour.getByText("Le retour s’ouvre dès l’expédition de la commande.")).toHaveCount(0);
 });

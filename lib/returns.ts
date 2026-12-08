@@ -119,13 +119,22 @@ export function returnDeadline(order: Order): Date {
 }
 
 /**
- * Pièces encore retournables : livrées (ou expédiées), dans le délai, pas déjà retournées, hors
- * sur-mesure. Une pièce par entrée (quantité 1) : une ligne commandée en deux exemplaires donne deux
+ * Pourquoi une commande ne se retourne pas : le suivi le dit dans la langue de la page (document
+ * « suivi-commande », `commande.sansRetour`), l'API des retours avec le texte français.
+ */
+export type SansRetour = "avant-expedition" | "close" | "delai" | "tous";
+
+/**
+ * Pièces encore retournables : livrées (ou expédiées, ou déjà en partie retournées), dans le délai,
+ * pas déjà retournées, hors sur-mesure. Une pièce par entrée (quantité 1) : une ligne commandée en deux exemplaires donne deux
  * pièces, retournables chacune.
  */
-export async function returnable(order: Order): Promise<{ eligible: boolean; reason?: string; lines: Order["lines"] }> {
-  if (!["shipped", "delivered"].includes(order.status)) return { eligible: false, reason: "Le retour s’ouvre dès l’expédition de la commande.", lines: [] };
-  if (returnDeadline(order) < new Date()) return { eligible: false, reason: `Le délai de retour de ${shop.returnDays} jours après la livraison est dépassé. Écrivez-nous : l’atelier trouvera une solution.`, lines: [] };
+export async function returnable(order: Order): Promise<{ eligible: boolean; reason?: string; raison?: SansRetour; lines: Order["lines"] }> {
+  // commande entièrement remboursée : elle n'attend pas son expédition (le message le disait, 08/12) ;
+  // en partie retournée (« returned ») : les autres pièces restent retournables dans le délai
+  if (order.status === "refunded") return { eligible: false, raison: "close", reason: "Cette commande a déjà été remboursée. Pour toute question, écrivez à la Maison.", lines: [] };
+  if (!["shipped", "delivered", "returned"].includes(order.status)) return { eligible: false, raison: "avant-expedition", reason: "Le retour s’ouvre dès l’expédition de la commande.", lines: [] };
+  if (returnDeadline(order) < new Date()) return { eligible: false, raison: "delai", reason: `Le délai de retour de ${shop.returnDays} jours après la livraison est dépassé. Écrivez-nous : l’atelier trouvera une solution.`, lines: [] };
   const done = (await returnsOf(order.number)).filter((r) => r.status !== "refuse").flatMap((r) => r.items);
   const left: Order["lines"] = [];
   const seen = new Set<string>();
@@ -137,7 +146,7 @@ export async function returnable(order: Order): Promise<{ eligible: boolean; rea
     const already = done.filter((d) => d.handle === l.handle && d.size === l.size).length;
     for (let i = already; i < bought; i++) left.push({ ...l, quantity: 1 });
   }
-  return left.length ? { eligible: true, lines: left } : { eligible: false, reason: "Toutes les pièces de cette commande font déjà l’objet d’un retour.", lines: [] };
+  return left.length ? { eligible: true, lines: left } : { eligible: false, raison: "tous", reason: "Toutes les pièces de cette commande font déjà l’objet d’un retour.", lines: [] };
 }
 
 export async function createReturn(order: Order, items: ReturnItem[], comment?: string): Promise<ReturnRequest> {

@@ -93,25 +93,33 @@ export async function POST(req: Request) {
   // chaque envoi enregistre une commande et ouvre une page de paiement : quelques-uns par visiteuse
   const limite = await rateLimit(req, "checkout", { limit: 12, windowSeconds: 600 });
   if (limite) return limite;
-  const tCommerce = await getDoc<CommerceTexts>("commerce", undefined, { plain: true });
-  const te = tCommerce.commande.stripe.erreurs;
+  const brut: unknown = await req.json().catch(() => null);
+  // textes enregistrés avec la commande (remise, lignes de la facture) : en français ; refus et
+  // messages à la cliente : dans la langue de sa page (ils s'affichaient en français sous /en, 08/12)
+  const langue = (brut as { langue?: unknown } | null)?.langue === "en" ? "en" : "fr";
+  const [tCommerce, tPage] = await Promise.all([
+    getDoc<CommerceTexts>("commerce", undefined, { plain: true }),
+    getDoc<CommerceTexts>("commerce", langue, { plain: true }),
+  ]);
+  const te = tPage.commande.stripe.erreurs;
+  const tr = tPage.commande.refus;
   if (!commandesOuvertes()) return NextResponse.json({ error: te.fermee }, { status: 503 });
-  const parsed = Body.safeParse(await req.json().catch(() => null));
-  if (!parsed.success) return NextResponse.json({ error: "Merci de compléter tous les champs requis et d’accepter les conditions générales de vente." }, { status: 400 });
+  const parsed = Body.safeParse(brut);
+  if (!parsed.success) return NextResponse.json({ error: tr.champs }, { status: 400 });
   const d = parsed.data;
   const stripe = paiementEnLigne();
   if (!stripe && !d.paymentMethod) return NextResponse.json({ error: te.moyen }, { status: 400 });
 
   const cart = await readCart();
-  if (!cart.lines.length) return NextResponse.json({ error: "Votre panier est vide." }, { status: 400 });
+  if (!cart.lines.length) return NextResponse.json({ error: tPage.commande.vide }, { status: 400 });
   const blocked = await assertCanBuy(cart.lines.map((l) => l.productHandle));
   if (blocked) return NextResponse.json({ error: blocked }, { status: 403 });
 
   // livraison : mode proposé pour ce pays, point relais vérifié
   const rate = ratesFor(d.country).find((r) => r.id === d.shippingRateId);
-  if (!rate) return NextResponse.json({ error: "Ce mode de livraison n’est pas disponible pour ce pays." }, { status: 400 });
+  if (!rate) return NextResponse.json({ error: tr.livraisonPays }, { status: 400 });
   const relay = rate.relay ? findRelay(d.relayId ?? "", d.zip, d.country) : null;
-  if (rate.relay && !relay) return NextResponse.json({ error: "Merci de choisir un point relais." }, { status: 400 });
+  if (rate.relay && !relay) return NextResponse.json({ error: tPage.commande.relaisManquant }, { status: 400 });
   const merchandise = cart.subtotal - (cart.discount?.amount ?? 0);
   const shippingPrice = priceOf(rate, merchandise);
   // privilège de bienvenue (lib/privilege) : 10 % sur une unité de la pièce la plus chère, retirés
@@ -119,7 +127,7 @@ export async function POST(req: Request) {
   // offerte se juge avant lui (un cadeau ne fait jamais payer la livraison). Seulement pour une
   // adresse prouvée dans ce navigateur (lien de l'e-mail ouvert ici, ou cliente connectée sous cette
   // adresse, lib/privilege/preuve.ts)
-  const tp = tCommerce.commande.privilege;
+  const tp = tPage.commande.privilege;
   const { remise: privilege, raison: sansPrivilege } = await privilegePourPanier(d.email, cart.lines.map((l) => ({ handle: l.productHandle, title: l.title, size: l.size, unitPrice: l.unitPrice, quantity: l.quantity })), {
     code: Boolean(cart.discount),
     preuve: await adressePossedee(d.email),
@@ -137,8 +145,8 @@ export async function POST(req: Request) {
 
   // paiement d'essai : carte de test refusée
   if (!stripe && d.paymentMethod === "card") {
-    if (d.testOutcome === "declined") return NextResponse.json({ error: "Paiement refusé par la banque (carte de test « refusée »). Essayez 4242 4242 4242 4242." }, { status: 402 });
-    if (d.testOutcome !== "accepted") return NextResponse.json({ error: "Numéro de carte incomplet." }, { status: 400 });
+    if (d.testOutcome === "declined") return NextResponse.json({ error: tr.carteRefusee }, { status: 402 });
+    if (d.testOutcome !== "accepted") return NextResponse.json({ error: tr.carteIncomplete }, { status: 400 });
   }
 
   // pièces créées sur demande : aucune vérification de stock, seulement que la pièce existe encore
@@ -148,7 +156,7 @@ export async function POST(req: Request) {
   for (const l of cart.lines) {
     const p = products.find((x) => x.handle === l.productHandle);
     const v = p?.variants.find((x) => x.id === l.variantId);
-    if (!p || !v) return NextResponse.json({ error: fill(tCommerce.commande.plusProposee, { piece: l.title }) }, { status: 409 });
+    if (!p || !v) return NextResponse.json({ error: fill(tPage.commande.plusProposee, { piece: l.title }) }, { status: 409 });
     lines.push({ title: p.title, size: v.size, quantity: l.quantity, unitPrice: p.price, handle: p.handle });
   }
 
@@ -222,13 +230,14 @@ export async function POST(req: Request) {
       await saveOrder(order);
       await noterCommandeOuverte(order.id);
       const origine = origineDuSite(req);
-      const ts = tCommerce.commande.stripe;
+      // lignes de la page de Stripe : vues par la cliente, dans la langue de sa page
+      const ts = tPage.commande.stripe;
       try {
         const url = await ouvrirPaiement(order, {
           locale,
           retour: `${origine}${localizePath(`/commande/confirmation?n=${encodeURIComponent(order.number)}&t=${encodeURIComponent(token)}`, locale)}&s={CHECKOUT_SESSION_ID}`,
           abandon: `${origine}${localizePath("/commande?paiement=annule", locale)}`,
-          libelles: { commande: ts.ligneCommande, livraison: ts.ligneLivraison, emballage: tCommerce.panier.emballage, taille: ts.ligneTaille },
+          libelles: { commande: ts.ligneCommande, livraison: ts.ligneLivraison, emballage: tPage.panier.emballage, taille: ts.ligneTaille },
         });
         return NextResponse.json({ ok: true, redirect: url });
       } catch (e) {

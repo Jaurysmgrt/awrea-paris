@@ -39,7 +39,16 @@
     "surDemande": "Chaque pièce est créée sur demande. Votre commande part de l’atelier dès que la dernière pièce est prête, sous {delai} environ.",
     "commander": "Commander",
     "moyens": "Sans compte · Carte · Apple Pay · Google Pay · PayPal",
-    "erreur": "Un contretemps est survenu. Merci de réessayer dans un instant."
+    "erreur": "Un contretemps est survenu. Merci de réessayer dans un instant.",
+    "refus": {
+      "quantite": "Pour plus de {n} pièces identiques, écrivez à la Maison : nous en parlerons ensemble.",
+      "piece": "Cette pièce n’existe plus.",
+      "code": "Ce code n’est pas valable.",
+      "carteCadeau": "Cette carte cadeau n’est pas reconnue.",
+      "date": "Cette date n’est pas valable.",
+      "dateTot": "Livraison possible à partir du {date}.",
+      "dateTard": "Choisissez une date dans les six prochains mois."
+    }
   },
   "commande": {
     "chargement": "Chargement…",
@@ -90,6 +99,12 @@
     "retrait": "Retrait à l’atelier : dès que votre pièce est prête, nous vous écrivons pour convenir d’un rendez-vous. Vous pouvez aussi {lien} dès maintenant.",
     "retraitLien": "choisir un créneau",
     "relaisManquant": "Merci de choisir un point relais.",
+    "refus": {
+      "champs": "Merci de compléter tous les champs requis et d’accepter les conditions générales de vente.",
+      "livraisonPays": "Ce mode de livraison n’est pas disponible pour ce pays.",
+      "carteRefusee": "Paiement refusé par la banque (carte de test « refusée »). Essayez 4242 4242 4242 4242.",
+      "carteIncomplete": "Numéro de carte incomplet."
+    },
     "manquants": {
       "email": "Indiquez une adresse e-mail complète, par exemple prenom@exemple.fr.",
       "firstName": "Indiquez votre prénom.",

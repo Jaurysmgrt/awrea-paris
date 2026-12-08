@@ -56,7 +56,6 @@
     "pieces": "Pieces",
     "taille": "Size {taille}",
     "ligne": "Size {taille} · Qty {n}",
-    "total": "Total {total}",
     "documents": "Documents",
     "facture": "Invoice (PDF)",
     "certificat": "Certificate of authenticity · {piece}",
@@ -66,7 +65,13 @@
     "etiquetteAVenir": "The atelier will email you the label within the day.",
     "etiquette": "Return slip (PDF)",
     "retourner": "Return or exchange a piece",
-    "retourTexte": "Until {date}, an unworn piece can come back to the atelier, for a refund or another size. The return slip gives you the atelier’s address; the cost of sending the parcel is yours."
+    "retourTexte": "Until {date}, an unworn piece can come back to the atelier, for a refund or another size. The return slip gives you the atelier’s address; the cost of sending the parcel is yours.",
+    "sansRetour": {
+      "avant-expedition": "Returns open once the order has been shipped.",
+      "close": "This order has already been refunded. For any question, write to the Maison.",
+      "delai": "The {jours}-day return period after delivery has passed. Write to us and the atelier will find a solution.",
+      "tous": "Every piece in this order is already being returned."
+    }
   },
   "retour": {
     "raisons": {

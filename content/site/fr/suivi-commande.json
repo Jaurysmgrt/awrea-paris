@@ -56,7 +56,6 @@
     "pieces": "Pièces",
     "taille": "Taille {taille}",
     "ligne": "Taille {taille} · Qté {n}",
-    "total": "Total {total}",
     "documents": "Documents",
     "facture": "Facture (PDF)",
     "certificat": "Certificat d’authenticité · {piece}",
@@ -66,7 +65,13 @@
     "etiquetteAVenir": "L’atelier vous envoie l’étiquette par e-mail dans la journée.",
     "etiquette": "Bordereau de retour (PDF)",
     "retourner": "Retourner ou échanger une pièce",
-    "retourTexte": "Jusqu’au {date}, une pièce non portée peut revenir à l’atelier, pour un remboursement ou une autre taille. Le bordereau vous donne l’adresse de l’atelier ; l’envoi du colis reste à votre charge."
+    "retourTexte": "Jusqu’au {date}, une pièce non portée peut revenir à l’atelier, pour un remboursement ou une autre taille. Le bordereau vous donne l’adresse de l’atelier ; l’envoi du colis reste à votre charge.",
+    "sansRetour": {
+      "avant-expedition": "Le retour s’ouvre dès l’expédition de la commande.",
+      "close": "Cette commande a déjà été remboursée. Pour toute question, écrivez à la Maison.",
+      "delai": "Le délai de retour de {jours} jours après la livraison est dépassé. Écrivez-nous : l’atelier trouvera une solution.",
+      "tous": "Toutes les pièces de cette commande font déjà l’objet d’un retour."
+    }
   },
   "retour": {
     "raisons": {

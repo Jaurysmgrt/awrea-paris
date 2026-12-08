@@ -16,3 +16,17 @@ export function ViderPanier() {
   }, [dispatch]);
   return null;
 }
+
+/**
+ * Paiement enregistré sans détour par Stripe (démonstration) : le serveur a déjà vidé le panier,
+ * mais l'en-tête et le tiroir gardaient l'ancien (« Panier (1) » sur la confirmation, visite de la
+ * cliente mystère du 08/12). Ils le relisent ici, sans rien effacer : une cliente qui rouvre plus
+ * tard sa confirmation retrouve le panier qu'elle a commencé depuis.
+ */
+export function RelirePanier() {
+  const { recharger } = useCart();
+  useEffect(() => {
+    void recharger();
+  }, [recharger]);
+  return null;
+}

@@ -154,6 +154,8 @@ async function etapes(commande: Order): Promise<string[]> {
       ...(order.discount?.amount ? [{ label: order.discount.label, value: `− ${formatPrice(order.discount.amount)}` }] : []),
       { label: fill(tCommerce.confirmation.livraison, { mode: relay ? `${order.shipping.method}, ${relay.name}` : order.shipping.method }), value: order.shipping.price ? formatPrice(order.shipping.price) : tp.offerte },
       ...(order.gift?.wrap ? [{ label: tp.emballage, value: formatPrice(shop.giftWrapPrice) }] : []),
+      // part réglée par carte cadeau : sans elle, le total de l'e-mail ne se retrouvait pas (08/12)
+      ...(order.giftCard?.amount ? [{ label: tp.carteCadeau, value: `− ${formatPrice(order.giftCard.amount)}` }] : []),
       ...(taxes?.export ? [{ label: tCommerce.commande.droitsEtTaxes, value: formatPrice(taxes.export.duty + taxes.export.importVat) }] : []),
       { label: taxes?.export ? tCommerce.commande.totalTaxes : tp.total, value: formatPrice(order.total) },
     ],
