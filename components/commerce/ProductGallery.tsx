@@ -33,7 +33,9 @@ export function ProductGallery({ product }: { product: Product }) {
     if (!el) return;
     const io = new IntersectionObserver(
       (entries) => {
-        for (const e of entries) if (e.isIntersecting) setIndex(Number((e.target as HTMLElement).dataset.index));
+        // la photo affichée : visible aux trois cinquièmes au moins (la voisine, à demi visible au
+        // bord, « croise » aussi le carrousel dès le chargement sans être celle qu'on regarde)
+        for (const e of entries) if (e.intersectionRatio >= 0.6) setIndex(Number((e.target as HTMLElement).dataset.index));
       },
       { root: el, threshold: 0.6 },
     );
