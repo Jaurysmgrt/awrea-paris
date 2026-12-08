@@ -133,8 +133,10 @@ export function AssistantLauncher() {
       else return;
       avant = y;
     };
-    // à l'arrivée sur une page (ou de retour en arrière, déjà défilée)
-    html.dataset.lecture = window.scrollY <= SEUIL ? "haut" : "false";
+    // à l'arrivée sur une page (ou de retour en arrière, déjà défilée) ; une page courte, qui ne
+    // défile pas, est déjà « en bas » : la bulle y reste visible
+    const court = document.documentElement.scrollHeight - window.innerHeight <= SEUIL;
+    html.dataset.lecture = window.scrollY <= SEUIL && !court ? "haut" : "false";
     window.addEventListener("scroll", suivre, { passive: true });
     return () => {
       window.removeEventListener("scroll", suivre);
