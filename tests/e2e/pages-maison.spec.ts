@@ -324,7 +324,8 @@ test.describe("les cinq étapes de confection", () => {
       for (let i = 1; i < boites.length; i++) expect(boites[i].top).toBeGreaterThanOrEqual(boites[i - 1].bottom);
       for (let i = 0; i < boites.length; i++) {
         const etape = etapes.nth(i);
-        const photo = (await etape.locator("img").boundingBox())!;
+        // le cadre de la photo, que le léger recul de l'image à son apparition ne déplace pas
+        const photo = (await etape.locator(".media").first().boundingBox())!;
         const titre = (await etape.locator("h3").boundingBox())!;
         const texte = (await etape.locator("p.t-body").boundingBox())!;
         // côte à côte : la photo d'un côté, le texte de l'autre, sur la même hauteur
@@ -348,7 +349,9 @@ test.describe("les cinq étapes de confection", () => {
     const boites = await etapes.evaluateAll((els) => els.map((el) => el.getBoundingClientRect().toJSON() as DOMRect));
     for (let i = 1; i < boites.length; i++) expect(boites[i].top).toBeGreaterThanOrEqual(boites[i - 1].bottom);
     for (let i = 0; i < boites.length; i++) {
-      const photo = (await etapes.nth(i).locator("img").boundingBox())!;
+      // le cadre de la photo, et non l'image : à son apparition, l'image recule légèrement dans son
+      // cadre (styles/signature.css), une mesure prise pendant ce recul la décalait de 2 px
+      const photo = (await etapes.nth(i).locator(".media").first().boundingBox())!;
       const titre = (await etapes.nth(i).locator("h3").boundingBox())!;
       expect(titre.y).toBeGreaterThanOrEqual(photo.y + photo.height);
       expect(Math.abs(titre.x - photo.x)).toBeLessThanOrEqual(2);
