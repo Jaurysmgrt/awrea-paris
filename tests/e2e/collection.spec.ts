@@ -225,6 +225,30 @@ test.describe("Fiche d'une pièce", () => {
     await expect(page.locator("main").getByRole("button", { name: catalogue.taille.trouver }).first().locator("svg[aria-hidden='true']")).toHaveCount(1);
   });
 
+  test("galerie : une seule légende par photo, jamais coupée au bord du téléphone (08/12)", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await open(page, "/boutique/robe-odessa");
+    await expect(page.locator(".gallery__count")).toHaveText(/^1 \/ \d+$/);
+    // toute légende visible de la galerie tient dans l'écran (celles des photos voisines sont effacées)
+    await expect
+      .poll(() =>
+        page.evaluate(() =>
+          [...document.querySelectorAll<HTMLElement>(".gallery :is(.visuel-provisoire, .loupe__caption)")]
+            .filter((el) => getComputedStyle(el).opacity !== "0")
+            .map((el) => el.getBoundingClientRect())
+            .every((r) => r.left >= 0 && r.right <= innerWidth),
+        ),
+      )
+      .toBe(true);
+    // ordinateur : « Visuel provisoire » et « Voir le détail en grand » partagent une seule légende
+    await page.setViewportSize({ width: 1440, height: 900 });
+    const loupe = page.locator(".gallery__slide--loupe");
+    if (await loupe.count()) {
+      await expect(loupe.locator("figure > figcaption")).toHaveCount(1);
+      await expect(loupe.locator(":scope > .visuel-provisoire")).toHaveCount(0);
+    }
+  });
+
   test("version anglaise : « Made for you », le lien reste dans la langue", async ({ browser }) => {
     // le site suit la langue de l'appareil : un appareil réglé en anglais
     const ctx = await browser.newContext({ locale: "en-GB", viewport: { width: 1440, height: 900 } });
