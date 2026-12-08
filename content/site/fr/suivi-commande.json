@@ -110,6 +110,7 @@
     "mot": "Un mot pour l’atelier (facultatif)",
     "engagement": "Je renvoie la pièce non portée, avec ses étiquettes, dans les {jours} jours suivant la livraison.",
     "aucune": "Choisissez au moins une pièce.",
+    "engagementManquant": "Cochez cette case pour confirmer ces conditions de retour.",
     "erreur": "La demande n’a pas pu être enregistrée.",
     "envoi": "Enregistrement…",
     "envoyer": "Demander le retour"

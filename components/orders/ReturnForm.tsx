@@ -5,7 +5,7 @@
  * document « suivi-commande » (clé « retour »), transmis par la page.
  */
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { fill } from "@/lib/edition/fill";
 import type { SuiviTexts } from "@/components/commerce/OrderStages";
 
@@ -26,6 +26,7 @@ export function ReturnForm({ number, token, lines, returnDays, t }: { number: st
   const router = useRouter();
   const [choices, setChoices] = useState<Record<number, Choice>>(() => Object.fromEntries(lines.map((l) => [l.index, { on: false, reason: "trop-petite", wish: "remboursement", exchangeSize: l.sizes[0] ?? "" }])));
   const [accept, setAccept] = useState(false);
+  const caseEngagement = useRef<HTMLInputElement>(null);
   const [state, setState] = useState<"idle" | "loading" | "error">("idle");
   const [error, setError] = useState("");
   const set = (i: number, patch: Partial<Choice>) => setChoices((c) => ({ ...c, [i]: { ...c[i], ...patch } }));
@@ -34,11 +35,19 @@ export function ReturnForm({ number, token, lines, returnDays, t }: { number: st
   return (
     <form
       className="stack-m"
+      noValidate
       onSubmit={async (e) => {
         e.preventDefault();
         if (!picked.length) {
           setState("error");
           setError(t.aucune);
+          return;
+        }
+        // case oubliée : dite par la Maison, jamais par la bulle du navigateur, bouton jamais grisé
+        if (!accept) {
+          setState("error");
+          setError(t.engagementManquant);
+          caseEngagement.current?.focus();
           return;
         }
         setState("loading");
@@ -139,7 +148,7 @@ export function ReturnForm({ number, token, lines, returnDays, t }: { number: st
         <textarea id="return-comment" name="comment" className="field__input" maxLength={600} />
       </div>
       <label className="check t-note">
-        <input type="checkbox" checked={accept} onChange={(e) => setAccept(e.target.checked)} required />
+        <input ref={caseEngagement} type="checkbox" checked={accept} onChange={(e) => setAccept(e.target.checked)} required aria-invalid={(state === "error" && !accept) || undefined} />
         <span>{fill(t.engagement, { jours: returnDays })}</span>
       </label>
       {state === "error" ? (

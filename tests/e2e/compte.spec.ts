@@ -11,7 +11,11 @@ async function signUp(page: Page, email: string) {
   await page.locator('input[name="terms"]').check();
   await page.getByRole("button", { name: "Recevoir mon code" }).click();
   const code = (await page.locator(".notice strong").textContent())!.trim();
+  // « Valider » jamais grisé : sans code, le message de la Maison sous le champ (08/12)
+  await page.getByRole("button", { name: "Valider" }).click();
+  await expect(page.getByText("Indiquez les six chiffres du code reçu par e-mail.")).toBeVisible();
   await page.getByLabel("Code reçu par e-mail").fill(code);
+  await expect(page.getByText("Indiquez les six chiffres du code reçu par e-mail.")).toHaveCount(0);
   await page.getByRole("button", { name: "Valider" }).click();
   await expect(page.getByRole("heading", { name: /Bonjour/ })).toBeVisible();
 }

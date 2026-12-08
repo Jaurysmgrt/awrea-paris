@@ -23,7 +23,7 @@ export function LoginPanel({ onSignedIn, demo, notice }: { onSignedIn: () => voi
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(notice ?? null);
   const [token, setToken] = useState<string | null>(null);
-  const { manquants, verifier, effacer } = useChampsManquants<"email" | "terms">();
+  const { manquants, verifier, effacer } = useChampsManquants<"email" | "terms" | "code">();
 
   async function requestCode(e?: React.FormEvent<HTMLFormElement>) {
     e?.preventDefault();
@@ -46,8 +46,9 @@ export function LoginPanel({ onSignedIn, demo, notice }: { onSignedIn: () => voi
     setStep("code");
   }
 
-  async function verify(e: React.FormEvent) {
+  async function verify(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (!verifier(e.currentTarget)) return;
     setBusy(true);
     setError(null);
     const res = await fetch("/api/account/verify", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email, code }) }).catch(() => null);
@@ -67,7 +68,7 @@ export function LoginPanel({ onSignedIn, demo, notice }: { onSignedIn: () => voi
 
   if (step === "code") {
     return (
-      <form className="account-login stack-m" onSubmit={verify}>
+      <form className="account-login stack-m" onSubmit={verify} noValidate>
         <p className="t-body" role="status">
           {t.login.codeSent(email)}
         </p>
@@ -90,9 +91,19 @@ export function LoginPanel({ onSignedIn, demo, notice }: { onSignedIn: () => voi
             maxLength={8}
             required
             value={code}
-            onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))}
+            onChange={(e) => {
+              setCode(e.target.value.replace(/\D/g, ""));
+              effacer("code");
+            }}
+            aria-invalid={manquants.code || undefined}
+            aria-describedby={manquants.code ? "login-code-erreur" : undefined}
             autoFocus
           />
+          {manquants.code ? (
+            <p id="login-code-erreur" className="field__error">
+              {t.login.manquants.code}
+            </p>
+          ) : null}
         </div>
         {error ? (
           <p className="field__error" role="alert">

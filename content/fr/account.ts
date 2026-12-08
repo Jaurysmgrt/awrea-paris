@@ -31,6 +31,7 @@ export const accountCopy = {
     manquants: {
       email: "Indiquez une adresse e-mail complète, par exemple prenom@exemple.fr.",
       terms: "Cochez cette case pour accepter les conditions générales d’utilisation.",
+      code: "Indiquez les six chiffres du code reçu par e-mail.",
     },
   },
   terms: {

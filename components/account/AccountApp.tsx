@@ -11,6 +11,7 @@ import { accountCopy as t } from "@/content/fr/account";
 import type { Address, CustomerProfile } from "@/lib/customers/types";
 import { LoginPanel } from "./LoginPanel";
 import { TermsCheckbox } from "./TermsCheckbox";
+import { useChampsManquants } from "@/components/ui/useChampsManquants";
 import { AddressesPanel, CertificatesPanel, DataPanel, OrdersPanel, ProfilePanel, SizesPanel, WishPanel, type AccountOrder } from "./panels";
 import type { PublicCertificate } from "@/lib/certificates";
 
@@ -52,6 +53,7 @@ export function AccountApp() {
   const [tab, setTab] = useState<TabId>(initialTab);
   const [deleted, setDeleted] = useState(false);
   const [terms, setTerms] = useState(false);
+  const { manquants, verifier, effacer } = useChampsManquants<"terms">();
   const { handles, sync } = useWishlist();
   const [notice] = useState<string | null>(initialNotice);
 
@@ -81,15 +83,33 @@ export function AccountApp() {
     return (
       <form
         className="stack-m"
+        noValidate
         onSubmit={async (e) => {
           e.preventDefault();
+          if (!verifier(e.currentTarget)) return;
           await fetch("/api/account/profile", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ acceptTerms: true }) });
           load();
         }}
       >
         <h2 className="t-h3">{t.terms.title}</h2>
         <p className="t-body">{t.terms.text}</p>
-        <TermsCheckbox kind="cgu" checked={terms} onChange={setTerms} />
+        <div className="stack">
+          <TermsCheckbox
+            kind="cgu"
+            checked={terms}
+            onChange={(v) => {
+              setTerms(v);
+              effacer("terms");
+            }}
+            invalid={manquants.terms}
+            describedBy={manquants.terms ? "cgu-erreur" : undefined}
+          />
+          {manquants.terms ? (
+            <p id="cgu-erreur" className="field__error">
+              {t.login.manquants.terms}
+            </p>
+          ) : null}
+        </div>
         <div>
           <button type="submit" className="btn btn--solid">
             {t.terms.accept}

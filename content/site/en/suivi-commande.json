@@ -110,6 +110,7 @@
     "mot": "A note for the atelier (optional)",
     "engagement": "I will send the piece back unworn, with its labels, within {jours} days of delivery.",
     "aucune": "Choose at least one piece.",
+    "engagementManquant": "Tick this box to confirm these return conditions.",
     "erreur": "The request could not be saved.",
     "envoi": "Saving…",
     "envoyer": "Request a return"
