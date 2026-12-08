@@ -148,7 +148,7 @@ export function ReturnForm({ number, token, lines, returnDays, t }: { number: st
         </p>
       ) : null}
       <div>
-        <button type="submit" className="btn btn--solid" disabled={state === "loading" || !accept}>
+        <button type="submit" className="btn btn--solid" disabled={state === "loading"}>
           {state === "loading" ? t.envoi : t.envoyer}
         </button>
       </div>

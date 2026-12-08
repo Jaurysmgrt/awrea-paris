@@ -230,7 +230,9 @@ export default function AssistantPanel({ open, onClose }: { open: boolean; onClo
           className="assistant__form"
           onSubmit={(e) => {
             e.preventDefault();
-            send(input);
+            // bouton jamais grisé : vide, « Envoyer » ramène simplement dans le champ
+            if (!input.trim()) inputRef.current?.focus();
+            else send(input);
           }}
         >
           <label htmlFor="assistant-input" className="sr-only">
@@ -252,7 +254,7 @@ export default function AssistantPanel({ open, onClose }: { open: boolean; onClo
               }
             }}
           />
-          <button type="submit" className="btn btn--solid assistant__send" disabled={busy || !input.trim()}>
+          <button type="submit" className="btn btn--solid assistant__send">
             {t.envoyer}
           </button>
         </form>

@@ -173,7 +173,7 @@ export async function onOrderDelivered(order: Order) {
       locale: langue,
       vars: { prenom: order.name.trim().split(/\s+/)[0] ?? "", commande: order.number, suivi: absolute(localizePath(orderLink(order), langue)) },
     });
-    if (!mail) throw new Error("E-mail introuvable : email-commande-livree");
+    if (!mail) throw new Error("E-mail introuvable\u00a0: email-commande-livree");
     await sendFlowEmail({ to: order.email, subject: mail.subject, html: mail.html, text: mail.text, flow: "livraison" });
   });
 }

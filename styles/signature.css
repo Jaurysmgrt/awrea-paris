@@ -381,7 +381,10 @@
     align-items: center;
     gap: var(--spacing-2xs) var(--spacing-s);
     margin-top: var(--spacing-2xs);
-    padding-inline: var(--spacing-3xs);
+  }
+  /* « Visuel provisoire » et « Voir le détail en grand » sur la même ligne, au bord de la photo */
+  .loupe__caption > .visuel-provisoire {
+    margin-top: 0;
   }
   .loupe__hint-touch {
     display: none;
@@ -658,6 +661,11 @@
     --verre-voile-c: var(--verre-voile-bulle-survol);
     transform: scale(var(--goutte-x), var(--goutte-y));
   }
+  /* sur une photo (une photo sombre dans une section claire, Atelier) : le voile s'épaissit, aussi au
+     survol, et le libellé garde un contraste large (data-photo, posé par AssistantLauncher) */
+  .assistant-launcher[data-photo="true"] {
+    --verre-voile-c: var(--verre-voile-bulle-photo);
+  }
   /* le cœur des cartes, seul sur la photo (demande de la créatrice du 06/12 : « juste le cœur en
      transparence avec l'image, que ça reste discret ») : ni pastille ni voile, le trait noir et un
      liseré clair à peine visible, qui le garde lisible sur une photo sombre ; choisi, il se remplit */
@@ -705,8 +713,10 @@
       opacity: 0;
     }
     /* sur téléphone et tablette, pendant la lecture (la page descend), il laisse le texte libre et
-       revient dès que la page remonte (AssistantLauncher : data-lecture) ; au clavier, il reste */
-    html[data-lecture="true"] .assistant-launcher:not([data-open="true"], :focus-visible) {
+       revient dès que la page remonte (AssistantLauncher : data-lecture) ; tout en haut, et avant que
+       la page soit prête, il laisse le premier écran libre (titre, premier champ, sommaire : visite
+       du site du 08/12) ; au clavier, il reste */
+    html:is([data-lecture="true"], [data-lecture="haut"], :not([data-lecture])) .assistant-launcher:not([data-open="true"], :focus-visible) {
       visibility: hidden;
       opacity: 0;
     }

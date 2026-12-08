@@ -91,7 +91,7 @@ export function AccountApp() {
         <p className="t-body">{t.terms.text}</p>
         <TermsCheckbox kind="cgu" checked={terms} onChange={setTerms} />
         <div>
-          <button type="submit" className="btn btn--solid" disabled={!terms}>
+          <button type="submit" className="btn btn--solid">
             {t.terms.accept}
           </button>
         </div>

@@ -1,6 +1,6 @@
 {
   "nom": "Commande livrée",
-  "quand": "Quand la créatrice passe la commande à l’étape « Livrée ».",
+  "quand": "Quand la créatrice passe la commande à l’étape «\u00a0Livrée\u00a0».",
   "famille": "service",
   "sujet": "Votre pièce est arrivée",
   "preheader": "Votre pièce est arrivée.",

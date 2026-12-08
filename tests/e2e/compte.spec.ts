@@ -130,6 +130,25 @@ test.describe("Compte client", () => {
     await expect(page.getByText(/Touchez le cœur «\sGarder\s»/)).toBeVisible();
   });
 
+  test("liste d’envies : « Ajouter au panier » jamais grisé, il demande la taille oubliée (08/12)", async ({ page }) => {
+    await acceptCookies(page);
+    await page.addInitScript(() => localStorage.setItem("awrea_wishlist", JSON.stringify(["robe-odessa"])));
+    await page.goto("/liste-envies");
+    await waitForHydration(page);
+    const ajout = page.locator(".quick-add").first().getByRole("button", { name: "Ajouter au panier" });
+    await expect(ajout).toBeEnabled();
+    expect(await ajout.evaluate((b) => getComputedStyle(b).opacity)).toBe("1");
+    await ajout.click();
+    await expect(page.locator(".quick-add").first().getByText("Merci de choisir une taille.")).toBeVisible();
+    await expect(page.locator(".quick-add").first().locator(".size-picker input").first()).toBeFocused();
+    await expect(page.locator("dialog.drawer")).toBeHidden();
+    // une taille choisie efface le rappel ; l'ajout ouvre le panier
+    await page.locator(".quick-add").first().locator(".chip").first().click();
+    await expect(page.getByText("Merci de choisir une taille.")).toHaveCount(0);
+    await ajout.click();
+    await expect(page.locator("dialog.drawer")).toBeVisible();
+  });
+
   test("création refusée sans acceptation des CGU ; connexion refusée pour une adresse inconnue", async ({ request }) => {
     const r1 = await request.post("/api/account/login", { data: { email: "sans.cgu@exemple.fr", mode: "signup", terms: false } });
     expect(r1.status()).toBe(400);

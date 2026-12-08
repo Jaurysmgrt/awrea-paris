@@ -306,6 +306,7 @@ export function CartDrawer() {
 
 function CodeForm({ label, t, current, onSubmit, busy }: { label: string; t: CommerceTexts["panier"]; current?: string; onSubmit: (code: string) => void; busy: boolean }) {
   const [value, setValue] = useState("");
+  const champ = useRef<HTMLInputElement>(null);
   const id = `code-${label.replace(/[^\p{L}\d]+/gu, "-").toLowerCase()}`;
   if (current) {
     return (
@@ -322,16 +323,18 @@ function CodeForm({ label, t, current, onSubmit, busy }: { label: string; t: Com
       className="cart-code"
       onSubmit={(e) => {
         e.preventDefault();
+        // bouton jamais grisé : sans code, « Appliquer » ramène simplement dans le champ
         if (value.trim()) onSubmit(value.trim());
+        else champ.current?.focus();
       }}
     >
       <div className="field cart-code__field">
         <label htmlFor={id} className="field__label">
           {label}
         </label>
-        <input id={id} className="field__input" value={value} onChange={(e) => setValue(e.target.value)} autoComplete="off" autoCapitalize="characters" />
+        <input ref={champ} id={id} className="field__input" value={value} onChange={(e) => setValue(e.target.value)} autoComplete="off" autoCapitalize="characters" />
       </div>
-      <button type="submit" className="btn btn--outline" disabled={busy || !value.trim()}>
+      <button type="submit" className="btn btn--outline" disabled={busy}>
         {t.appliquer}
       </button>
     </form>

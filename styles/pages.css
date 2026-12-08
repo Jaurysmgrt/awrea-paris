@@ -541,6 +541,12 @@
       margin: var(--spacing-xs) var(--spacing-gutter) 0;
       text-align: right;
     }
+    /* seule la photo affichée montre sa légende : celle de la photo suivante, à demi visible au
+       bord de l'écran, était coupée (« Voir l… »). Elle reste lue par les lecteurs d'écran et
+       réapparaît dès qu'on y arrive au clavier. */
+    .gallery[data-pret="true"] .gallery__slide:not([data-active="true"]) :is(.visuel-provisoire, .loupe__caption):not(:focus-within) {
+      opacity: 0;
+    }
   }
   @media (min-width: 64rem) {
     .gallery__track {

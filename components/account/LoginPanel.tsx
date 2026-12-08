@@ -100,7 +100,7 @@ export function LoginPanel({ onSignedIn, demo, notice }: { onSignedIn: () => voi
           </p>
         ) : null}
         <div className="account-login__actions">
-          <button type="submit" className="btn btn--solid btn--block" disabled={busy || code.length < 6}>
+          <button type="submit" className="btn btn--solid btn--block" disabled={busy}>
             {t.login.verify}
           </button>
           <button type="button" className="link link--quiet" onClick={() => requestCode()} disabled={busy}>
