@@ -113,6 +113,36 @@ test.describe("Compte client", () => {
     await expect(page.getByText("Cochez cette case pour accepter les conditions générales d’utilisation.")).toHaveCount(0);
   });
 
+  test("sur ordinateur, la connexion se tient au centre, sous le titre « Mon compte » (08/12)", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await acceptCookies(page);
+    await page.goto("/compte");
+    await waitForHydration(page);
+    const titre = (await page.getByRole("heading", { level: 1, name: "Mon compte" }).boundingBox())!;
+    const bloc = (await page.locator(".account-login").boundingBox())!;
+    expect(Math.abs(bloc.x + bloc.width / 2 - (titre.x + titre.width / 2)), "bloc de connexion centré sous le titre").toBeLessThan(2);
+  });
+
+  test("cases à cocher rondes, pleines et cochées une fois choisies, jamais carrées (08/12)", async ({ page }) => {
+    await acceptCookies(page);
+    await page.goto("/compte");
+    await waitForHydration(page);
+    await page.getByRole("radio", { name: "Créer un compte" }).click();
+    const cgu = page.locator('input[name="terms"]');
+    const rond = () =>
+      cgu.evaluate((el) => {
+        const avant = getComputedStyle(el, "::before");
+        return { rayon: parseFloat(avant.borderTopLeftRadius), largeur: parseFloat(avant.width), fond: avant.backgroundColor, coche: getComputedStyle(el, "::after").opacity };
+      });
+    const vide = await rond();
+    expect(vide.rayon, "un rond, pas un carré").toBeGreaterThanOrEqual(vide.largeur / 2);
+    expect(vide.coche).toBe("0");
+    await cgu.check();
+    // le rond se remplit et la coche paraît en un fondu court : on attend sa fin
+    await expect.poll(async () => (await rond()).coche).toBe("1");
+    expect((await rond()).fond, "cochée, le rond se remplit").not.toBe(vide.fond);
+  });
+
   test("sur téléphone, toutes les rubriques du compte sont à l’écran", async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 740 });
     await acceptCookies(page);

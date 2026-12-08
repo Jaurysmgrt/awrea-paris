@@ -1261,8 +1261,11 @@
   .account__saved {
     color: var(--accent);
   }
+  /* la connexion se tient au centre, sous le titre centré « Mon compte », comme la lettre de la
+     Maison au pied de la page (visite du site du 08/12) ; sur téléphone, elle prend toute la largeur */
   .account-login {
     max-width: var(--container-prose);
+    margin-inline: auto;
   }
   .account-login__code {
     max-width: var(--container-label);
@@ -1561,30 +1564,34 @@
   .option:has(input:checked) {
     border-color: var(--fg);
   }
+  /* bouton radio de l'option : un rond au fil et son point, comme les cases du site (08/12) */
   .option input {
     appearance: none;
-    width: var(--spacing-s);
-    height: var(--spacing-s);
+    flex: none;
+    margin: 0;
+    width: var(--size-icon);
+    height: var(--size-icon);
     border: var(--border-width-hair) solid var(--fg);
-    transform: rotate(45deg) scale(0.8);
+    border-radius: var(--radius-pill);
     display: grid;
     place-items: center;
     cursor: pointer;
   }
   .option input::after {
     content: "";
-    width: 55%;
-    height: 55%;
+    width: 50%;
+    height: 50%;
+    border-radius: var(--radius-pill);
     background: var(--fg);
-    transform: scale(0);
-    transition: transform var(--dur) var(--ease);
+    opacity: 0;
+    transition: opacity var(--dur) var(--ease);
   }
   .option input:checked::after {
-    transform: scale(1);
+    opacity: 1;
   }
   .option input:focus-visible {
-    outline: var(--border-width-hair) solid var(--fg);
-    outline-offset: var(--spacing-3xs);
+    outline: var(--border-width-focus) solid var(--fg);
+    outline-offset: var(--border-width-focus);
   }
   .option__body {
     display: grid;
