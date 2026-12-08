@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { CSSProperties } from "react";
 import Link from "@/components/ui/Link";
 import { getCollections, getProductsByHandles } from "@/lib/commerce";
 import { getDoc } from "@/lib/edition/read";
@@ -40,9 +41,9 @@ export default async function CollectionsPage() {
                 </Link>
                 <ProvisionalNote image={c.cover} />
               </div>
-              <div className="collection-row__text stack-m">
+              <div className="collection-row__text stack-m cadre-une-ligne">
                 {c.season || c.current ? <p className="eyebrow">{[c.season, c.current ? t.enCours : ""].filter(Boolean).join(" · ")}</p> : null}
-                <h2 id={`c-${c.handle}`} className="t-display">
+                <h2 id={`c-${c.handle}`} className="t-display t-une-ligne" style={{ "--lettres": c.title.length } as CSSProperties}>
                   {c.title}
                 </h2>
                 {c.lead.trim() ? (

@@ -117,6 +117,11 @@
     font-size: min(var(--text-step-5), calc(100cqi / (var(--lettres) * var(--chasse-titre))));
     line-height: var(--leading-tight);
   }
+  /* titre de page qui peut aller à la ligne, mais dont un passage insécable (le nom d'une collection)
+     doit tenir dans la colonne : même calcul, la coupure reste possible entre les autres mots */
+  .t-tient {
+    font-size: min(var(--text-step-5), calc(100cqi / (var(--lettres) * var(--chasse-titre))));
+  }
   .t-h1 {
     font-size: var(--text-step-4);
     line-height: var(--lh-step-4);
@@ -416,9 +421,10 @@
   }
   /* sur téléphone, les boutons du site prennent toute la largeur de leur colonne (choix de la
      créatrice du 07/12) : équilibrés sous le texte, sans casser son bord, et plus faciles à toucher.
-     Ni les liens soulignés, ni les petits boutons compacts, ni l'Atelier. */
+     Ni les liens soulignés, ni les petits boutons compacts, ni le bouton de la barre d'achat (qui
+     partage sa ligne avec le nom et le prix de la pièce), ni l'Atelier. */
   @media (max-width: 47.99rem) {
-    main:not(.admin__main) .btn:not(.btn--link, .btn--compact) {
+    main:not(.admin__main) .btn:not(.btn--link, .btn--compact, .buy-bar__btn) {
       display: flex;
       width: 100%;
     }

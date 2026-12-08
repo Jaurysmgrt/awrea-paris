@@ -39,9 +39,11 @@ export default async function GuideDesTaillesPage() {
           <h2 id="tailles-tableau" className={`t-h2 ${styles.titre}`}>
             {t.tableau.titre}
           </h2>
-          {/* zone qui défile sur téléphone : atteignable au clavier, nommée par le titre du tableau */}
+          {/* zone nommée par le titre du tableau, atteignable au clavier ; sur téléphone, le tableau
+              s'empile (une taille par bloc, comme dans « Trouver ma taille ») au lieu d'être coupé à
+              droite (visite du 07/12) */}
           <div className={`table-scroll ${styles.tableau}`} tabIndex={0} role="region" aria-labelledby="tailles-tableau">
-            <TableauTailles t={{ ...catalogue.taille.tableau, legende: t.tableau.legende }} legendeClassName={`t-note ${styles.legende}`} />
+            <TableauTailles t={{ ...catalogue.taille.tableau, legende: t.tableau.legende }} legendeClassName={`t-note ${styles.legende}`} empilee />
           </div>
           {!guide.confirme ? (
             <p className={`notice ${styles.aConfirmer}`} role="note">

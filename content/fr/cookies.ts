@@ -95,7 +95,12 @@ export const cookiesActifs: CookieEntry[] = cookieInventory.filter((e) => !e.out
 
 /** Plateformes publicitaires branchées, dites en clair dans la catégorie « Publicité ». */
 const plateformes = [OUTILS_ACTIFS.meta ? "Instagram et Facebook" : "", OUTILS_ACTIFS.tiktok ? "TikTok" : "", OUTILS_ACTIFS.googleAds ? "Google" : ""].filter(Boolean);
-const enumerer = (l: string[]) => (l.length > 1 ? `${l.slice(0, -1).join(", ")} et ${l.at(-1)}` : (l[0] ?? ""));
+const enumerer = (l: string[], et = "et") => (l.length > 1 ? `${l.slice(0, -1).join(", ")} ${et} ${l.at(-1)}` : (l[0] ?? ""));
+/** les mêmes plateformes, dites en anglais (bandeau de la version anglaise, content/cookies-bandeau.ts) */
+export const plateformesEn = enumerer(
+  [OUTILS_ACTIFS.meta ? "Instagram and Facebook" : "", OUTILS_ACTIFS.tiktok ? "TikTok" : "", OUTILS_ACTIFS.googleAds ? "Google" : ""].filter(Boolean),
+  "and",
+);
 
 /**
  * Catégories proposées dans le bandeau et décrites dans la politique : seulement celles qui

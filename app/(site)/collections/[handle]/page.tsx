@@ -32,6 +32,8 @@ type CollectionsTexts = typeof import("@/content/site/fr/collections.json");
 export const revalidate = 300;
 
 const modeleDoc = (handle: string) => `collection-${slugOf(handle)}`;
+/** le nom d'une collection ne se coupe jamais (« Hypnotic Lace », décision de la créatrice) */
+const insecable = (nom: string) => nom.replace(/ /g, "\u00a0");
 
 export async function generateStaticParams() {
   return (await getCollections("fr")).map((c) => ({ handle: c.handle }));
@@ -88,7 +90,8 @@ export default async function CollectionPage({ params, searchParams }: { params:
         }, await getLocale())}
       />
       <PageHeader
-        title={fill(t.collection.titre, { collection: c.title })}
+        title={fill(t.collection.titre, { collection: insecable(c.title) })}
+        tient={insecable(c.title).length + 4}
         crumbs={[
           { name: t.titre, path: "/collections" },
           { name: c.title, path: `/collections/${c.handle}` },

@@ -249,6 +249,30 @@ test.describe("Téléphone : Menu, logo au centre, compte et panier ; menu plein
     await expect(menu).toBeHidden();
     await expect(page.locator("dialog.drawer")).toBeVisible();
   });
+
+  test("une pièce au panier : « Panier (1) » ne touche jamais le logo ; l'icône de compte lui cède la place sous 480 px", async ({ page }) => {
+    await acceptCookies(page);
+    await page.goto("/boutique/body-aura");
+    await waitForHydration(page);
+    await page.locator(".product-form .chip").first().click();
+    await page.locator(".product-form__actions").getByRole("button", { name: "Ajouter au panier" }).click();
+    await expect(page.locator("dialog.drawer")).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(page.locator("dialog.drawer")).toBeHidden();
+    const account = page.locator(".site-header").getByRole("link", { name: "Compte", exact: true });
+    for (const width of [360, 375, 390, 414, 430, 600]) {
+      await page.setViewportSize({ width, height: 800 });
+      await expect(page.locator(".site-header__count")).toHaveText("(1)");
+      const [l, o] = await Promise.all([page.locator(".site-header__mark").boundingBox(), page.locator(".site-header__outils").boundingBox()]);
+      expect(o!.x - (l!.x + l!.width), `${width} px`).toBeGreaterThanOrEqual(16);
+      if (width < 480) await expect(account, `${width} px`).toBeHidden();
+      else await expect(account, `${width} px`).toBeVisible();
+    }
+    // le compte reste dans le menu
+    await page.setViewportSize({ width: 390, height: 800 });
+    await page.getByRole("button", { name: "Menu" }).click();
+    await expect(page.getByRole("dialog", { name: "Menu" }).getByRole("link", { name: "Mon compte" }).last()).toBeVisible();
+  });
 });
 
 test.describe("Pied de page de la maquette et lettre de la Maison", () => {
@@ -313,6 +337,42 @@ test.describe("Pied de page de la maquette et lettre de la Maison", () => {
       expect(m.droite, `dans sa colonne à ${width} px`).toBeLessThanOrEqual(m.cadre + 1);
       expect(m.taille, `jamais sous 28 px à ${width} px`).toBeGreaterThanOrEqual(28);
     }
+  });
+
+  test("collections : « Hypnotic Lace » jamais coupé, en titre de page comme en titre de section (07/12)", async ({ page }) => {
+    await acceptCookies(page);
+    await page.goto("/collections/hypnotic-lace");
+    const nom = page.locator("h1 .split__word", { hasText: "Hypnotic" });
+    for (const width of [360, 390, 768, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      const m = await nom.evaluate((el) => {
+        const h = el.closest("h1")!;
+        return { lignes: el.getClientRects().length, droite: el.getBoundingClientRect().right, bord: h.parentElement!.getBoundingClientRect().right, taille: parseFloat(getComputedStyle(h).fontSize) };
+      });
+      expect(m.lignes, `une ligne à ${width} px`).toBe(1);
+      expect(m.droite, `dans la page à ${width} px`).toBeLessThanOrEqual(m.bord + 1);
+      expect(m.taille, `jamais sous 28 px à ${width} px`).toBeGreaterThanOrEqual(28);
+    }
+    await page.goto("/collections");
+    const titre = page.locator("#c-hypnotic-lace");
+    for (const width of [360, 1024, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      const m = await titre.evaluate((h) => {
+        const r = document.createRange();
+        r.selectNodeContents(h);
+        return { lignes: r.getClientRects().length, droite: r.getBoundingClientRect().right, cadre: h.parentElement!.getBoundingClientRect().right };
+      });
+      expect(m.lignes, `une ligne à ${width} px`).toBe(1);
+      expect(m.droite, `dans sa colonne à ${width} px`).toBeLessThanOrEqual(m.cadre + 1);
+    }
+  });
+
+  test("mode Nuit : la page introuvable reste noire, sans aplat ivoire (07/12)", async ({ page }) => {
+    await acceptCookies(page);
+    await page.emulateMedia({ colorScheme: "dark" });
+    await page.goto("/une-adresse-qui-n-existe-pas");
+    await expect(page.locator("html")).toHaveAttribute("data-mode", "dark");
+    await expect.poll(() => page.locator("main > .not-found").evaluate((el) => getComputedStyle(el).backgroundColor)).toBe("rgb(10, 10, 10)");
   });
 
   test("lettre compacte du pied de page : e-mail et consentement, erreurs signalées, puis inscription", async ({ page }) => {
