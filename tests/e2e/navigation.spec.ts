@@ -262,7 +262,7 @@ test.describe("Téléphone : Menu, logo au centre, compte et panier ; menu plein
     const account = page.locator(".site-header").getByRole("link", { name: "Compte", exact: true });
     for (const width of [360, 375, 390, 414, 430, 600]) {
       await page.setViewportSize({ width, height: 800 });
-      await expect(page.locator(".site-header__count")).toHaveText("(1)");
+      await expect(page.locator(".site-header__outils .site-header__count")).toHaveText("(1)");
       const [l, o] = await Promise.all([page.locator(".site-header__mark").boundingBox(), page.locator(".site-header__outils").boundingBox()]);
       expect(o!.x - (l!.x + l!.width), `${width} px`).toBeGreaterThanOrEqual(16);
       if (width < 480) await expect(account, `${width} px`).toBeHidden();
@@ -347,7 +347,9 @@ test.describe("Pied de page de la maquette et lettre de la Maison", () => {
       await page.setViewportSize({ width, height: 900 });
       const m = await nom.evaluate((el) => {
         const h = el.closest("h1")!;
-        return { lignes: el.getClientRects().length, droite: el.getBoundingClientRect().right, bord: h.parentElement!.getBoundingClientRect().right, taille: parseFloat(getComputedStyle(h).fontSize) };
+        // une ligne : toutes les lettres du mot sur la même hauteur (le navigateur donne un rectangle par lettre)
+        const hauts = new Set(Array.from(el.querySelectorAll(".split__char"), (c) => Math.round(c.getBoundingClientRect().top)));
+        return { lignes: hauts.size, droite: el.getBoundingClientRect().right, bord: h.parentElement!.getBoundingClientRect().right, taille: parseFloat(getComputedStyle(h).fontSize) };
       });
       expect(m.lignes, `une ligne à ${width} px`).toBe(1);
       expect(m.droite, `dans la page à ${width} px`).toBeLessThanOrEqual(m.bord + 1);

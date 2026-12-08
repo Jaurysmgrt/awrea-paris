@@ -110,7 +110,7 @@
   --tracking-*: initial;
   --tracking-display: 0; /* Cormorant Garamond, au dessin de la police (07/12) */
   --tracking-text: 0;
-  --chasse-titre: 0.48; /* largeur moyenne d'un signe en Cormorant Garamond Light, en em (titre sur une ligne) */
+  --chasse-titre: 0.5; /* largeur moyenne d’un signe en Cormorant Garamond Light, en em (titre sur une ligne) : 0,49 mesuré sur « Hypnotic Lace », arrondi au-dessus pour ne jamais dépasser la colonne */
   --tracking-snug: 0; /* navigation, boutons et liens en bas de casse : au dessin de la police */
   --tracking-label: 0.04em; /* capitales (étiquettes, surtitres) : ouverture légère */
   --tracking-wide: 0.08em; /* capitales plus ouvertes, rares (numéro d'un certificat) */
