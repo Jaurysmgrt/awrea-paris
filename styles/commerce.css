@@ -2,8 +2,12 @@
 
 @layer components {
   /* ======================================================== CARTE PRODUIT */
+  /* la carte mesure sa propre largeur : le nom et le prix se placent selon elle, jamais selon la
+     longueur du nom (visite du site du 08/12 : « Le top Kira 70,00 € » sur une ligne, les autres
+     pièces de la même grille sur deux) */
   .product-card {
     position: relative;
+    container-type: inline-size;
   }
   .product-card__link {
     display: grid;
@@ -49,22 +53,31 @@
     object-fit: cover;
   }
   /* sous la photo, sur une ligne : le nom au fer à gauche (police des textes, jamais Cormorant Garamond sous
-     25 px), le prix au fer à droite ; sur une carte étroite, le prix passe dessous */
+     25 px), le prix au fer à droite ; sur une carte étroite (grilles du téléphone, recherche), le
+     prix toujours sous le nom, pour toutes les cartes de la grille */
   .product-card__body {
     display: flex;
-    flex-wrap: wrap;
     justify-content: space-between;
     align-items: baseline;
     gap: 0 var(--spacing-s);
     padding-top: var(--spacing-2xs);
   }
   .product-card__title {
+    flex: 1 1 auto;
+    min-width: 0;
     text-align: left;
     letter-spacing: var(--tracking-text);
     text-wrap: pretty;
   }
   .product-card__body .price {
+    flex: none;
     white-space: nowrap;
+  }
+  @container (max-width: 15rem) { /* token-ok : une requête de conteneur ne lit pas les variables ; carte de moins de 240 px, nom et prix l’un sous l’autre */
+    .product-card__body {
+      flex-direction: column;
+      align-items: flex-start;
+    }
   }
   /* « Garder » : le cœur au trait, sans pastille ; sur ordinateur, il n'apparaît qu'au survol de la
      carte ou au clavier, et reste visible une fois la pièce gardée */
@@ -230,6 +243,15 @@
   }
   .quick-add--compact {
     grid-template-columns: minmax(0, var(--container-thumb-s)) minmax(0, 1fr);
+  }
+  .quick-add__tailles {
+    display: grid;
+    gap: var(--spacing-2xs);
+  }
+  /* « Merci de choisir une taille » : vide, il sort du flux et ne crée aucun espace, mais reste dans
+     la page pour que les lecteurs d'écran l'annoncent dès qu'il se remplit (ajout rapide, silhouette) */
+  .quick-add__oubli:empty {
+    position: absolute;
   }
   .quick-add__meta {
     display: flex;

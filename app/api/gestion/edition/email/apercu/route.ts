@@ -43,6 +43,7 @@ export async function POST(req: Request) {
   ]);
   const mail = renderEmail(doc, {
     site: siteUrl,
+    langue: target.locale,
     commun,
     instagram: identity.social.instagram,
     atelierHref,

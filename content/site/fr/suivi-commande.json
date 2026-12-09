@@ -40,6 +40,24 @@
       "refunded": "Cette commande a été remboursée."
     }
   },
+  "statuts": {
+    "pending": "En attente de paiement",
+    "paid": "Commande reçue",
+    "in_production": "En confection",
+    "ready": "Prête",
+    "shipped": "Expédiée",
+    "delivered": "Livrée",
+    "returned": "Retour en cours",
+    "refunded": "Remboursée",
+    "blocked": "En attente, la Maison vous contacte"
+  },
+  "statutsRetour": {
+    "demande": "Retour demandé, en attente du colis",
+    "recu": "Colis reçu à l’atelier",
+    "rembourse": "Remboursée",
+    "echange-expedie": "Nouvelle taille expédiée",
+    "refuse": "Retour refusé"
+  },
   "commande": {
     "seo": {
       "title": "Votre commande | Awrea Paris",
@@ -92,6 +110,7 @@
     "mot": "Un mot pour l’atelier (facultatif)",
     "engagement": "Je renvoie la pièce non portée, avec ses étiquettes, dans les {jours} jours suivant la livraison.",
     "aucune": "Choisissez au moins une pièce.",
+    "engagementManquant": "Cochez cette case pour confirmer ces conditions de retour.",
     "erreur": "La demande n’a pas pu être enregistrée.",
     "envoi": "Enregistrement…",
     "envoyer": "Demander le retour"

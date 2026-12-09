@@ -98,6 +98,17 @@
     "surDemande": "Chaque pièce est créée sur demande par des artisans français. Votre commande est expédiée dès que la dernière pièce est prête, sous {delai} environ, puis livrée selon le mode choisi.",
     "retrait": "Retrait à l’atelier : dès que votre pièce est prête, nous vous écrivons pour convenir d’un rendez-vous. Vous pouvez aussi {lien} dès maintenant.",
     "retraitLien": "choisir un créneau",
+    "modes": {
+      "fr-colissimo": "Colissimo suivi en France",
+      "fr-relay": "Point relais Mondial Relay en France",
+      "fr-express": "Chronopost express en France"
+    },
+    "delaiModes": {
+      "plage": "{min} à {max} jours ouvrés après expédition",
+      "fixe": "{n} jours ouvrés après expédition",
+      "un": "1 jour ouvré après expédition",
+      "heures": "{n} h après expédition"
+    },
     "relaisManquant": "Merci de choisir un point relais.",
     "refus": {
       "champs": "Merci de compléter tous les champs requis et d’accepter les conditions générales de vente.",

@@ -687,7 +687,9 @@
     }
   }
 
-  /* cases et boutons radio : carrés et losanges, au fil */
+  /* cases et boutons radio : des ronds au fil, comme les pilules des boutons et les cases de
+     l'Atelier (demande du 08/12 : plus de carré ni de losange). Cochée, la case se remplit et porte
+     une coche fine ; choisi, le bouton radio porte un point. Couleurs du thème : le mode Nuit suit. */
   .check {
     display: inline-flex;
     align-items: flex-start;
@@ -697,7 +699,7 @@
     padding-block: var(--spacing-2xs);
   }
   /* la case occupe la hauteur d'une ligne (24 px) : alignée sur la première ligne du libellé,
-     sans décalage hors de la grille ; le carré au fil (16 px) est dessiné au centre */
+     sans décalage hors de la grille ; le rond au fil (20 px) est dessiné au centre */
   .check input {
     appearance: none;
     flex: none;
@@ -709,7 +711,7 @@
     cursor: pointer;
   }
   /* la case prend la hauteur d'une ligne de son libellé (32 px en texte courant, 24 px en note) :
-     le carré tombe au milieu de la première ligne (revue du 06/12 ; l'Atelier garde ses réglages) */
+     le rond tombe au milieu de la première ligne (revue du 06/12 ; l'Atelier garde ses réglages) */
   .check:not(:is(.admin, .admin-login-shell) .check) input {
     height: max(var(--spacing-m), 1lh);
   }
@@ -719,29 +721,43 @@
     grid-area: 1 / 1;
   }
   .check input::before {
-    width: var(--spacing-s);
-    height: var(--spacing-s);
+    width: var(--size-icon);
+    height: var(--size-icon);
     border: var(--border-width-hair) solid var(--fg);
+    border-radius: var(--radius-pill);
+    transition: background-color var(--dur) var(--ease);
   }
+  /* focus clavier : l'anneau épouse le rond */
   .check input:focus-visible {
+    outline: none;
+  }
+  .check input:focus-visible::before {
     outline: var(--border-width-focus) solid var(--fg);
-    outline-offset: 0;
+    outline-offset: var(--border-width-focus);
   }
   .check input::after {
-    width: calc(var(--spacing-s) * 0.5);
-    height: calc(var(--spacing-s) * 0.5);
-    background: var(--fg);
-    transform: scale(0);
-    transition: transform var(--dur) var(--ease);
-  }
-  .check input[type="radio"]::before {
-    transform: rotate(45deg) scale(0.85);
-  }
-  .check input[type="radio"]::after {
-    rotate: 45deg;
+    opacity: 0;
+    transition: opacity var(--dur) var(--ease);
   }
   .check input:checked::after {
-    transform: scale(1);
+    opacity: 1;
+  }
+  /* coche : deux filets d'équerre, tournés, à la couleur du fond */
+  .check input[type="checkbox"]::after {
+    width: calc(var(--size-icon) * 0.25);
+    height: calc(var(--size-icon) * 0.5);
+    border: solid var(--bg);
+    border-width: 0 calc(var(--border-width-hair) * 1.5) calc(var(--border-width-hair) * 1.5) 0;
+    transform: translateY(-10%) rotate(45deg);
+  }
+  .check input[type="checkbox"]:checked::before {
+    background: var(--fg);
+  }
+  .check input[type="radio"]::after {
+    width: calc(var(--size-icon) * 0.5);
+    height: calc(var(--size-icon) * 0.5);
+    border-radius: var(--radius-pill);
+    background: var(--fg);
   }
 
   /* options (tailles, filtres) : pilules au filet, pleines quand elles sont choisies */

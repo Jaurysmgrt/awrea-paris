@@ -211,6 +211,15 @@ test.describe("Pages de la Maison", () => {
     expect(texte!.width).toBeLessThanOrEqual(largeurPage + 1);
     await expect(page.locator("main .eyebrow").first()).toHaveText(surCommande.etapes.surtitre);
     await expect(page.getByRole("heading", { level: 2, name: "Le parcours d’une création singulière" })).toBeVisible();
+    // la section s'ouvre au centre de la page, sur l'axe du titre et du chapeau (09/12 : « centre bien
+    // le texte », la moitié droite restait vide) : le surtitre, le titre et l'introduction centrés
+    for (const id of ["#etapes", "#delais"]) {
+      const tete = page.locator(`${id} header`).first();
+      for (const el of [tete.locator("h2"), tete.locator("p.t-body")]) await expect(el).toHaveCSS("text-align", "center");
+      const [boite, cadre] = await Promise.all([tete.boundingBox(), page.locator(`${id} .container`).first().boundingBox()]);
+      expect(Math.abs(boite!.x + boite!.width / 2 - (cadre!.x + cadre!.width / 2)), `${id} au centre`).toBeLessThan(2);
+    }
+    await expect(page.locator("#etapes header .eyebrow")).toHaveCSS("text-align", "center");
     // une introduction humaine en tête de section (cahier du 23/11), sous l'ancre des fiches
     const section = page.locator("#etapes");
     await expect(section.getByText(surCommande.parcours.intro)).toBeVisible();
@@ -324,7 +333,8 @@ test.describe("les cinq étapes de confection", () => {
       for (let i = 1; i < boites.length; i++) expect(boites[i].top).toBeGreaterThanOrEqual(boites[i - 1].bottom);
       for (let i = 0; i < boites.length; i++) {
         const etape = etapes.nth(i);
-        const photo = (await etape.locator("img").boundingBox())!;
+        // le cadre de la photo, que le léger recul de l'image à son apparition ne déplace pas
+        const photo = (await etape.locator(".media").first().boundingBox())!;
         const titre = (await etape.locator("h3").boundingBox())!;
         const texte = (await etape.locator("p.t-body").boundingBox())!;
         // côte à côte : la photo d'un côté, le texte de l'autre, sur la même hauteur
@@ -348,7 +358,9 @@ test.describe("les cinq étapes de confection", () => {
     const boites = await etapes.evaluateAll((els) => els.map((el) => el.getBoundingClientRect().toJSON() as DOMRect));
     for (let i = 1; i < boites.length; i++) expect(boites[i].top).toBeGreaterThanOrEqual(boites[i - 1].bottom);
     for (let i = 0; i < boites.length; i++) {
-      const photo = (await etapes.nth(i).locator("img").boundingBox())!;
+      // le cadre de la photo, et non l'image : à son apparition, l'image recule légèrement dans son
+      // cadre (styles/signature.css), une mesure prise pendant ce recul la décalait de 2 px
+      const photo = (await etapes.nth(i).locator(".media").first().boundingBox())!;
       const titre = (await etapes.nth(i).locator("h3").boundingBox())!;
       expect(titre.y).toBeGreaterThanOrEqual(photo.y + photo.height);
       expect(Math.abs(titre.x - photo.x)).toBeLessThanOrEqual(2);

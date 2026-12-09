@@ -24,6 +24,12 @@ const translationsOf = cache(async (locale: Locale): Promise<CatalogueTranslatio
   return findDoc<CatalogueTranslations>(CATALOGUE_TRANSLATIONS_DOC, locale, { plain: true }).catch(() => null);
 });
 
+/**
+ * Traductions des fiches dans une langue (null en français) : noms des pièces d'un panier ou d'une
+ * commande, qui gardent le français (lib/commerce/langue.ts).
+ */
+export const catalogueTranslations = translationsOf;
+
 async function inLocale(list: Product[], locale?: Locale): Promise<Product[]> {
   return translatePieces(list, await translationsOf(locale ?? (await getLocale())));
 }

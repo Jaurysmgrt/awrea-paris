@@ -11,7 +11,7 @@ import { SplitTitle } from "./SplitTitle";
  * « align="left" » : titre au fer à gauche, quand une photo ou un formulaire l'accompagne.
  * « leadCentre » : le chapeau se centre lui aussi, sur l'axe du titre, dans une colonne d'environ
  * 650 px (page « À la demande », dossier de la créatrice du 02/11).
- * « tient » : nombre de signes du plus long passage insécable du titre (« « Hypnotic Lace » », dont
+ * « tient » : nombre de signes du plus long passage insécable du titre (« Hypnotic Lace », dont
  * les espaces sont insécables) ; le titre se réduit juste assez pour que ce passage tienne sur une
  * ligne de la colonne, sans jamais dépasser sa taille habituelle (visite du 07/12).
  */

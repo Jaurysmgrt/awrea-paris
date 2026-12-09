@@ -115,3 +115,16 @@ export function translateCollections(list: Collection[], doc: CatalogueTranslati
   const collections = doc?.collections;
   return collections && typeof collections === "object" ? list.map((c) => translateCollection(c, collections[c.handle])) : list;
 }
+
+/**
+ * Nom d'une pièce dans la langue d'un document de traductions (panier, commande, e-mail : ils
+ * gardent le nom français) ; sans traduction, le nom donné.
+ */
+export function pieceTitle(doc: CatalogueTranslations | null | undefined, handle: string, fallback: string): string {
+  return text(doc?.pieces?.[handle]?.title, fallback);
+}
+
+/** Première photo d'une pièce (panier) avec sa description traduite ; sans traduction, telle quelle. */
+export function pieceImage<I extends Pick<Image, "alt">>(doc: CatalogueTranslations | null | undefined, handle: string, image: I): I {
+  return alt(image, doc?.pieces?.[handle]?.images?.[0]);
+}

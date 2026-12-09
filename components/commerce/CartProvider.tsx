@@ -50,21 +50,22 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const erreur = useTexts<CommerceTexts>("commerce").panier.erreur;
   const locale = useLocale();
 
+  // noms des pièces dans la langue de la page (?langue=), comme les refus
   const recharger = useCallback(async () => {
     try {
-      const j = await fetch("/api/cart", { cache: "no-store" }).then((r) => r.json());
+      const j = await fetch(`/api/cart?langue=${locale}`, { cache: "no-store" }).then((r) => r.json());
       setCart(j.cart);
     } catch {
       /* panier laissé tel quel */
     }
-  }, []);
+  }, [locale]);
 
   useEffect(() => {
-    fetch("/api/cart", { cache: "no-store" })
+    fetch(`/api/cart?langue=${locale}`, { cache: "no-store" })
       .then((r) => r.json())
       .then((j) => setCart(j.cart))
       .catch(() => {});
-  }, []);
+  }, [locale]);
 
   const dispatch = useCallback<CartCtx["dispatch"]>(async (action, opts) => {
     setBusy(true);

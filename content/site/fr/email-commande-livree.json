@@ -1,0 +1,53 @@
+{
+  "nom": "Commande livrée",
+  "quand": "Quand la créatrice passe la commande à l’étape «\u00a0Livrée\u00a0».",
+  "famille": "service",
+  "sujet": "Votre pièce est arrivée",
+  "preheader": "Votre pièce est arrivée.",
+  "variables": {
+    "prenom": {
+      "description": "Le prénom de la cliente",
+      "exemple": "Camille"
+    },
+    "commande": {
+      "description": "Le numéro de la commande",
+      "exemple": "AW-1042"
+    },
+    "suivi": {
+      "description": "Le lien du suivi de la commande (sans compte)",
+      "exemple": "https://www.awreaparis.com/suivi/AW-1042"
+    }
+  },
+  "blocs": [
+    {
+      "id": "b-cmdlivr01",
+      "type": "entete",
+      "fond": "noir"
+    },
+    {
+      "id": "b-cmdlivr02",
+      "type": "titre",
+      "titre": "Votre pièce est arrivée"
+    },
+    {
+      "id": "b-cmdlivr03",
+      "type": "texte",
+      "texte": "Bonjour {prenom},\n\nVotre colis vient d’être livré. Votre pièce a été confectionnée pour vous, sur demande, par des artisans français. Nous espérons qu’elle tombe juste dès le premier essayage."
+    },
+    {
+      "id": "b-cmdlivr04",
+      "type": "texte",
+      "texte": "Son certificat d’authenticité vous attend [sur la page de votre commande {commande}]({suivi}). Si la pièce ne vous convient pas, la page Livraison et retours vous explique comment nous la renvoyer."
+    },
+    {
+      "id": "b-cmdlivr05",
+      "type": "signature",
+      "texte": "Avec toute notre attention,\nla Maison Awrea Paris"
+    },
+    {
+      "id": "b-cmdlivr06",
+      "type": "pied",
+      "note": ""
+    }
+  ]
+}

@@ -8,12 +8,15 @@
  * commande, de sa confirmation et du compte ; ailleurs, il s'efface pendant la saisie d'un champ et
  * sur la fiche tant que la barre d'achat ou la colonne de la pièce sont à l'écran
  * (styles/signature.css), et le pied de page lui réserve sa hauteur. Sur téléphone et tablette, il
- * s'efface aussi pendant la lecture, quand la page descend, et revient dès qu'elle remonte, en haut
- * et en bas de la page (html[data-lecture], 06/12).
+ * s'efface aussi pendant la lecture, quand la page descend, et revient dès qu'elle remonte et en bas
+ * de la page (html[data-lecture], 06/12) ; tout en haut, elle laisse le premier écran libre (titre,
+ * premier champ d'un formulaire, sommaire : visite du site du 08/12).
  *
  * Verre liquide (demande de la créatrice du 06/12) : la bulle est presque transparente ; data-ton
  * dit au verre s'il doit éclaircir le dessous (libellé noir) ou le fumer (libellé ivoire), selon ce
- * qui passe sous la bulle (sections claires ou noires, pied de page, Jour, Nuit, ambiances).
+ * qui passe sous la bulle (sections claires ou noires, pied de page, Jour, Nuit, ambiances) ; sur
+ * une photo, le voile s'épaissit (data-photo) : le libellé reste lisible sur une photo sombre d'une
+ * section claire (Atelier, 08/12).
  */
 import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
@@ -37,20 +40,21 @@ const assistanteMasquee = (pathname: string) => SANS_ASSISTANTE.test(stripLocale
  * mode Nuit), « clair » sinon. On lit la couleur du texte de l'élément situé sous le centre de la
  * bulle ; la toile ramène toute couleur opaque à #rrggbb.
  */
-function tonSousLaBulle(bulle: HTMLElement): "clair" | "sombre" {
+function sousLaBulle(bulle: HTMLElement): { ton: "clair" | "sombre"; photo: boolean } {
   const r = bulle.getBoundingClientRect();
   const sous =
     document.elementsFromPoint(r.left + r.width / 2, r.top + r.height / 2).find((e) => !bulle.contains(e) && !e.closest(".assistant")) ??
     document.body;
+  const photo = sous.matches("img, video, picture, canvas");
   const valeur = getComputedStyle(sous).getPropertyValue("--fg").trim();
   const ctx = document.createElement("canvas").getContext("2d");
-  if (!valeur || !ctx) return "clair";
+  if (!valeur || !ctx) return { ton: "clair", photo };
   ctx.fillStyle = "black";
   ctx.fillStyle = valeur;
   const m = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(String(ctx.fillStyle));
-  if (!m) return "clair";
+  if (!m) return { ton: "clair", photo };
   const [rouge, vert, bleu] = m.slice(1).map((h) => parseInt(h, 16));
-  return 0.2126 * rouge + 0.7152 * vert + 0.0722 * bleu > 128 ? "sombre" : "clair";
+  return { ton: 0.2126 * rouge + 0.7152 * vert + 0.0722 * bleu > 128 ? "sombre" : "clair", photo };
 }
 
 export function AssistantLauncher() {
@@ -86,7 +90,9 @@ export function AssistantLauncher() {
     const lire = () => {
       cancelAnimationFrame(image);
       image = requestAnimationFrame(() => {
-        bulle.dataset.ton = tonSousLaBulle(bulle);
+        const { ton, photo } = sousLaBulle(bulle);
+        bulle.dataset.ton = ton;
+        bulle.dataset.photo = String(photo);
       });
     };
     const apresGlissement = () => {
@@ -111,7 +117,8 @@ export function AssistantLauncher() {
   }, [pathname]);
 
   // pendant la lecture (la page descend), la bulle laisse le texte libre ; elle revient dès que la
-  // page remonte, tout en haut et tout en bas (le pied de page lui réserve sa place)
+  // page remonte et tout en bas (le pied de page lui réserve sa place). Tout en haut (« haut »), le
+  // téléphone garde le premier écran libre (styles/signature.css)
   useEffect(() => {
     const html = document.documentElement;
     let avant = window.scrollY;
@@ -119,12 +126,17 @@ export function AssistantLauncher() {
     const suivre = () => {
       const y = window.scrollY;
       const enBas = y + window.innerHeight >= document.documentElement.scrollHeight - SEUIL;
-      if (y <= SEUIL || enBas) html.dataset.lecture = "false";
+      if (enBas) html.dataset.lecture = "false";
+      else if (y <= SEUIL) html.dataset.lecture = "haut";
       else if (y - avant > SEUIL) html.dataset.lecture = "true";
       else if (avant - y > SEUIL) html.dataset.lecture = "false";
       else return;
       avant = y;
     };
+    // à l'arrivée sur une page (ou de retour en arrière, déjà défilée) ; une page courte, qui ne
+    // défile pas, est déjà « en bas » : la bulle y reste visible
+    const court = document.documentElement.scrollHeight - window.innerHeight <= SEUIL;
+    html.dataset.lecture = window.scrollY <= SEUIL && !court ? "haut" : "false";
     window.addEventListener("scroll", suivre, { passive: true });
     return () => {
       window.removeEventListener("scroll", suivre);

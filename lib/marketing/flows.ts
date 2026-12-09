@@ -28,6 +28,9 @@ import { absolute } from "@/lib/seo/metadata";
 import { kv } from "@/lib/store";
 import { getOrders } from "@/lib/commerce/orders";
 import { orderLink } from "@/lib/commerce/order-access";
+import { langueDe } from "@/lib/commerce/langue";
+import { localizePath } from "@/lib/i18n/routing";
+import { renderEmailDoc } from "@/lib/email/documents";
 import { getProduct } from "@/lib/commerce";
 import { isSupabaseConfigured, supabaseAdmin } from "@/lib/db/supabase";
 import { fill } from "@/lib/edition/fill";
@@ -157,22 +160,21 @@ export async function sendDropLetters(drop: Drop, now = Date.now()): Promise<num
 }
 
 // ------------------------------------------------------------------ suivi de la commande
-/** Étape « Livrée » : mot d'arrivée (certificat, retours) ; le merci et l'entretien suivent deux jours plus tard. */
+/**
+ * Étape « Livrée » : mot d'arrivée (certificat, retours) ; le merci et l'entretien suivent deux jours
+ * plus tard. Texte : document « email-commande-livree » (Atelier › E-mails), dans la langue de la
+ * commande, comme les autres e-mails de suivi (lib/email/commandes.ts).
+ */
 export async function onOrderDelivered(order: Order) {
   await kv.set(`flows:delivered:${order.id}`, order.deliveredAt ?? new Date().toISOString());
   await once("livraison", order.id, async () => {
-    const mail = brandEmail({
-      preheader: "Votre pièce est arrivée.",
-      title: "Votre pièce est arrivée",
-      paragraphs: [
-        greet(order.name.split(" ")[0]),
-        "Votre colis vient d’être livré. Votre pièce a été confectionnée pour vous, sur demande, par des artisans français. Nous espérons qu’elle tombe juste dès le premier essayage.",
-        "Son certificat d’authenticité vous attend en ligne. Si la pièce ne vous convient pas, la page Livraison et retours vous explique comment nous la renvoyer.",
-      ],
-      cta: { label: "Retrouver mon certificat", href: absolute(orderLink(order)) },
-      signature: SIGNATURE,
+    const langue = langueDe(order);
+    const mail = await renderEmailDoc("email-commande-livree", {
+      locale: langue,
+      vars: { prenom: order.name.trim().split(/\s+/)[0] ?? "", commande: order.number, suivi: absolute(localizePath(orderLink(order), langue)) },
     });
-    await sendFlowEmail({ to: order.email, subject: "Votre pièce est arrivée", ...mail, flow: "livraison" });
+    if (!mail) throw new Error("E-mail introuvable\u00a0: email-commande-livree");
+    await sendFlowEmail({ to: order.email, subject: mail.subject, html: mail.html, text: mail.text, flow: "livraison" });
   });
 }
 

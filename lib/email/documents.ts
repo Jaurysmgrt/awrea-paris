@@ -49,7 +49,7 @@ export async function renderEmailDoc(id: string, opts: EmailRenderOptions = {}):
   const doc = await emailDoc(id, locale, draft);
   if (!doc) return null;
   const [commun, products] = await Promise.all([emailCommon(locale, draft), productsOf(doc)]);
-  return renderEmail(doc, { ...ctx, site: siteUrl, commun, products, instagram: identity.social.instagram, atelierHref });
+  return renderEmail(doc, { ...ctx, langue: locale, site: siteUrl, commun, products, instagram: identity.social.instagram, atelierHref });
 }
 
 /** Envoie l'e-mail publié « id » (repères remplacés par vars). Sans document, rien ne part. */

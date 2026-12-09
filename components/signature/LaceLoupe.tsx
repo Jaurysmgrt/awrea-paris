@@ -5,7 +5,7 @@
  * Au tactile : appui long pour faire apparaître la loupe, puis glisser le doigt.
  * Au clavier : le bouton « Voir le détail en grand » ouvre l'image agrandie.
  */
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { Image } from "@/lib/commerce/types";
 import { Media, srcSet } from "@/components/ui/Media";
 import { Icon } from "@/components/ui/Icon";
@@ -14,7 +14,9 @@ import type { CatalogueTexts } from "@/lib/commerce/texts";
 
 const ZOOM = 2.6;
 
-export function LaceLoupe({ image, hint = true, eager }: { image: Image; hint?: boolean; eager?: boolean }) {
+/** `note` : mention placée dans la même légende que « Voir le détail en grand » (visuel provisoire),
+ *  pour qu'une photo n'ait jamais deux légendes empilées et décalées l'une sous l'autre. */
+export function LaceLoupe({ image, hint = true, eager, note }: { image: Image; hint?: boolean; eager?: boolean; note?: ReactNode }) {
   const t = useTexts<CatalogueTexts>("catalogue").galerie;
   const ref = useRef<HTMLDivElement>(null);
   const lens = useRef<HTMLDivElement>(null);
@@ -103,6 +105,7 @@ export function LaceLoupe({ image, hint = true, eager }: { image: Image; hint?: 
             <span className="loupe__hint-touch">{t.appui}</span>
           </span>
         ) : null}
+        {note}
         <button type="button" className="link link--quiet" onClick={() => dialog.current?.showModal()}>
           {t.agrandir}
         </button>

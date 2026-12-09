@@ -72,6 +72,22 @@ test.describe("Assistante clientes (mode démonstration sans clé API)", () => {
     expect(reserve).toBe(true);
   });
 
+  test("téléphone : « Une question ? » ne recouvre ni le haut de la page ni la lecture, elle revient quand on remonte (08/12)", async ({ page }) => {
+    await acceptCookies(page);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/la-maison");
+    await waitForHydration(page);
+    const bouton = page.getByRole("button", { name: /^Une question/ });
+    // en haut de la page : titre et chapeau restent dégagés
+    await expect(bouton).toBeHidden();
+    // en lisant (défilement vers le bas) : effacée
+    await page.mouse.wheel(0, 900);
+    await expect(bouton).toBeHidden();
+    // en remontant : elle revient
+    await page.mouse.wheel(0, -300);
+    await expect(bouton).toBeVisible();
+  });
+
   test("étape d’une commande : seulement avec le numéro et l’e-mail de la commande", async ({ request }) => {
     expect(await ask(request, "Où en est la commande AW-1031 ? intrus@exemple.fr")).toContain("Je ne trouve aucune commande");
     expect(await ask(request, "Où en est ma commande AW-1031 ?")).toContain("l’adresse e-mail utilisée pour la commande AW-1031");

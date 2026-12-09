@@ -1,0 +1,53 @@
+{
+  "nom": "Order delivered",
+  "quand": "When the designer moves the order to the “Delivered” step.",
+  "famille": "service",
+  "sujet": "Your piece has arrived",
+  "preheader": "Your piece has arrived.",
+  "variables": {
+    "prenom": {
+      "description": "The client’s first name",
+      "exemple": "Camille"
+    },
+    "commande": {
+      "description": "The order number",
+      "exemple": "AW-1042"
+    },
+    "suivi": {
+      "description": "The order tracking link (no account needed)",
+      "exemple": "https://www.awreaparis.com/suivi/AW-1042"
+    }
+  },
+  "blocs": [
+    {
+      "id": "b-cmdlivr01",
+      "type": "entete",
+      "fond": "noir"
+    },
+    {
+      "id": "b-cmdlivr02",
+      "type": "titre",
+      "titre": "Your piece has arrived"
+    },
+    {
+      "id": "b-cmdlivr03",
+      "type": "texte",
+      "texte": "Dear {prenom},\n\nYour parcel has just been delivered. Your piece was made for you, to order, by French artisans. We hope it falls just right from the very first fitting."
+    },
+    {
+      "id": "b-cmdlivr04",
+      "type": "texte",
+      "texte": "Its certificate of authenticity is waiting for you [on the page of your order {commande}]({suivi}). If the piece is not quite right, the Delivery and returns page explains how to send it back to us."
+    },
+    {
+      "id": "b-cmdlivr05",
+      "type": "signature",
+      "texte": "With all our care,\nThe Awrea Paris atelier"
+    },
+    {
+      "id": "b-cmdlivr06",
+      "type": "pied",
+      "note": ""
+    }
+  ]
+}

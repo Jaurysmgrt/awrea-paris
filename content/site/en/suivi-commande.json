@@ -40,6 +40,24 @@
       "refunded": "This order has been refunded."
     }
   },
+  "statuts": {
+    "pending": "Awaiting payment",
+    "paid": "Order received",
+    "in_production": "In the making",
+    "ready": "Ready",
+    "shipped": "Dispatched",
+    "delivered": "Delivered",
+    "returned": "Return in progress",
+    "refunded": "Refunded",
+    "blocked": "On hold, the Maison will contact you"
+  },
+  "statutsRetour": {
+    "demande": "Return requested, awaiting the parcel",
+    "recu": "Parcel received at the atelier",
+    "rembourse": "Refunded",
+    "echange-expedie": "New size dispatched",
+    "refuse": "Return declined"
+  },
   "commande": {
     "seo": {
       "title": "Your order | Awrea Paris",
@@ -92,6 +110,7 @@
     "mot": "A note for the atelier (optional)",
     "engagement": "I will send the piece back unworn, with its labels, within {jours} days of delivery.",
     "aucune": "Choose at least one piece.",
+    "engagementManquant": "Tick this box to confirm these return conditions.",
     "erreur": "The request could not be saved.",
     "envoi": "Saving…",
     "envoyer": "Request a return"

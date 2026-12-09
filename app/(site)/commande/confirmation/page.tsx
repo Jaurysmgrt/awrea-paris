@@ -4,7 +4,10 @@ import { pageMetadata } from "@/lib/seo/metadata";
 import { Section } from "@/components/ui/Section";
 import { Envelope } from "@/components/signature/Envelope";
 import { verify } from "@/lib/auth/session";
-import { getOrder, statusLabel } from "@/lib/commerce/orders";
+import { getOrder } from "@/lib/commerce/orders";
+import { catalogueTranslations } from "@/lib/commerce";
+import { commandeEnLangue } from "@/lib/commerce/langue";
+import { pieceTitle } from "@/lib/commerce/translations";
 import { formatPrice } from "@/lib/format";
 import { getDoc } from "@/lib/edition/read";
 import { getLocale } from "@/lib/i18n/server";
@@ -44,14 +47,17 @@ export default async function ConfirmationPage({
   const paye = Boolean(order && order.status !== "pending");
   const first = order?.name.split(" ")[0];
   const certificates = order ? await certificatesOfOrder(order).catch(() => []) : [];
-  // la suite de la commande : frise de la confection, délai et fin prévue, e-mails à chaque étape
-  const [suite, suivi, catalogue, tc, commerce, coulisses] = await Promise.all([
+  // la suite de la commande : frise de la confection, délai et fin prévue, e-mails à chaque étape ;
+  // la commande se lit dans la langue de la page (noms des pièces, livraison, remise)
+  const [suite, suivi, catalogue, tc, commerce, coulisses, vue, traductions] = await Promise.all([
     order ? timelineOf(order) : null,
     getDoc<SuiviTexts>("suivi-commande"),
     getDoc<CatalogueTexts>("catalogue"),
     getDoc<{ creation: string }>("certificat"),
     getDoc<CommerceTexts>("commerce"),
     getDoc<CoulissesTexts>("coulisses"),
+    order ? commandeEnLangue(order, locale) : null,
+    certificates.length ? catalogueTranslations(locale) : null,
   ]);
   const t = commerce.confirmation;
 
@@ -92,11 +98,11 @@ export default async function ConfirmationPage({
                 </Link>
               </p>
             ) : null}
-            {order && !echec ? (
+            {vue && !echec ? (
               <div className="notice stack">
-                <p className="t-label">{statusLabel[order.status]}</p>
+                <p className="t-label">{suivi.statuts[vue.status]}</p>
                 <ul className="stack">
-                  {order.lines.map((l, i) => (
+                  {vue.lines.map((l, i) => (
                     // taille, quantité et prix de la ligne, comme le récapitulatif, l'e-mail et la facture :
                     // les lignes, la remise et la livraison recomposent le total
                     <li key={i} className="confirmation__line">
@@ -106,7 +112,7 @@ export default async function ConfirmationPage({
                     </li>
                   ))}
                 </ul>
-                <OrderTotals order={order} t={commerce} locale={locale} />
+                <OrderTotals order={vue} t={commerce} locale={locale} />
                 {suite ? (
                   <div className="stack-s">
                     <OrderStages timeline={suite.timeline} t={suivi.frise} delai={suite.timeline.leadTime ? delaiText(catalogue, suite.timeline.leadTime) : null} locale={locale} />
@@ -122,7 +128,7 @@ export default async function ConfirmationPage({
                       {certificates.map((c) => (
                         <li key={c.serial}>
                           <Link href={`/certificat/${c.serial}`} className="link">
-                            {c.productTitle}
+                            {pieceTitle(traductions, c.productHandle, c.productTitle)}
                             {c.creation ? `, ${fill(tc.creation, { numero: c.creation }).toLowerCase()}` : ""}
                           </Link>
                         </li>

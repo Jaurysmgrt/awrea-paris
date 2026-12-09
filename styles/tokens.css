@@ -236,6 +236,7 @@
      droite ; sous le doigt, la bulle s'écrase comme une goutte */
   --verre-voile-bulle: 12%;
   --verre-voile-bulle-survol: 24%;
+  --verre-voile-bulle-photo: 48%; /* sur une photo : le libellé noir dépasse largement 4,5:1 */
   /* clair : l'ivoire reste ivoire, le noir remonte à mi-gris ; sombre : le noir reste noir, le blanc
      descend à un gris foncé. Sur le fond de la page, la bulle est donc invisible, filet mis à part. */
   --verre-liquide-clair: blur(0.125rem) contrast(0.32) brightness(1.47); /* 2 px de flou */

@@ -13,6 +13,9 @@ import { ProvisionalNote } from "./ProvisionalNote";
  * dentelle n'apparaît que si la pièce a une photographie de détail ; chaque visuel provisoire porte
  * sa mention discrète. Toutes les photos se chargent avec la page : dans le carrousel, une photo
  * en chargement différé restait une case grise tant qu'on n'avait pas glissé jusqu'à elle.
+ * Une seule légende par photo, sur une ligne avec « Voir le détail en grand » pour la loupe ; dans le
+ * carrousel, seule la photo affichée montre la sienne (celle de la photo suivante, à demi visible au
+ * bord de l'écran, était coupée : « Voir l… », « Visuel p… »).
  */
 export function ProductGallery({ product }: { product: Product }) {
   const t = useTexts<CatalogueTexts>("catalogue");
@@ -30,11 +33,15 @@ export function ProductGallery({ product }: { product: Product }) {
     if (!el) return;
     const io = new IntersectionObserver(
       (entries) => {
-        for (const e of entries) if (e.isIntersecting) setIndex(Number((e.target as HTMLElement).dataset.index));
+        // la photo affichée : visible aux trois cinquièmes au moins (la voisine, à demi visible au
+        // bord, « croise » aussi le carrousel dès le chargement sans être celle qu'on regarde)
+        for (const e of entries) if (e.intersectionRatio >= 0.6) setIndex(Number((e.target as HTMLElement).dataset.index));
       },
       { root: el, threshold: 0.6 },
     );
     el.querySelectorAll("li").forEach((li) => io.observe(li));
+    // le masquage des légendes des photos voisines n'agit qu'une fois la photo affichée suivie
+    if (el.parentElement) el.parentElement.dataset.pret = "true";
     return () => io.disconnect();
   }, []);
 
@@ -42,7 +49,7 @@ export function ProductGallery({ product }: { product: Product }) {
     <div className="gallery">
       <ul ref={track} className="gallery__track" aria-label={fill(t.galerie.photos, { piece: product.title })}>
         {slides.map((s, i) => (
-          <li key={s.key} data-index={i} className={`gallery__slide gallery__slide--${s.kind}`}>
+          <li key={s.key} data-index={i} data-active={i === index || undefined} className={`gallery__slide gallery__slide--${s.kind}`}>
             {s.kind === "image" ? (
               <>
                 <Media image={s.img} priority={i === 0} eager sizes="(min-width: 64rem) 50vw, 88vw" />
@@ -51,10 +58,7 @@ export function ProductGallery({ product }: { product: Product }) {
             ) : s.kind === "video" && product.video ? (
               <VideoLazy src={product.video.src} poster={product.video.poster} label={product.video.alt} className="media media--portrait" />
             ) : s.kind === "loupe" ? (
-              <>
-                <LaceLoupe image={s.img} hint={false} eager />
-                <ProvisionalNote image={s.img} />
-              </>
+              <LaceLoupe image={s.img} hint={false} eager note={<ProvisionalNote image={s.img} />} />
             ) : null}
           </li>
         ))}

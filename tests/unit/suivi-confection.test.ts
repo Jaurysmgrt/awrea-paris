@@ -74,7 +74,7 @@ test("Atelier : une étape à la fois ; le paiement ne se confirme jamais à la 
   for (const s of ["delivered", "pending", "blocked", "returned", "refunded"] as const) assert.equal(nextStage(s), null, s);
 });
 
-const MAILS = ["email-commande-recue", "email-commande-en-confection", "email-commande-prete", "email-commande-expediee"];
+const MAILS = ["email-commande-recue", "email-commande-en-confection", "email-commande-prete", "email-commande-expediee", "email-commande-livree"];
 
 test("e-mails de suivi : déclarés dans le registre de l'équipe, valides, repères tous décrits", () => {
   const registre = json("content/site/registre/suivi-confection.json") as Record<string, { kind: string }>;
@@ -95,6 +95,29 @@ test("e-mails de suivi : déclarés dans le registre de l'équipe, valides, rep�
       const errors = checkText(t.text, { lang: "fr", prose: true }).filter((i) => i.severity === "erreur");
       assert.deepEqual(errors.map((e) => `${e.rule} « ${e.excerpt} »`), [], `${id} ${t.path}`);
     }
+  }
+});
+
+test("e-mails de suivi en anglais : chacun existe, valide, avec les mêmes repères que le français", () => {
+  for (const id of MAILS) {
+    const fr = json(`content/site/fr/${id}.json`) as unknown as EmailDoc;
+    const en = json(`content/site/en/${id}.json`) as unknown as EmailDoc;
+    const parsed = EmailDocSchema.safeParse(en);
+    assert.ok(parsed.success, `${id} (en) : ${parsed.success ? "" : parsed.error.message}`);
+    assert.deepEqual(Object.keys(en.variables).sort(), Object.keys(fr.variables).sort(), `${id} : mêmes repères`);
+    const used = new Set(emailTexts(en).flatMap((t) => placeholdersOf(t.text)));
+    for (const v of used) assert.ok(en.variables[v], `${id} (en) : repère {${v}} décrit`);
+    assert.notEqual(en.sujet, fr.sujet, `${id} : objet traduit`);
+  }
+});
+
+test("étapes d'une commande et d'un retour : un nom dans chaque langue, pour chaque étape", () => {
+  const statuts = ["pending", "paid", "in_production", "ready", "shipped", "delivered", "returned", "refunded", "blocked"];
+  const retours = ["demande", "recu", "rembourse", "echange-expedie", "refuse"];
+  for (const lang of ["fr", "en"]) {
+    const doc = json(`content/site/${lang}/suivi-commande.json`) as { statuts: Record<string, string>; statutsRetour: Record<string, string> };
+    for (const s of statuts) assert.ok(doc.statuts[s]?.trim(), `${lang} : ${s}`);
+    for (const s of retours) assert.ok(doc.statutsRetour[s]?.trim(), `${lang} : retour ${s}`);
   }
 });
 

@@ -11,7 +11,11 @@ async function signUp(page: Page, email: string) {
   await page.locator('input[name="terms"]').check();
   await page.getByRole("button", { name: "Recevoir mon code" }).click();
   const code = (await page.locator(".notice strong").textContent())!.trim();
+  // « Valider » jamais grisé : sans code, le message de la Maison sous le champ (08/12)
+  await page.getByRole("button", { name: "Valider" }).click();
+  await expect(page.getByText("Indiquez les six chiffres du code reçu par e-mail.")).toBeVisible();
   await page.getByLabel("Code reçu par e-mail").fill(code);
+  await expect(page.getByText("Indiquez les six chiffres du code reçu par e-mail.")).toHaveCount(0);
   await page.getByRole("button", { name: "Valider" }).click();
   await expect(page.getByRole("heading", { name: /Bonjour/ })).toBeVisible();
 }
@@ -109,6 +113,36 @@ test.describe("Compte client", () => {
     await expect(page.getByText("Cochez cette case pour accepter les conditions générales d’utilisation.")).toHaveCount(0);
   });
 
+  test("sur ordinateur, la connexion se tient au centre, sous le titre « Mon compte » (08/12)", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await acceptCookies(page);
+    await page.goto("/compte");
+    await waitForHydration(page);
+    const titre = (await page.getByRole("heading", { level: 1, name: "Mon compte" }).boundingBox())!;
+    const bloc = (await page.locator(".account-login").boundingBox())!;
+    expect(Math.abs(bloc.x + bloc.width / 2 - (titre.x + titre.width / 2)), "bloc de connexion centré sous le titre").toBeLessThan(2);
+  });
+
+  test("cases à cocher rondes, pleines et cochées une fois choisies, jamais carrées (08/12)", async ({ page }) => {
+    await acceptCookies(page);
+    await page.goto("/compte");
+    await waitForHydration(page);
+    await page.getByRole("radio", { name: "Créer un compte" }).click();
+    const cgu = page.locator('input[name="terms"]');
+    const rond = () =>
+      cgu.evaluate((el) => {
+        const avant = getComputedStyle(el, "::before");
+        return { rayon: parseFloat(avant.borderTopLeftRadius), largeur: parseFloat(avant.width), fond: avant.backgroundColor, coche: getComputedStyle(el, "::after").opacity };
+      });
+    const vide = await rond();
+    expect(vide.rayon, "un rond, pas un carré").toBeGreaterThanOrEqual(vide.largeur / 2);
+    expect(vide.coche).toBe("0");
+    await cgu.check();
+    // le rond se remplit et la coche paraît en un fondu court : on attend sa fin
+    await expect.poll(async () => (await rond()).coche).toBe("1");
+    expect((await rond()).fond, "cochée, le rond se remplit").not.toBe(vide.fond);
+  });
+
   test("sur téléphone, toutes les rubriques du compte sont à l’écran", async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 740 });
     await acceptCookies(page);
@@ -128,6 +162,25 @@ test.describe("Compte client", () => {
     await expect(page.getByRole("link", { name: "La robe Odessa" }).first()).toBeVisible();
     await page.getByRole("button", { name: /Retirer de la liste d’envies\s: La robe Odessa/ }).click();
     await expect(page.getByText(/Touchez le cœur «\sGarder\s»/)).toBeVisible();
+  });
+
+  test("liste d’envies : « Ajouter au panier » jamais grisé, il demande la taille oubliée (08/12)", async ({ page }) => {
+    await acceptCookies(page);
+    await page.addInitScript(() => localStorage.setItem("awrea_wishlist", JSON.stringify(["robe-odessa"])));
+    await page.goto("/liste-envies");
+    await waitForHydration(page);
+    const ajout = page.locator(".quick-add").first().getByRole("button", { name: "Ajouter au panier" });
+    await expect(ajout).toBeEnabled();
+    expect(await ajout.evaluate((b) => getComputedStyle(b).opacity)).toBe("1");
+    await ajout.click();
+    await expect(page.locator(".quick-add").first().getByText("Merci de choisir une taille.")).toBeVisible();
+    await expect(page.locator(".quick-add").first().locator(".size-picker input").first()).toBeFocused();
+    await expect(page.locator("dialog.drawer")).toBeHidden();
+    // une taille choisie efface le rappel ; l'ajout ouvre le panier
+    await page.locator(".quick-add").first().locator(".chip").first().click();
+    await expect(page.getByText("Merci de choisir une taille.")).toHaveCount(0);
+    await ajout.click();
+    await expect(page.locator("dialog.drawer")).toBeVisible();
   });
 
   test("création refusée sans acceptation des CGU ; connexion refusée pour une adresse inconnue", async ({ request }) => {

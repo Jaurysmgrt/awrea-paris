@@ -670,23 +670,13 @@
       grid-column: 1 / -1;
     }
   }
-  .search__piece {
-    display: grid;
-    gap: var(--spacing-3xs);
-  }
-  .search__piece .media {
-    margin-bottom: var(--spacing-2xs);
-  }
-  /* titres des résultats dans la police des textes, comme les cartes de la boutique */
-  .search__piece-title,
+  /* les pièces ont la carte de la boutique (commerce.css, .product-card) ; les autres résultats,
+     leur titre dans la police des textes */
   .search__row-title {
     font-family: var(--font-body);
     font-style: normal;
     font-size: var(--text-step-0);
     line-height: var(--leading-label);
-  }
-  .search__price {
-    margin-top: var(--spacing-3xs);
   }
   .search__list li + li {
     border-top: var(--border-width-hair) solid var(--line);
@@ -697,14 +687,12 @@
     padding-block: var(--spacing-s);
   }
   @media (hover: hover) {
-    .search__piece-title,
     .search__row-title {
       text-decoration: underline transparent;
       text-decoration-thickness: var(--border-width-hair);
       text-underline-offset: 0.2em;
       transition: text-decoration-color var(--dur-vif) var(--ease);
     }
-    .search__piece:hover .search__piece-title,
     .search__row:hover .search__row-title {
       text-decoration-color: currentColor;
     }
@@ -1048,11 +1036,13 @@
     opacity: 0;
     cursor: inherit;
   }
-  /* 40 × 24 px ; la pastille de 16 px garde 3 px de marge dans le filet et glisse de 16 px */
+  /* 40 × 24 px sur tous les écrans (pas de --spacing-l, qui grandit sur ordinateur : la pastille
+     s'arrêtait au milieu, 08/12) ; la pastille de 16 px garde 3 px de marge dans le filet et glisse
+     de 16 px */
   .switch__track {
     position: relative;
     flex: none;
-    width: calc(var(--spacing-l) + var(--spacing-2xs));
+    width: calc(var(--spacing-m) + var(--spacing-s));
     height: var(--spacing-m);
     border: var(--border-width-hair) solid var(--fg);
     border-radius: var(--radius-pill);

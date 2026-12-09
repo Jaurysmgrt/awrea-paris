@@ -39,6 +39,8 @@ export interface EmailCommon {
 export interface EmailContext {
   /** adresse du site, pour rendre les liens et les images absolus */
   site: string;
+  /** langue de l'e-mail (attribut lang, ponctuation de la version texte) ; le français par défaut */
+  langue?: "fr" | "en";
   commun: EmailCommon;
   instagram?: string;
   vars?: Record<string, string>;
@@ -241,7 +243,7 @@ function paragraphs(template: string, ctx: EmailContext, style: string, align: s
     .split(/\n{2,}/)
     .map((p) => p.trim())
     .filter(Boolean)
-    .map((p, i, all) => `<p class="e-ink${cls}" lang="fr" style="margin:0 0 ${i === all.length - 1 ? 0 : 24}px;${style}text-align:${align};">${p.replace(/\n/g, "<br>")}</p>`)
+    .map((p, i, all) => `<p class="e-ink${cls}" lang="${ctx.langue ?? "fr"}" style="margin:0 0 ${i === all.length - 1 ? 0 : 24}px;${style}text-align:${align};">${p.replace(/\n/g, "<br>")}</p>`)
     .join("");
 }
 
@@ -430,7 +432,7 @@ export function renderEmail(doc: EmailDoc, ctx: EmailContext): RenderedEmail {
   const spacer = "&#847;&zwnj;&nbsp;".repeat(40);
   const gmailDark = ctx.client === "gmail" && ctx.dark ? ` style="filter:invert(1) hue-rotate(180deg);"` : "";
   const html = `<!doctype html>
-<html lang="fr" xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office"${gmailDark}>
+<html lang="${ctx.langue ?? "fr"}" xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office"${gmailDark}>
 ${head(ctx, subject)}
 <body class="e-page" style="margin:0;padding:0;background:${c.page};">
 <div style="display:none;max-height:0;overflow:hidden;mso-hide:all;">${esc(preheader)}${spacer}</div>
@@ -449,6 +451,8 @@ ${gmailDark ? `<style>img{filter:invert(1) hue-rotate(180deg)}</style>` : ""}
 /** Version texte : les mêmes mots, sans mise en forme (lue par certaines messageries et lecteurs). */
 function textOf(blocks: EmailBlock[], ctx: EmailContext, unsubscribe: string): string {
   const out: string[] = [];
+  // deux-points : précédés d'une espace en français, collés au mot en anglais
+  const dp = ctx.langue === "en" ? ": " : " : ";
   for (const b of blocks) {
     if (b.type === "titre") out.push(fill(String(b.titre ?? ""), ctx, false).toUpperCase(), "");
     if (b.type === "texte" || b.type === "photo-texte") {
@@ -459,14 +463,14 @@ function textOf(blocks: EmailBlock[], ctx: EmailContext, unsubscribe: string): s
       });
       out.push(...fill(raw, ctx, false).split(/\n{2,}/).map((p) => p.trim()).filter(Boolean), "");
     }
-    if (b.type === "bouton" && (b.lien as Lien | null)?.label) out.push(`${fill((b.lien as Lien).label, ctx, false)} : ${href((b.lien as Lien).href, ctx)}`, "");
+    if (b.type === "bouton" && (b.lien as Lien | null)?.label) out.push(`${fill((b.lien as Lien).label, ctx, false)}${dp}${href((b.lien as Lien).href, ctx)}`, "");
     if (b.type === "produit") {
       const p = ctx.products?.[String((b.pieces as string[] | undefined)?.[0] ?? "")];
-      if (p) out.push(`${p.title}${p.price ? `, ${p.price}` : ""} : ${href(p.href, ctx)}`, "");
+      if (p) out.push(`${p.title}${p.price ? `, ${p.price}` : ""}${dp}${href(p.href, ctx)}`, "");
     }
     if (b.type === "commande" && !ctx.syntax) {
-      for (const i of ctx.items ?? []) out.push(`${i.title}${i.meta ? `, ${i.meta}` : ""}${i.price ? ` : ${i.price}` : ""}`);
-      for (const t of ctx.totals ?? []) out.push(`${t.label} : ${t.value}`);
+      for (const i of ctx.items ?? []) out.push(`${i.title}${i.meta ? `, ${i.meta}` : ""}${i.price ? `${dp}${i.price}` : ""}`);
+      for (const t of ctx.totals ?? []) out.push(`${t.label}${dp}${t.value}`);
       out.push("");
     }
     if (b.type === "signature") out.push(fill(String(b.texte ?? ""), ctx, false), "");
@@ -474,7 +478,7 @@ function textOf(blocks: EmailBlock[], ctx: EmailContext, unsubscribe: string): s
       out.push(ctx.commun.devise, `${ctx.commun.lignePied} · ${ctx.site.replace(/^https?:\/\//, "")}`);
       if (String(b.note ?? "").trim()) out.push(fill(String(b.note), ctx, false));
       if (ctx.commun.mentions) out.push(ctx.commun.mentions);
-      if (unsubscribe) out.push(`${ctx.commun.desinscription} : ${unsubscribe}`);
+      if (unsubscribe) out.push(`${ctx.commun.desinscription}${dp}${unsubscribe}`);
     }
   }
   return out.join("\n").replace(/\n{3,}/g, "\n\n").trim();

@@ -27,6 +27,8 @@ export default async function ContactPage() {
   const c = t.coordonnees;
   return (
     <>
+      {/* titre au fer à gauche, au-dessus de la photo : la maquette officielle FORMULAIRE CONTACT le
+          veut ainsi et prime sur le titre centré des autres pages (visite du site du 08/12) */}
       <PageHeader title={t.titre} align="left" crumbs={[{ name: t.titre, path: "/contact" }]} />
       <Section theme="ivory" className="section section--flush-top" labelledBy="contact-formulaire">
         <div className={`container ${styles.contact}`}>

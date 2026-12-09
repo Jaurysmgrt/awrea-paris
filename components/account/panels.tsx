@@ -581,7 +581,7 @@ export function DataPanel({ onDeleted }: { onDeleted: () => void }) {
           </p>
         ) : null}
         <div>
-          <button type="submit" className="btn btn--outline" disabled={confirm !== "SUPPRIMER"}>
+          <button type="submit" className="btn btn--outline">
             {t.data.deleteButton}
           </button>
         </div>

@@ -8,6 +8,7 @@ import { assertCanBuy } from "@/lib/drops";
 import { getDoc } from "@/lib/edition/read";
 import { fill, type CommerceTexts } from "@/lib/commerce/texts";
 import { INTL_LOCALE, type Locale } from "@/lib/i18n/routing";
+import { panierEnLangue } from "@/lib/commerce/langue";
 
 export const dynamic = "force-dynamic";
 
@@ -28,13 +29,17 @@ const Action = z.discriminatedUnion("type", [
   z.object({ type: z.literal("clear") }),
 ]);
 
-export async function GET() {
-  return NextResponse.json({ cart: await readCart() });
+/** Langue de la page (?langue=en, posé par le panier) : les routes d'API sont en français par défaut. */
+const langueDe = (req: Request): Locale => (new URL(req.url).searchParams.get("langue") === "en" ? "en" : "fr");
+
+export async function GET(req: Request) {
+  // noms des pièces dans la langue de la page (le panier garde le français)
+  return NextResponse.json({ cart: await panierEnLangue(await readCart(), langueDe(req)) });
 }
 
 export async function POST(req: Request) {
-  // langue de la page (?langue=en, posé par le panier) : les routes d'API sont en français par défaut
-  const locale: Locale = new URL(req.url).searchParams.get("langue") === "en" ? "en" : "fr";
+  const locale = langueDe(req);
+  const lu = async () => panierEnLangue(await readCart(), locale);
   const t = (await getDoc<CommerceTexts>("commerce", locale, { plain: true })).panier;
   const parsed = Action.safeParse(await req.json().catch(() => null));
   if (!parsed.success) return NextResponse.json({ error: t.erreur }, { status: 400 });
@@ -46,7 +51,7 @@ export async function POST(req: Request) {
     const products = await getAllProducts();
     const handles = ids.map((id) => products.find((p) => p.variants.some((v) => v.id === id))?.handle).filter((h): h is string => Boolean(h));
     const blocked = await assertCanBuy(handles);
-    if (blocked) return NextResponse.json({ error: blocked, cart: await readCart() }, { status: 403 });
+    if (blocked) return NextResponse.json({ error: blocked, cart: await lu() }, { status: 403 });
   }
   try {
     const cart = await applyCartAction(parsed.data);
@@ -60,11 +65,11 @@ export async function POST(req: Request) {
         cart.subtotal,
       ).catch((e) => console.error("[cart] relance", e));
     });
-    return NextResponse.json({ cart });
+    return NextResponse.json({ cart: await panierEnLangue(cart, locale) });
   } catch (e) {
     const message = e instanceof CartError ? refus(t, e, locale) : t.erreur;
     if (!(e instanceof CartError)) console.error("[cart]", e);
-    return NextResponse.json({ error: message, cart: await readCart() }, { status: 422 });
+    return NextResponse.json({ error: message, cart: await lu() }, { status: 422 });
   }
 }
 
