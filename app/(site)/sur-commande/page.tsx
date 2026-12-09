@@ -15,7 +15,7 @@ import { Espaces } from "./Espaces";
  * Les étapes de confection (« Savoir-faire » dans le menu ; briefs de la créatrice du 02/11 et du
  * 09/11, cahier du 23/11 « Made to Order », refonte du 07/12 : « revoit le design de la page
  * carrément ») : le titre et le chapeau ; puis, sous l'ancre #etapes (lien « Voir comment votre pièce
- * est faite » des fiches), « Le parcours d'une création singulière » au fer à gauche et les cinq étapes
+ * est faite » des fiches), « Le parcours d'une création singulière » centré (09/12) et les cinq étapes
  * en grandes lignes séparées de filets (Frise.tsx : grand numéro, icône, nom, phrase et texte, mots
  * officiels) ; « Le temps de la création » dans les mêmes lignes (Delais.tsx : confection, préparation
  * et expédition, livraison) ; puis l'engagement, le suivi et le conseil (Espaces.tsx), et pour finir
@@ -40,12 +40,12 @@ export default async function SurCommandePage() {
       {/* ------------------------------------------------ LES ÉTAPES DE CONFECTION, EN GRANDES LIGNES */}
       <Section id="etapes" theme="ivory" className={`section section--flush-top ${styles.ancre}`} labelledBy="commande-etapes">
         <div className="container">
-          <header className={styles.tete}>
+          <header className={`${styles.tete} t-center`}>
             <p className="eyebrow">{t.etapes.surtitre}</p>
             <h2 id="commande-etapes" className="t-h2">
               {t.etapes.titre}
             </h2>
-            <p className="t-body">{t.parcours.intro}</p>
+            <p className="t-body t-center">{t.parcours.intro}</p>
           </header>
           <Frise etapes={t.etapes.frise} officiel={t.etapes.officiel} />
         </div>
@@ -54,11 +54,11 @@ export default async function SurCommandePage() {
       {/* ------------------------------------------------ LE TEMPS DE LA CRÉATION (confection, expédition, livraison) */}
       <Section id="delais" theme="pearl" className={`section--tall ${styles.ancre}`} labelledBy="commande-delais">
         <div className="container">
-          <header className={styles.tete}>
+          <header className={`${styles.tete} t-center`}>
             <h2 id="commande-delais" className="t-h2">
               {t.delais.titre}
             </h2>
-            <p className="t-body">{t.delais.texte}</p>
+            <p className="t-body t-center">{t.delais.texte}</p>
           </header>
           <Delais t={t.delais} catalogue={catalogue} pieces={pieces} />
         </div>

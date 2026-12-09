@@ -40,6 +40,8 @@ test.describe("Collection Hypnotic Lace (ordinateur)", () => {
     const h1 = page.getByRole("heading", { level: 1 });
     await expect(h1).toContainText("Collection");
     await expect(h1).toContainText("Hypnotic Lace");
+    // le nom de la collection sans guillemets (demande du 09/12)
+    expect(await h1.innerText()).not.toMatch(/[«»“”]/);
     await expect(h1).toHaveCSS("text-align", "center");
 
     // TEXTE DE COLLECTION, mot pour mot et dans l'ordre, marqué comme texte officiel

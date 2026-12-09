@@ -12,7 +12,7 @@
   },
   "voir": "Voir la collection {collection}",
   "collection": {
-    "titre": "Collection « {collection} »",
+    "titre": "Collection {collection}",
     "piecesTitre": "Les pièces de la collection",
     "moodboard": {
       "surtitre": "Moodboard",

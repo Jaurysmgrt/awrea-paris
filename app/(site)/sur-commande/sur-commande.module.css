@@ -1,11 +1,18 @@
 /*
  * Les étapes de confection (refonte du 07/12). Les étapes en images sont dans frise.module.css ; les
  * trois espaces dans espaces.module.css. Tokens seulement.
- * Chaque section s'ouvre au fer à gauche, sur le bord de ses lignes : le surtitre, le titre, puis
- * l'introduction sur sa mesure de lecture.
+ * Chaque section s'ouvre au centre de la page, sur l'axe du titre et du chapeau (demande du 09/12 :
+ * « centre bien le texte », la moitié droite restait vide) : le surtitre, le titre, puis
+ * l'introduction sur sa mesure de lecture, en lignes équilibrées (.t-center).
  */
 .tete {
   max-width: var(--container-text);
+  margin-inline: auto;
+}
+/* le titre aussi (.t-h2 le met au fer à gauche partout ailleurs) */
+.tete > h2 {
+  text-align: center;
+  text-wrap: balance;
 }
 .tete > * + * {
   margin-top: var(--spacing-m);

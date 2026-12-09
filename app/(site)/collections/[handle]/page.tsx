@@ -91,7 +91,7 @@ export default async function CollectionPage({ params, searchParams }: { params:
       />
       <PageHeader
         title={fill(t.collection.titre, { collection: insecable(c.title) })}
-        tient={insecable(c.title).length + 4}
+        tient={insecable(c.title).length}
         crumbs={[
           { name: t.titre, path: "/collections" },
           { name: c.title, path: `/collections/${c.handle}` },

@@ -211,6 +211,15 @@ test.describe("Pages de la Maison", () => {
     expect(texte!.width).toBeLessThanOrEqual(largeurPage + 1);
     await expect(page.locator("main .eyebrow").first()).toHaveText(surCommande.etapes.surtitre);
     await expect(page.getByRole("heading", { level: 2, name: "Le parcours d’une création singulière" })).toBeVisible();
+    // la section s'ouvre au centre de la page, sur l'axe du titre et du chapeau (09/12 : « centre bien
+    // le texte », la moitié droite restait vide) : le surtitre, le titre et l'introduction centrés
+    for (const id of ["#etapes", "#delais"]) {
+      const tete = page.locator(`${id} header`).first();
+      for (const el of [tete.locator("h2"), tete.locator("p.t-body")]) await expect(el).toHaveCSS("text-align", "center");
+      const [boite, cadre] = await Promise.all([tete.boundingBox(), page.locator(`${id} .container`).first().boundingBox()]);
+      expect(Math.abs(boite!.x + boite!.width / 2 - (cadre!.x + cadre!.width / 2)), `${id} au centre`).toBeLessThan(2);
+    }
+    await expect(page.locator("#etapes header .eyebrow")).toHaveCSS("text-align", "center");
     // une introduction humaine en tête de section (cahier du 23/11), sous l'ancre des fiches
     const section = page.locator("#etapes");
     await expect(section.getByText(surCommande.parcours.intro)).toBeVisible();

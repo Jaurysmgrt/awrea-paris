@@ -325,6 +325,8 @@ test.describe("Pied de page de la maquette et lettre de la Maison", () => {
     await acceptCookies(page);
     await page.goto("/");
     const titre = page.locator("#accueil-collection");
+    // le nom seul, sans guillemets (demande du 09/12)
+    await expect(titre).toHaveText("Hypnotic Lace");
     for (const width of [360, 390, 820, 1024, 1280, 1490, 1920]) {
       await page.setViewportSize({ width, height: 900 });
       const m = await titre.evaluate((h) => {
