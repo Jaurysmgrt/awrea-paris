@@ -666,6 +666,27 @@
   .status--info {
     color: var(--fg-soft);
   }
+  /* à traiter tout de suite (commande en retard, commande qui attend l'appel de la créatrice) : la
+     seule pastille pleine des commandes, pour que l'œil la trouve avant les commandes terminées,
+     désormais effacées (revue du 13/12) ; couleurs du thème, le mode Nuit suit */
+  .status--alerte {
+    background: var(--fg);
+    color: var(--bg);
+    border-color: var(--fg);
+  }
+
+  /* chiffres des tableaux (montants, nombres, parts) au fer à droite, intitulé compris, pour qu'ils
+     se comparent d'un coup d'œil ; les dates restent sur une ligne (revue du 13/12). Sur téléphone,
+     les tableaux devenus cartes gardent leur propre alignement. */
+  .table .table__date {
+    white-space: nowrap;
+  }
+  @media (min-width: 48rem) {
+    .table :is(th, td).table__nombre {
+      text-align: end;
+      white-space: nowrap;
+    }
+  }
 
   /* tableau des commandes (capture de la créatrice du 01/11 : dix colonnes débordaient, les pièces
      passaient un mot par ligne, « En attente » paraissait barré) : six colonnes alignées en haut, la

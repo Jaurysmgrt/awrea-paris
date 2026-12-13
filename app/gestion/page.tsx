@@ -220,7 +220,7 @@ export default async function GestionHome() {
           <dd className="t-note">
             <Link href={atelierHref("/commandes")} className="text-link">
               {received.length || ready.length
-                ? `${received.length} à mettre en confection, ${ready.length} à expédier`
+                ? `${received.length}\u00a0à mettre en confection, ${ready.length}\u00a0à expédier`
                 : "Toutes avancent"}
             </Link>
           </dd>

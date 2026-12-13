@@ -56,9 +56,9 @@ export default async function FacturesPage() {
                       <th scope="col">Date</th>
                       <th scope="col">Commande</th>
                       <th scope="col">Cliente</th>
-                      <th scope="col">Hors taxes</th>
-                      <th scope="col">TVA</th>
-                      <th scope="col">Total</th>
+                      <th scope="col" className="table__nombre">Hors taxes</th>
+                      <th scope="col" className="table__nombre">TVA</th>
+                      <th scope="col" className="table__nombre">Total</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -70,12 +70,12 @@ export default async function FacturesPage() {
                           </a>
                           {i.kind === "avoir" ? <span className="t-note"> · avoir de {i.refOf}</span> : null}
                         </th>
-                        <td>{formatDate(i.issuedAt)}</td>
+                        <td className="table__date">{formatDate(i.issuedAt)}</td>
                         <td>{i.orderNumber}</td>
                         <td>{i.buyer.name}</td>
-                        <td>{formatPrice(i.totals.ht)}</td>
-                        <td>{i.regime === "tva" ? formatPrice(i.totals.vat) : i.regime === "export" ? "exonérée" : "non applicable"}</td>
-                        <td>{formatPrice(i.totals.ttc)}</td>
+                        <td className="table__nombre">{formatPrice(i.totals.ht)}</td>
+                        <td className="table__nombre">{i.regime === "tva" ? formatPrice(i.totals.vat) : i.regime === "export" ? "exonérée" : "non applicable"}</td>
+                        <td className="table__nombre">{formatPrice(i.totals.ttc)}</td>
                       </tr>
                     ))}
                   </tbody>

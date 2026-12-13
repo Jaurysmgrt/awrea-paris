@@ -26,7 +26,6 @@ const baseMetadata: Metadata = {
   publisher: identity.name,
   keywords: [...identity.keywords],
   formatDetection: { telephone: false, email: false, address: false },
-  other: { "theme-color": palette.ink },
   verification: process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : undefined,
   alternates: { types: { "text/plain": "/llms.txt" } },
   // partage des pages sans métadonnées propres : titre et description de la page, image par défaut

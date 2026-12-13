@@ -75,7 +75,7 @@ export default async function CommandePage({ params }: { params: Promise<{ numbe
           Étapes de la commande
         </h2>
         <OrderStages timeline={timeline} t={suivi.frise} delai={timeline.leadTime ? delaiText(catalogue, timeline.leadTime) : null} />
-        {timeline.late ? <p className="t-body"><span className="status status--pending">En retard</span> La confection dépasse le délai annoncé à la cliente. Un mot de votre part la rassurera.</p> : null}
+        {timeline.late ? <p className="t-body"><span className="status status--alerte">En retard</span> La confection dépasse le délai annoncé à la cliente. Un mot de votre part la rassurera.</p> : null}
         {next && next !== "paid" ? (
           <OrderStageControl number={order.number} next={next} />
         ) : (
@@ -278,7 +278,7 @@ export default async function CommandePage({ params }: { params: Promise<{ numbe
             <tr>
               <th scope="col">Pièce</th>
               <th scope="col">Taille</th>
-              {hide ? null : <th scope="col">Prix</th>}
+              {hide ? null : <th scope="col" className="table__nombre">Prix</th>}
             </tr>
           </thead>
           <tbody>
@@ -286,7 +286,7 @@ export default async function CommandePage({ params }: { params: Promise<{ numbe
               <tr key={`${l.handle}-${i}`}>
                 <th scope="row">{l.title}</th>
                 <td>{l.size}</td>
-                {hide ? null : <td>{formatPrice(l.unitPrice * l.quantity)}</td>}
+                {hide ? null : <td className="table__nombre">{formatPrice(l.unitPrice * l.quantity)}</td>}
               </tr>
             ))}
           </tbody>
