@@ -62,7 +62,7 @@ export default async function LettrePage() {
                 <tr>
                   <th scope="col">Date</th>
                   <th scope="col">Objet</th>
-                  <th scope="col">Inscrites</th>
+                  <th scope="col" className="table__nombre">Inscrites</th>
                 </tr>
               </thead>
               <tbody>
@@ -72,7 +72,7 @@ export default async function LettrePage() {
                       <When iso={e.at} />
                     </td>
                     <th scope="row">{e.sujet}</th>
-                    <td>{e.nombre}</td>
+                    <td className="table__nombre">{e.nombre}</td>
                   </tr>
                 ))}
               </tbody>

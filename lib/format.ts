@@ -34,6 +34,21 @@ export function formatDate(iso: string, locale: Locale = DEFAULT_LOCALE): string
   return dateLong(locale).format(new Date(iso));
 }
 
+/**
+ * Période en clair, sans répéter ce qui est commun aux deux dates ni tiret : « le 2 novembre 2026 »,
+ * « du 4 au 11 novembre 2026 », « du 26 octobre au 2 novembre 2026 », « du 28 décembre 2026 au
+ * 4 janvier 2027 ». En français (l'Atelier) ; jour, mois et année lus avec la même règle que formatDate.
+ */
+export function formatDateRange(fromIso: string, toIso: string): string {
+  const to = formatDate(toIso);
+  if (formatDate(fromIso) === to) return `le ${to}`;
+  const parts = (iso: string) => Object.fromEntries(dateLong(DEFAULT_LOCALE).formatToParts(new Date(iso)).map((p) => [p.type, p.value]));
+  const a = parts(fromIso);
+  const b = parts(toIso);
+  const from = a.year !== b.year ? formatDate(fromIso) : a.month !== b.month ? `${a.day} ${a.month}` : a.day;
+  return `du ${from} au ${to}`;
+}
+
 export function formatMonth(iso: string, locale: Locale = DEFAULT_LOCALE): string {
   return dateMonth(locale).format(new Date(iso.length === 7 ? `${iso}-01` : iso));
 }

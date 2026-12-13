@@ -5,6 +5,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { compterParEtape, correspond, dansPeriode, filtrerCommandes, gestesPossibles, historique, jourDeParis } from "@/lib/admin/commandes";
+import { formatDateRange } from "@/lib/format";
 
 type S = "pending" | "paid" | "in_production" | "ready" | "shipped" | "delivered" | "returned" | "refunded" | "blocked";
 const cmd = (number: string, status: S, createdAt: string, name = "Hélène Durand", titre = "La robe Odessa") => ({ number, status, createdAt, name, email: `${name.split(" ")[0].toLowerCase()}@exemple.fr`, lines: [{ title: titre }] });
@@ -76,3 +77,10 @@ test("gestes d'argent : annuler avant le départ, rembourser après la livraison
   assert.deepEqual(gestesPossibles({ status: "blocked", payment: { prestataire: "stripe", statut: "reussi" } }), ["annuler-rembourser"]);
 });
 
+test("fin prévue en clair, sans répéter le mois ni l'année communs, sans tiret", () => {
+  assert.equal(formatDateRange("2026-11-04T12:00:00Z", "2026-11-11T12:00:00Z"), "du 4 au 11 novembre 2026");
+  assert.equal(formatDateRange("2026-10-26T12:00:00Z", "2026-11-02T12:00:00Z"), "du 26 octobre au 2 novembre 2026");
+  assert.equal(formatDateRange("2026-12-28T12:00:00Z", "2027-01-04T12:00:00Z"), "du 28 décembre 2026 au 4 janvier 2027");
+  assert.equal(formatDateRange("2026-11-02T12:00:00Z", "2026-11-02T12:00:00Z"), "le 2 novembre 2026");
+  for (const t of [formatDateRange("2026-11-04T12:00:00Z", "2026-11-11T12:00:00Z")]) assert.doesNotMatch(t, /[–—-]/);
+});

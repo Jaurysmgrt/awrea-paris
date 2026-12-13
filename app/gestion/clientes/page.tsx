@@ -130,8 +130,8 @@ export default async function ClientesPage({ searchParams }: { searchParams: Pro
                 <tr role="row">
                   <th scope="col" role="columnheader">Cliente</th>
                   <th scope="col" role="columnheader">Catégorie</th>
-                  <th scope="col" role="columnheader">Commandes</th>
-                  <th scope="col" role="columnheader">Montant</th>
+                  <th scope="col" role="columnheader" className="table__nombre">Commandes</th>
+                  <th scope="col" role="columnheader" className="table__nombre">Montant</th>
                   <th scope="col" role="columnheader">Dernière commande</th>
                   <th scope="col" role="columnheader">Lettre</th>
                 </tr>
@@ -151,9 +151,9 @@ export default async function ClientesPage({ searchParams }: { searchParams: Pro
                       {c.segment === "vip" ? <> <span className="status status--done">VIP</span></> : null}
                       {c.cercleMember ? <span className="t-note table__detail">Membre du Cercle</span> : null}
                     </td>
-                    <td role="cell" data-titre="Commandes">{c.ordersCount}</td>
-                    <td role="cell" data-titre="Montant">{formatPrice(c.totalSpent)}</td>
-                    <td role="cell" data-titre="Dernière commande">{c.lastOrderAt ? <When iso={c.lastOrderAt} /> : "Aucune"}</td>
+                    <td role="cell" className="table__nombre" data-titre="Commandes">{c.ordersCount}</td>
+                    <td role="cell" className="table__nombre" data-titre="Montant">{formatPrice(c.totalSpent)}</td>
+                    <td role="cell" className="table__date" data-titre="Dernière commande">{c.lastOrderAt ? <When iso={c.lastOrderAt} /> : "Aucune"}</td>
                     <td role="cell" data-titre="Lettre">{libelleLettre(c.lettre)}</td>
                   </tr>
                 ))}
@@ -182,20 +182,20 @@ export default async function ClientesPage({ searchParams }: { searchParams: Pro
             <thead>
               <tr>
                 <th scope="col">Source</th>
-                <th scope="col">Commandes</th>
-                <th scope="col">Chiffre d’affaires</th>
-                <th scope="col">Part</th>
-                <th scope="col">Panier moyen</th>
+                <th scope="col" className="table__nombre">Commandes</th>
+                <th scope="col" className="table__nombre">Chiffre d’affaires</th>
+                <th scope="col" className="table__nombre">Part</th>
+                <th scope="col" className="table__nombre">Panier moyen</th>
               </tr>
             </thead>
             <tbody>
               {sources.map((r) => (
                 <tr key={r.source}>
                   <th scope="row">{r.label}</th>
-                  <td>{r.orders}</td>
-                  <td>{formatPrice(r.revenue)}</td>
-                  <td>{totalSources ? Math.round((r.revenue / totalSources) * 100) : 0} %</td>
-                  <td>{formatPrice(Math.round(r.revenue / Math.max(1, r.orders)))}</td>
+                  <td className="table__nombre">{r.orders}</td>
+                  <td className="table__nombre">{formatPrice(r.revenue)}</td>
+                  <td className="table__nombre">{totalSources ? Math.round((r.revenue / totalSources) * 100) : 0} %</td>
+                  <td className="table__nombre">{formatPrice(Math.round(r.revenue / Math.max(1, r.orders)))}</td>
                 </tr>
               ))}
             </tbody>

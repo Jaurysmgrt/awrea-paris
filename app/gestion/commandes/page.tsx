@@ -9,7 +9,7 @@ import { getOrdersWithSource, statusLabel, trackingUrl } from "@/lib/commerce/or
 import { PastillePaiement } from "@/components/admin/PaiementCommande";
 import { withStages } from "@/lib/store/order-stages";
 import { nextStage, orderTimeline, type OrderTimeline } from "@/lib/customers/order-timeline";
-import { formatDate, formatPrice } from "@/lib/format";
+import { formatDate, formatDateRange, formatPrice } from "@/lib/format";
 import { ActionButton } from "@/components/admin/ActionButton";
 import { When } from "@/components/admin/Status";
 import { atelierHref, atelierApi } from "@/lib/admin/path";
@@ -19,13 +19,24 @@ import { compterParEtape, estEtape, estPeriode, ETAPES_FILTRE, filtrerCommandes,
 
 export const dynamic = "force-dynamic";
 
-/** Fin de confection prévue, en clair : « 2 novembre 2026 » ou « 26 octobre au 2 novembre 2026 ». */
+/** Fin de confection prévue, en clair : « le 2 novembre 2026 » ou « du 4 au 11 novembre 2026 ». */
 function estimateText(t: OrderTimeline): string | null {
-  if (!t.estimate) return null;
-  const from = formatDate(t.estimate.from);
-  const to = formatDate(t.estimate.to);
-  return from === to ? `le ${to}` : `du ${from} au ${to}`;
+  return t.estimate ? formatDateRange(t.estimate.from, t.estimate.to) : null;
 }
+
+/**
+ * Pastille de l'étape, en trois degrés (revue du 13/12, ce qui attend la créatrice d'abord) : pleine
+ * pour ce qui demande d'agir tout de suite (commande en attente de son appel), au filet pour une
+ * commande en cours, effacée pour une commande terminée qui n'attend plus rien.
+ */
+function classeEtape(status: Order["status"]): string {
+  if (status === "blocked") return "status status--alerte";
+  if (status === "shipped" || status === "delivered" || status === "refunded") return "status status--info";
+  return "status";
+}
+
+/** La fin prévue n'a de sens que pendant la confection : rien n'est écrit pour les autres étapes. */
+const EN_CONFECTION: ReadonlySet<Order["status"]> = new Set(["paid", "in_production"]);
 
 /** Geste suivant d'une commande depuis la liste ; l'expédition s'ouvre sur la fiche (suivi, confirmation). */
 function NextAction({ order }: { order: Order }) {
@@ -149,7 +160,7 @@ export default async function CommandesPage({ searchParams }: { searchParams: Pr
                 <th scope="col" role="columnheader">Commande</th>
                 <th scope="col" role="columnheader">Cliente</th>
                 <th scope="col" role="columnheader">Pièces</th>
-                <th scope="col" role="columnheader">Total</th>
+                <th scope="col" role="columnheader" className="table__nombre">Total</th>
                 <th scope="col" role="columnheader">Étape</th>
                 <th scope="col" role="columnheader">À faire</th>
               </tr>
@@ -172,12 +183,12 @@ export default async function CommandesPage({ searchParams }: { searchParams: Pr
                     <td role="cell" data-titre="Pièces">{o.lines.map((l) => `${l.title} (${l.size})`).join(", ")}{o.gift?.wrap ? <><br /><span className="t-note">Cadeau : « {o.gift.message} »</span></> : null}</td>
                     <td role="cell" className="table__nombre" data-titre="Total">{formatPrice(o.total)}</td>
                     <td role="cell" data-titre="Étape">
-                      <span className={`status status--${o.status === "blocked" ? "pending" : o.status === "delivered" || o.status === "shipped" ? "done" : "info"}`}>{statusLabel[o.status]}</span>
+                      <span className={classeEtape(o.status)}>{statusLabel[o.status]}</span>
                       {/* paiement Stripe pas (ou plus) réussi : visible sans ouvrir la fiche */}
                       {o.payment && o.payment.prestataire === "stripe" && o.payment.statut !== "reussi" ? <> <PastillePaiement statut={o.payment.statut} /></> : null}
-                      {timeline.late ? <> <span className="status status--pending">En retard</span></> : null}
-                      <span className="t-note table__detail">{estimate ? `Fin prévue ${estimate}` : "Aucune fin prévue"}</span>
-                      {url ? <a href={url} className="text-link t-note" target="_blank" rel="noopener noreferrer">Suivi {o.shipping.carrier}</a> : null}
+                      {timeline.late ? <> <span className="status status--alerte">En retard</span></> : null}
+                      {estimate ? <span className="t-note table__detail">Fin prévue {estimate}</span> : EN_CONFECTION.has(o.status) ? <span className="t-note table__detail">Aucune fin prévue</span> : null}
+                      {url ? <span className="t-note table__detail"><a href={url} className="text-link" target="_blank" rel="noopener noreferrer">Suivi {o.shipping.carrier}</a></span> : null}
                     </td>
                     <td role="cell" data-titre="À faire">
                       <div className="table__gestes">
