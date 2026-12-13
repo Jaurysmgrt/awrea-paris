@@ -338,7 +338,7 @@
     flex: none;
     width: var(--spacing-xs);
     height: var(--spacing-xs);
-    transition: rotate var(--dur) var(--ease);
+    transition: rotate var(--dur-vif) var(--ease);
   }
   [aria-expanded="true"] > .chevron {
     rotate: 180deg;
@@ -558,10 +558,12 @@
     background: var(--bg);
     border-bottom: var(--border-width-hair) solid var(--line);
     clip-path: inset(0 0 100% 0);
-    transition: clip-path var(--dur) var(--ease);
+    /* le panneau se referme à la vitesse d'un geste et s'ouvre un peu plus posément (13/12) */
+    transition: clip-path var(--dur-vif) var(--ease);
   }
   .search[data-open="true"] .search__panel {
     clip-path: inset(0 0 0 0);
+    transition-duration: var(--dur-panneau);
   }
   @starting-style {
     .search[data-open="true"] .search__panel {
@@ -1110,13 +1112,15 @@
     color: var(--fg);
     background: var(--bg);
     transform: translateX(100%);
+    /* fermeture à la vitesse d'un geste, ouverture un peu plus posée (13/12 : 0,8 s paraissait lent) */
     transition:
-      transform var(--dur) var(--ease),
-      overlay var(--dur) allow-discrete,
-      display var(--dur) allow-discrete;
+      transform var(--dur-vif) var(--ease),
+      overlay var(--dur-vif) allow-discrete,
+      display var(--dur-vif) allow-discrete;
   }
   .drawer[open] {
     transform: none;
+    transition-duration: var(--dur-panneau);
   }
   @starting-style {
     .drawer[open] {
@@ -1127,12 +1131,13 @@
     background: color-mix(in oklab, var(--color-ink) 55%, transparent);
     opacity: 0;
     transition:
-      opacity var(--dur) var(--ease),
-      overlay var(--dur) allow-discrete,
-      display var(--dur) allow-discrete;
+      opacity var(--dur-vif) var(--ease),
+      overlay var(--dur-vif) allow-discrete,
+      display var(--dur-vif) allow-discrete;
   }
   .drawer[open]::backdrop {
     opacity: 1;
+    transition-duration: var(--dur-panneau);
   }
   @starting-style {
     .drawer[open]::backdrop {

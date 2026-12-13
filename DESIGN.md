@@ -192,7 +192,11 @@ par la mannequin (`product.model`, donnée par la Maison) s'affiche sous le choi
 | Logo | `components/brand/Logo.tsx`, `.logo-mask` | fichier officiel en masque, couleur du texte ; proportions du fichier (708:293 pour le logo entier, 380:325 pour le monogramme) ; le conteneur fixe la hauteur (`--logo-h` : `--size-logo`, 48 px, dans l'Atelier, le bon de livraison et le pied de page ; jamais moins, sinon « PARIS » devient illisible) ; nom accessible « Awrea Paris » ; e-mails : le fichier PNG (`awrea-logo-blanc.png` sur la bande noire), jamais une police |
 
 Chaque primitive suit le mode Nuit par les rôles de couleur (`--fg`, `--bg`, `--fg-soft`, `--line`)
-et les animations apaisées par la durée unique (`--dur`).
+et les animations apaisées par la durée unique (`--dur`). Trois vitesses en découlent (revue du 13/12) :
+`--dur-vif` (0,32 s) pour la réponse d'un geste (survols, flèches, cases, fermeture d'un panneau),
+`--dur-panneau` (0,48 s) pour l'ouverture du panier et de la recherche, `--dur` (0,8 s) pour les photos
+et les fondus, `--dur-ambiance` (1 s) pour le fond qui passe au noir du soir ; une seule courbe, `--ease`,
+qui part vite et se pose sans rebond.
 
 ### Contrôles automatiques
 

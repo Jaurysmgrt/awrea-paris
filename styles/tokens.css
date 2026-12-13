@@ -216,6 +216,7 @@
   --dur-breath: calc(var(--dur) * 3); /* respirations ambiantes (points du shop the look, défilement) */
   --dur-stagger: calc(var(--dur) / 12); /* décalage entre éléments d’une même apparition */
   --dur-vif: calc(var(--dur) * 0.4); /* survols, menus, recherche : la réponse d'un geste, 0,32 s */
+  --dur-panneau: calc(var(--dur) * 0.6); /* panier, recherche : un panneau qui s'ouvre, 0,48 s ; il se referme en --dur-vif (13/12) */
   --dur-ambiance: calc(var(--dur) * 1.25); /* glissement du fond d'une ambiance à l'autre, 1 s */
 
   /* VERRE LIQUIDE, en calque d'atelier (demandes de la créatrice du 06/12 : « liquid glass » sur
