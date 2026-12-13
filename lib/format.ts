@@ -2,8 +2,8 @@ import { identity } from "@/content/brand/identity";
 import { DEFAULT_LOCALE, INTL_LOCALE, type Locale } from "@/lib/i18n/routing";
 
 /**
- * Formats de la Maison dans chaque langue : le français par défaut (« 70,00 € », « 6 septembre
- * 2026 »), l'anglais britannique sous /en (« €70.00 », « 6 September 2026 »). La devise reste
+ * Formats de la Maison dans chaque langue : le français par défaut (« 70 € », « 9,90 € », « 6 septembre
+ * 2026 »), l'anglais britannique sous /en (« €70 », « 6 September 2026 »). La devise reste
  * toujours l'euro.
  */
 const intlOf = (locale: Locale) => (locale === DEFAULT_LOCALE ? identity.locale : INTL_LOCALE[locale]);
@@ -17,14 +17,17 @@ const memo = <T>(make: (locale: Locale) => T) => {
 };
 
 const euroCents = memo((l) => new Intl.NumberFormat(intlOf(l), { style: "currency", currency: identity.currency, minimumFractionDigits: 2, maximumFractionDigits: 2 }));
+const euroRonds = memo((l) => new Intl.NumberFormat(intlOf(l), { style: "currency", currency: identity.currency, minimumFractionDigits: 0, maximumFractionDigits: 0 }));
 
 /**
- * Montant en centimes → « 70,00 € » (« €70.00 » en anglais), toujours avec ses centimes (format des
- * maquettes de la Maison). Les espaces fines insécables d'Intl (absentes de nos polices) deviennent
- * des espaces insécables.
+ * Montant en centimes → « 70 € » (« €70 » en anglais) pour un compte rond, « 9,90 € » sinon : plus
+ * de « ,00 » inutile (décision du 13/12, à la place du format « 70,00 € » des maquettes). Les pièces
+ * comptables (factures, avoirs, paiements) gardent toujours leurs centimes : `{ centimes: true }`.
+ * Les espaces fines insécables d'Intl (absentes de nos polices) deviennent des espaces insécables.
  */
-export function formatPrice(cents: number, locale: Locale = DEFAULT_LOCALE): string {
-  return euroCents(locale).format(cents / 100).replace(/[\u202f ]/g, "\u00a0");
+export function formatPrice(cents: number, locale: Locale = DEFAULT_LOCALE, { centimes = false }: { centimes?: boolean } = {}): string {
+  const f = !centimes && cents % 100 === 0 ? euroRonds(locale) : euroCents(locale);
+  return f.format(cents / 100).replace(/[\u202f ]/g, "\u00a0");
 }
 
 const dateLong = memo((l) => new Intl.DateTimeFormat(intlOf(l), { day: "numeric", month: "long", year: "numeric" }));

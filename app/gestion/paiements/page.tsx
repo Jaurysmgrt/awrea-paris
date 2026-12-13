@@ -7,6 +7,9 @@ import { formatPrice } from "@/lib/format";
 import { atelierHref } from "@/lib/admin/path";
 import { boutiqueReelle, paiementEnLigne, raisonPaiementFerme, stripeEnTest } from "@/lib/config/boutique";
 
+/** pièce comptable : toujours avec les centimes (« 70,00 € »), même pour un compte rond */
+const montant = (cents: number) => formatPrice(cents, undefined, { centimes: true });
+
 /**
  * Atelier › Commandes › Paiements : l'état des paiements de chaque commande (réussis, en attente,
  * échoués, remboursés, contestés) et l'historique des événements reçus de Stripe, avec les
@@ -84,8 +87,8 @@ export default async function PaiementsPage() {
                       </th>
                       <td>{quand(o.createdAt)}</td>
                       <td>
-                        {formatPrice(p.montant)}
-                        {p.rembourse ? <span className="t-note"> ({formatPrice(p.rembourse)} remboursés)</span> : null}
+                        {montant(p.montant)}
+                        {p.rembourse ? <span className="t-note"> ({montant(p.rembourse)} remboursés)</span> : null}
                       </td>
                       <td>
                         <PastillePaiement statut={p.statut} />
@@ -123,7 +126,7 @@ export default async function PaiementsPage() {
                     {e.numero}
                   </Link>{" "}
                   · {e.resume}
-                  {e.montant !== undefined ? ` · ${formatPrice(e.montant)}` : ""}
+                  {e.montant !== undefined ? ` · ${montant(e.montant)}` : ""}
                   {e.test ? " · test" : ""}
                   {e.reference ? <code className="t-note"> {e.reference}</code> : null}
                 </span>

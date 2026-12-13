@@ -21,6 +21,9 @@ import { palette } from "@/styles/tokens";
 import { formatDate, formatPrice } from "@/lib/format";
 import { invoiceLayout, type Invoice } from "./calcul";
 
+/** pièce comptable : toujours avec les centimes (« 70,00 € »), même pour un compte rond */
+const montant = (cents: number) => formatPrice(cents, undefined, { centimes: true });
+
 const hex = (h: string) => rgb(parseInt(h.slice(1, 3), 16) / 255, parseInt(h.slice(3, 5), 16) / 255, parseInt(h.slice(5, 7), 16) / 255);
 const INK = hex(palette.ink);
 const SOFT = hex(palette.taupeDeep);
@@ -176,9 +179,9 @@ export async function invoicePdf(inv: Invoice): Promise<Uint8Array> {
     y -= 18;
     text(r.title, M, 12, body);
     right(String(r.quantity), colX.qty, 11);
-    right(formatPrice(r.unit), colX.unit, 11);
+    right(montant(r.unit), colX.unit, 11);
     if (r.vatRate !== undefined) right(`${Math.round(r.vatRate * 1000) / 10} %`, colX.vat, 11);
-    right(formatPrice(r.total), colX.total, 11);
+    right(montant(r.total), colX.total, 11);
     if (r.detail) {
       y -= 14;
       text(r.detail, M, 10, body, SOFT);
@@ -194,7 +197,7 @@ export async function invoicePdf(inv: Invoice): Promise<Uint8Array> {
   const totalsX = W - M - 240;
   for (const t of layout.totals) {
     text(t.label, totalsX, t.strong ? 14 : 11, body);
-    right(formatPrice(t.amount), colX.total, t.strong ? 14 : 11, body);
+    right(montant(t.amount), colX.total, t.strong ? 14 : 11, body);
     y -= 17;
   }
 

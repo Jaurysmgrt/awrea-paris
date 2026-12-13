@@ -123,7 +123,7 @@ l'œil sur les captures de la page Livraison et retours, de la fiche et de l'acc
   (`--tracking-label`, la moitié d'avant : l'ouverture que leur dessin demande pour rester
   lisibles) ; `--tracking-wide` `0,08 em` (numéro d'un certificat).
 - Chiffres : Mulish a des chiffres alignés ; les prix et les tableaux les demandent
-  aussi explicitement (« 70,00 € »).
+  aussi explicitement (« 70 € », « 9,90 € » ; factures et paiements « 70,00 € »).
 
 ### Couleurs
 
@@ -175,7 +175,7 @@ par la mannequin (`product.model`, donnée par la Maison) s'affiche sous le choi
 | Étapes de confection (« Made to Order ») | `app/(site)/sur-commande/Frise.tsx`, `frise.module.css`, `Delais.tsx`, `sur-commande.module.css` | cahier du 23/11/2026, refonte du 07/12 (« revoit le design de la page carrément », « rajoute des photos pour éviter que ça fasse trop texte »), sous l'ancre `#etapes` : l'en-tête au fer à gauche (surtitre, titre, introduction), puis les cinq étapes en images, comme les pages d'un magazine : chacune sa photographie de l'atelier en noir et blanc (portrait) et, à côté, son grand numéro dans la police des titres, son nom en étiquette, sa phrase en titre et son texte (mots officiels inchangés) ; sur ordinateur (dès 1024 px), la photo et le texte côte à côte, la photo passant d'un côté à l'autre d'une étape à la suivante ; sur téléphone, la photo puis le texte ; les photos seules, sans icônes (l'un ou l'autre, pas les deux). « Le temps de la création » (`#delais`) : confection, préparation et expédition, livraison selon le mode (lue dans `content/settings.ts`), trois lignes à filet fin, l'icône et le nom à gauche, le contenu à droite. Rien ne bouge au défilement |
 | Sommaire des pages légales | `LegalView`, `.legal__toc` | deux niveaux (rubriques numérotées quand les titres ne le sont pas, intertitres en retrait) ; à gauche du texte et toujours visible sur ordinateur, au-dessus sur téléphone |
 | Cartes de la page collection | `.media--card`, `.product-card__media` | photo aux angles arrondis (16 px) ; `.media--soft` pour les vignettes (8 px) |
-| Carte « Le body Aura, 70,00 € » | `components/commerce/ProductCard.tsx`, `.product-card__body` | sous la photo, au fer à gauche : la pastille « Nouveau », le nom dans la police des textes, 18 px (`.t-body`), le prix à la ligne, puis le délai de fabrication (`.product-card__lead`) |
+| Carte « Le body Aura, 70 € » | `components/commerce/ProductCard.tsx`, `.product-card__body` | sous la photo, au fer à gauche : la pastille « Nouveau », le nom dans la police des textes, 18 px (`.t-body`), le prix à la ligne, puis le délai de fabrication (`.product-card__lead`) |
 | Mention « visuel provisoire » | `ProvisionalNote`, `.visuel-provisoire` | note de 16 px en texte secondaire, sur sa ligne, juste sous la photo provisoire, jamais en surimpression ; `Media` l'ajoute avec la prop `provisoire` |
 | Titres « Contact », « Collection Hypnotic Lace » | `PageHeader` (`.page-head--center`) | très grand titre en Cormorant Garamond Light, centré ; `align="left"` quand une photo ou un formulaire l'accompagne ; `giant` pour les pages éditoriales |
 | Filtres « Catégorie + », « Prix + » | `.disclosure` | intitulé en bas de casse, filet fin dessous, « + » fermé, « − » ouvert ; `.disclosure--question` (FAQ) : question en Cormorant Garamond italique 25 / 32 px |
@@ -187,7 +187,7 @@ par la mannequin (`product.model`, donnée par la Maison) s'affiche sous le choi
 | Lettre « Suivez-nous » (maquette NEWSLETTER) | `NewsletterBlock`, `NewsletterForm` (`components/ui/NewsletterForm.tsx`) | surtitre, titre et formulaire complet (Nom, Prénom, E-mail, Téléphone facultatif, consentement, `.btn--block`) ; version compacte (`compact`) : e-mail et consentement, dans le pied de page, sur l'accueil et dans les blocs de l'éditeur (07/12 : une seule version visible, la courte ; le formulaire complet ne sert plus qu'à la page Bientôt) ; textes dans `content/site/fr/site.json` (clé `lettre`) |
 | Intitulés « LA MARQUE », « SERVICE CLIENT » | `.t-label`, `.eyebrow` | capitales 16 px, interlettrage léger (0,04 em) |
 | Tailles, options | `.chip`, `.segmented` | pilules au filet, pleines une fois choisies |
-| Prix « 70,00 € » | `.price` | 18 px, chiffres alignés |
+| Prix « 70 € » (« 9,90 € » avec des centimes) | `.price` | 18 px, chiffres alignés |
 | Nom de pièce « Le body Aura » (cartes, lignes) | `.t-body` ou la classe de la carte | police des textes, 18 px, comme la maquette ; jamais la police des titres sous 25 px |
 | Logo | `components/brand/Logo.tsx`, `.logo-mask` | fichier officiel en masque, couleur du texte ; proportions du fichier (708:293 pour le logo entier, 380:325 pour le monogramme) ; le conteneur fixe la hauteur (`--logo-h` : `--size-logo`, 48 px, dans l'Atelier, le bon de livraison et le pied de page ; jamais moins, sinon « PARIS » devient illisible) ; nom accessible « Awrea Paris » ; e-mails : le fichier PNG (`awrea-logo-blanc.png` sur la bande noire), jamais une police |
 

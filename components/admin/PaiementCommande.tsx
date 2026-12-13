@@ -1,6 +1,9 @@
 import { formatPrice } from "@/lib/format";
 import { LIBELLE_STATUT_PAIEMENT, lienStripe, type Paiement, type StatutPaiement } from "@/lib/paiement/types";
 
+/** pièce comptable : toujours avec les centimes (« 70,00 € »), même pour un compte rond */
+const montant = (cents: number) => formatPrice(cents, undefined, { centimes: true });
+
 /**
  * Paiement d'une commande dans l'Atelier (ordinateur et application) : statut, montant, part
  * remboursée, moyen employé, références Stripe, lien vers le tableau de bord Stripe, historique des
@@ -46,8 +49,8 @@ export function PaiementCommande({ paiement, moyenAncien }: { paiement?: Paiemen
         <div>
           <dt className="t-label">Montant</dt>
           <dd>
-            {formatPrice(paiement.montant)}
-            {paiement.rembourse ? <span className="t-note">, dont {formatPrice(paiement.rembourse)} remboursés</span> : null}
+            {montant(paiement.montant)}
+            {paiement.rembourse ? <span className="t-note">, dont {montant(paiement.rembourse)} remboursés</span> : null}
           </dd>
         </div>
         {paiement.moyen ? (
@@ -81,7 +84,7 @@ export function PaiementCommande({ paiement, moyenAncien }: { paiement?: Paiemen
                 <span className="t-note">{quand(e.at)}</span>
                 <span>
                   {e.resume}
-                  {e.montant !== undefined ? ` · ${formatPrice(e.montant)}` : ""}
+                  {e.montant !== undefined ? ` · ${montant(e.montant)}` : ""}
                 </span>
               </li>
             ))}

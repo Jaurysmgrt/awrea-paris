@@ -15,6 +15,7 @@ import { organizationSchema, websiteSchema } from "@/lib/seo/schema";
 import { getDoc, isEditing } from "@/lib/edition/read";
 import { Justification } from "@/components/ui/Justification";
 import { Ambiance } from "@/components/signature/Ambiance";
+import { CouleurNavigateur } from "@/components/signature/CouleurNavigateur";
 import { ApparitionPhotos } from "@/components/signature/ApparitionPhotos";
 
 type SiteTexts = typeof import("@/content/site/fr/site.json");
@@ -47,6 +48,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
               {editing ? null : <Privilege />}
               <Justification active={!editing} />
               <Ambiance active={!editing} />
+              <CouleurNavigateur />
               <ApparitionPhotos active={!editing} />
               <Suspense fallback={null}>
                 {/* mode Édition et aperçu des brouillons : aucune mesure d'audience (pièces non dévoilées) */}
