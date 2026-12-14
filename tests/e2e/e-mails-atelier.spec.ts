@@ -23,7 +23,7 @@ test("E-mails : la lettre, les inscrites, les envoyés et les automatiques", asy
 
   // l'essai part à la créatrice connectée
   await page.getByRole("button", { name: "M’envoyer un essai" }).click();
-  await expect(page.locator(".lettre__actions").getByRole("status")).toContainText("Essai envoyé à contact@awreaparis.com");
+  await expect(page.locator(".lettre__actions").getByRole("status")).toContainText("Essai préparé pour contact@awreaparis.com");
   expect(outbox().some((m) => m.to === "contact@awreaparis.com")).toBeTruthy();
 
   // inscrites : le nombre, le tableau et le tableur
