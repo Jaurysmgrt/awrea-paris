@@ -112,7 +112,9 @@ test.describe("Certificats d’authenticité", () => {
     const numbers = (await links.evaluateAll((as) => as.map((a) => a.getAttribute("href")!.split("-")[2]))).map(Number).sort((a, b) => a - b);
     // d'autres commandes peuvent s'intercaler (tests en parallèle) : distincts et croissants
     expect(numbers[1]).toBeGreaterThan(numbers[0]);
-    await expect(links.first()).toContainText(/création n°\s\d{4}/);
+    // chaque pièce montre son numéro de création en titre, au-dessus du lien de son certificat (14/12)
+    await expect(page.locator(".confirmation__numero")).toHaveCount(2);
+    await expect(page.locator(".confirmation__numero").first()).toHaveText(/^Création n°\s\d{4}$/);
   });
 
   test("certificat inconnu : page introuvable ; rattachement réservé aux clientes connectées", async ({ request }) => {

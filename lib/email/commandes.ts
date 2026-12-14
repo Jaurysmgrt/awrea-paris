@@ -65,13 +65,16 @@ export async function stageEmailVars(order: Order, stage: MailedStage): Promise<
   const certificates = stage === "paid" ? await certificateCodesOfOrder(full).catch(() => []) : [];
   const traductions = certificates.length && langue !== "fr" ? await catalogueTranslations(langue) : null;
   const nom = (c: (typeof certificates)[number]) => pieceTitle(traductions, c.productHandle, c.productTitle);
+  // le numéro de création de chaque pièce, le sien seul (« création n° 0042 », document « certificat »)
+  const tc = certificates.length ? ((await readDoc("certificat", langue).catch(() => null)) as { creation?: string } | null) : null;
+  const numero = (c: (typeof certificates)[number]) => (c.creation && tc?.creation ? `, ${fill(tc.creation, { numero: c.creation }).toLowerCase()}` : "");
   // la page du certificat dans la langue de la commande
   const lien = (c: (typeof certificates)[number]) => (langue === "fr" ? c.url : absolute(localizePath(new URL(c.url).pathname, langue)));
   // en anglais, ni espace avant les deux-points ni point-virgule à la française
   const [point, deuxPoints] = langue === "fr" ? ["\u00a0; ", "\u00a0: "] : ["; ", ": "];
   const list = (items: string[]) => items.join(point);
   return {
-    certificats: list(certificates.map((c) => `${nom(c)}, ${lien(c)}`)),
+    certificats: list(certificates.map((c) => `${nom(c)}${numero(c)}, ${lien(c)}`)),
     codes: list(certificates.flatMap((c) => (c.code ? [`${nom(c)}${deuxPoints}${c.code}`] : []))),
     prenom: firstName(full),
     commande: full.number,

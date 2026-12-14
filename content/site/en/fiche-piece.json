@@ -12,15 +12,15 @@
   },
   "pourVous": {
     "titre": "Made for you",
-    "texte": "Your piece is made in your size by French artisans.",
+    "texte": "Your piece does not exist before you order it. It is made in your size by French artisans.",
     "points": [
       {
-        "icon": "bag",
-        "texte": "Made once you order"
+        "icon": "ciseaux",
+        "texte": "Made one at a time"
       },
       {
-        "icon": "ciseaux",
-        "texte": "Carefully crafted"
+        "icon": "diamond",
+        "texte": "A creation number that belongs to it alone"
       },
       {
         "icon": "coche",

@@ -5,8 +5,8 @@ import s from "./CreeePourVous.module.css";
 /**
  * « Créée pour vous » : la pièce faite sur demande, expliquée sur sa fiche, juste sous le bouton
  * d'ajout au panier (cahier de la créatrice du 23/11). Un titre court, une phrase, trois repères
- * (faite après votre commande, confectionnée avec soin, vérifiée avant son départ), chacun avec sa
- * petite icône au trait ; puis le délai de confection de la pièce, dit une seule fois sur la fiche
+ * (confectionnée une à une, son numéro de création, vérifiée avant son départ : la pièce unique, 14/12),
+ * chacun avec sa petite icône au trait ; puis le délai de confection de la pièce, dit une seule fois sur la fiche
  * (`data-delai`) et jamais présenté comme le délai total ; enfin un lien discret vers les étapes de
  * la page Savoir-faire (/sur-commande#etapes). Compact : rien n'y est replié, rien n'y est ajouté.
  * Textes : documents « fiche-piece » (pourVous, surDemande.lien) et « catalogue » (surDemande.fiche).
