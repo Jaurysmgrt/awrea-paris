@@ -1,8 +1,8 @@
 /**
- * Titre écrit au chargement : les lettres apparaissent l'une après l'autre. Ce sont de simples
- * <span> en ligne animés en opacité seule : le crénage du caractère est conservé.
- * Les lecteurs d'écran lisent le titre entier ; les lettres animées leur sont masquées.
- * Animation CSS seule (aucun JavaScript), neutralisée si les animations sont apaisées.
+ * Titre découpé en mots et en lettres (simples <span> en ligne, le crénage du caractère est
+ * conservé), affiché d'un bloc : l'effet d'écriture lettre par lettre est retiré depuis le 25/10
+ * (« trop IA », demande de la créatrice). Les lecteurs d'écran lisent le titre entier ; le
+ * découpage leur est masqué.
  */
 import { Fragment } from "react";
 import { stegaClean } from "@/lib/edition/stega";

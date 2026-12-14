@@ -29,7 +29,6 @@ export default async function MaisonPage() {
       <Section theme="ivory" as="header" className="page-header">
         <div className="container page-head page-head--center">
           <Breadcrumbs items={[{ name: t.titre, path: "/la-maison" }]} />
-          <p className="eyebrow">{t.titre}</p>
           <h1 className={`page-head__title t-display ${styles.devise}`} data-officiel>
             {t.apropos.titre.map((ligne, i) => (
               <Fragment key={ligne}>
@@ -62,7 +61,6 @@ export default async function MaisonPage() {
       <Section theme="ink" className="section--tall" labelledBy="maison-suite">
         <div className={`container ${ed.centre}`}>
           <div className={ed.tete}>
-            <p className="eyebrow">{t.suite.surtitre}</p>
             <h2 id="maison-suite" className="t-h2">
               {t.suite.titre}
             </h2>

@@ -36,7 +36,6 @@ export default async function AtelierPage() {
               <Visuel image={c.image} ratio="look" sizes="(min-width: 64rem) 45vw, (min-width: 48rem) 31rem, 100vw" />
               <div className={ed.texte}>
                 <div className={ed.tete}>
-                  <p className="eyebrow">{c.surtitre}</p>
                   <h2 id={`atelier-chapitre-${i}`} className="t-h2">
                     {c.titre}
                   </h2>
@@ -54,7 +53,6 @@ export default async function AtelierPage() {
       <Section theme="ink" className="section--tall" labelledBy="atelier-fin">
         <div className={`container ${ed.centre}`}>
           <div className={ed.tete}>
-            <p className="eyebrow">{t.fin.surtitre}</p>
             <h2 id="atelier-fin" className="t-h2">
               {t.fin.titre}
             </h2>

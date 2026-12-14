@@ -239,7 +239,6 @@ export default async function ProductPage({ params }: { params: Promise<{ handle
         <Section theme="pearl" className="section" labelledBy="look-title">
           <div className="container">
             <header className="section-head">
-              <p className="eyebrow">{t.completer.surtitre}</p>
               <h2 id="look-title" className="t-h2">
                 {t.completer.titre}
               </h2>

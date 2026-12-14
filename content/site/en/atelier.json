@@ -7,13 +7,12 @@
   "chapeau": "An Awrea piece begins on the day you order it. It takes shape in your size, in the hands of French artisans.",
   "chapitres": [
     {
-      "surtitre": "Made to order",
       "titre": "Nothing is made in advance",
       "citation": {
         "officiel": true,
         "texte": "Each piece is made to order, far from the logic of mass production."
       },
-      "texte": "Your order sets the atelier to work. The piece is cut and assembled in your size, then sent to you. No shelves stacked full, no boxes of unsold pieces.",
+      "texte": "Your order sets the atelier to work. The piece is cut and assembled in your size, then sent to you.",
       "image": {
         "src": "/media/img/aura-detail",
         "alt": "The Aura bodysuit up close, black lace sequinned with gold and black draping knotted at the bust",
@@ -23,13 +22,12 @@
       }
     },
     {
-      "surtitre": "The artisans",
       "titre": "French hands",
       "citation": {
         "officiel": true,
         "texte": "Our designs come to life in the hands of French artisans, guardians of a precious savoir-faire."
       },
-      "texte": "Lace, draping and the gleam of gilding call for steady hands. Theirs, on every piece.",
+      "texte": "Lace, draping and the gleam of gilding call for steady hands: those of the artisans who make each piece.",
       "image": {
         "src": "/media/img/sienna-detail",
         "alt": "The Sienna dress up close, black and gold lace at the high neck, the waist gathered to a point",
@@ -39,7 +37,6 @@
       }
     },
     {
-      "surtitre": "The work",
       "titre": "Time to do it well",
       "citation": {
         "officiel": true,
@@ -55,13 +52,12 @@
       }
     },
     {
-      "surtitre": "The environment",
       "titre": "Only what is desired",
       "citation": {
         "officiel": true,
         "texte": "This choice lies at the heart of our vision: to produce only what is desired, with awareness and respect for the environment. There is no stock, only creations designed for the person who wears them."
       },
-      "texte": "A piece that is ordered is a piece awaited, then worn. Nothing is produced to sleep in a storeroom.",
+      "texte": "The Maison only makes the pieces that are ordered: nothing is produced in excess.",
       "image": {
         "src": "/media/img/gaia-detail",
         "alt": "The Gaïa bodysuit up close, black jersey with bands of black lace set on the bias",
@@ -72,7 +68,6 @@
     }
   ],
   "fin": {
-    "surtitre": "Made to order",
     "titre": "Your piece, step by step",
     "texte": "From order to delivery, every step of the making can be followed in your account.",
     "cta": {

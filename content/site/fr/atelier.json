@@ -7,13 +7,12 @@
   "chapeau": "Une pièce Awrea commence le jour où vous la commandez. Elle prend forme dans votre taille, entre les mains d’artisans français.",
   "chapitres": [
     {
-      "surtitre": "Sur demande",
       "titre": "Rien n’est fabriqué d’avance",
       "citation": {
         "officiel": true,
         "texte": "Chaque pièce est créée sur demande, loin des logiques de production de masse."
       },
-      "texte": "Votre commande met l’atelier au travail. La pièce est coupée et assemblée dans votre taille, puis elle vous est envoyée. Aucune étagère pleine, aucun carton d’invendus.",
+      "texte": "Votre commande met l’atelier au travail. La pièce est coupée et assemblée dans votre taille, puis elle vous est envoyée.",
       "image": {
         "src": "/media/img/aura-detail",
         "alt": "Le body Aura de près, dentelle noire pailletée d’or et drapé noir noué sur le buste",
@@ -23,13 +22,12 @@
       }
     },
     {
-      "surtitre": "Les artisans",
       "titre": "Des mains françaises",
       "citation": {
         "officiel": true,
         "texte": "Nos modèles prennent vie entre les mains d’artisans français, gardiens d’un savoir-faire précieux."
       },
-      "texte": "La dentelle, les drapés et l’éclat de la dorure demandent des gestes sûrs. Ce sont les leurs, à chaque pièce.",
+      "texte": "La dentelle, les drapés et l’éclat de la dorure demandent des gestes sûrs : ceux des artisans qui confectionnent chaque pièce.",
       "image": {
         "src": "/media/img/sienna-detail",
         "alt": "La robe Sienna de près, dentelle noire et or au col montant, taille froncée en pointe",
@@ -39,7 +37,6 @@
       }
     },
     {
-      "surtitre": "Le travail",
       "titre": "Le temps de bien faire",
       "citation": {
         "officiel": true,
@@ -55,13 +52,12 @@
       }
     },
     {
-      "surtitre": "L’environnement",
       "titre": "Ce qui est désiré, seulement",
       "citation": {
         "officiel": true,
         "texte": "Ce choix est au cœur de notre vision : produire uniquement ce qui est désiré, avec conscience et respect de l’environnement. Il n’y a pas de stock, seulement des créations pensées pour la personne qui les porte."
       },
-      "texte": "Une pièce commandée est une pièce attendue, puis portée. Rien n’est produit pour dormir dans une réserve.",
+      "texte": "La Maison ne confectionne que les pièces commandées : rien n’est produit en trop.",
       "image": {
         "src": "/media/img/gaia-detail",
         "alt": "Le body Gaïa de près, jersey noir et bandes de dentelle noire posées en biais",
@@ -72,7 +68,6 @@
     }
   ],
   "fin": {
-    "surtitre": "Sur commande",
     "titre": "Votre pièce, étape par étape",
     "texte": "De la commande à la livraison, chaque étape de la confection se suit dans votre compte.",
     "cta": {

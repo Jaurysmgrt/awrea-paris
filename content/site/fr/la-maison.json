@@ -26,8 +26,7 @@
     ]
   },
   "suite": {
-    "surtitre": "L’atelier",
-    "titre": "Là où naissent les pièces",
+    "titre": "L’atelier",
     "texte": "Chaque pièce Awrea est créée sur demande, après votre commande, entre les mains d’artisans français.",
     "cta": {
       "label": "Entrer dans l’atelier",
