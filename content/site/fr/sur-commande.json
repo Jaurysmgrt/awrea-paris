@@ -96,12 +96,9 @@
     ]
   },
   "delais": {
-    "titre": "Le temps de la création",
-    "texte": "Le délai indiqué sur chaque pièce est celui de sa confection. Ce n’est pas le délai total : votre commande est ensuite préparée, expédiée, puis livrée.",
     "confection": {
-      "titre": "La confection",
-      "icon": "ciseaux",
-      "note": "Le délai de chaque pièce figure sur sa fiche."
+      "titre": "Le temps de confection",
+      "note": "Le délai de chaque pièce figure sur sa fiche. C’est celui de sa confection, pas le délai total : votre commande est ensuite préparée, expédiée, puis livrée."
     },
     "groupes": {
       "hauts": "Les hauts & bodies",
@@ -109,14 +106,10 @@
     },
     "valeur": "{delai}",
     "expedition": {
-      "titre": "La préparation et l’expédition",
-      "icon": "colis",
       "texte": "Une commande de plusieurs pièces part en une seule fois, quand la dernière est prête. Dès l’expédition, un e-mail vous donne le lien de suivi du transporteur."
     },
     "livraison": {
-      "titre": "La livraison",
-      "icon": "domicile",
-      "texte": "Après l’expédition, selon le mode choisi :",
+      "titre": "La livraison, après l’expédition",
       "modes": {
         "fr-colissimo": "Colissimo suivi",
         "fr-relay": "Point relais Mondial Relay",

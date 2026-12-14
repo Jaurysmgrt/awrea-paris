@@ -24,6 +24,10 @@
   align-content: center;
   max-width: var(--container-text);
 }
+/* le texte officiel de l'étape : numéro, nom, phrase et texte, l'un sous l'autre */
+.officiel {
+  display: grid;
+}
 /* le grand numéro, en chiffres alignés, dans la police des titres */
 .numero {
   font-family: var(--font-display);
@@ -41,7 +45,7 @@
 .texte :global(.t-h2) {
   margin-top: var(--spacing-xs);
 }
-.texte :global(.t-body) {
+.officiel :global(.t-body) {
   margin-top: var(--space-title);
   color: var(--fg-soft);
 }

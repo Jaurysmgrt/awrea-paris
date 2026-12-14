@@ -17,40 +17,30 @@
 .tete > * + * {
   margin-top: var(--spacing-m);
 }
-/* ancres #etapes et #delais (lien des fiches) : un peu d'air sous l'en-tête collant */
+/* ancre #etapes (lien des fiches) : un peu d'air sous l'en-tête collant */
 .ancre {
   scroll-margin-top: var(--spacing-l);
 }
-/* le temps de la création : trois lignes à filet fin, le nom du temps puis son contenu */
-.temps {
-  margin-top: var(--space-block);
-  border-bottom: var(--border-width-hair) solid var(--line);
-}
-.ligne {
+/* les durées sous le texte officiel d'une étape (Delais.tsx, demande du 14/12) : un filet fin, un
+   petit titre, les valeurs, puis la note */
+.duree {
   display: grid;
-  gap: var(--spacing-m);
-  padding-block: var(--spacing-l);
+  gap: var(--spacing-s);
+  margin-top: var(--space-block);
+  padding-top: var(--spacing-m);
   border-top: var(--border-width-hair) solid var(--line);
 }
-.repere > h3 {
-  display: flex;
-  align-items: center;
-  gap: var(--spacing-xs);
+.duree > :global(.t-label) {
   color: var(--fg);
 }
-.contenu {
-  display: grid;
-  gap: var(--spacing-xs);
-  max-width: var(--container-text);
+/* un petit titre après une note : un peu plus d'air au-dessus qu'en dessous */
+.duree > * + :global(.t-label) {
+  margin-top: var(--spacing-xs);
 }
-@media (min-width: 64rem) {
-  .ligne {
-    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
-    column-gap: calc(100% / 12);
-    align-items: baseline;
-  }
+.duree > :global(.t-note) {
+  color: var(--fg-soft);
 }
-/* une valeur du temps de la création : son nom, puis sa durée, côte à côte quand la place le permet */
+/* une durée : son nom, puis sa valeur, côte à côte quand la place le permet */
 .valeurs {
   display: grid;
   gap: var(--spacing-xs);
@@ -64,19 +54,11 @@
   column-gap: var(--spacing-m);
 }
 .valeur dt {
-  color: var(--fg);
+  color: var(--fg-soft);
 }
 .valeur dd {
-  margin: 0;
-  color: var(--fg-soft);
-}
-.valeur dd:global(.t-h3) {
+  margin: 0 0 0 auto;
   color: var(--fg);
-}
-/* l'enveloppe des conditions générales de vente, sous les trois temps */
-.enTout {
-  margin-top: var(--spacing-m);
-  color: var(--fg-soft);
 }
 /* « Choisir ma pièce », au bout de la page, centré sous les trois espaces */
 .fin {

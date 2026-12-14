@@ -56,8 +56,9 @@ test("modes de livraison : ceux des CGV (France, sans retrait), nommés dans cha
 test("le délai de confection n'est jamais présenté comme le délai total", () => {
   const fr = doc("fr", "sur-commande").delais;
   const en = doc("en", "sur-commande").delais;
-  assert.match(plain(fr.texte), /n’est pas le délai total/);
-  assert.match(plain(en.texte), /not the whole wait/);
+  // dit à l'étape de la confection, sous les délais (14/12 : les durées rangées dans la frise)
+  assert.match(plain(fr.confection.note), /pas le délai total/);
+  assert.match(plain(en.confection.note), /not the whole wait/);
   // sur la fiche : « délai de confection », suivi de l'expédition
   assert.match(plain(doc("fr", "catalogue").surDemande.fiche), /^Délai de confection : \{delai\}, avant l’expédition\.$/);
   assert.match(plain(doc("en", "catalogue").surDemande.fiche), /^Making time: \{delai\}, before dispatch\.$/);
@@ -67,7 +68,7 @@ test("icônes choisies dans les contenus : toutes connues, dans les deux langues
   for (const lang of ["fr", "en"] as const) {
     const sc = doc(lang, "sur-commande");
     const fiche = doc(lang, "fiche-piece");
-    const noms = [...sc.etapes.frise.map((e: { icon: string }) => e.icon), sc.delais.confection.icon, sc.delais.expedition.icon, sc.delais.livraison.icon, ...fiche.pourVous.points.map((p: { icon: string }) => p.icon)];
+    const noms = [...sc.etapes.frise.map((e: { icon: string }) => e.icon), ...fiche.pourVous.points.map((p: { icon: string }) => p.icon)];
     for (const n of noms) assert.ok(isIconName(n), `${lang} : icône inconnue « ${n} »`);
   }
   assert.equal(isIconName("toString"), false);

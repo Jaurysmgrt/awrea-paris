@@ -96,12 +96,9 @@
     ]
   },
   "delais": {
-    "titre": "The time of creation",
-    "texte": "The time shown on each piece is how long it takes to make. That is not the whole wait: your order is then prepared, dispatched and delivered.",
     "confection": {
-      "titre": "Making",
-      "icon": "ciseaux",
-      "note": "Each piece shows its own making time on its page."
+      "titre": "Making time",
+      "note": "Each piece shows its own making time on its page. That is not the whole wait: your order is then prepared, dispatched and delivered."
     },
     "groupes": {
       "hauts": "Tops & bodies",
@@ -109,14 +106,10 @@
     },
     "valeur": "{delai}",
     "expedition": {
-      "titre": "Preparation and dispatch",
-      "icon": "colis",
       "texte": "An order of several pieces ships all at once, when the last piece is ready. The moment it ships, an e-mail gives you the carrier’s tracking link."
     },
     "livraison": {
-      "titre": "Delivery",
-      "icon": "domicile",
-      "texte": "After dispatch, depending on the method you choose:",
+      "titre": "Delivery, after dispatch",
       "modes": {
         "fr-colissimo": "Tracked Colissimo",
         "fr-relay": "Mondial Relay pick-up point",
