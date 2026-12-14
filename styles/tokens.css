@@ -299,6 +299,12 @@
      équilibrées (demande du 06/12 : « que le texte remplisse la largeur de la page ») ; les longs
      textes de lecture gardent --measure */
   --measure-centre: 100%;
+  /* textes de lecture des pages .prose (pages pratiques et légales, journal, suivi…) sur tablette et
+     ordinateur : ils remplissent leur colonne au lieu de former un petit bloc à côté d'un grand vide
+     (demande du 14/12 : « que le texte prenne toute la page »), jusqu'à 52 em, environ 115
+     caractères ; au-delà, sur les très grands écrans, la ligne s'arrête pour que l'œil retrouve sans
+     peine le début de la suivante (l'interlignage de 32 px garde ces lignes confortables) */
+  --measure-large: 52em;
 
   /* rôles de couleur de la scène courante (bascule noir / blanc cassé) */
   --bg: var(--color-ivory);

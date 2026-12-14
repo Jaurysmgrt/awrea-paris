@@ -793,6 +793,17 @@
   .article-head .container {
     padding-bottom: 0;
   }
+  /* article du journal : sur tablette et ordinateur, la colonne de lecture s'élargit jusqu'à
+     --measure-large ; le titre, le chapeau et le texte partent du même bord (14/12) */
+  @media (min-width: 48rem) {
+    .article-head .container-prose,
+    .article-body.container-prose {
+      max-width: calc(var(--measure-large) + 2 * var(--spacing-gutter));
+    }
+    .article-head .t-lead {
+      max-width: var(--measure-large);
+    }
+  }
   .article-body > * + * {
     margin-top: var(--spacing-m);
   }
@@ -809,6 +820,10 @@
     text-align: left;
     font-size: var(--text-step-3);
     hyphens: manual;
+  }
+  /* la signature se tient sous la citation, sans toucher les jambages de la dernière ligne */
+  .pull-quote footer {
+    margin-top: var(--spacing-s);
   }
   .article-figure {
     margin-block: var(--spacing-xl);
@@ -1019,7 +1034,7 @@
   @media (min-width: 64rem) {
     /* le sommaire à gauche, la date puis le texte à droite ; l'ensemble centré sous le titre */
     .legal__layout:has(> .legal__toc) {
-      grid-template-columns: minmax(0, var(--container-sidebar)) minmax(0, var(--container-prose));
+      grid-template-columns: minmax(0, var(--container-sidebar)) minmax(0, var(--measure-large));
       grid-template-areas:
         "toc date"
         "toc body";
@@ -1098,8 +1113,9 @@
     text-decoration-thickness: var(--border-width-hair);
     text-underline-offset: 0.2em;
   }
+  /* le texte occupe toute la place à droite du sommaire, jusqu'à --measure-large (14/12) */
   .legal__body {
-    max-width: var(--container-prose);
+    max-width: var(--measure-large);
   }
   .legal__section {
     scroll-margin-top: calc(var(--header-h) + var(--spacing-s));
@@ -1516,6 +1532,8 @@
     align-items: baseline;
     gap: var(--spacing-s);
     margin-bottom: var(--spacing-m);
+    /* le filet de l'étape reprend après un blanc, sans toucher la dernière lettre du titre */
+    padding-inline-end: var(--spacing-s);
   }
   .checkout-step__title .step__num {
     font-size: var(--text-step-3);

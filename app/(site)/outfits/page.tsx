@@ -50,8 +50,8 @@ export default async function OutfitsPage() {
         ))
       ) : (
         <Section theme="ivory" className="section section--flush-top">
-          <div className="container-prose stack-m">
-            <p className="t-body">{t.vide.texte}</p>
+          <div className="container stack-m t-center">
+            <p className="t-body t-center">{t.vide.texte}</p>
             <div>
               <Link href={t.vide.lien.href} className="btn">
                 {t.vide.lien.label}
