@@ -56,8 +56,12 @@
 .valeur dt {
   color: var(--fg-soft);
 }
+/* la valeur prend la place qui reste et se range à droite, sur la ligne du nom ou seule en dessous,
+   sans marge automatique (hors de la grille de 8 px) */
 .valeur dd {
-  margin: 0 0 0 auto;
+  flex-grow: 1;
+  margin: 0;
+  text-align: right;
   color: var(--fg);
 }
 /* « Choisir ma pièce », au bout de la page, centré sous les trois espaces */
