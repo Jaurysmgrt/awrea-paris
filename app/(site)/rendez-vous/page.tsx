@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { redirect } from "next/navigation";
+import { PRISE_DE_RENDEZ_VOUS_EN_LIGNE } from "@/lib/appointments";
 import { getDoc } from "@/lib/edition/read";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { Section } from "@/components/ui/Section";
@@ -19,10 +21,14 @@ const TYPES = ["visio", "sur-mesure"] as const;
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getDoc<RendezVous>("rendez-vous", { plain: true });
-  return pageMetadata({ title: t.seo.title, description: t.seo.description, path: "/rendez-vous" });
+  const meta = pageMetadata({ title: t.seo.title, description: t.seo.description, path: "/rendez-vous" });
+  return PRISE_DE_RENDEZ_VOUS_EN_LIGNE ? meta : { ...meta, robots: { index: false, follow: true } };
 }
 
 export default async function RendezVousPage({ searchParams }: { searchParams: Promise<{ type?: string }> }) {
+  // prise de rendez-vous fermée (14/12) : redirection temporaire, pour pouvoir la rouvrir sans que
+  // les navigateurs gardent en mémoire un renvoi définitif
+  if (!PRISE_DE_RENDEZ_VOUS_EN_LIGNE) redirect("/contact");
   const t = await getDoc<RendezVous>("rendez-vous");
   const { type } = await searchParams;
   const initial = TYPES.find((x) => x === type);

@@ -61,8 +61,8 @@
       "entreLacee": "Your measurements fall between {petite} and {grande}: the piece is laced and adjusts, so we recommend {taille}.",
       "entreSatin": "Your measurements fall between {petite} and {grande}: satin does not give, so we recommend {taille}.",
       "entreSouple": "Your measurements fall between {petite} and {grande}: for an easy fall, we recommend {taille}.",
-      "nonProposee": "This size is not offered for this piece: the designer will advise you by appointment.",
-      "auDela": "Your measurements go beyond our guide: book an appointment, and the designer will answer you personally."
+      "nonProposee": "This size is not offered for this piece: write to the designer, who will answer you personally.",
+      "auDela": "Your measurements go beyond our guide: write to the designer, who will answer you personally."
     }
   },
   "achat": {

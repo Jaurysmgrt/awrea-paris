@@ -530,7 +530,7 @@ async function destinataireRelance(kind: "retour" | "sur-mesure" | "cercle", id:
       nom: m.name,
       quoi: "Accusé de la demande de sur mesure",
       document: "email-accuse-sur-mesure",
-      vars: { prenom: prenom(m.name), rendezvous: absolute("/rendez-vous?type=sur-mesure") },
+      vars: { prenom: prenom(m.name) },
       target: { type: "message", id: m.id, label: m.name, href: "atelier:/messages" },
       apres: null,
     };

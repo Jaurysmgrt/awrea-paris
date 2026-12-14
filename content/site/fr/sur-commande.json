@@ -168,8 +168,8 @@
         "titre": "Un échange privilégié.",
         "texte": "Une question sur une matière, une coupe ou une silhouette ? Échangez directement avec la créatrice.",
         "lien": {
-          "label": "Prendre rendez-vous",
-          "href": "/rendez-vous"
+          "label": "Écrire à la créatrice",
+          "href": "/contact"
         }
       }
     ],

@@ -6,6 +6,7 @@
     "panierCourt": "Panier",
     "rechercher": "Rechercher",
     "compte": "Compte",
+    "envies": "Mes envies",
     "compteur": "{libelle} : {nombre}",
     "pieces": {
       "une": "{n} pièce",
@@ -19,6 +20,36 @@
   "pied": {
     "navigation": "Pied de page",
     "copyright": "© Awrea Paris 2026",
+    "paiement": {
+      "titre": "Paiement sécurisé par Stripe",
+      "moyensLabel": "Moyens de paiement acceptés",
+      "moyens": [
+        {
+          "logo": "visa",
+          "nom": "Visa"
+        },
+        {
+          "logo": "mastercard",
+          "nom": "Mastercard"
+        },
+        {
+          "logo": "applepay",
+          "nom": "Apple Pay"
+        },
+        {
+          "logo": "googlepay",
+          "nom": "Google Pay"
+        },
+        {
+          "logo": "paypal",
+          "nom": "PayPal"
+        },
+        {
+          "logo": "klarna",
+          "nom": "Klarna"
+        }
+      ]
+    },
     "lienExterne": "{libelle}, dans un nouvel onglet"
   },
   "lettre": {

@@ -82,8 +82,9 @@ export default async function ProductPage({ params }: { params: Promise<{ handle
   // textes du document « catalogue » : affichés (marques du mode Édition) et sans marques (données structurées)
   const [t, tPlain, tf] = await Promise.all([getDoc<CatalogueTexts>("catalogue"), getDoc<CatalogueTexts>("catalogue", undefined, { plain: true }), getDoc<FicheTexts>("fiche-piece")]);
   const delai = delaiText(t, product.leadTime);
-  // dans la fenêtre du guide des tailles, à côté des tailles : le guide complet et le conseil en
-  // rendez-vous (anciennement dans « Coupe et taille », retirée le 10/11)
+  // dans la fenêtre du guide des tailles, à côté des tailles : le guide complet et un mot à la
+  // créatrice (anciennement dans « Coupe et taille », retirée le 10/11 ; plus de prise de rendez-vous
+  // depuis le 14/12, à la demande de la créatrice)
   // un seul paragraphe d'aide (parcours UX du 23/11) ; l'assistante s'ouvre d'ici, puisque son bouton
   // s'efface sur la fiche pour ne rien recouvrir
   const aideTaille = (
@@ -93,7 +94,7 @@ export default async function ProductPage({ params }: { params: Promise<{ handle
         {tf.mesures.lien}
       </Link>
       {tf.mesures.apres} {tf.conseil.avant}
-      <Link href="/rendez-vous" className="text-link">
+      <Link href="/contact" className="text-link">
         {tf.conseil.lien}
       </Link>
       {tf.conseil.apres}

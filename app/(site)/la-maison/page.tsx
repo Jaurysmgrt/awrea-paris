@@ -44,12 +44,17 @@ export default async function MaisonPage() {
       <Section theme="ivory" className="section section--flush-top" aria-label={t.titre}>
         <div className={`container ${styles.apropos}`}>
           <Visuel image={t.portrait} legende={t.legende} priority className={styles.portrait} sizes="(min-width: 64rem) 40vw, (min-width: 48rem) 31rem, 100vw" />
-          <div className={ed.texte} data-officiel>
-            {t.apropos.paragraphes.map((p) => (
-              <p key={p} className="t-body">
-                {p}
-              </p>
-            ))}
+          <div className={styles.lecture}>
+            {/* la prononciation du nom, en petite note avant le texte officiel, qui reste mot pour mot
+                (demande de la créatrice du 14/12) */}
+            <p className="t-note">{t.prononciation}</p>
+            <div className={ed.texte} data-officiel>
+              {t.apropos.paragraphes.map((p) => (
+                <p key={p} className="t-body">
+                  {p}
+                </p>
+              ))}
+            </div>
           </div>
         </div>
       </Section>

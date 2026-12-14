@@ -20,12 +20,7 @@
     "telephoneLien": "+33699557443",
     "instagramLabel": "Instagram",
     "instagram": "@awrea.paris",
-    "instagramLien": "https://www.instagram.com/awrea.paris",
-    "rendezVous": "To talk about a piece in person, the designer will see you by appointment.",
-    "rendezVousLien": {
-      "label": "Book an appointment",
-      "href": "/rendez-vous"
-    }
+    "instagramLien": "https://www.instagram.com/awrea.paris"
   },
   "formulaire": {
     "titre": "Your message",

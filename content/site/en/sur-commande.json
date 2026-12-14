@@ -168,8 +168,8 @@
         "titre": "A privileged conversation.",
         "texte": "A question about a fabric, a cut or a silhouette? Speak directly with the designer.",
         "lien": {
-          "label": "Book an appointment",
-          "href": "/rendez-vous"
+          "label": "Write to the designer",
+          "href": "/contact"
         }
       }
     ],

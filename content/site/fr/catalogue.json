@@ -61,8 +61,8 @@
       "entreLacee": "Vos mesures sont entre le {petite} et le {grande} : la pièce est lacée et s’ajuste, nous conseillons le {taille}.",
       "entreSatin": "Vos mesures sont entre le {petite} et le {grande} : le satin ne cède pas, nous conseillons le {taille}.",
       "entreSouple": "Vos mesures sont entre le {petite} et le {grande} : pour un tombé aisé, nous conseillons le {taille}.",
-      "nonProposee": "Cette taille n’est pas proposée pour cette pièce : la créatrice vous répond sur rendez-vous.",
-      "auDela": "Vos mesures dépassent notre guide : prenez rendez-vous, la créatrice vous répondra personnellement."
+      "nonProposee": "Cette taille n’est pas proposée pour cette pièce : écrivez à la créatrice, elle vous répondra personnellement.",
+      "auDela": "Vos mesures dépassent notre guide : écrivez à la créatrice, elle vous répondra personnellement."
     }
   },
   "achat": {

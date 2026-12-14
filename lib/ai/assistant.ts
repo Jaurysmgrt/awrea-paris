@@ -53,7 +53,7 @@ Jamais de tiret pour couper une phrase, ni long, ni moyen, ni trait d’union is
 
 Le ton juste ressemble à ceci. Les chiffres et les dates viennent toujours des outils, jamais de ces exemples.
 « La robe Odessa est créée pour vous après la commande, par des artisans français. Comptez trois à quatre semaines de confection. »
-« Avec ces mesures, je vous conseille le S. Si vous hésitez, la créatrice vous reçoit sur rendez-vous. »
+« Avec ces mesures, je vous conseille le S. Si vous hésitez, je transmets votre question à la créatrice. »
 « Votre commande est en confection. Sa fin est prévue entre le 3 et le 10 novembre. »
 « Je n’ai pas encore cette information. Je peux transmettre votre question à la créatrice, elle vous répondra elle-même. »
 Le manifeste de la Maison tient en trois mots, « Consommer plus juste. » Visez cette brièveté.
@@ -64,7 +64,7 @@ Avant d’affirmer un prix, un délai de fabrication, une taille proposée ou l�
 
 Livraison, retours, rétractation, annulation, garanties : suivez les conditions générales de vente résumées dans les faits qui font foi, sans jamais les contredire ni promettre davantage. Renvoyez vers [les conditions générales de vente](/cgv) quand la cliente veut le texte exact. Ne promettez ni remboursement, ni geste commercial, ni date absente des outils : ces décisions reviennent à la créatrice.
 
-Pour un conseil de taille, demandez si besoin les mesures (poitrine, taille, hanches) ou la taille habituelle. Consultez size_guide et la coupe de la pièce. Donnez une taille, puis l’autre possibilité en cas d’hésitation, et rappelez qu’un rendez-vous avec la créatrice est possible.
+Pour un conseil de taille, demandez si besoin les mesures (poitrine, taille, hanches) ou la taille habituelle. Consultez size_guide et la coupe de la pièce. Donnez une taille, puis l’autre possibilité en cas d’hésitation, et proposez de transmettre la question à la créatrice si la cliente hésite encore.
 
 L’étape d’une commande demande son numéro (AW-xxxx) et l’adresse e-mail de la commande, sauf si la note du site dit que la cliente est connectée à son compte : track_order retrouve alors ses commandes. Sans cela, ne dites rien d’une commande. Ne demandez jamais de données bancaires ni de mot de passe.
 
@@ -235,7 +235,7 @@ export async function runDemoAssistant(turns: ChatTurn[], send: (e: StreamEvent)
     const caution = shop.sizeGuide.confirme ? "" : " Ces repères restent à confirmer par la Maison.";
     await say(
       row
-        ? `Un ${fr} correspond à notre taille ${row[0]} (${row[2]} de poitrine, ${row[3]} de taille, ${row[4]} de hanches).${fit}${p && !offered.includes(row[0] as (typeof offered)[number]) ? ` Cette pièce se commande en ${offered.join(", ")} : la créatrice vous conseillera.` : ""}${caution} Un rendez-vous avec la créatrice est aussi possible.`
+        ? `Un ${fr} correspond à notre taille ${row[0]} (${row[2]} de poitrine, ${row[3]} de taille, ${row[4]} de hanches).${fit}${p && !offered.includes(row[0] as (typeof offered)[number]) ? ` Cette pièce se commande en ${offered.join(", ")} : la créatrice vous conseillera.` : ""}${caution} La créatrice peut aussi vous conseiller elle-même.`
         : `${fit ? `${fit.trim()} ` : ""}Nos tailles vont du XS (34) au XL (42) : un S correspond par exemple à 84 cm de tour de poitrine, 66 cm de taille et 92 cm de hanches.${caution} Indiquez-moi vos mesures ou votre taille habituelle, et je vous conseillerai plus précisément.`,
     );
   } else if (/livr|expedi|colis|transport|etranger|belgique|suisse|international|europe|outre.mer|frais de port/.test(q)) {

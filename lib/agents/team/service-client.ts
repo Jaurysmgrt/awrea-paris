@@ -84,7 +84,7 @@ function demoDecision(m: InboxMessage, order: Order | null, products: Product[])
     return { intent: /annul/.test(q) ? "annulation" : "reclamation", sensitive: true, sensitive_reason: "Message sensible (mécontentement, presse ou annulation).", confidence: "faible", subject: "Votre message", reply: `${hello}\n\nMerci de nous avoir écrit. La créatrice lit votre message et vous répond elle-même, sous 48 heures ouvrées.\n\n${sign}`, refund_requested: false, note_for_creator: "Réponse personnelle recommandée. Annulation : possible dans les deux jours qui suivent l’acceptation de la commande, tant qu’elle n’est pas livrée (article 3 des conditions générales de vente)." };
   }
   if (/sur.mesure|rendez|essayage/.test(q)) {
-    return { intent: "rendez_vous", sensitive: true, sensitive_reason: "Rendez-vous à fixer dans l’agenda de la créatrice.", confidence: "moyenne", subject: "Votre rendez-vous avec la créatrice", reply: `${hello}\n\nMerci pour votre demande. La créatrice vous propose un moment sous 48 heures ouvrées. Vous pouvez aussi choisir vous-même votre créneau sur la page « Prendre rendez-vous » de notre site.\n\n${sign}`, refund_requested: false, note_for_creator: "Proposer un créneau." };
+    return { intent: "rendez_vous", sensitive: true, sensitive_reason: "Rendez-vous à fixer dans l’agenda de la créatrice.", confidence: "moyenne", subject: "Votre rendez-vous avec la créatrice", reply: `${hello}\n\nMerci pour votre demande. La créatrice vous écrit elle-même sous 48 heures ouvrées pour convenir d’un moment.\n\n${sign}`, refund_requested: false, note_for_creator: "Proposer un créneau." };
   }
   if (order && order.email.toLowerCase() === m.email.toLowerCase()) {
     const url = trackingUrl(order.shipping.carrier, order.shipping.tracking);

@@ -165,8 +165,9 @@
     grid-area: menu;
     justify-self: start;
   }
-  /* à droite : l'icône de compte et « Panier » sur téléphone, « Rechercher » et l'icône de compte
-     sur tablette et ordinateur (demande du 07/12 : l'accès au compte en haut, en petite icône) */
+  /* à droite : la loupe (tablette et ordinateur), puis le compte, les envies et le panier en petites
+     icônes, partout (demandes du 07/12 et du 14/12 : plus de mot « Panier », plus d'entrée « Mon
+     Panier » dans la navigation) */
   .site-header__outils {
     grid-area: cart;
     justify-self: end;
@@ -177,20 +178,39 @@
   /* la petite icône de compte, seule et sans filet : elle n'occupe que ses 20 px (la place manque à
      768 px et entre 1024 et 1280 px), la zone sensible s'élargit de 8 px de chaque côté sans rien
      déplacer ; de même pour « Rechercher » (la loupe seule jusqu'aux grands écrans) */
-  .site-header__account {
+  .site-header__account,
+  .site-header__envies,
+  .site-header__cart {
     background-image: none;
   }
   .site-header__account::after,
+  .site-header__envies::after,
+  .site-header__cart::after,
   .site-header__search::after {
     content: "";
     position: absolute;
     inset: 0 calc(-1 * var(--spacing-3xs));
   }
-  /* sur téléphone, l'icône de compte se touche sur 48 px de large, comme « Menu » et « Panier »
-     (07/12) : ses seuls voisins sont le logo, loin, et « Panier », à 16 px */
+  /* les trois icônes se touchent sur 48 px de haut et jusqu'au milieu de l'espace qui les sépare
+     (36 px de large) : aucune zone ne déborde sur sa voisine (14/12) */
   @media (max-width: 47.99rem) {
-    .site-header__account::after {
-      inset: 0 calc((var(--size-icon) - var(--spacing-touch)) / 2);
+    .site-header__account::after,
+    .site-header__envies::after,
+    .site-header__cart::after {
+      inset: 0 calc(var(--spacing-s) / -2);
+    }
+  }
+  /* tablette (768 à 1023 px) : la place manque entre « Contact » et la loupe, les quatre icônes se
+     resserrent à 8 px */
+  @media (min-width: 48rem) and (max-width: 63.99rem) {
+    .site-header__outils {
+      gap: var(--spacing-2xs);
+    }
+    .site-header__account::after,
+    .site-header__envies::after,
+    .site-header__cart::after,
+    .site-header__search::after {
+      inset: 0 calc(var(--spacing-2xs) / -2);
     }
   }
   /* dès qu'une pièce est au panier, « Panier (1) » s'élargit : sur un téléphone (moins de 480 px),
@@ -213,10 +233,15 @@
     min-height: var(--spacing-touch);
     white-space: nowrap;
   }
-  /* « Panier (2) » : le nombre entre parenthèses, à la taille du libellé (refonte du 05/12) */
+  /* « Panier (2) » : le nombre entre parenthèses, à la taille du libellé (refonte du 05/12) ; à côté
+     d'une icône, le nombre seul, en petit (14/12) */
   .site-header__count {
     margin-left: var(--spacing-3xs);
     font-variant-numeric: lining-nums tabular-nums;
+  }
+  .site-header__count--icone {
+    margin-left: 0;
+    font-size: var(--text-step--1);
   }
 
   /* logo de la bande : entier sur téléphone, monogramme une fois compact */
@@ -247,8 +272,7 @@
       grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
       grid-template-areas: "mark nav search";
     }
-    .site-header__menu,
-    .site-header__cart {
+    .site-header__menu {
       display: none;
     }
     .site-header__outils {
@@ -773,6 +797,65 @@
     min-height: var(--spacing-touch);
     font-size: var(--text-step--1);
     text-align: center;
+  }
+  /* dernière ligne (14/12) : le © à gauche, le paiement sécurisé à droite, sous un filet ; empilés et
+     centrés sur téléphone. Les moyens en logos d'une seule couleur, à la couleur du texte, jamais aux
+     couleurs des marques (palette de la Maison) ; les logos en lettres un peu moins hauts */
+  .site-footer__bas {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-paragraph);
+    padding-top: var(--space-paragraph);
+    border-top: var(--border-width-hair) solid var(--line);
+    text-align: center;
+  }
+  .site-footer__copy,
+  .site-footer__securise {
+    margin: 0;
+    font-size: var(--text-step--1);
+  }
+  .site-footer__paiement {
+    display: grid;
+    justify-items: center;
+    gap: var(--spacing-xs);
+  }
+  .site-footer__securise {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+  }
+  .site-footer__moyens {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-xs) var(--spacing-m);
+  }
+  .site-footer__moyens li {
+    display: flex;
+  }
+  .site-footer__logo-paiement {
+    width: auto;
+    height: var(--size-logo-paiement);
+    fill: currentColor;
+  }
+  .site-footer__logo-paiement[data-mot] {
+    height: var(--size-logo-paiement-mot);
+  }
+  @media (min-width: 48rem) {
+    .site-footer__bas {
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: baseline;
+      justify-items: stretch;
+      text-align: left;
+    }
+    .site-footer__paiement {
+      justify-items: end;
+      text-align: right;
+    }
+    .site-footer__moyens {
+      justify-content: flex-end;
+    }
   }
   .site-footer__social {
     display: inline-grid;

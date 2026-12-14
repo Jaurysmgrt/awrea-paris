@@ -2,7 +2,8 @@
  * Pied de page (maquette BAS DE PAGE) : la lettre de la Maison en version compacte, le logo
  * simplifié « AW » puis un filet fin centré, quatre colonnes aux intitulés en capitales (La marque,
  * Service client, Légal, Nous suivre ; Instagram dans une pastille noire), « © Awrea Paris 2026 »
- * centré dessous. Liens sans soulignement, un filet n'apparaît qu'au survol (cahier des
+ * centré dessous (depuis le 14/12, à gauche de la dernière ligne, le paiement sécurisé et ses moyens à
+ * droite). Liens sans soulignement, un filet n'apparaît qu'au survol (cahier des
  * modifications du 27/10). Refonte du 05/12 : sur fond noir, la page finit le soir (Ambiance). Le mode sombre et les animations apaisées suivent le réglage de
  * l'appareil (lib/prefs.ts).
  * Liens : document « navigation » (partie « pied ») ; libellés : document « site » (partie « pied »).
@@ -12,6 +13,8 @@ import { getDoc } from "@/lib/edition/read";
 import { fill } from "@/lib/edition/fill";
 import { NewsletterBlock } from "@/components/ui/NewsletterForm";
 import { Logo } from "@/components/brand/Logo";
+import { Icon } from "@/components/ui/Icon";
+import { LOGOS_PAIEMENT, estLogoPaiement } from "@/components/ui/logos-paiement";
 import { CookiesButton, type NavigationDoc, type NavLink } from "./Menu";
 
 type SiteTexts = typeof import("@/content/site/fr/site.json");
@@ -80,7 +83,32 @@ export async function Footer() {
           ))}
         </nav>
 
-        <p className="t-center site-footer__copy">{t.copyright}</p>
+        {/* dernière ligne : le © à gauche, le paiement sécurisé et ses moyens à droite (demande du
+            14/12), les moyens en logos d'une seule couleur (components/ui/logos-paiement.ts) ; empilés
+            et centrés sur téléphone */}
+        <div className="site-footer__bas">
+          <p className="site-footer__copy">{t.copyright}</p>
+          <div className="site-footer__paiement">
+            <p className="site-footer__securise">
+              <Icon name="cadenas" className="icone" />
+              {t.paiement.titre}
+            </p>
+            <ul className="site-footer__moyens" aria-label={t.paiement.moyensLabel}>
+              {t.paiement.moyens.map((m) => {
+                if (!estLogoPaiement(m.logo)) return null;
+                const logo = LOGOS_PAIEMENT[m.logo];
+                const [, , largeur, hauteur] = logo.viewBox.split(" ").map(Number);
+                return (
+                  <li key={m.logo}>
+                    <svg role="img" aria-label={m.nom} viewBox={logo.viewBox} width={largeur} height={hauteur} className="site-footer__logo-paiement" data-mot={logo.mot || undefined} focusable="false">
+                      <path d={logo.d} />
+                    </svg>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        </div>
 
       </div>
     </footer>

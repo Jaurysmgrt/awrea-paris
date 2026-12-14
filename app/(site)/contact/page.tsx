@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "@/components/ui/Link";
 import { getDoc } from "@/lib/edition/read";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { PageHeader } from "@/components/ui/PageHeader";
@@ -41,7 +40,8 @@ export default async function ContactPage() {
             <ContactForm t={t.formulaire} email={c.email} />
           </div>
 
-          {/* ancre « #rendez-vous » des anciens liens (/contact#rendez-vous) : le lien vers la prise de rendez-vous est ici */}
+          {/* ancre « #rendez-vous » gardée pour les anciens liens (/contact#rendez-vous) : la prise de
+              rendez-vous est retirée du site depuis le 14/12, on écrit ou on appelle la créatrice */}
           <aside id="rendez-vous" className={styles.coordonnees} aria-labelledby="contact-coordonnees">
             <h2 id="contact-coordonnees" className="t-h4">
               {c.titre}
@@ -74,10 +74,6 @@ export default async function ContactPage() {
                 </dd>
               </div>
             </dl>
-            <p className="t-body">{c.rendezVous}</p>
-            <Link href={c.rendezVousLien.href} className="btn btn--link">
-              {c.rendezVousLien.label}
-            </Link>
           </aside>
         </div>
       </Section>

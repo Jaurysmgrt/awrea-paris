@@ -93,7 +93,7 @@ export function maisonFacts(products: Product[], collection: Collection | null):
 ${identity.description}
 Manifeste : ${identity.manifesto}
 Phrase de la créatrice, à citer telle quelle : « ${identity.founderQuote} »
-Contact : ${identity.email}, formulaire /contact, rendez-vous avec la créatrice /rendez-vous, Instagram ${identity.social.instagramHandle}.
+Contact : ${identity.email}, formulaire /contact, Instagram ${identity.social.instagramHandle}.
 
 # Création sur demande
 Chaque pièce est créée sur demande, après la commande, par des artisans français, dans la taille choisie. Il n’y a pas de stock : toutes les tailles proposées se commandent, et rien n’est jamais épuisé. Il n’y a ni série numérotée, ni édition limitée, ni liste d’attente, ni précommande, ni urgence.

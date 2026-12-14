@@ -307,6 +307,8 @@
      24 px en tête d'une étape ; le trait reste à 1 px quelle que soit la taille */
   --size-icon: 1.25rem;
   --size-icon-l: 1.5rem;
+  --size-logo-paiement: 1.5rem; /* 24 px de haut : logos des moyens de paiement en pastille (pied de page) */
+  --size-logo-paiement-mot: 1rem; /* 16 px de haut : logos en lettres, Visa et Google Pay, du même poids */
 
   /* tailles propres aux interactions signature */
   --size-loupe: clamp(8rem, 6rem + 10vw, 14rem);

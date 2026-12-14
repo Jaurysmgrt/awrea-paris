@@ -1,15 +1,19 @@
 import { NextResponse, after } from "next/server";
 import { z } from "zod";
-import { APPOINTMENT_TYPES, availableDays, book, slotsFor, type AppointmentType } from "@/lib/appointments";
+import { APPOINTMENT_TYPES, PRISE_DE_RENDEZ_VOUS_EN_LIGNE, availableDays, book, slotsFor, type AppointmentType } from "@/lib/appointments";
 import { notifyBooked, whenOf } from "@/lib/appointments-notify";
 import { rateLimit } from "@/lib/security/rate-limit";
 import { verifyTurnstile } from "@/lib/security/turnstile";
 import { synchroniserGoogle } from "@/lib/google-agenda";
 
+/** Prise de rendez-vous fermée au public (14/12) : la réservation ne répond plus. */
+const fermee = () => NextResponse.json({ error: "La prise de rendez-vous en ligne est fermée. Écrivez à la créatrice depuis la page Contact." }, { status: 404 });
+
 const Type = z.enum(Object.keys(APPOINTMENT_TYPES) as [AppointmentType, ...AppointmentType[]]);
 
 /** Jours libres d'un type de rendez-vous, ou heures libres d'un jour. */
 export async function GET(req: Request) {
+  if (!PRISE_DE_RENDEZ_VOUS_EN_LIGNE) return fermee();
   const limited = await rateLimit(req, "rendez-vous-lecture", { limit: 120, windowSeconds: 600 });
   if (limited) return limited;
   const p = new URL(req.url).searchParams;
@@ -37,6 +41,7 @@ const Body = z.object({
 
 /** Réserve un créneau (sous verrou : deux clientes ne prennent jamais le même moment). */
 export async function POST(req: Request) {
+  if (!PRISE_DE_RENDEZ_VOUS_EN_LIGNE) return fermee();
   const limited = await rateLimit(req, "rendez-vous", { limit: 6, windowSeconds: 3600 });
   if (limited) return limited;
   const parsed = Body.safeParse(await req.json().catch(() => null));

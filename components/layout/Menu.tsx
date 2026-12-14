@@ -93,11 +93,14 @@ function usePieces() {
   };
 }
 
-/** Compteur discret à côté d'un libellé, « (2) » (masqué aux lecteurs d'écran : le nom du bouton le dit). */
-const Compteur = ({ n }: { n: number }) =>
+/**
+ * Compteur discret à côté d'un libellé, « (2) », ou seul à côté d'une icône, « 2 » (masqué aux
+ * lecteurs d'écran : le nom du bouton le dit).
+ */
+const Compteur = ({ n, nu = false }: { n: number; nu?: boolean }) =>
   n > 0 ? (
-    <span className="site-header__count" aria-hidden="true">
-      ({n})
+    <span className={`site-header__count${nu ? " site-header__count--icone" : ""}`} aria-hidden="true">
+      {nu ? n : `(${n})`}
     </span>
   ) : null;
 
@@ -365,9 +368,22 @@ export function HeaderBar({ nav }: { nav: NavigationDoc }) {
                 <Icon name="user" className="icone" />
               </Link>
 
+              {/* les envies et le panier en petites icônes, partout (demande du 14/12 : plus d'entrée
+                  « Mon Panier » dans la navigation) ; leur nom et leur nombre sont lus par les
+                  lecteurs d'écran */}
+              <Link
+                href="/liste-envies"
+                className="site-header__envies link link--quiet"
+                aria-label={pieces.nom(t.envies, handles.length)}
+                aria-current={isCurrent(pathname, "/liste-envies") ? "page" : undefined}
+              >
+                <Icon name="coeur" className="icone" />
+                <Compteur n={handles.length} nu />
+              </Link>
+
               <button type="button" className="site-header__cart link link--quiet" aria-haspopup="dialog" aria-label={pieces.nom(t.panierCourt, count)} onClick={openCart}>
-                {t.panierCourt}
-                <Compteur n={count} />
+                <Icon name="bag" className="icone" />
+                <Compteur n={count} nu />
               </button>
             </div>
           </div>
