@@ -15,7 +15,8 @@
  * - Textes, navigation, menus, boutons, formulaires, petits textes : Mulish Regular (400), pour toutes
  *   les clientes (iPhone, Mac, Windows, Android). Choix de la créatrice du 28/11 : Mulish partout,
  *   Avenir Next (demandée le 23/11) demandant une licence web payante ; aucune autre police n'est
- *   appelée pour les textes (--font-body, styles/tokens.css). Une seule graisse (400) : le
+ *   appelée pour les textes (--font-body, styles/tokens.css). Graisse 400 partout, sauf les entrées du
+ *   menu en Mulish Light (300, demande du 14/12 : « même les petits titres sont en gras ») ; le
  *   navigateur n'imite jamais un gras ni un italique (`font-synthesis: none`, styles/base.css).
  *
  * Cormorant Garamond Regular (textes jusqu'au 22/11) reste dans le dépôt pour les factures et
@@ -51,7 +52,11 @@ export const cormorant = localFont({
  * du repli système sans empattement, sans téléchargement inutile.
  */
 export const mulish = localFont({
-  src: [{ path: "../styles/fonts/mulish-latin-400.woff2", weight: "400", style: "normal" }],
+  src: [
+    { path: "../styles/fonts/mulish-latin-400.woff2", weight: "400", style: "normal" },
+    // entrées du menu (14/12), même paquet, même sous-ensemble
+    { path: "../styles/fonts/mulish-latin-300.woff2", weight: "300", style: "normal" },
+  ],
   variable: "--font-mulish",
   display: "swap",
   preload: true,

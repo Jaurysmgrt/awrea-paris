@@ -807,7 +807,6 @@
     align-items: center;
     gap: var(--spacing-s);
     padding: var(--spacing-s) var(--spacing-m);
-    border-bottom: var(--border-width-hair) solid var(--line);
   }
   /* le fil (messages puis suggestions) est la seule partie qui défile : en-tête, champ et pied
      gardent leur place, et rien ne se superpose sur un écran peu haut (14/12) */
@@ -884,10 +883,6 @@
     gap: var(--spacing-s);
     align-items: center;
     padding-block: var(--spacing-2xs);
-    border-top: var(--border-width-hair) solid var(--line);
-  }
-  .assistant__pieces li:last-child .assistant__piece {
-    border-bottom: var(--border-width-hair) solid var(--line);
   }
   .assistant__piece img {
     width: 100%;
@@ -900,19 +895,12 @@
     gap: var(--spacing-3xs);
   }
   .assistant__handoff {
-    border-top: var(--border-width-hair) solid var(--line);
     padding-top: var(--spacing-2xs);
   }
   /* les suggestions : une liste de questions au filet fin, comme un sommaire, sans pastilles */
   .assistant__suggestions {
     display: grid;
     padding: 0 var(--spacing-m) var(--spacing-m);
-  }
-  .assistant__suggestions li {
-    border-top: var(--border-width-hair) solid var(--line);
-  }
-  .assistant__suggestions li:last-child {
-    border-bottom: var(--border-width-hair) solid var(--line);
   }
   .assistant__suggestion {
     min-height: var(--spacing-touch);

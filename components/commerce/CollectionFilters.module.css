@@ -58,7 +58,6 @@
 .title {
   margin: 0;
   padding-bottom: var(--spacing-m);
-  border-bottom: var(--border-width-hair) solid var(--line);
   font-family: var(--font-body);
   font-style: normal;
   font-weight: var(--font-weight-regular);
@@ -90,8 +89,9 @@
   border: 0;
 }
 
-/* une option : le texte seul, comme sur la maquette ; le choix passe au noir et se souligne
-   d'un filet (jamais la couleur seule) */
+/* une option : le texte seul, comme sur la maquette ; le choix passe à l'encre, les autres restent
+   en gris taupe (contraste de 3:1 entre les deux), sans filet depuis le 14/12 ; en contraste
+   forcé, où les couleurs sont imposées, le choix se souligne */
 .option {
   position: relative;
   display: inline-flex;
@@ -107,13 +107,7 @@
   line-height: var(--leading-label);
   letter-spacing: var(--tracking-snug);
   color: var(--fg-soft);
-  background-image: linear-gradient(currentColor, currentColor);
-  background-size: 0% var(--border-width-hair);
-  background-position: 0 100%;
-  background-repeat: no-repeat;
-  transition:
-    color var(--dur) var(--ease),
-    background-size var(--dur) var(--ease);
+  transition: color var(--dur) var(--ease);
 }
 @media (hover: hover) {
   .option:hover .optionLabel {
@@ -122,7 +116,6 @@
 }
 .option:has(input:checked) .optionLabel {
   color: var(--fg);
-  background-size: 100% var(--border-width-hair);
 }
 .option:has(input:focus-visible) {
   outline: var(--border-width-focus) solid var(--fg);

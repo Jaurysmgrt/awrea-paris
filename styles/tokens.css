@@ -119,9 +119,10 @@
   --tracking-label: 0.04em; /* capitales (étiquettes, surtitres) : ouverture légère */
   --tracking-wide: 0.08em; /* capitales plus ouvertes, rares (numéro d'un certificat) */
 
-  /* une seule graisse fournie par police (400) : jamais de faux gras ni de faux italique */
+  /* graisses fournies (Mulish 400, et 300 pour les entrées du menu depuis le 14/12) : jamais de faux
+     gras ni de faux italique */
   --font-weight-*: initial;
-  --font-weight-light: 400;
+  --font-weight-light: 300;
   --font-weight-regular: 400;
   --font-weight-medium: 400;
   /* Atelier seulement : titres et étiquettes de l'interface, avec la police système */

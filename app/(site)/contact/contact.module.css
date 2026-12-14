@@ -45,7 +45,6 @@
   display: grid;
   gap: var(--spacing-2xs);
   padding-top: var(--spacing-xs);
-  border-top: var(--border-width-hair) solid var(--line);
 }
 .liste dd {
   margin: 0;

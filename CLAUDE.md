@@ -48,18 +48,23 @@ base, compilation et parcours Playwright doivent être verts.
   et plus et en Cormorant Garamond Italic 400 pour les petits titres de 25 px, agrandie de 12 %
   (`size-adjust`) pour garder la hauteur des capitales de l'échelle ; Mulish Regular (400) pour les textes, la navigation, les menus, les
   boutons et les formulaires, sur tous les appareils, servie et préchargée par le site (choix de la
-  créatrice du 28/11 : Mulish partout, Avenir Next demandant une licence web payante) : texte courant
+  créatrice du 28/11 : Mulish partout, Avenir Next demandant une licence web payante), les entrées
+  du menu du téléphone en Mulish Light (300, demande du 14/12) : texte courant
   18 px sur 32 px, chapeaux 20 px sur 32 px, jamais sous 16 px. Fraunces n'est plus chargée (ses
   fichiers restent dans `public/fonts` pour les e-mails déjà envoyés). Aucune autre police ; la police du logo (Croisan, licence
   personnelle) n'est jamais chargée : le logo vient des fichiers officiels (`content/brand/assets.ts`).
   Ni faux italique ni faux gras. Seule exception : l'Atelier, outil privé, en police système
   lisible (choix de la créatrice du 09/11, `DESIGN.md` › Atelier).
-- Langage des maquettes (`ressources-awrea/DA PRÉSENTATION`, référence) étendu à tout le site : filets
-  noirs très fins, champs sans cadre soulignés d'un filet, boutons noirs en pilule (`.btn`), pastille
+- Langage des maquettes (`ressources-awrea/DA PRÉSENTATION`, référence) étendu à tout le site : champs
+  sans cadre soulignés d'un filet, boutons noirs en pilule (`.btn`), pastille
   « Nouveau » (`.badge`) sur la fiche seulement ; détail dans `DESIGN.md`. Choix de la créatrice du
   06/12 (`docs/DIRECTION-ARTISTIQUE-LUXE.md`) : photos aux angles droits, cartes réduites au nom et au
   prix, pied de page noir, fond qui glisse du blanc cassé au noir au moment du soir et photos qui se
-  posent une fois (jamais en animations apaisées).
+  posent une fois (jamais en animations apaisées). Demande du 14/12 (« je veux plus de traits du
+  tout ») : aucun filet ni soulignement sur le site public, hors champs à remplir ; la page en cours
+  et le survol se lisent par la couleur (l'entrée visée ou en cours à l'encre, les autres en gris
+  taupe), les liens d'une phrase en gris taupe (à l'encre dans un petit texte gris). L'Atelier garde
+  ses filets.
 - Textes officiels de la créatrice (À propos, collection, teasing) repris mot pour mot, marqués
   `officiel` : le contrôle d'écriture ne s'y applique pas. Mentions légales (réécrites le 11/11) et
   CGV (corrigées le 12/11, version 2026-11) : textes de la Maison à la demande de la créatrice,

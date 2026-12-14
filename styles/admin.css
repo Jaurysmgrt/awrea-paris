@@ -5,6 +5,30 @@
     white-space: pre-line;
   }
 
+  /* l'Atelier garde ses filets (14/12) : la demande « plus de traits du tout » vise le site public ;
+     l'outil de la créatrice garde ses liens soulignés et ses tableaux à filets, plus faciles à
+     parcourir d'un coup d'œil */
+  :is(.admin, .admin-login-shell) :is(.link:not(.link--quiet), .link[aria-current="page"], .text-link, .btn--link) {
+    text-decoration-line: underline;
+    text-decoration-thickness: var(--border-width-hair);
+    text-underline-offset: 0.2em;
+  }
+  :is(.admin, .admin-login-shell) .text-link {
+    color: inherit;
+  }
+  .admin .table :is(th, td) {
+    border-bottom: var(--border-width-hair) solid var(--line);
+  }
+  .admin .table tbody tr:nth-child(odd) {
+    background: transparent;
+  }
+  .admin .disclosure {
+    border-bottom: var(--border-width-hair) solid var(--line);
+  }
+  .admin .notice {
+    border-block: var(--border-width-hair) solid var(--line);
+  }
+
   /* ======================================== INTERFACE SIMPLE ET LISIBLE (09/11)
      Demande de la créatrice : l'Atelier « trop compliqué, trop de texte, brouillon », « une
      bonne typo bien lisible, du Arial ». Dans l'Atelier seulement (le site garde ses polices,
