@@ -735,8 +735,48 @@
     height: min(100dvh, var(--container-sheet));
     display: grid;
     grid-template-rows: auto minmax(0, 1fr) auto auto;
-    border-top: var(--border-width-hair) solid var(--color-ink);
     animation: assistant-in var(--dur) var(--ease);
+  }
+  /* le panneau en verre liquide (demande de la créatrice du 14/12) : le verre de la bulle « Une
+     question ? », plus flou et plus voilé pour le texte courant ; le reflet clair en haut à gauche,
+     l'arête en bas à droite, angles arrondis comme la bulle ; ni dégradé ni ombre. Sur téléphone, il
+     monte du bas de l'écran, arrondi en haut seulement. En Nuit, le verre est fumé. */
+  .assistant {
+    --verre-teinte: var(--color-ivory);
+    --verre-filtre: var(--verre-panneau-clair);
+    --verre-reflet-c: color-mix(in oklab, var(--color-ivory) var(--verre-reflet), transparent);
+    --verre-arete-c: color-mix(in oklab, var(--color-ink) var(--verre-arete), transparent);
+    --fg-soft: var(--color-ink-soft-verre);
+    overflow: hidden;
+    background-color: color-mix(in oklab, var(--verre-teinte) var(--verre-voile-panneau), transparent);
+    -webkit-backdrop-filter: var(--verre-filtre);
+    backdrop-filter: var(--verre-filtre);
+    border: var(--border-width-hair) solid;
+    border-color: var(--verre-reflet-c) var(--verre-arete-c) var(--verre-arete-c) var(--verre-reflet-c);
+    border-bottom-width: 0;
+    border-radius: var(--radius-verre);
+    border-bottom-left-radius: var(--radius-none);
+    border-bottom-right-radius: var(--radius-none);
+  }
+  html[data-mode="dark"] .assistant {
+    --verre-teinte: var(--color-night);
+    --verre-filtre: var(--verre-panneau-sombre);
+    --verre-reflet-c: color-mix(in oklab, var(--color-ivory) var(--verre-reflet-sombre), transparent);
+    --verre-arete-c: color-mix(in oklab, var(--color-ivory) var(--verre-arete-sombre), transparent);
+    --fg-soft: var(--color-ivory-soft-verre);
+  }
+  /* sans flou possible, ou si l'appareil demande moins de transparence : un aplat plein */
+  @supports not ((backdrop-filter: blur(0)) or (-webkit-backdrop-filter: blur(0))) {
+    .assistant {
+      background-color: var(--verre-teinte);
+    }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    .assistant {
+      background-color: var(--verre-teinte);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
   }
   @media (min-width: 48rem) {
     .assistant {
@@ -748,7 +788,8 @@
         var(--container-sheet-desktop),
         max(calc(100dvh - var(--header-h) - var(--spacing-3xl)), min(var(--container-panel), calc(100dvh - var(--spacing-touch) - var(--spacing-m) - var(--spacing-s))))
       );
-      border: var(--border-width-hair) solid var(--color-ink);
+      border-bottom-width: var(--border-width-hair);
+      border-radius: var(--radius-verre);
     }
   }
   @keyframes assistant-in {
@@ -885,6 +926,7 @@
     padding: var(--spacing-xs) var(--spacing-m) 0;
   }
   .assistant__input {
+    background: transparent;
     min-height: var(--spacing-touch) !important;
     max-height: calc(var(--spacing-2xl) * 1.2);
     resize: none;
