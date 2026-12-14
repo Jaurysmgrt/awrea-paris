@@ -797,6 +797,22 @@
     outline: var(--border-width-focus) solid var(--fg);
     outline-offset: var(--spacing-3xs);
   }
+
+  /* survol des liens de l'en-tête, du menu et du pied de page (14/12, choix de la créatrice parmi
+     quatre essais filmés : « la 2 ») : le lien sous la souris garde sa couleur, les autres
+     s'estompent ; plus de filet qui se dessine. Le filet de la page en cours (aria-current) reste,
+     comme sur la maquette. Sans souris (téléphone, tablette tactile), rien ne change. */
+  @media (hover: hover) {
+    :is(.site-header, .site-menu, .site-footer) .link--quiet {
+      transition: color var(--dur-vif) var(--ease);
+    }
+    :is(.site-header, .site-menu, .site-footer) :is(.link--quiet, .link--icone.link--quiet):not([aria-current="page"]):hover {
+      background-size: 0% var(--border-width-hair);
+    }
+    :is(.site-header, .site-menu, .site-footer):has(.link--quiet:hover) .link--quiet:not(:hover) {
+      color: var(--fg-soft);
+    }
+  }
   .site-footer__social-icon {
     width: var(--spacing-m);
     height: var(--spacing-m);
