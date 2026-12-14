@@ -3,6 +3,7 @@ import { MessageEditor } from "@/components/admin/MessageEditor";
 import { ActionButton } from "@/components/admin/ActionButton";
 import { When } from "@/components/admin/Status";
 import { atelierApi } from "@/lib/admin/path";
+import { EMAIL_GARDE } from "@/lib/email/send";
 
 const CHANNEL: Record<InboxMessage["channel"], string> = { contact: "Formulaire", "rendez-vous": "Rendez-vous", assistant: "Assistante", email: "E-mail", instagram: "Instagram" };
 const STATUS: Record<InboxMessage["status"], string> = { new: "Nouveau", drafted: "Brouillon prêt", escalated: "Pour vous", answered: "Répondu" };
@@ -30,7 +31,10 @@ export default async function MessagesPage() {
       {editable ? <MessageEditor id={m.id} subject={m.subject.startsWith("Re") ? m.subject : `Re : ${m.subject}`} draft={m.draft?.body ?? ""} /> : null}
       {m.answer ? (
         <details className="disclosure">
-          <summary>Réponse envoyée ({m.answer.by === "agent" ? "par l’agent" : "par vous"})</summary>
+          <summary>
+            {m.answer.delivered === false ? "Réponse gardée, pas encore partie" : "Réponse envoyée"} ({m.answer.by === "agent" ? "par l’agent" : "par vous"})
+          </summary>
+          {m.answer.delivered === false ? <p className="notice t-note">{EMAIL_GARDE} Vous pouvez la copier dans votre messagerie.</p> : null}
           <div className="disclosure__body t-body message__answer">{m.answer.body}</div>
         </details>
       ) : null}

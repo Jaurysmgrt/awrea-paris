@@ -16,7 +16,8 @@ export interface InboxMessage {
   appointment?: { type: string; preferredDate?: string; slot?: string };
   status: "new" | "drafted" | "answered" | "escalated";
   draft?: { body: string; agentNote?: string; date: string; sensitive: boolean };
-  answer?: { body: string; date: string; by: "agent" | "atelier" };
+  /** `delivered: false` : réponse gardée, pas encore partie (envoi des e-mails non branché) ; absent : partie */
+  answer?: { body: string; date: string; by: "agent" | "atelier"; delivered?: boolean };
 }
 
 export const INBOX_KEY = "inbox";
