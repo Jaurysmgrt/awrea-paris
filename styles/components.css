@@ -725,7 +725,7 @@
     height: var(--size-icon);
     border: var(--border-width-hair) solid var(--fg);
     border-radius: var(--radius-pill);
-    transition: background-color var(--dur) var(--ease);
+    transition: background-color var(--dur-vif) var(--ease);
   }
   /* focus clavier : l'anneau épouse le rond */
   .check input:focus-visible {
@@ -737,7 +737,7 @@
   }
   .check input::after {
     opacity: 0;
-    transition: opacity var(--dur) var(--ease);
+    transition: opacity var(--dur-vif) var(--ease);
   }
   .check input:checked::after {
     opacity: 1;

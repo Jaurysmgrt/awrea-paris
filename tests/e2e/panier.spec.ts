@@ -48,9 +48,9 @@ for (const size of [
     }
     // retirer une pièce : la ligne disparaît et le total se recalcule
     const total = drawer.locator(".drawer__total dd");
-    await expect(total).toHaveText(/^170,00\s€$/);
+    await expect(total).toHaveText(/^170\s€$/);
     await drawer.locator(".cart-line", { hasText: "Le body Aura" }).getByRole("button", { name: "Retirer", exact: true }).click();
     await expect(drawer.locator(".cart-line")).toHaveCount(1);
-    await expect(total).toHaveText(/^100,00\s€$/);
+    await expect(total).toHaveText(/^100\s€$/);
   });
 }

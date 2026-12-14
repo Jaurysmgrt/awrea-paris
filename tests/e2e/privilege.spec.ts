@@ -21,7 +21,8 @@ async function versLaBoutique(page: Page) {
   await expect(page).toHaveURL(/\/boutique$/);
 }
 const unique = (nom: string) => `${nom}.${Date.now().toString(36)}${Math.random().toString(36).slice(2, 5)}@exemple.fr`;
-const euros = (c: number) => new RegExp(`${Math.floor(c / 100)},${String(c % 100).padStart(2, "0")}\\s€`);
+// montant au format du site (13/12) : « 408 € » pour un compte rond, « 367,20 € » avec des centimes
+const euros = (c: number) => new RegExp(`${Math.floor(c / 100)}${c % 100 ? `,${String(c % 100).padStart(2, "0")}` : ""}\\s€`);
 
 async function prix(page: Page, handle: string): Promise<{ variant: string; price: number; title: string }> {
   const j = await (await page.request.get(`/api/products?handles=${handle}`)).json();

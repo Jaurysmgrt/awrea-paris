@@ -10,6 +10,9 @@ import { formatDate, formatMonth, formatPrice } from "@/lib/format";
 import { vatFranchise } from "@/lib/commerce/international";
 import { atelierApi } from "@/lib/admin/path";
 
+/** pièce comptable : toujours avec les centimes (« 70,00 € »), même pour un compte rond */
+const montant = (cents: number) => formatPrice(cents, undefined, { centimes: true });
+
 export const dynamic = "force-dynamic";
 
 /** « 3 factures », « 1 avoir » */
@@ -46,7 +49,7 @@ export default async function FacturesPage() {
                 {count(list, "facture")}
                 {list.some((i) => i.kind === "avoir") ? `, ${count(list, "avoir")}` : ""}
                 {/* franchise en base : ni montant hors taxes ni TVA, seulement ce qui a été encaissé */}
-                {list.some((i) => i.regime !== "franchise") ? ` · ${formatPrice(sum(list, "ht"))} hors taxes · TVA ${formatPrice(sum(list, "vat"))}` : ""} · {formatPrice(sum(list, "ttc"))} encaissés
+                {list.some((i) => i.regime !== "franchise") ? ` · ${montant(sum(list, "ht"))} hors taxes · TVA ${montant(sum(list, "vat"))}` : ""} · {montant(sum(list, "ttc"))} encaissés
               </p>
               <div className="table-scroll">
                 <table className="table">
@@ -73,9 +76,9 @@ export default async function FacturesPage() {
                         <td className="table__date">{formatDate(i.issuedAt)}</td>
                         <td>{i.orderNumber}</td>
                         <td>{i.buyer.name}</td>
-                        <td className="table__nombre">{formatPrice(i.totals.ht)}</td>
-                        <td className="table__nombre">{i.regime === "tva" ? formatPrice(i.totals.vat) : i.regime === "export" ? "exonérée" : "non applicable"}</td>
-                        <td className="table__nombre">{formatPrice(i.totals.ttc)}</td>
+                        <td className="table__nombre">{montant(i.totals.ht)}</td>
+                        <td className="table__nombre">{i.regime === "tva" ? montant(i.totals.vat) : i.regime === "export" ? "exonérée" : "non applicable"}</td>
+                        <td className="table__nombre">{montant(i.totals.ttc)}</td>
                       </tr>
                     ))}
                   </tbody>

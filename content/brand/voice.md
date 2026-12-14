@@ -111,7 +111,7 @@ Jamais deux fois « Découvrir ».
 
 Guillemets français « » avec une espace insécable à l’intérieur. Apostrophe typographique ’.
 Espace insécable avant ; : ! ? et ». Majuscules accentuées : À, É, Ê. Points de suspension en un
-seul caractère (…). Prix « 70,00 € », heures « 18 h 30 », dates « 3 novembre ».
+seul caractère (…). Prix « 70 € », heures « 18 h 30 », dates « 3 novembre ».
 
 ## Formats
 
@@ -162,9 +162,9 @@ Certificat : chaque pièce confectionnée reçoit un numéro de création uniqu
 Maison (« Création n° 0001 »), inscrit sur son certificat d’authenticité avec un code de
 vérification et un QR code.
 
-Collection : « Hypnotic Lace », sept pièces. Le body Aura 70,00 €, la robe Odessa 100,00 €, la robe
-Aria 204,00 €, la robe Sienna 180,00 €, le body Gaïa 75,00 €, le top Evina 65,00 €, le top Kira
-70,00 €. Les quatre derniers prix sont provisoires : le prix affiché sur la fiche fait foi.
+Collection : « Hypnotic Lace », sept pièces. Le body Aura 70 €, la robe Odessa 100 €, la robe
+Aria 204 €, la robe Sienna 180 €, le body Gaïa 75 €, le top Evina 65 €, le top Kira
+70 €. Les quatre derniers prix sont provisoires : le prix affiché sur la fiche fait foi.
 
 Matières, compositions, entretien, mesures : pas encore connus pour la plupart des pièces. On ne les
 devine jamais d’après une photo ; on propose de demander à la Maison.

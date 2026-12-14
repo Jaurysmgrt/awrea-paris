@@ -89,8 +89,13 @@ test("fiches traduites : les textes changent, jamais le prix, les tailles ni les
 });
 
 test("formats : euros et dates britanniques sous /en, français par défaut", () => {
-  assert.equal(formatPrice(7000, "en"), "€70.00");
-  assert.match(formatPrice(7000), /^70,00\s€$/u);
+  // compte rond sans « ,00 » (décision du 13/12), centimes gardés quand il y en a et sur les pièces comptables
+  assert.equal(formatPrice(7000, "en"), "€70");
+  assert.match(formatPrice(7000), /^70\s€$/u);
+  assert.match(formatPrice(990), /^9,90\s€$/u);
+  assert.equal(formatPrice(990, "en"), "€9.90");
+  assert.match(formatPrice(120_000), /^1\s200\s€$/u);
+  assert.match(formatPrice(7000, undefined, { centimes: true }), /^70,00\s€$/u);
   assert.equal(formatDate("2026-09-06", "en"), "6 September 2026");
   assert.equal(formatDate("2026-09-06"), "6 septembre 2026");
   const NOW = Date.parse("2026-10-01T10:00:00Z");

@@ -106,10 +106,10 @@ test("Stripe : le montant demandé est le total réduit, et la remise se lit sou
   assert.equal(p.line_items!.length, 1);
   assert.equal(p.line_items![0].price_data!.unit_amount, 23400);
   // montant au format de la Maison (espaces insécables, séparateur de milliers)
-  assert.match(p.line_items![0].price_data!.product_data!.description!, /Privilège de bienvenue, 10\s%\ssur Robe Odessa\xa0: −26,00\xa0€/);
+  assert.match(p.line_items![0].price_data!.product_data!.description!, /Privilège de bienvenue, 10\s%\ssur Robe Odessa\xa0: −26\xa0€/);
   const cher = parametresSession({ ...order, total: 1_080_000, discount: { ...order.discount!, amount: 120_000 } } as Order, { locale: "fr", retour: "https://x/{CHECKOUT_SESSION_ID}", abandon: "https://x", libelles: { commande: "Commande {commande}", livraison: "Livraison", emballage: "Emballage", taille: "Taille {taille}" } });
-  assert.match(cher.line_items![0].price_data!.product_data!.description!, /−1\xa0200,00\xa0€/);
-  assert.doesNotMatch(p.line_items![0].price_data!.product_data!.description!,/Privilège de bienvenue, 10 % sur Robe Odessa : −26,00 €/);
+  assert.match(cher.line_items![0].price_data!.product_data!.description!, /−1\xa0200\xa0€/);
+  assert.doesNotMatch(p.line_items![0].price_data!.product_data!.description!,/Privilège de bienvenue, 10 % sur Robe Odessa : −26 €/);
 });
 
 test("réservation tenue par une commande payée ou en attente de la banque : la remise ne s'affiche plus (jamais de blocage)", () => {

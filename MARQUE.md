@@ -162,7 +162,8 @@ lumière, la silhouette ; une féminité qui s'affirme sans s'excuser ; la Maiso
 fabrication, la taille, la sensation de la pièce portée, les étapes de la commande. Une idée par
 phrase, des longueurs variées. Vouvoiement. Vocabulaire de maison de couture : « pièce » (jamais
 « article » ni « produit »), « la Maison », « l'atelier », « la créatrice », « création »,
-« confection », « sur demande », « artisans français ». Prix sobres au format « 70,00 € », jamais
+« confection », « sur demande », « artisans français ». Prix sobres au format « 70 € » (les centimes seulement
+quand il y en a, « 9,90 € » ; factures et avoirs gardent « 70,00 € », décision du 13/12), jamais
 barrés, jamais « -30 % ».
 
 **Ce qu'on n'écrit jamais** (contrôlé par `npm run audit:ecriture`, règles dans
@@ -271,7 +272,8 @@ pastille « Nouveau » (sur la fiche). Depuis le 06/12, photos aux angles droits
 - Navigation, liens et boutons en bas de casse, **sans espacement ajouté**, comme sur les
   maquettes ; les intitulés (colonnes du pied de page, surtitres, en-têtes de tableau) en capitales
   à peine ouvertes (0,04 em).
-- **Aucune calligraphie.** Prix au format « 70,00 € », en chiffres alignés.
+- **Aucune calligraphie.** Prix au format « 70 € » (« 9,90 € » quand il y a des centimes ; décision
+  du 13/12, à la place du « 70,00 € » des maquettes), en chiffres alignés.
 
 ### Alignement du texte
 

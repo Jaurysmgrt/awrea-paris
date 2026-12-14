@@ -6,7 +6,7 @@ test.describe("Parcours d’achat complet (mode test)", () => {
     await acceptCookies(page);
     await page.goto("/boutique/body-aura");
     await expect(page.getByRole("heading", { level: 1, name: "Le body Aura" })).toBeVisible();
-    await expect(page.getByText("70,00 €").first()).toBeVisible();
+    await expect(page.getByText("70 €").first()).toBeVisible();
     // pièce créée sur demande : délai de confection annoncé une seule fois, dans le bloc « Créée pour
     // vous » sous le bouton (cahier du 23/11) ; le certificat au numéro de création dans la rubrique
     // « Fabrication » (fiche allégée, retour du 01/11)
@@ -91,7 +91,7 @@ test.describe("Parcours d’achat complet (mode test)", () => {
     const drawer = page.locator("dialog.drawer");
     await expect(drawer).toBeVisible();
     await drawer.getByRole("button", { name: "Ajouter une pièce" }).click();
-    await expect(drawer.locator(".drawer__total dd")).toHaveText(/^200,00\s€$/);
+    await expect(drawer.locator(".drawer__total dd")).toHaveText(/^200\s€$/);
     // la livraison n'est pas encore comptée : le total du tiroir le dit
     await expect(drawer.locator(".drawer__total dt")).toHaveText("Total hors livraison");
     await drawer.getByRole("link", { name: "Commander" }).click();
@@ -132,8 +132,8 @@ test.describe("Parcours d’achat complet (mode test)", () => {
     const ligne = page.locator(".confirmation__line").first();
     await expect(ligne).toContainText("La robe Odessa");
     await expect(ligne.locator(".t-label")).toHaveText("Taille XS · Qté 2");
-    await expect(ligne.locator(".price")).toHaveText(/^200,00\s€$/);
-    await expect(page.locator(".confirmation .totals__total dd")).toHaveText(/^209,00\s€$/);
+    await expect(ligne.locator(".price")).toHaveText(/^200\s€$/);
+    await expect(page.locator(".confirmation .totals__total dd")).toHaveText(/^209\s€$/);
     await expect(page.locator(".assistant-launcher")).toHaveCount(0);
   });
 
@@ -184,7 +184,7 @@ test.describe("Parcours d’achat complet (mode test)", () => {
     await acceptCookies(page);
     await page.goto("/boutique/robe-aria");
     await expect(page.getByRole("heading", { level: 1, name: "La robe Aria" })).toBeVisible();
-    await expect(page.getByText("204,00 €").first()).toBeVisible();
+    await expect(page.getByText("204 €").first()).toBeVisible();
     const chips = page.locator(".product-form .chip");
     expect(await chips.count()).toBeGreaterThan(1);
     await expect(page.locator(".product-form .chip input:disabled")).toHaveCount(0);

@@ -10,7 +10,7 @@ import { CardVideo } from "./CardVideo";
 /**
  * Carte d'une pièce (refonte du 05/12, d'après la maquette PAGE PRODUIT) : la photo à angles droits,
  * la seconde image puis la vidéo au survol ; dessous, sur une ligne, le nom dans la police des
- * textes (« Le body Aura ») et le prix (« 70,00 € »). Rien d'autre : le délai de fabrication est
+ * textes (« Le body Aura ») et le prix (« 70 € »). Rien d'autre : le délai de fabrication est
  * dit sur la fiche, la mention des visuels provisoires une fois sous la grille
  * (ProvisionalGridNote).
  */

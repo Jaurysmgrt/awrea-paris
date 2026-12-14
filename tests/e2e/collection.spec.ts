@@ -271,7 +271,7 @@ test.describe("Fiche d'une pièce", () => {
     await expect(h1).toHaveCSS("font-family", /^mulish, "mulish Fallback", /);
     await expect(h1).toHaveCSS("font-style", "normal");
     const main = page.locator("main");
-    await expect(main.locator(".product__price")).toHaveText(/^70,00\s€$/);
+    await expect(main.locator(".product__price")).toHaveText(/^70\s€$/);
     await expect(main.locator(".badge", { hasText: catalogue.nouveau }).first()).toBeVisible();
     // fiche allégée (retour du 01/11 : « trop de texte, brouillon ») : la taille et le bouton, puis le
     // bloc « Créée pour vous » (cahier du 23/11) où le délai de confection est dit une seule fois,

@@ -47,7 +47,12 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: [{ color: palette.ink }],
+  // barre du navigateur : blanc cassé ou noir selon le réglage du téléphone, puis la couleur exacte
+  // du fond de la page (components/signature/CouleurNavigateur.tsx, décision du 13/12)
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: palette.ivory },
+    { media: "(prefers-color-scheme: dark)", color: palette.ink },
+  ],
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
