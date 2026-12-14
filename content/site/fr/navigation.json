@@ -5,8 +5,7 @@
       "label": "Savoir-faire",
       "sousMenu": [
         { "label": "Étapes de confection", "href": "/sur-commande" },
-        { "label": "Le détail du savoir-faire", "href": "/atelier" },
-        { "label": "Prendre rendez-vous", "href": "/rendez-vous" }
+        { "label": "Le détail du savoir-faire", "href": "/atelier" }
       ]
     },
     {
@@ -17,19 +16,9 @@
         { "label": "Rechercher une pièce", "href": "/recherche", "type": "recherche" }
       ]
     },
-    { "label": "Contact", "href": "/contact" },
-    {
-      "label": "Mon Panier",
-      "type": "panier",
-      "sousMenu": [
-        { "label": "Mon panier", "type": "panier" },
-        { "label": "Mon compte", "href": "/compte" },
-        { "label": "Mes envies", "href": "/liste-envies", "type": "envies" }
-      ]
-    }
+    { "label": "Contact", "href": "/contact" }
   ],
   "raccourcis": [
-    { "label": "Prendre rendez-vous", "href": "/rendez-vous" },
     { "label": "Mon compte", "href": "/compte" },
     { "label": "Instagram", "href": "https://www.instagram.com/awrea.paris", "type": "instagram" }
   ],

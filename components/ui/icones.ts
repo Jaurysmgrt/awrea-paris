@@ -14,6 +14,9 @@ export const paths = {
   diamond: "M12 3l7 9-7 9-7-9 7-9z",
   search: "M10.5 17a6.5 6.5 0 100-13 6.5 6.5 0 000 13zM15.5 15.5L21 21",
   user: "M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c1-4 4-6 8-6s7 2 8 6",
+  // les envies (le cœur du bouton « Garder » des fiches, à l'échelle 24) et le paiement sécurisé
+  coeur: "M12 20.25S3.4 15 3.4 8.85c0-2.78 2.02-4.73 4.5-4.73 1.8 0 3.3.98 4.1 2.48.83-1.5 2.33-2.48 4.13-2.48 2.47 0 4.5 1.95 4.5 4.73C20.6 15 12 20.25 12 20.25z",
+  cadenas: "M6 11h12v9H6zM9 11V8a3 3 0 0 1 6 0v3",
   play: "M8 5l11 7-11 7V5z",
   pause: "M8 5v14M16 5v14",
   chat: "M4 5h16v11H9l-5 4V5z",
@@ -34,7 +37,7 @@ export const paths = {
 export type IconName = keyof typeof paths;
 
 /** Icônes de couture : leurs courbes demandent des extrémités et des angles arrondis. */
-export const ROUND = new Set<IconName>(["ciseaux", "horloge", "colis", "coche", "etoffe", "regle", "enveloppe", "cintre", "aiguille", "domicile"]);
+export const ROUND = new Set<IconName>(["coeur", "ciseaux", "horloge", "colis", "coche", "etoffe", "regle", "enveloppe", "cintre", "aiguille", "domicile"]);
 
 /** Vrai pour un nom d'icône connu (icônes choisies dans un document de contenu). */
 export const isIconName = (name: unknown): name is IconName => typeof name === "string" && Object.hasOwn(paths, name);

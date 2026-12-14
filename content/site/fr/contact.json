@@ -20,12 +20,7 @@
     "telephoneLien": "+33699557443",
     "instagramLabel": "Instagram",
     "instagram": "@awrea.paris",
-    "instagramLien": "https://www.instagram.com/awrea.paris",
-    "rendezVous": "Pour parler d’une pièce de vive voix, la créatrice vous reçoit sur rendez-vous.",
-    "rendezVousLien": {
-      "label": "Prendre rendez-vous",
-      "href": "/rendez-vous"
-    }
+    "instagramLien": "https://www.instagram.com/awrea.paris"
   },
   "formulaire": {
     "titre": "Votre message",

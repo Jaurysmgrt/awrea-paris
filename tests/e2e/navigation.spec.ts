@@ -5,16 +5,17 @@ import { acceptCookies, waitForHydration } from "./helpers";
 const mainNav = (page: Page) => page.locator(".site-header").getByRole("navigation", { name: "Navigation principale" });
 
 test.describe("En-tête de la maquette : logo centré, navigation centrée dessous", () => {
-  test("cinq entrées en Mulish, Accueil souligné, logo et navigation centrés", async ({ page }) => {
+  test("quatre entrées en Mulish, Accueil souligné, logo et navigation centrés", async ({ page }) => {
     await acceptCookies(page);
     await page.goto("/");
     const nav = mainNav(page);
     const entries = nav.locator(".site-nav__list > li > :is(a, button)");
     const labels = (await entries.allInnerTexts()).map((t) => t.replace(/\s+/g, " ").trim());
-    expect(labels).toEqual(["Accueil", "Savoir-faire", "Collections", "Contact", "Mon Panier"]);
+    // « Mon Panier » a quitté la navigation pour une icône à droite (demande du 14/12)
+    expect(labels).toEqual(["Accueil", "Savoir-faire", "Collections", "Contact"]);
     await expect(nav.getByRole("link", { name: "Accueil" })).toHaveAttribute("aria-current", "page");
-    // trois menus déroulants, chacun avec son chevron dessiné (aucun signe des polices)
-    await expect(nav.locator("button[aria-expanded] svg.chevron")).toHaveCount(3);
+    // deux menus déroulants, chacun avec son chevron dessiné (aucun signe des polices)
+    await expect(nav.locator("button[aria-expanded] svg.chevron")).toHaveCount(2);
     // la pile des textes (Mulish, choix de la créatrice du 28/11), en Regular, sans interlettrage ajouté
     const nav0 = await entries.first().evaluate((el) => ({ f: getComputedStyle(el).fontFamily, w: getComputedStyle(el).fontWeight, l: getComputedStyle(el).letterSpacing }));
     expect(nav0.f).toMatch(/^mulish, "mulish Fallback", /);
@@ -36,7 +37,7 @@ test.describe("En-tête de la maquette : logo centré, navigation centrée desso
     expect(logo.width).toBeGreaterThan(logo.height * 2);
   });
 
-  test("à droite, « Rechercher » puis la petite icône de compte (demande du 07/12)", async ({ page }) => {
+  test("à droite, « Rechercher » puis les petites icônes de compte, d’envies et de panier (07/12 et 14/12)", async ({ page }) => {
     await acceptCookies(page);
     for (const [largeur, mot] of [
       [1440, true],
@@ -48,7 +49,15 @@ test.describe("En-tête de la maquette : logo centré, navigation centrée desso
       const header = page.locator(".site-header");
       const rechercher = header.getByRole("button", { name: "Rechercher" });
       const compte = header.getByRole("link", { name: "Compte", exact: true });
+      const envies = header.getByRole("link", { name: /^Mes envies\s*: 0 pièce/ });
+      const panier = header.getByRole("button", { name: /^Panier\s*: 0 pièce/ });
       await expect(compte).toHaveAttribute("href", "/compte");
+      await expect(envies).toHaveAttribute("href", "/liste-envies");
+      // icônes seules, sans mot ni nombre tant que le panier et les envies sont vides
+      for (const icone of [envies, panier]) {
+        await expect(icone.locator("svg")).toBeVisible();
+        await expect(icone).not.toContainText(/\S/);
+      }
       // l'icône seule, au fil, à la couleur du texte ; le mot « Rechercher » sur grand écran, la loupe ailleurs
       await expect(compte.locator("svg")).toBeVisible();
       await expect(compte).not.toContainText(/\S/);
@@ -56,9 +65,11 @@ test.describe("En-tête de la maquette : logo centré, navigation centrée desso
       await expect(rechercher.locator("svg")).toBeVisible({ visible: !mot });
       // dans l'ordre, sans toucher la navigation : la même respiration au moins qu'entre deux entrées
       const ecart = await mainNav(page).locator(".site-nav__list").evaluate((el) => parseFloat(getComputedStyle(el).columnGap));
-      const [n, r, c] = await Promise.all([mainNav(page).locator(".site-nav__list > li").last().boundingBox(), rechercher.boundingBox(), compte.boundingBox()]);
+      const [n, r, c, e, p] = await Promise.all([mainNav(page).locator(".site-nav__list > li").last().boundingBox(), rechercher.boundingBox(), compte.boundingBox(), envies.boundingBox(), panier.boundingBox()]);
       expect(r!.x - (n!.x + n!.width), `${largeur} px`).toBeGreaterThanOrEqual(ecart);
       expect(c!.x).toBeGreaterThan(r!.x + r!.width);
+      expect(e!.x).toBeGreaterThan(c!.x + c!.width);
+      expect(p!.x).toBeGreaterThan(e!.x + e!.width);
       expect(await page.locator(".site-header__inner").evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
     }
     await page.locator(".site-header").getByRole("link", { name: "Compte", exact: true }).click();
@@ -79,7 +90,8 @@ test.describe("En-tête de la maquette : logo centré, navigation centrée desso
     const sous = nav.locator(`[id="${await surCommande.getAttribute("aria-controls")}"]`);
     await expect(sous.getByRole("link", { name: "Étapes de confection" })).toHaveAttribute("href", "/sur-commande");
     await expect(sous.getByRole("link", { name: "Le détail du savoir-faire" })).toHaveAttribute("href", "/atelier");
-    await expect(sous.getByRole("link", { name: "Prendre rendez-vous" })).toHaveAttribute("href", "/rendez-vous");
+    // plus de prise de rendez-vous (14/12)
+    await expect(sous.getByRole("link", { name: "Prendre rendez-vous" })).toHaveCount(0);
     await page.keyboard.press("Tab");
     await expect(sous.getByRole("link", { name: "Étapes de confection" })).toBeFocused();
     await page.keyboard.press("Escape");
@@ -106,7 +118,7 @@ test.describe("En-tête de la maquette : logo centré, navigation centrée desso
     await expect(collections).toHaveAttribute("aria-expanded", "false");
   });
 
-  test("« Rechercher une pièce » ouvre la recherche ; « Mon Panier » ouvre le tiroir, le compte et les envies", async ({ page }) => {
+  test("« Rechercher une pièce » ouvre la recherche ; l'icône du panier ouvre le tiroir, celle des envies mène à la liste", async ({ page }) => {
     await acceptCookies(page);
     await page.goto("/boutique");
     await waitForHydration(page);
@@ -118,13 +130,13 @@ test.describe("En-tête de la maquette : logo centré, navigation centrée desso
     await page.keyboard.press("Escape");
     await expect(recherche).toBeHidden();
 
-    const panier = nav.getByRole("button", { name: /Mon Panier\s*: 0 pièce/ });
-    await panier.click();
-    const sous = nav.locator(`[id="${await panier.getAttribute("aria-controls")}"]`);
-    await expect(sous.getByRole("link", { name: /Mon compte/ })).toHaveAttribute("href", "/compte");
-    await expect(sous.getByRole("link", { name: /Mes envies/ })).toHaveAttribute("href", "/liste-envies");
-    await sous.getByRole("button", { name: /Mon panier\s*: 0 pièce/ }).click();
+    const header = page.locator(".site-header");
+    await header.getByRole("button", { name: /^Panier\s*: 0 pièce/ }).click();
     await expect(page.locator("dialog.drawer")).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(page.locator("dialog.drawer")).toBeHidden();
+    await header.getByRole("link", { name: /^Mes envies\s*: 0 pièce/ }).click();
+    await expect(page).toHaveURL(/\/liste-envies$/);
   });
 
   test("au défilement, en-tête compact : le monogramme et la même navigation", async ({ page }) => {
@@ -194,28 +206,34 @@ test.describe("En-tête de la maquette : logo centré, navigation centrée desso
   });
 });
 
-test.describe("Téléphone : Menu, logo au centre, compte et panier ; menu plein écran", () => {
+test.describe("Téléphone : Menu, logo au centre, compte, envies et panier ; menu plein écran", () => {
   test.use({ viewport: { width: 360, height: 740 } });
 
-  test("bouton Menu à gauche, logo au centre, compte et panier à droite ; le menu reprend les cinq entrées", async ({ page }) => {
+  test("bouton Menu à gauche, logo au centre, compte, envies et panier à droite ; le menu reprend les quatre entrées", async ({ page }) => {
     await acceptCookies(page);
     await page.goto("/la-maison");
     await waitForHydration(page);
     const menuButton = page.getByRole("button", { name: "Menu" });
     const mark = page.locator(".site-header__mark");
     const cart = page.getByRole("button", { name: /^Panier\s*: 0 pièce/ });
-    // la petite icône de compte, entre le logo et le panier (demande du 07/12)
+    // la petite icône de compte (07/12), puis les envies et le panier en icônes (14/12)
     const account = page.locator(".site-header").getByRole("link", { name: "Compte", exact: true });
+    const envies = page.locator(".site-header").getByRole("link", { name: /^Mes envies\s*: 0 pièce/ });
     await expect(account).toHaveAttribute("href", "/compte");
-    const [m, l, a, c] = await Promise.all([menuButton.boundingBox(), mark.boundingBox(), account.boundingBox(), cart.boundingBox()]);
+    const [m, l, a, e, c] = await Promise.all([menuButton.boundingBox(), mark.boundingBox(), account.boundingBox(), envies.boundingBox(), cart.boundingBox()]);
     expect(m!.x + m!.width).toBeLessThan(l!.x);
     expect(l!.x + l!.width).toBeLessThan(a!.x);
-    expect(a!.x + a!.width).toBeLessThan(c!.x);
-    // l'icône de compte se touche sur 48 px de large (07/12), sans prendre la place de « Panier »
-    for (const x of [a!.x + a!.width / 2 - 23, a!.x + a!.width / 2 + 23]) {
-      expect(await page.evaluate(([x, y]) => Boolean(document.elementFromPoint(x, y)?.closest(".site-header__account")), [x, a!.y + a!.height / 2])).toBe(true);
+    expect(a!.x + a!.width).toBeLessThan(e!.x);
+    expect(e!.x + e!.width).toBeLessThan(c!.x);
+    // chaque icône se touche jusqu'au milieu de l'espace qui la sépare de sa voisine, sans déborder
+    const touche = (x: number, y: number, classe: string) => page.evaluate(([x, y, classe]) => Boolean(document.elementFromPoint(Number(x), Number(y))?.closest(String(classe))), [x, y, classe] as const);
+    for (const [b, classe] of [
+      [a!, ".site-header__account"],
+      [e!, ".site-header__envies"],
+      [c!, ".site-header__cart"],
+    ] as const) {
+      for (const x of [b.x - 7, b.x + b.width + 7]) expect(await touche(x, b.y + b.height / 2, classe), classe).toBe(true);
     }
-    expect(await page.evaluate(([x, y]) => Boolean(document.elementFromPoint(x, y)?.closest(".site-header__cart")), [c!.x + 1, c!.y + c!.height / 2])).toBe(true);
     const width = await page.evaluate(() => document.documentElement.clientWidth);
     expect(Math.abs(l!.x + l!.width / 2 - width / 2)).toBeLessThan(2);
     await expect(mainNav(page)).toBeHidden();
@@ -231,7 +249,8 @@ test.describe("Téléphone : Menu, logo au centre, compte et panier ; menu plein
     await expect(page.locator("#site-menu")).toBeFocused();
     await expect(menu).toHaveCSS("outline-style", "none");
     await expect(menu.getByRole("link", { name: "Accueil" })).toHaveCSS("font-family", /^mulish, /);
-    for (const name of ["Savoir-faire", "Collections", "Mon Panier"]) await expect(menu.getByRole("button", { name, exact: true })).toHaveAttribute("aria-expanded", "false");
+    for (const name of ["Savoir-faire", "Collections"]) await expect(menu.getByRole("button", { name, exact: true })).toHaveAttribute("aria-expanded", "false");
+    await expect(menu.getByRole("button", { name: "Mon Panier", exact: true })).toHaveCount(0);
     await expect(menu.getByRole("link", { name: "Contact" })).toHaveAttribute("href", "/contact");
     const collections = menu.getByRole("button", { name: "Collections" });
     await collections.click();
@@ -242,15 +261,12 @@ test.describe("Téléphone : Menu, logo au centre, compte et panier ; menu plein
     await expect(page.locator("#site-menu")).toHaveAttribute("data-open", "false");
     await expect(menuButton).toBeFocused();
 
-    // le panier s'ouvre aussi depuis le menu
-    await menuButton.click();
-    await menu.getByRole("button", { name: "Mon Panier", exact: true }).click();
-    await menu.getByRole("button", { name: /Mon panier\s*: 0 pièce/ }).click();
-    await expect(menu).toBeHidden();
+    // le panier s'ouvre par son icône
+    await cart.click();
     await expect(page.locator("dialog.drawer")).toBeVisible();
   });
 
-  test("une pièce au panier : « Panier (1) » ne touche jamais le logo ; l'icône de compte lui cède la place sous 480 px", async ({ page }) => {
+  test("une pièce au panier : le nombre à côté de l'icône ne touche jamais le logo ; l'icône de compte lui cède la place sous 480 px", async ({ page }) => {
     await acceptCookies(page);
     await page.goto("/boutique/body-aura");
     await waitForHydration(page);
@@ -262,7 +278,7 @@ test.describe("Téléphone : Menu, logo au centre, compte et panier ; menu plein
     const account = page.locator(".site-header").getByRole("link", { name: "Compte", exact: true });
     for (const width of [360, 375, 390, 414, 430, 600]) {
       await page.setViewportSize({ width, height: 800 });
-      await expect(page.locator(".site-header__outils .site-header__count")).toHaveText("(1)");
+      await expect(page.locator(".site-header__cart .site-header__count")).toHaveText("1");
       const [l, o] = await Promise.all([page.locator(".site-header__mark").boundingBox(), page.locator(".site-header__outils").boundingBox()]);
       expect(o!.x - (l!.x + l!.width), `${width} px`).toBeGreaterThanOrEqual(16);
       if (width < 480) await expect(account, `${width} px`).toBeHidden();
@@ -277,7 +293,7 @@ test.describe("Téléphone : Menu, logo au centre, compte et panier ; menu plein
 
 test.describe("Pied de page de la maquette et lettre de la Maison", () => {
   // depuis le 05/12, le pied de page est noir (chaque page finit le soir) : la pastille Instagram s'inverse
-  test("filet centré, quatre colonnes, Instagram en pastille claire sur le pied de page noir, © Awrea Paris 2026", async ({ page }) => {
+  test("filet centré, quatre colonnes, Instagram en pastille claire sur le pied de page noir, © Awrea Paris 2026 et paiement sécurisé", async ({ page }) => {
     await acceptCookies(page);
     await page.goto("/boutique");
     const footer = page.locator("footer.site-footer");
@@ -304,7 +320,16 @@ test.describe("Pied de page de la maquette et lettre de la Maison", () => {
     await expect.poll(() => insta.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe("rgb(247, 246, 243)");
     const copy = footer.getByText("© Awrea Paris 2026", { exact: true });
     await expect(copy).toBeVisible();
-    expect(await copy.evaluate((el) => getComputedStyle(el).textAlign)).toBe("center");
+    // dernière ligne (14/12) : le © à gauche, le paiement sécurisé et ses moyens à droite, sans logo
+    const paiement = footer.locator(".site-footer__paiement");
+    await expect(paiement.getByText("Paiement sécurisé par Stripe")).toBeVisible();
+    // les moyens en logos d'une seule couleur, nommés pour les lecteurs d'écran (14/12)
+    const logos = paiement.getByRole("list", { name: "Moyens de paiement acceptés" }).getByRole("img");
+    expect(await logos.evaluateAll((els) => els.map((e) => e.getAttribute("aria-label")))).toEqual(["Visa", "Mastercard", "Apple Pay", "Google Pay", "PayPal", "Klarna"]);
+    expect(new Set(await logos.evaluateAll((els) => els.map((e) => getComputedStyle(e).fill))).size).toBe(1);
+    const [c, p, r] = await Promise.all([copy.boundingBox(), paiement.boundingBox(), footer.locator(".site-footer__bas").boundingBox()]);
+    expect(Math.abs(c!.x - r!.x)).toBeLessThan(2);
+    expect(Math.abs(p!.x + p!.width - (r!.x + r!.width))).toBeLessThan(2);
 
     // « Gérer mes cookies » rouvre les préférences
     await cols.getByRole("button", { name: "Gérer mes cookies" }).click();

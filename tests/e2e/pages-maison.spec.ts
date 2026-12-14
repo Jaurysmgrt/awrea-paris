@@ -213,7 +213,7 @@ test.describe("Pages de la Maison", () => {
     await expect(page.getByRole("heading", { level: 2, name: "Le parcours d’une création singulière" })).toBeVisible();
     // la section s'ouvre au centre de la page, sur l'axe du titre et du chapeau (09/12 : « centre bien
     // le texte », la moitié droite restait vide) : le surtitre, le titre et l'introduction centrés
-    for (const id of ["#etapes", "#delais"]) {
+    for (const id of ["#etapes"]) {
       const tete = page.locator(`${id} header`).first();
       for (const el of [tete.locator("h2"), tete.locator("p.t-body")]) await expect(el).toHaveCSS("text-align", "center");
       const [boite, cadre] = await Promise.all([tete.boundingBox(), page.locator(`${id} .container`).first().boundingBox()]);
@@ -228,9 +228,9 @@ test.describe("Pages de la Maison", () => {
     const etapes = page.locator("#frise-etapes > li");
     await expect(etapes).toHaveCount(5);
     await expect(etapes.locator("h3")).toHaveText(surCommande.etapes.frise.map((e) => e.titre));
-    await expect(etapes.locator(".t-label")).toHaveText(surCommande.etapes.frise.map((e) => e.nom));
+    await expect(etapes.locator("[data-officiel] .t-label")).toHaveText(surCommande.etapes.frise.map((e) => e.nom));
     for (const [i, e] of surCommande.etapes.frise.entries()) {
-      await expect(etapes.nth(i).locator("p.t-body")).toHaveText(e.texte);
+      await expect(etapes.nth(i).locator("[data-officiel] p.t-body")).toHaveText(e.texte);
       await expect(etapes.nth(i)).toContainText(e.numero);
       await expect(etapes.nth(i).locator("img")).toHaveCount(1);
       await expect(etapes.nth(i).locator("img")).toHaveAttribute("alt", e.image.alt);
@@ -240,27 +240,35 @@ test.describe("Pages de la Maison", () => {
     await expect(section.locator("svg")).toHaveCount(0);
     // la page se termine sur les pièces (visite du 07/12)
     await expect(page.locator("main").getByRole("link", { name: surCommande.fin.label })).toHaveAttribute("href", surCommande.fin.href);
-    // le temps de la création : trois temps séparés, le délai de confection jamais pris pour le total
-    const temps = page.locator("#delais");
-    await expect(page.getByRole("heading", { level: 2, name: surCommande.delais.titre })).toBeVisible();
-    await expect(temps.getByText(/n’est pas le délai total/)).toBeVisible();
-    await expect(temps.locator("h3")).toHaveText([surCommande.delais.confection.titre, surCommande.delais.expedition.titre, surCommande.delais.livraison.titre]);
-    // 1. la confection : deux familles, leur délai lu dans le catalogue
-    const delais = temps.locator("dl dd.t-h3");
+    // les durées rangées dans les étapes (14/12 : « Le temps de la création » faisait doublon avec
+    // la frise) : plus de section à part, chaque durée sous le texte officiel de son étape, jamais dedans
+    await expect(page.locator("#delais")).toHaveCount(0);
+    await expect(page.getByRole("heading", { level: 2, name: "Le temps de la création" })).toHaveCount(0);
+    await expect(page.locator("[data-officiel] [data-duree]")).toHaveCount(0);
+    const indexDe = (icon: string) => surCommande.etapes.frise.findIndex((e) => e.icon === icon);
+    // 1. la confection : deux familles, leur délai lu dans le catalogue, jamais pris pour le total
+    const confection = etapes.nth(indexDe("ciseaux")).locator('[data-duree="confection"]');
+    await expect(confection.locator(".t-label")).toHaveText(surCommande.delais.confection.titre);
+    await expect(confection.getByText(/pas le délai total/)).toBeVisible();
+    const delais = confection.locator("dl dd");
     await expect(delais).toHaveCount(2);
     for (const dd of await delais.all()) await expect(dd).toHaveText(/\d+(\s| )(à(\s| )\d+(\s| ))?semaines?/);
-    await expect(temps.locator("dl").first().locator("dt")).toHaveText(Object.values(surCommande.delais.groupes));
-    // 2. la préparation et l'expédition : ce qui est sûr, sans durée inventée
-    await expect(temps.getByText(surCommande.delais.expedition.texte)).toBeVisible();
-    // 3. la livraison : chaque mode des CGV et son délai, lus dans les réglages de la boutique
-    const modes = temps.locator("[data-livraison] > div");
+    await expect(confection.locator("dt")).toHaveText(Object.values(surCommande.delais.groupes));
+    // 2. l'expédition : ce qui est sûr, sans durée inventée, puis chaque mode des CGV et son délai,
+    // lus dans les réglages de la boutique, et l'enveloppe des conditions générales de vente
+    const expedition = etapes.nth(indexDe("colis")).locator('[data-duree="expedition"]');
+    await expect(expedition.getByText(surCommande.delais.expedition.texte)).toBeVisible();
+    await expect(expedition.locator(".t-label")).toHaveText(surCommande.delais.livraison.titre);
+    const modes = expedition.locator("[data-livraison] > div");
     const rates = shop.shippingRates.filter((r) => r.zone === "FR" && !r.pickup);
     await expect(modes).toHaveCount(rates.length);
     for (const [i, r] of rates.entries()) {
       await expect(modes.nth(i).locator("dt")).toHaveText(surCommande.delais.livraison.modes[r.id as keyof typeof surCommande.delais.livraison.modes]);
       await expect(modes.nth(i).locator("dd")).toHaveText(r.delay.replace(/ après expédition$/, ""));
     }
-    await expect(temps.locator(`a[href="${surCommande.delais.fin.lien.href}"]`)).toHaveText(surCommande.delais.fin.lien.label);
+    await expect(expedition.locator(`a[href="${surCommande.delais.fin.lien.href}"]`)).toHaveText(surCommande.delais.fin.lien.label);
+    // les autres étapes restent sans durée
+    await expect(page.locator("#frise-etapes [data-duree]")).toHaveCount(2);
     // l'engagement, le suivi et le conseil : leurs destinations de toujours
     for (const e of surCommande.espaces.liste) await expect(page.locator(`main a[href="${e.lien.href}"]`, { hasText: e.lien.label })).toBeVisible();
   });
@@ -381,9 +389,9 @@ test.describe("les cinq étapes de confection", () => {
     const page = await ctx.newPage();
     await open(page, "/en/sur-commande");
     await expect(page.locator("#etapes").getByText(/^Each Awrea piece is made to order\./)).toBeVisible();
-    await expect(page.locator("#delais [data-livraison]")).toContainText(/working days/);
-    await expect(page.locator("#delais [data-livraison]")).not.toContainText(/jours ouvrés/);
-    await expect(page.locator("#delais").getByText(/not the whole wait/)).toBeVisible();
+    await expect(page.locator("#etapes [data-livraison]")).toContainText(/working days/);
+    await expect(page.locator("#etapes [data-livraison]")).not.toContainText(/jours ouvrés/);
+    await expect(page.locator("#etapes [data-duree]").getByText(/not the whole wait/)).toBeVisible();
     await ctx.close();
   });
 });

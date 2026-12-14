@@ -24,6 +24,14 @@ import type { LienGoogle } from "@/lib/google-agenda/regles";
 
 export type AppointmentType = "visio" | "sur-mesure";
 
+/**
+ * Prise de rendez-vous en ligne fermée au public (demande de la créatrice du 14/12 : « enlève sur tout
+ * le site pour prendre rendez-vous »). La page /rendez-vous renvoie vers /contact et la réservation
+ * refuse toute demande ; les rendez-vous déjà pris restent dans l'Atelier, leur lien d'annulation et
+ * l'abonnement à l'agenda fonctionnent toujours. Repasser à true rouvre tout, sans autre changement.
+ */
+export const PRISE_DE_RENDEZ_VOUS_EN_LIGNE = false;
+
 export const APPOINTMENT_TYPES: Record<AppointmentType, { label: string; minutes: number; note: string; video: boolean }> = {
   visio: { label: "Appel vidéo avec la créatrice", minutes: 30, note: "Pour parler d’une pièce, d’une taille ou d’un projet, où que vous soyez.", video: true },
   "sur-mesure": { label: "Premier rendez-vous sur mesure", minutes: 90, note: "En appel vidéo : vos envies, les matières et les premières idées de votre pièce. La créatrice vous guide pour prendre vos mesures.", video: true },

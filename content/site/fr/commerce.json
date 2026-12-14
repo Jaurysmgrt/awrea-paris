@@ -96,8 +96,7 @@
       "adressesSuggerees": "Adresses suggérées"
     },
     "surDemande": "Chaque pièce est créée sur demande par des artisans français. Votre commande est expédiée dès que la dernière pièce est prête, sous {delai} environ, puis livrée selon le mode choisi.",
-    "retrait": "Retrait à l’atelier : dès que votre pièce est prête, nous vous écrivons pour convenir d’un rendez-vous. Vous pouvez aussi {lien} dès maintenant.",
-    "retraitLien": "choisir un créneau",
+    "retrait": "Retrait à l’atelier : dès que votre pièce est prête, nous vous écrivons pour convenir du jour où vous passez la chercher.",
     "modes": {
       "fr-colissimo": "Colissimo suivi en France",
       "fr-relay": "Point relais Mondial Relay en France",
@@ -224,6 +223,9 @@
     "total": "Total",
     "certificat": "Votre certificat d’authenticité",
     "certificats": "Vos certificats d’authenticité",
+    "voirCertificat": "{piece}, voir son certificat",
+    "numeroUnique": "Ce numéro n’appartient qu’à votre pièce : il ne sera jamais donné à une autre.",
+    "numerosUniques": "Chacun de ces numéros n’appartient qu’à sa pièce : il ne sera jamais donné à une autre.",
     "suivre": "Suivre ma commande",
     "facture": "Télécharger la facture",
     "continuer": "Continuer la visite",

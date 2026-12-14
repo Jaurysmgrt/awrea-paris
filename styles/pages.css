@@ -1628,6 +1628,12 @@
     grid-column: 2;
     grid-row: 1;
   }
+  /* le numéro de création de chaque pièce, en titre, puis le lien de son certificat (14/12) */
+  .confirmation__creation {
+    display: grid;
+    justify-items: start;
+    gap: var(--spacing-3xs);
+  }
   .confirmation__actions {
     display: flex;
     flex-wrap: wrap;

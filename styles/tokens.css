@@ -46,6 +46,10 @@
      (le taupe pur, 3,3:1, reste réservé aux grands textes et aux fonds noirs, où il atteint 5,6:1) */
   --color-taupe-deep: color-mix(in oklab, var(--color-taupe) 74%, var(--color-ink));
   --color-ink-soft: var(--color-taupe-deep);
+  /* textes secondaires sur le verre de l'assistante : un cran plus marqués que le taupe, pour garder
+     le contraste AA quel que soit le dessous */
+  --color-ink-soft-verre: color-mix(in oklab, var(--color-taupe) 40%, var(--color-ink));
+  --color-ivory-soft-verre: color-mix(in oklab, var(--color-taupe) 50%, var(--color-ivory));
   --color-ivory-soft: var(--color-taupe);
   --color-pearl-deep: color-mix(in oklab, var(--color-pearl) 82%, var(--color-ink));
   /* mode nuit : le noir de la Maison lui-même (plus sombre, demande de la créatrice du 09/11) ;
@@ -185,6 +189,7 @@
   --radius-none: 0;
   --radius-soft: 0.5rem; /* 8 px : vignettes de l'Atelier */
   --radius-card: 1rem; /* 16 px : cartes de l'Atelier */
+  --radius-verre: 1.5rem; /* 24 px : le panneau de verre de l'assistante, comme la bulle arrondie */
   --radius-photo: 0; /* site public : photos et vignettes à angles droits (refonte du 05/12) */
   --radius-pill: 9999px; /* boutons, pastilles, options */
   --radius-full: 9999px; /* points (shop the look, loupe) */
@@ -246,6 +251,13 @@
   --verre-reflet-sombre: 56%;
   --verre-arete: 28%;
   --verre-arete-sombre: 16%;
+  /* le panneau de l'assistante en verre liquide (demande du 14/12 : « mets l'assistant en Liquid
+     Glass ») : le verre de la bulle, plus flou et plus voilé puisqu'il porte du texte courant. Le
+     dessous est adouci puis éclairci (Jour) ou fumé (Nuit) avant le voile : le texte garde le
+     contraste AA sur une section noire, une section claire ou une photo */
+  --verre-panneau-clair: blur(1.5rem) contrast(0.4) brightness(1.4); /* 24 px de flou */
+  --verre-panneau-sombre: blur(1.5rem) contrast(0.82) brightness(0.32);
+  --verre-voile-panneau: 72%;
   --goutte-x: 1.06;
   --goutte-y: 0.92;
 
@@ -307,6 +319,8 @@
      24 px en tête d'une étape ; le trait reste à 1 px quelle que soit la taille */
   --size-icon: 1.25rem;
   --size-icon-l: 1.5rem;
+  --size-logo-paiement: 1.5rem; /* 24 px de haut : logos des moyens de paiement en pastille (pied de page) */
+  --size-logo-paiement-mot: 1rem; /* 16 px de haut : logos en lettres, Visa et Google Pay, du même poids */
 
   /* tailles propres aux interactions signature */
   --size-loupe: clamp(8rem, 6rem + 10vw, 14rem);

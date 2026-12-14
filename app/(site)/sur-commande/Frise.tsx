@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import type { Image } from "@/lib/commerce/types";
 import { Media } from "@/components/ui/Media";
 import s from "./frise.module.css";
@@ -11,6 +12,8 @@ import s from "./frise.module.css";
  * suivante ; sur téléphone, la photo puis le texte. Les photos seules, sans les icônes (07/12 : l'un ou
  * l'autre, pas les deux). Rien ne bouge au défilement. Textes et photos :
  * content/site/<langue>/sur-commande.json (etapes.frise).
+ * `apres` range sous le texte officiel d'une étape (repérée par son icône) ce qui la complète, hors du
+ * texte officiel : les durées de la confection et de l'expédition (demande du 14/12, Delais.tsx).
  */
 export interface EtapeFrise {
   numero: string;
@@ -21,7 +24,7 @@ export interface EtapeFrise {
   image?: Image;
 }
 
-export function Frise({ etapes, officiel, id = "frise-etapes", className }: { etapes: EtapeFrise[]; officiel?: boolean; id?: string; className?: string }) {
+export function Frise({ etapes, officiel, apres, id = "frise-etapes", className }: { etapes: EtapeFrise[]; officiel?: boolean; apres?: Partial<Record<string, ReactNode>>; id?: string; className?: string }) {
   return (
     <ol id={id} className={`${s.frise} ${className ?? ""}`}>
       {etapes.map((e) => (
@@ -31,14 +34,17 @@ export function Frise({ etapes, officiel, id = "frise-etapes", className }: { et
               <Media image={e.image} ratio="portrait" sizes="(min-width: 64rem) 40vw, 100vw" provisoire={e.image.provisoire} />
             </div>
           ) : null}
-          <div className={s.texte} data-officiel={officiel ? "" : undefined}>
-            {/* l'ordre est déjà dit par la liste numérotée : le grand numéro est un repère visuel */}
-            <span className={s.numero} aria-hidden="true">
-              {e.numero}
-            </span>
-            <p className={`t-label ${s.nom}`}>{e.nom}</p>
-            <h3 className="t-h2">{e.titre}</h3>
-            <p className="t-body">{e.texte}</p>
+          <div className={s.texte}>
+            <div className={s.officiel} data-officiel={officiel ? "" : undefined}>
+              {/* l'ordre est déjà dit par la liste numérotée : le grand numéro est un repère visuel */}
+              <span className={s.numero} aria-hidden="true">
+                {e.numero}
+              </span>
+              <p className={`t-label ${s.nom}`}>{e.nom}</p>
+              <h3 className="t-h2">{e.titre}</h3>
+              <p className="t-body">{e.texte}</p>
+            </div>
+            {e.icon ? apres?.[e.icon] : null}
           </div>
         </li>
       ))}

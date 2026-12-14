@@ -12,15 +12,15 @@
   },
   "pourVous": {
     "titre": "Créée pour vous",
-    "texte": "Votre pièce est réalisée dans votre taille, par des artisans français.",
+    "texte": "Votre pièce n’existe pas avant votre commande. Elle est réalisée dans votre taille, par des artisans français.",
     "points": [
       {
-        "icon": "bag",
-        "texte": "Faite après votre commande"
+        "icon": "ciseaux",
+        "texte": "Confectionnée une à une"
       },
       {
-        "icon": "ciseaux",
-        "texte": "Confectionnée avec soin"
+        "icon": "diamond",
+        "texte": "Un numéro de création qui n’appartient qu’à elle"
       },
       {
         "icon": "coche",
@@ -30,8 +30,8 @@
   },
   "conseil": {
     "avant": "Pour un conseil de taille, ",
-    "lien": "prenez rendez-vous avec la créatrice",
-    "apres": " en appel vidéo, ou ",
+    "lien": "écrivez à la créatrice",
+    "apres": ", ou ",
     "assistante": "posez la question à l’assistante",
     "fin": "."
   },

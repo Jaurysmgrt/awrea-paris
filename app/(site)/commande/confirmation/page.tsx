@@ -124,16 +124,21 @@ export default async function ConfirmationPage({
                     <p className="t-label">
                       {certificates.length > 1 ? t.certificats : t.certificat}
                     </p>
+                    {/* la pièce unique, rendue tangible (14/12) : son numéro de création, donné à la
+                        commande et jamais réattribué, en titre ; le certificat en lien dessous */}
                     <ul className="stack-s">
                       {certificates.map((c) => (
-                        <li key={c.serial}>
+                        <li key={c.serial} className="confirmation__creation">
+                          {c.creation ? <span className="t-h4 confirmation__numero">{fill(tc.creation, { numero: c.creation })}</span> : null}
                           <Link href={`/certificat/${c.serial}`} className="link">
-                            {pieceTitle(traductions, c.productHandle, c.productTitle)}
-                            {c.creation ? `, ${fill(tc.creation, { numero: c.creation }).toLowerCase()}` : ""}
+                            {fill(t.voirCertificat, { piece: pieceTitle(traductions, c.productHandle, c.productTitle) })}
                           </Link>
                         </li>
                       ))}
                     </ul>
+                    {certificates.some((c) => c.creation) ? (
+                      <p className="t-note t-left">{certificates.length > 1 ? t.numerosUniques : t.numeroUnique}</p>
+                    ) : null}
                   </div>
                 ) : null}
               </div>

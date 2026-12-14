@@ -8,7 +8,7 @@ import Link from "@/components/ui/Link";
 import { Section } from "@/components/ui/Section";
 import styles from "./sur-commande.module.css";
 import { Frise } from "./Frise";
-import { Delais } from "./Delais";
+import { DureeConfection, DureeExpedition } from "./Delais";
 import { Espaces } from "./Espaces";
 
 /**
@@ -16,9 +16,10 @@ import { Espaces } from "./Espaces";
  * 09/11, cahier du 23/11 « Made to Order », refonte du 07/12 : « revoit le design de la page
  * carrément ») : le titre et le chapeau ; puis, sous l'ancre #etapes (lien « Voir comment votre pièce
  * est faite » des fiches), « Le parcours d'une création singulière » centré (09/12) et les cinq étapes
- * en grandes lignes séparées de filets (Frise.tsx : grand numéro, icône, nom, phrase et texte, mots
- * officiels) ; « Le temps de la création » dans les mêmes lignes (Delais.tsx : confection, préparation
- * et expédition, livraison) ; puis l'engagement, le suivi et le conseil (Espaces.tsx), et pour finir
+ * en images (Frise.tsx : grand numéro, nom, phrase et texte, mots officiels) ; les durées rangées dans
+ * les étapes qu'elles concernent, sous leur texte officiel (Delais.tsx : la confection à l'étape de la
+ * confection, l'expédition et la livraison à celle de l'expédition ; demande du 14/12, « Le temps de
+ * la création » faisait doublon) ; puis l'engagement, le suivi et le conseil (Espaces.tsx), et pour finir
  * « Choisir ma pièce ». Rien ne bouge au défilement. Les sections suivent le mode Jour ou Nuit, comme
  * tout le site. Cohérente avec les conditions générales de vente. Textes :
  * content/site/<langue>/sur-commande.json.
@@ -47,25 +48,16 @@ export default async function SurCommandePage() {
             </h2>
             <p className="t-body t-center">{t.parcours.intro}</p>
           </header>
-          <Frise etapes={t.etapes.frise} officiel={t.etapes.officiel} />
-        </div>
-      </Section>
-
-      {/* ------------------------------------------------ LE TEMPS DE LA CRÉATION (confection, expédition, livraison) */}
-      <Section id="delais" theme="pearl" className={`section--tall ${styles.ancre}`} labelledBy="commande-delais">
-        <div className="container">
-          <header className={`${styles.tete} t-center`}>
-            <h2 id="commande-delais" className="t-h2">
-              {t.delais.titre}
-            </h2>
-            <p className="t-body t-center">{t.delais.texte}</p>
-          </header>
-          <Delais t={t.delais} catalogue={catalogue} pieces={pieces} />
+          <Frise
+            etapes={t.etapes.frise}
+            officiel={t.etapes.officiel}
+            apres={{ ciseaux: <DureeConfection t={t.delais} catalogue={catalogue} pieces={pieces} />, colis: <DureeExpedition t={t.delais} /> }}
+          />
         </div>
       </Section>
 
       {/* ------------------------------------------------ L'ENGAGEMENT, LE SUIVI, LE CONSEIL */}
-      <Section theme="ivory" className="section--tall" labelledBy="commande-espaces">
+      <Section theme="pearl" className="section--tall" labelledBy="commande-espaces">
         <div className="container">
           <h2 id="commande-espaces" className="sr-only">
             {t.espaces.titre}

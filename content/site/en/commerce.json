@@ -96,8 +96,7 @@
       "adressesSuggerees": "Suggested addresses"
     },
     "surDemande": "Each piece is made to order by French artisans. Your order is dispatched as soon as the last piece is ready, in about {delai}, then delivered by the method you have chosen.",
-    "retrait": "Collection from the atelier: as soon as your piece is ready, we will write to you to arrange an appointment. You can also {lien} now.",
-    "retraitLien": "choose a time",
+    "retrait": "Collection from the atelier: as soon as your piece is ready, we will write to you to agree on a day for you to collect it.",
     "modes": {
       "fr-colissimo": "Tracked Colissimo in France",
       "fr-relay": "Mondial Relay pick-up point in France",
@@ -224,6 +223,9 @@
     "total": "Total",
     "certificat": "Your certificate of authenticity",
     "certificats": "Your certificates of authenticity",
+    "voirCertificat": "{piece}, view its certificate",
+    "numeroUnique": "This number belongs to your piece alone. It will never be given to another.",
+    "numerosUniques": "Each of these numbers belongs to its piece alone. It will never be given to another.",
     "suivre": "Track my order",
     "facture": "Download the invoice",
     "continuer": "Continue browsing",

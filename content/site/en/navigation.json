@@ -5,8 +5,7 @@
       "label": "Savoir-faire",
       "sousMenu": [
         { "label": "The making, step by step", "href": "/sur-commande" },
-        { "label": "The craftsmanship in detail", "href": "/atelier" },
-        { "label": "Book an appointment", "href": "/rendez-vous" }
+        { "label": "The craftsmanship in detail", "href": "/atelier" }
       ]
     },
     {
@@ -17,19 +16,9 @@
         { "label": "Search for a piece", "href": "/recherche", "type": "recherche" }
       ]
     },
-    { "label": "Contact", "href": "/contact" },
-    {
-      "label": "My bag",
-      "type": "panier",
-      "sousMenu": [
-        { "label": "My bag", "type": "panier" },
-        { "label": "My account", "href": "/compte" },
-        { "label": "My wish list", "href": "/liste-envies", "type": "envies" }
-      ]
-    }
+    { "label": "Contact", "href": "/contact" }
   ],
   "raccourcis": [
-    { "label": "Book an appointment", "href": "/rendez-vous" },
     { "label": "My account", "href": "/compte" },
     { "label": "Instagram", "href": "https://www.instagram.com/awrea.paris", "type": "instagram" }
   ],

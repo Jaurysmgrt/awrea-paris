@@ -285,7 +285,8 @@ test.describe("Fiche d'une pièce", () => {
     await fabrication.locator("summary").click();
     await expect(fabrication.getByText(catalogue.fabrication.certificatTexte)).toBeVisible();
     // « Coupe et taille » retirée (cahier du 10/11) : trois rubriques seulement, et la coupe, le guide
-    // complet et le rendez-vous de conseil dans la fenêtre du guide des tailles, à côté des tailles
+    // complet et le mot à la créatrice dans la fenêtre du guide des tailles, à côté des tailles
+    // (plus de prise de rendez-vous depuis le 14/12 : le conseil passe par la page Contact)
     await expect(main.locator("details summary", { hasText: /Coupe et taille/ })).toHaveCount(0);
     await expect(main.locator("details summary", { hasText: fiche.sections.piece }).first()).toBeVisible();
     await expect(main.locator("details summary", { hasText: fiche.sections.matieres }).first()).toBeVisible();
@@ -293,7 +294,7 @@ test.describe("Fiche d'une pièce", () => {
     const guide = page.getByRole("dialog", { name: catalogue.taille.guideTitre });
     await expect(guide).toBeVisible();
     await expect(guide.getByRole("link", { name: fiche.mesures.lien })).toHaveAttribute("href", "/guide-des-tailles");
-    await expect(guide.getByRole("link", { name: fiche.conseil.lien })).toHaveAttribute("href", "/rendez-vous");
+    await expect(guide.getByRole("link", { name: fiche.conseil.lien })).toHaveAttribute("href", "/contact");
     await page.keyboard.press("Escape");
     await expect(main.getByText(catalogue.visuelProvisoire).first()).toBeVisible();
 

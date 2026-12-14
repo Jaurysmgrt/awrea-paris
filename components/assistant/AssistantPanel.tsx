@@ -79,7 +79,7 @@ export default function AssistantPanel({ open, onClose }: { open: boolean; onClo
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState("");
-  const listRef = useRef<HTMLOListElement>(null);
+  const listRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const tools = t.outils as Record<string, string>;
 
@@ -89,7 +89,9 @@ export default function AssistantPanel({ open, onClose }: { open: boolean; onClo
     } catch {
       /* stockage indisponible */
     }
-    listRef.current?.scrollTo({ top: listRef.current.scrollHeight });
+    // un nouveau message : le fil descend jusqu'à lui ; à l'ouverture, sans message, il reste en haut
+    // sur le mot d'accueil, les suggestions dessous (14/12)
+    listRef.current?.scrollTo({ top: messages.length ? listRef.current.scrollHeight : 0 });
   }, [messages, status]);
 
   useEffect(() => {
@@ -159,72 +161,73 @@ export default function AssistantPanel({ open, onClose }: { open: boolean; onClo
     <>
       <section id="assistant-panel" className="assistant scene" data-theme="ivory" data-open={open} role="dialog" aria-modal="false" aria-labelledby="assistant-title" hidden={!open}>
         <header className="assistant__head">
-          <div>
-            <h2 id="assistant-title" className="t-h4">
-              {t.titre}
-            </h2>
-            <p className="t-label t-soft">{t.sousTitre}</p>
-          </div>
+          <h2 id="assistant-title" className="t-h4">
+            {t.titre}
+          </h2>
           <BoutonFermer onClick={onClose} nom={t.fermer} />
         </header>
 
-        <ol ref={listRef} className="assistant__log" role="log" aria-live="polite" aria-relevant="additions text">
-          <li className="assistant__msg assistant__msg--assistant">
-            <p className="assistant__bubble">{t.accueil}</p>
-          </li>
-          {messages.map((m, i) => (
-            <li key={i} className={`assistant__msg assistant__msg--${m.role}`} data-error={m.error}>
-              <span className="sr-only">{m.role === "user" ? t.vous : t.assistante} </span>
-              {m.content ? (
-                <p className="assistant__bubble">
-                  <RichText text={m.content} />
-                </p>
-              ) : busy && i === messages.length - 1 ? (
-                <p className="assistant__bubble assistant__typing" aria-label={t.ecrit}>
-                  <span />
-                  <span />
-                  <span />
-                </p>
-              ) : null}
-              {m.pieces?.length ? (
-                <ul className="assistant__pieces">
-                  {m.pieces.map((p) => (
-                    <li key={p.handle}>
-                      <Link href={`/boutique/${p.handle}`} className="assistant__piece">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={imageAt(p.image, 480)} alt="" width={48} height={72} loading="lazy" />
-                        <span>
-                          <span className="t-h4">{p.title}</span>
-                          <span className="t-label t-soft">{p.price}</span>
-                          {p.leadTime ? <span className="t-note">{fill(catalogue.surDemande.carte, { delai: delaiText(catalogue, p.leadTime) })}</span> : null}
-                          {p.provisoire ? <span className="t-note t-soft">{catalogue.visuelProvisoire}</span> : null}
-                        </span>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              ) : null}
-              {m.handoff ? <p className="t-note assistant__handoff">{fill(t.transmis, { email: m.handoff })}</p> : null}
+        {/* le fil défile avec les suggestions sous le message d'accueil : sur un écran peu haut, les
+            pastilles ne recouvrent plus jamais le texte (capture de la créatrice du 14/12) */}
+        <div ref={listRef} className="assistant__fil">
+          <ol className="assistant__log" role="log" aria-live="polite" aria-relevant="additions text">
+            <li className="assistant__msg assistant__msg--assistant">
+              <p className="assistant__bubble">{t.accueil}</p>
             </li>
-          ))}
-          {status ? (
-            <li className="assistant__status t-note" aria-live="polite">
-              {status}
-            </li>
-          ) : null}
-        </ol>
-
-        {messages.length === 0 ? (
-          <ul className="assistant__suggestions" aria-label={t.suggestionsLabel}>
-            {t.suggestions.map((s) => (
-              <li key={s}>
-                <button type="button" className="chip" onClick={() => send(s)}>
-                  {s}
-                </button>
+            {messages.map((m, i) => (
+              <li key={i} className={`assistant__msg assistant__msg--${m.role}`} data-error={m.error}>
+                <span className="sr-only">{m.role === "user" ? t.vous : t.assistante} </span>
+                {m.content ? (
+                  <p className="assistant__bubble">
+                    <RichText text={m.content} />
+                  </p>
+                ) : busy && i === messages.length - 1 ? (
+                  <p className="assistant__bubble assistant__typing" aria-label={t.ecrit}>
+                    <span />
+                    <span />
+                    <span />
+                  </p>
+                ) : null}
+                {m.pieces?.length ? (
+                  <ul className="assistant__pieces">
+                    {m.pieces.map((p) => (
+                      <li key={p.handle}>
+                        <Link href={`/boutique/${p.handle}`} className="assistant__piece">
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img src={imageAt(p.image, 480)} alt="" width={48} height={72} loading="lazy" />
+                          <span>
+                            <span className="t-h4">{p.title}</span>
+                            <span className="t-label t-soft">{p.price}</span>
+                            {p.leadTime ? <span className="t-note">{fill(catalogue.surDemande.carte, { delai: delaiText(catalogue, p.leadTime) })}</span> : null}
+                            {p.provisoire ? <span className="t-note t-soft">{catalogue.visuelProvisoire}</span> : null}
+                          </span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
+                {m.handoff ? <p className="t-note assistant__handoff">{fill(t.transmis, { email: m.handoff })}</p> : null}
               </li>
             ))}
-          </ul>
-        ) : null}
+            {status ? (
+              <li className="assistant__status t-note" aria-live="polite">
+                {status}
+              </li>
+            ) : null}
+          </ol>
+
+          {messages.length === 0 ? (
+            <ul className="assistant__suggestions" aria-label={t.suggestionsLabel}>
+              {t.suggestions.map((s) => (
+                <li key={s}>
+                  <button type="button" className="link link--quiet assistant__suggestion" onClick={() => send(s)}>
+                    {s}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+        </div>
 
         <form
           className="assistant__form"
@@ -254,7 +257,7 @@ export default function AssistantPanel({ open, onClose }: { open: boolean; onClo
               }
             }}
           />
-          <button type="submit" className="btn btn--solid assistant__send">
+          <button type="submit" className="link assistant__send">
             {t.envoyer}
           </button>
         </form>

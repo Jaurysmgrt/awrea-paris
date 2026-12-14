@@ -3,7 +3,7 @@
  * seule source : jamais recopiés dans une page). Chaque mode y porte son délai en toutes lettres
  * (« 2 à 3 jours ouvrés après expédition », « 24 h après expédition ») ; ce module en tire les
  * nombres pour les redire dans la langue de la page, avec les modèles d'un document de contenu
- * (page Savoir-faire, bloc « Le temps de la création », cahier de la créatrice du 23/11). Un délai
+ * (page Savoir-faire, étape de l'expédition, cahier de la créatrice du 23/11). Un délai
  * illisible est rendu tel quel, jamais deviné.
  * Module pur : utilisable par les pages serveur comme par les tests unitaires.
  */

@@ -63,7 +63,6 @@ export function CheckoutForm({ paiement = "essai", stripeTest = false }: { paiem
   const p = texts.panier;
   const f = t.champs;
   const tc = useTexts<CatalogueTexts>("catalogue");
-  const retrait = t.retrait.split("{lien}");
   const { cart } = useCart();
   const router = useRouter();
   const localize = useLocalize();
@@ -498,11 +497,7 @@ export function CheckoutForm({ paiement = "essai", stripeTest = false }: { paiem
               </fieldset>
             ) : null}
             {rate?.pickup ? (
-              <p className="notice t-note">
-                {retrait[0]}
-                <Link href="/rendez-vous">{t.retraitLien}</Link>
-                {retrait[1]}
-              </p>
+              <p className="notice t-note">{t.retrait}</p>
             ) : null}
           </div>
         </fieldset>

@@ -26,9 +26,8 @@ const PAGE_DOCS: { doc: string; href: string; title: string; extra: string }[] =
   { doc: "atelier", href: "/atelier", title: "L’Atelier", extra: "savoir faire dorure coupe couture artisans francais fabrication sur demande coulisses essayage" },
   { doc: "sur-commande", href: "/sur-commande", title: "La commande sur demande", extra: "sur commande sur demande delai fabrication etapes confection suivi sans stock" },
   { doc: "guide-des-tailles", href: "/guide-des-tailles", title: "Guide des tailles", extra: "taille mesures tour de poitrine taille hanches xs s m l xl" },
-  { doc: "rendez-vous", href: "/rendez-vous", title: "Prendre rendez-vous", extra: "rendez vous essayage taille sur mesure visio appel video prive conseil creatrice" },
   { doc: "outfits", href: "/outfits", title: "Outfits", extra: "look tenue complete silhouette outfit" },
-  { doc: "contact", href: "/contact", title: "Contact", extra: "contact ecrire message question conseil" },
+  { doc: "contact", href: "/contact", title: "Contact", extra: "contact ecrire message question conseil rendez vous creatrice taille" },
   { doc: "presse", href: "/presse", title: "Presse", extra: "dossier de presse journaliste contact presse" },
 ];
 

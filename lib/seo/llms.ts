@@ -69,7 +69,6 @@ export async function buildLlms(full: boolean): Promise<string> {
   L.push(`- [Questions fréquentes](${absolute("/faq")})`);
   L.push(`- [Livraison et retours](${absolute("/livraison-retours")})`);
   L.push(`- [Contact](${absolute("/contact")})`);
-  L.push(`- [Prendre rendez-vous](${absolute("/rendez-vous")})`);
   L.push(`- [Journal](${absolute("/journal")})`);
   if (notes?.notes.length) {
     L.push("");

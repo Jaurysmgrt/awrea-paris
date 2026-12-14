@@ -26,6 +26,12 @@
   }
 }
 
+/* la prononciation du nom, puis le texte officiel (14/12) */
+.lecture {
+  display: grid;
+  gap: var(--space-paragraph);
+}
+
 /* la devise de la Maison, très grande, une phrase par ligne ; sur téléphone, un cran plus petite :
    deux lignes par phrase au lieu de trois, le portrait reste dans le premier écran (07/12) */
 .devise {

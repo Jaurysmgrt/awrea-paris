@@ -134,13 +134,10 @@ test.describe("Fenêtre « Profitez de votre privilège »", () => {
     await expect(page).toHaveURL(/\/compte$/);
     await page.waitForTimeout(ATTENTE - 4000);
     await expect(fenetre(page)).toBeHidden();
-    // le panier ouvert (« Mon Panier » ouvre un sous-menu, son entrée « Mon panier » ouvre le tiroir) :
-    // la fenêtre attend qu'il se ferme
+    // le panier ouvert (l'icône du panier, en haut à droite, ouvre le tiroir ; « Mon Panier » a quitté
+    // la navigation le 14/12) : la fenêtre attend qu'il se ferme
     await versLaBoutique(page);
-    const nav = page.locator(".site-header").getByRole("navigation", { name: "Navigation principale" });
-    const menu = nav.getByRole("button", { name: /Mon Panier\s*: 0 pièce/ });
-    await menu.click();
-    await nav.locator(`[id="${await menu.getAttribute("aria-controls")}"]`).getByRole("button", { name: /Mon panier\s*: 0 pièce/ }).click();
+    await page.locator(".site-header").getByRole("button", { name: /^Panier\s*: 0 pièce/ }).click();
     await expect(page.locator("dialog.drawer")).toBeVisible();
     await page.waitForTimeout(ATTENTE - 3000);
     await expect(fenetre(page)).toBeHidden();

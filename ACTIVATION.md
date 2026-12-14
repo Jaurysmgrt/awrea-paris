@@ -342,7 +342,10 @@ paiement abandonné (bouton retour de la page Stripe : le panier est intact), et
 depuis la fiche de la commande (il apparaît dans Stripe, puis dans l'historique).
 
 **7. Le passage en production** : quand tout est juste en mode test, refaire les points 4 et 5 en
-**mode réel** dans Stripe (clé `sk_live_…`, webhook vers `https://www.awreaparis.com/api/webhooks/stripe`),
+**mode réel** dans Stripe (clé `sk_live_…`, webhook vers l'adresse où le site répond vraiment, suivie de
+`/api/webhooks/stripe` : aujourd'hui `https://awrea-paris.vercel.app/api/webhooks/stripe`, car
+`awreaparis.com` n'est pas encore relié à Vercel et affiche un autre site ; une fois le domaine relié
+(étape 1, point 3), passer le webhook sur `https://www.awreaparis.com/api/webhooks/stripe`),
 et renseigner ces deux clés pour **Production** dans Vercel, puis redéployer. La boutique réelle
 refuse une clé de test, et n'ouvre le paiement qu'avec le stockage partagé Upstash branché (étape 3) :
 tant que l'un des deux manque, elle ne prend aucune commande payée, et Réglages dit pourquoi.

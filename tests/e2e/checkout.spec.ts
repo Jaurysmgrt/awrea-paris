@@ -193,7 +193,8 @@ test.describe("Parcours d’achat complet (mode test)", () => {
     await expect(page.locator("main").getByText(/épuisée|dernière pièce|liste d’attente|Précommander|N° \d+ \/ \d+/)).toHaveCount(0);
     // fabrication sur demande par des artisans français : plus d'atelier parisien « fait main »
     await expect(page.locator("main").getByText(/fait main à Paris/i)).toHaveCount(0);
-    await expect(page.locator("main a[href='/rendez-vous']").first()).toBeAttached();
+    // la prise de rendez-vous est fermée (14/12) : le conseil passe par un mot à la créatrice
+    await expect(page.locator("main a[href^='/rendez-vous']")).toHaveCount(0);
 
     // la collection Hypnotic Lace : ses sept pièces (l'agent Catalogue peut en ajouter d'autres
     // pendant les essais), des cartes épurées : ni pastille ni délai, les visuels provisoires dits une fois
