@@ -813,6 +813,7 @@
   .site-footer__securise {
     margin: 0;
     font-size: var(--text-step--1);
+    line-height: var(--leading-note);
   }
   .site-footer__paiement {
     display: grid;
