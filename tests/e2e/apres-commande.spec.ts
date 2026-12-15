@@ -57,6 +57,8 @@ test("facture, suivi sans compte, étapes de la confection, expédition, livrais
   const atelierStages = page.locator("#etapes");
   await atelierStages.getByRole("button", { name: "Passer en confection" }).click();
   await expect(atelierStages.locator('[aria-current="step"]')).toContainText("En confection");
+  // sans service d'envoi branché, l'Atelier dit que l'e-mail est gardé, pas qu'il est parti (demande du 14/12)
+  await expect(page.getByRole("status").filter({ hasText: "n’est pas parti" })).toBeVisible();
   await atelierStages.getByRole("button", { name: "Marquer comme prête" }).click();
   await expect(atelierStages.locator('[aria-current="step"]')).toContainText("Prête");
   await atelierStages.getByLabel("Numéro de suivi").fill("6A99999999999");

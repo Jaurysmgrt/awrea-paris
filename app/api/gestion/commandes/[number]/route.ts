@@ -2,7 +2,8 @@
  * Atelier : faire avancer une commande d'une étape, en un geste. Les étapes se suivent dans l'ordre
  * (« Commande reçue », « En confection », « Prête », « Expédiée », « Livrée ») : chaque passage est
  * daté et envoie à la cliente l'e-mail de l'étape (documents e-mail-commande-…, modifiables dans
- * Atelier › E-mails ; la livraison garde l'e-mail d'arrivée). L'expédition est confirmée dans
+ * Atelier › E-mails ; la livraison garde l'e-mail d'arrivée ; gardés dans E-mails › Envoyés tant
+ * que l'envoi n'est pas branché). L'expédition est confirmée dans
  * l'Atelier et accepte le numéro de suivi du transporteur, facultatif. Le paiement (« Commande
  * reçue ») vient toujours du paiement de la commande, jamais d'un geste à la main.
  */
@@ -13,6 +14,8 @@ import { getOrder, setOrderStatus, setOrderTracking, statusLabel } from "@/lib/c
 import { nextStage } from "@/lib/customers/order-timeline";
 import { recordOrderStage } from "@/lib/store/order-stages";
 import { sendOrderStageEmail } from "@/lib/email/commandes";
+import { EMAIL_GARDE, envoiBranche } from "@/lib/email/send";
+import { marketingProvider } from "@/lib/marketing/provider";
 import { markOrderMade } from "@/lib/certificates";
 import { onOrderDelivered } from "@/lib/marketing/flows";
 import { logAction } from "@/lib/agents/log";
@@ -61,20 +64,31 @@ export async function POST(req: Request, { params }: { params: Promise<{ number:
   // la pièce est terminée : la date de confection de son certificat est celle du jour
   if (etape === "ready") await markOrderMade(order, at).catch((e) => console.error("[commandes] certificats", e));
 
-  // e-mail de l'étape à la cliente : un échec d'envoi ne défait jamais le passage d'étape
-  let mailed = true;
+  // e-mail de l'étape à la cliente : un échec d'envoi ne défait jamais le passage d'étape. L'Atelier
+  // ne dit « la cliente a reçu l'e-mail » que s'il est vraiment parti (demande du 14/12).
+  let issue: "parti" | "garde" | "aucun" | "echec" = "parti";
   try {
     if (etape === "delivered") await onOrderDelivered(updated);
-    else await sendOrderStageEmail(updated, etape);
+    else if (!(await sendOrderStageEmail(updated, etape))) issue = "aucun";
+    // l'e-mail d'arrivée suit les scénarios (Brevo s'il est branché), les autres l'envoi du site
+    const branche = envoiBranche() || (etape === "delivered" && marketingProvider === "brevo");
+    if (issue === "parti" && !branche) issue = "garde";
   } catch (e) {
-    mailed = false;
+    issue = "echec";
     console.error("[commandes] e-mail d'étape", e);
   }
+  const suite = { parti: "", garde: ", e-mail gardé, pas encore parti", aucun: ", aucun nouvel e-mail", echec: ", e-mail non envoyé" }[issue];
   await logAction({
     agent: "systeme",
     kind: "order_stage",
-    status: mailed ? "done" : "failed",
-    summary: `Commande ${order.number} : ${statusLabel[etape]}${etape === "shipped" && tracking ? ` (${shipping.carrier} ${tracking})` : ""}${mailed ? "" : ", e-mail non envoyé"}`,
+    status: issue === "echec" ? "failed" : "done",
+    summary: `Commande ${order.number}\u00a0: ${statusLabel[etape]}${etape === "shipped" && tracking ? ` (${shipping.carrier} ${tracking})` : ""}${suite}`,
   });
-  return NextResponse.json({ ok: true, status: etape, mailed, ...(mailed ? {} : { warning: "L’étape est enregistrée, mais l’e-mail à la cliente n’est pas parti. Vous pouvez lui écrire depuis Messages." }) });
+  const warning = {
+    parti: undefined,
+    garde: `L’étape est enregistrée. ${EMAIL_GARDE}`,
+    aucun: "L’étape est enregistrée. Aucun nouvel e-mail n’est parti\u00a0: il avait déjà été envoyé, ou la commande n’a pas d’adresse e-mail.",
+    echec: "L’étape est enregistrée, mais l’e-mail à la cliente n’est pas parti. Vous pouvez lui écrire depuis Messages.",
+  }[issue];
+  return NextResponse.json({ ok: true, status: etape, mailed: issue === "parti", ...(warning ? { warning } : {}) });
 }

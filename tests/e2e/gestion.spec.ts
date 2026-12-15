@@ -142,6 +142,8 @@ test.describe("Tableau de bord Atelier et agents (mode démonstration)", () => {
     await expect(card.getByText("Pour vous", { exact: true }).or(card.getByText("Brouillon prêt", { exact: true }))).toBeVisible({ timeout: 30_000 });
     await card.getByRole("button", { name: "Envoyer la réponse" }).click();
     await expect(page.locator(".message", { hasText: "claire.essai@exemple.fr" }).first().getByText("Répondu")).toBeVisible();
+    // sans service d'envoi branché, la réponse est gardée et l'Atelier le dit (demande du 14/12)
+    await expect(page.locator(".message", { hasText: "claire.essai@exemple.fr" }).first().getByText(/Réponse gardée, pas encore partie/)).toBeVisible();
 
     // la newsletter préparée par l'agent Contenu attend une validation en un clic
     await page.goto(`${ATELIER}/contenus`);

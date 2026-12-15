@@ -4,6 +4,7 @@ import { isAdmin } from "@/lib/auth/admin";
 import { z } from "zod";
 import { exchangeReturn, receiveReturn, refundReturn, refuseReturn } from "@/lib/returns-flow";
 import { formatPrice } from "@/lib/format";
+import { envoiBranche } from "@/lib/email/send";
 
 const Body = z.discriminatedUnion("action", [
   z.object({ action: z.literal("recu") }),
@@ -25,7 +26,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
     else if (a.action === "refuser") await refuseReturn(id, a.reason);
     else {
       const { amount } = await refundReturn(id);
-      return NextResponse.json({ ok: true, message: `${formatPrice(amount)} remboursés, avoir envoyé à la cliente.` });
+      return NextResponse.json({ ok: true, message: envoiBranche() ? `${formatPrice(amount)} remboursés, avoir envoyé à la cliente.` : `${formatPrice(amount)} remboursés. L’e-mail de l’avoir est gardé dans E-mails › Envoyés, mais il n’est pas parti\u00a0: l’envoi des e-mails n’est pas encore branché.` });
     }
     return NextResponse.json({ ok: true, message: "C’est fait." });
   } catch (e) {
