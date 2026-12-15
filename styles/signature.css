@@ -55,7 +55,9 @@
   html[data-ambiance] .scene[data-ambiance-scene] {
     --bg: var(--ambiance-bg);
     --fg: var(--ambiance-fg);
-    --fg-soft: color-mix(in oklab, var(--ambiance-fg) 68%, var(--ambiance-bg));
+    /* gris des petits textes du moment du soir : 56 % de l'encre, 3:1 au moins contre le texte et
+       4,5:1 contre le fond, de jour comme de nuit (les liens d'une phrase n'ont plus de filet, 14/12) */
+    --fg-soft: color-mix(in oklab, var(--ambiance-fg) 56%, var(--ambiance-bg));
     --line: color-mix(in oklab, var(--ambiance-fg) 22%, transparent);
     --accent: var(--ambiance-fg);
     --media-bg: color-mix(in oklab, var(--ambiance-fg) 8%, var(--ambiance-bg));
