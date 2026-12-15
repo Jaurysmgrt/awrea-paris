@@ -51,7 +51,7 @@ test("Parcours : du modèle au journal de simulation, sans aucun envoi réel", a
   // l'essai part seulement à la personne connectée
   const deuxieme = page.getByRole("listitem", { name: "Étape 2" });
   await deuxieme.getByRole("button", { name: "M’envoyer cet e-mail" }).click();
-  await expect(deuxieme.getByRole("status")).toContainText(`Essai envoyé à ${ATELIER_EMAIL}`);
+  await expect(deuxieme.getByRole("status")).toContainText(`Essai préparé pour ${ATELIER_EMAIL}`);
   expect(partis().some((m) => m.to === ATELIER_EMAIL && m.tag === "parcours-essai")).toBeTruthy();
   const id = adresse.split("/").pop()!;
   const autreAdresse = await page.request.post(`${ATELIER}/api/parcours/${id}`, { data: { action: "essai", email: "email-parcours-maison", to: email } });

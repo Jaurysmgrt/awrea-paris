@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { isAdmin } from "@/lib/auth/admin";
 import { listInbox, updateInbox } from "@/lib/inbox";
-import { sendEmail } from "@/lib/email/send";
+import { EMAIL_GARDE, sendEmail } from "@/lib/email/send";
 import { brandEmail } from "@/lib/email/templates";
 import { logAction } from "@/lib/agents/log";
 import { identity } from "@/content/brand/identity";
@@ -26,14 +26,21 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
     return NextResponse.json({ ok: true });
   }
   const { subject, body } = parsed.data;
-  await sendEmail({
+  const { delivered } = await sendEmail({
     to: msg.email,
     subject,
     replyTo: process.env.ATELIER_EMAIL ?? identity.email,
     tag: "reponse-atelier",
     ...brandEmail({ preheader: body.slice(0, 90), title: subject, paragraphs: body.split(/\n{2,}/), signature: "La Créatrice" }),
   });
-  await updateInbox(id, { status: "answered", answer: { body, date: new Date().toISOString(), by: "atelier" } });
-  await logAction({ agent: "systeme", kind: "reponse-atelier", status: "done", summary: `Réponse de la créatrice envoyée à ${msg.email}`, target: { type: "message", id, label: msg.email } });
-  return NextResponse.json({ ok: true });
+  // la réponse est gardée même quand l'envoi n'est pas branché : l'Atelier dit alors qu'elle n'est pas partie
+  await updateInbox(id, { status: "answered", answer: { body, date: new Date().toISOString(), by: "atelier", delivered } });
+  await logAction({
+    agent: "systeme",
+    kind: "reponse-atelier",
+    status: "done",
+    summary: delivered ? `Réponse de la créatrice envoyée à ${msg.email}` : `Réponse de la créatrice gardée pour ${msg.email}, pas encore partie`,
+    target: { type: "message", id, label: msg.email },
+  });
+  return NextResponse.json({ ok: true, delivered, ...(delivered ? {} : { warning: `La réponse est enregistrée. ${EMAIL_GARDE}` }) });
 }

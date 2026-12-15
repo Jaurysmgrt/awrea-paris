@@ -23,6 +23,15 @@ export interface OutgoingEmail {
 
 const base64 = (c: Uint8Array | string) => Buffer.from(c).toString("base64");
 
+/**
+ * Vrai quand les e-mails partent vraiment (Resend branché). Faux : ils sont seulement gardés dans
+ * Atelier › E-mails › Envoyés, et l'Atelier le dit au lieu d'annoncer un envoi (demande du 14/12).
+ */
+export const envoiBranche = () => providerOf("email") === "resend" && Boolean(process.env.RESEND_API_KEY);
+
+/** Ce que l'Atelier dit d'un e-mail gardé, pas encore parti. */
+export const EMAIL_GARDE = "L’e-mail est gardé dans E-mails › Envoyés, mais il n’est pas parti\u00a0: l’envoi des e-mails n’est pas encore branché.";
+
 export async function sendEmail(mail: OutgoingEmail): Promise<{ id: string; delivered: boolean }> {
   const key = providerOf("email") === "resend" ? process.env.RESEND_API_KEY : undefined;
   const from = process.env.EMAIL_FROM ?? `${identity.name} <${identity.email}>`;

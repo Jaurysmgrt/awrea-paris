@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { currentAdmin } from "@/lib/auth/admin";
 import { logAction } from "@/lib/agents/log";
+import { EMAIL_GARDE, envoiBranche } from "@/lib/email/send";
 import { essaiEmail } from "@/lib/marketing/parcours/emails";
 import { changerStatut, enregistrer, retirer } from "@/lib/marketing/parcours/gestion";
 import { unParcours } from "@/lib/marketing/parcours/stockage";
@@ -45,7 +46,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
     if (!(await unParcours(id))) return NextResponse.json({ error: "Parcours inconnu." }, { status: 404 });
     // seulement un e-mail de la lettre (vérifié par essaiEmail), seulement à vous
     await essaiEmail(body.email, me);
-    return NextResponse.json({ ok: true, message: `Essai envoyé à ${me}.` });
+    return NextResponse.json({ ok: true, message: envoiBranche() ? `Essai envoyé à ${me}.` : `Essai préparé pour ${me}. ${EMAIL_GARDE}` });
   } catch (e) {
     return refus(e);
   }
