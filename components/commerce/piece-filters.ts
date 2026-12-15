@@ -4,12 +4,13 @@
  * des documents de contenu (« boutique », « collections »), les valeurs de l'adresse sont lues ici.
  *
  * Les filtres vivent dans l'adresse (?categorie=robe&taille=M) : une sélection se partage et se
- * rend côté serveur. Toute valeur inconnue de l'adresse est ignorée (liste blanche). Le tri
- * (?tri=prix-croissant, demande du 15/12) voyage avec eux ; sans tri, l'ordre de la Maison.
+ * rend côté serveur. Toute valeur inconnue de l'adresse est ignorée (liste blanche). Les pièces
+ * sont toujours rangées par prix, du plus petit au plus grand (demande du 15/12 : « automatique,
+ * pas besoin de filtre »).
  */
 import type { Category, Product, Size } from "@/lib/commerce/types";
 
-export const FILTER_KEYS = ["categorie", "prix", "taille", "collection", "tri"] as const;
+export const FILTER_KEYS = ["categorie", "prix", "taille", "collection"] as const;
 export type FilterKey = (typeof FILTER_KEYS)[number];
 export type FilterValues = Partial<Record<FilterKey, string>>;
 export type SearchParams = Record<string, string | string[] | undefined>;
@@ -34,18 +35,12 @@ export interface FilterOption {
 
 export interface FilterGroup {
   key: FilterKey;
-  /** groupe de tri : il range la liste sans rien retirer, il ne compte pas parmi les filtres */
-  sort?: boolean;
   label: string;
   /** la première option, de valeur vide, est « Tout » */
   options: FilterOption[];
   /** valeur choisie ("" : tout) */
   value: string;
 }
-
-/** Tris proposés, en plus de l'ordre de la Maison (valeur vide). */
-export const SORT_ORDERS = ["prix-croissant", "prix-decroissant"] as const;
-export type SortOrder = (typeof SORT_ORDERS)[number];
 
 export const CATEGORY_ORDER: Category[] = ["robe", "body", "top", "jupe", "accessoire"];
 export const SIZE_ORDER: Size[] = ["XS", "S", "M", "L", "XL", "XXL", "TU"];
@@ -77,21 +72,17 @@ export function readFilters(sp: SearchParams, allowed: { categories: string[]; s
   if (allowed.sizes.includes(taille)) out.taille = taille;
   if (allowed.bands.some((b) => b.id === prix)) out.prix = prix;
   if (allowed.collections.includes(collection)) out.collection = collection;
-  const tri = one(sp.tri);
-  if ((SORT_ORDERS as readonly string[]).includes(tri)) out.tri = tri;
   return out;
 }
 
 /**
- * Pièces rangées selon le tri choisi : par prix (le plus bas d'une pièce dont les tailles n'ont pas
- * toutes le même prix), à prix égal dans l'ordre de la Maison ; sans tri, l'ordre de la Maison.
+ * Pièces rangées par prix, du plus petit au plus grand (le plus bas d'une pièce dont les tailles
+ * n'ont pas toutes le même prix) ; à prix égal, l'ordre de la Maison. La liste reçue n'est pas modifiée.
  */
-export function sortPieces(products: Product[], tri: string | undefined): Product[] {
-  if (tri !== "prix-croissant" && tri !== "prix-decroissant") return products;
-  const sens = tri === "prix-croissant" ? 1 : -1;
+export function byPrice(products: Product[]): Product[] {
   return products
     .map((p, i) => ({ p, i }))
-    .sort((a, b) => sens * (a.p.price - b.p.price) || a.i - b.i)
+    .sort((a, b) => a.p.price - b.p.price || a.i - b.i)
     .map(({ p }) => p);
 }
 

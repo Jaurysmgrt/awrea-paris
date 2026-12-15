@@ -28,15 +28,13 @@
       "categorie": "Catégorie",
       "prix": "Prix",
       "taille": "Taille",
-      "collection": "Collection",
-      "tri": "Trier par"
+      "collection": "Collection"
     },
     "tout": {
       "categorie": "Tout",
       "prix": "Tous les prix",
       "taille": "Toutes les tailles",
-      "collection": "Toutes les collections",
-      "tri": "Sélection de la Maison"
+      "collection": "Toutes les collections"
     },
     "prix": [
       {
@@ -56,10 +54,6 @@
         "min": 200
       }
     ],
-    "tri": {
-      "prix-croissant": "Prix croissant",
-      "prix-decroissant": "Prix décroissant"
-    },
     "resultats": {
       "aucune": "Aucune pièce",
       "une": "1 pièce",

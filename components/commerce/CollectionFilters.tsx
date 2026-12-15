@@ -1,8 +1,7 @@
 "use client";
 /**
  * Filtres d'une liste de pièces (maquette PAGE PRODUIT) : la colonne « Filtrer par », ses groupes
- * Catégorie, Prix, Taille et Collection, puis « Trier par » (prix croissant ou décroissant, 15/12),
- * sans filet (14/12), « + » fermé et « − » ouvert.
+ * Catégorie, Prix, Taille et Collection, sans filet (14/12), « + » fermé et « − » ouvert.
  *
  * Accessibilité : chaque groupe est un vrai groupe de boutons radio (fieldset et légende), le choix
  * est annoncé par le lecteur d'écran, le nombre de pièces trouvées l'est poliment (role="status").
@@ -55,10 +54,7 @@ export function CollectionFilters({ action, groups, count, texts, children }: { 
 
   // un choix qui porte sa propre adresse (une autre collection) n'est pas un filtre de la page
   const own = (g: FilterGroup, v: string) => g.options.find((o) => o.value === v)?.href;
-  const active = groups.filter((g) => !g.sort && g.value && !own(g, g.value)).length;
-  // effacer les filtres garde le tri choisi
-  const sorted = groups.find((g) => g.sort && g.value);
-  const clearHref = sorted ? `${action}?${new URLSearchParams({ [sorted.key]: sorted.value })}` : action;
+  const active = groups.filter((g) => g.value && !own(g, g.value)).length;
 
   const destination = (next: Values) => {
     let path = action;
@@ -95,7 +91,7 @@ export function CollectionFilters({ action, groups, count, texts, children }: { 
           {found}
         </p>
         {active ? (
-          <Link href={clearHref} scroll={false} replace className={`link link--quiet ${s.clear}`}>
+          <Link href={action} scroll={false} replace className={`link link--quiet ${s.clear}`}>
             {texts.effacer}
           </Link>
         ) : null}
