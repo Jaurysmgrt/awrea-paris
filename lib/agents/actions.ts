@@ -276,15 +276,15 @@ export const EXECUTORS: { [T in ActionType]: (params: ActionParams<T>) => Promis
   async send_reply({ messageId, subject, body }) {
     const msg = (await listInbox(2000)).find((m) => m.id === messageId);
     if (!msg) throw new Error("Message introuvable");
-    await sendEmail({
+    const { delivered } = await sendEmail({
       to: msg.email,
       subject,
       replyTo: atelierEmail(),
       tag: "reponse-cliente",
       ...brandEmail({ preheader: body.slice(0, 90), title: subject, paragraphs: body.split(/\n{2,}/), signature: "Avec toute notre attention,\nl’atelier Awrea Paris" }),
     });
-    await updateInbox(messageId, { status: "answered", answer: { body, date: new Date().toISOString(), by: "agent" } });
-    return { summary: `Réponse « ${subject} » envoyée à ${msg.email}`, target: { type: "message", id: messageId, label: msg.email, href: "atelier:/messages" } };
+    await updateInbox(messageId, { status: "answered", answer: { body, date: new Date().toISOString(), by: "agent", delivered } });
+    return { summary: delivered ? `Réponse « ${subject} » envoyée à ${msg.email}` : `Réponse « ${subject} » gardée pour ${msg.email}, pas encore partie`, target: { type: "message", id: messageId, label: msg.email, href: "atelier:/messages" } };
   },
 
   async save_reply_draft({ messageId, body, note, sensitive }) {
