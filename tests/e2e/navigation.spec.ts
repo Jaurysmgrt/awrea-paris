@@ -293,11 +293,13 @@ test.describe("Téléphone : Menu, logo au centre, compte, envies et panier ; me
 
 test.describe("Pied de page de la maquette et lettre de la Maison", () => {
   // depuis le 05/12, le pied de page est noir (chaque page finit le soir) : la pastille Instagram s'inverse
-  test("filet centré, quatre colonnes, Instagram en pastille claire sur le pied de page noir, © Awrea Paris 2026 et paiement sécurisé", async ({ page }) => {
+  // depuis le 14/12 (« je veux plus de traits du tout »), le monogramme seul, sans filet dessous
+  test("monogramme sans filet, quatre colonnes, Instagram en pastille claire sur le pied de page noir, © Awrea Paris 2026 et paiement sécurisé", async ({ page }) => {
     await acceptCookies(page);
     await page.goto("/boutique");
     const footer = page.locator("footer.site-footer");
-    await expect(footer.locator("hr.rule--center")).toBeVisible();
+    await expect(footer.locator(".site-footer__mark")).toBeVisible();
+    await expect(footer.locator("hr")).toHaveCount(0);
     const cols = footer.getByRole("navigation", { name: "Pied de page" });
     for (const title of ["La marque", "Service client", "Légal", "Nous suivre"]) await expect(cols.getByRole("heading", { level: 2, name: new RegExp(`^${title}$`, "i") })).toBeVisible();
     const liens: [string, string][] = [

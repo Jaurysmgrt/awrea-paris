@@ -448,7 +448,14 @@ export function Menu({ open, onClose, nav, actions, onSearch }: { open: boolean;
     const id = `${uid}-sous-menu-${i}`;
     return (
       <>
-        <button type="button" className="site-menu__entry" aria-expanded={deplie === i} aria-controls={id} onClick={() => setDeplie((d) => (d === i ? null : i))}>
+        <button
+          type="button"
+          className="site-menu__entry"
+          aria-expanded={deplie === i}
+          aria-controls={id}
+          data-current={entry.sousMenu.some((s) => isCurrent(actions.pathname, s.href)) || undefined}
+          onClick={() => setDeplie((d) => (d === i ? null : i))}
+        >
           {entry.label}
           <Chevron />
         </button>

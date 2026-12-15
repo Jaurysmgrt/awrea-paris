@@ -1,7 +1,7 @@
 /*
- * Frise des étapes d'une commande : un filet fin par étape, plein quand l'étape est franchie, un
- * point pour l'étape en cours. Verticale sur téléphone (les libellés gardent leur largeur), en
- * ligne dès 768 px. Couleurs du thème (--fg, --fg-soft, --line) : le mode Nuit suit seul. Aucune
+ * Frise des étapes d'une commande : un petit point par étape, plein quand l'étape est franchie ou
+ * en cours, l'étape en cours à l'encre et les autres en gris taupe (sans filet depuis le 14/12).
+ * Verticale sur téléphone (les libellés gardent leur largeur), en ligne dès 768 px. Couleurs du thème (--fg, --fg-soft, --line) : le mode Nuit suit seul. Aucune
  * animation. Tokens seulement.
  */
 .stages {
@@ -50,19 +50,12 @@
   line-height: var(--leading-label);
   color: var(--fg-soft);
 }
-.step[data-state="done"],
 .step[data-state="current"] {
   color: var(--fg);
 }
 .step[data-state="done"] .mark,
 .step[data-state="current"] .mark {
   background: currentColor;
-}
-/* l'étape en cours : soulignée d'un filet, comme l'entrée active de la navigation */
-.step[data-state="current"] .label {
-  text-decoration: underline;
-  text-decoration-thickness: var(--border-width-hair);
-  text-underline-offset: var(--spacing-3xs);
 }
 .notes {
   display: grid;
@@ -78,14 +71,11 @@
     grid-template-columns: minmax(0, 1fr);
     align-content: start;
     padding-block: var(--spacing-xs) 0;
-    border-top: var(--border-width-hair) solid var(--line);
-  }
-  .step[data-state="done"],
-  .step[data-state="current"] {
-    border-top-color: var(--fg);
   }
   .mark {
-    display: none;
+    grid-row: auto;
+    justify-self: start;
+    margin-bottom: var(--spacing-2xs);
   }
   .date {
     grid-column: 1;

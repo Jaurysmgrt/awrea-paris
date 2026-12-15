@@ -67,7 +67,6 @@ export async function Footer() {
 
         <div className="site-footer__mark">
           <Logo variant="monogram" decorative className="site-footer__logo" />
-          <hr className="rule rule--center site-footer__rule" />
         </div>
 
         <nav className="site-footer__cols" aria-label={t.navigation}>

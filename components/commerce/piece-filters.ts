@@ -4,7 +4,9 @@
  * des documents de contenu (« boutique », « collections »), les valeurs de l'adresse sont lues ici.
  *
  * Les filtres vivent dans l'adresse (?categorie=robe&taille=M) : une sélection se partage et se
- * rend côté serveur. Toute valeur inconnue de l'adresse est ignorée (liste blanche).
+ * rend côté serveur. Toute valeur inconnue de l'adresse est ignorée (liste blanche). Les pièces
+ * sont toujours rangées par prix, du plus petit au plus grand (demande du 15/12 : « automatique,
+ * pas besoin de filtre »).
  */
 import type { Category, Product, Size } from "@/lib/commerce/types";
 
@@ -71,6 +73,17 @@ export function readFilters(sp: SearchParams, allowed: { categories: string[]; s
   if (allowed.bands.some((b) => b.id === prix)) out.prix = prix;
   if (allowed.collections.includes(collection)) out.collection = collection;
   return out;
+}
+
+/**
+ * Pièces rangées par prix, du plus petit au plus grand (le plus bas d'une pièce dont les tailles
+ * n'ont pas toutes le même prix) ; à prix égal, l'ordre de la Maison. La liste reçue n'est pas modifiée.
+ */
+export function byPrice(products: Product[]): Product[] {
+  return products
+    .map((p, i) => ({ p, i }))
+    .sort((a, b) => a.p.price - b.p.price || a.i - b.i)
+    .map(({ p }) => p);
 }
 
 /** Pièces qui répondent à tous les filtres choisis. */

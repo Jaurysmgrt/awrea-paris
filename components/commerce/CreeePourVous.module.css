@@ -9,7 +9,6 @@
   gap: var(--spacing-xs);
   justify-items: start;
   padding-top: var(--spacing-m);
-  border-top: var(--border-width-hair) solid var(--line);
 }
 .titre {
   margin: 0;

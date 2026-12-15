@@ -290,48 +290,42 @@
     list-style: none;
     position: relative;
   }
+  /* puce : un petit point rond (plus de tiret dessiné, demande du 14/12 : « plus de traits du tout ») */
   .prose ul li::before {
     content: "";
     position: absolute;
-    left: calc(-1 * var(--spacing-m));
+    left: calc(-1 * var(--spacing-s));
     top: calc(var(--leading-line) * 0.5em);
-    width: var(--spacing-xs);
-    height: var(--border-width-hair);
+    width: var(--spacing-3xs);
+    height: var(--spacing-3xs);
+    border-radius: var(--radius-pill);
     background: var(--accent);
+    transform: translateY(-50%);
   }
-  .prose a {
-    text-decoration: underline;
-    text-decoration-thickness: var(--border-width-hair);
-    text-underline-offset: 0.2em;
+  /* liens dans une phrase (14/12) : plus soulignés ; ils se distinguent du texte par le gris taupe
+     (3:1 au moins contre le texte, 4,5:1 contre le fond, en mode Jour comme en mode Nuit : WCAG
+     1.4.1 et 1.4.3) et reprennent l'encre au survol et au clavier */
+  .prose a,
+  .text-link {
+    color: var(--fg-soft);
+    transition: color var(--dur-vif) var(--ease);
+  }
+  .prose a:is(:hover, :focus-visible),
+  .text-link:is(:hover, :focus-visible) {
+    color: var(--fg);
+  }
+  /* dans un petit texte déjà gris (notes, mentions), le lien prend l'encre pour se détacher et
+     passe au gris au survol */
+  :is(.t-note, .t-soft) :is(.text-link, a:not([class])) {
+    color: var(--fg);
+  }
+  :is(.t-note, .t-soft) :is(.text-link, a:not([class])):is(:hover, :focus-visible) {
+    color: var(--fg-soft);
   }
   .prose strong {
     font-weight: var(--font-weight-regular);
   }
 
-  /* ============================================================== FILETS
-     Filets très fins. .rule : séparateur discret ; .rule--ink : filet noir des maquettes (blanc
-     cassé en mode Nuit et sur fond noir) ; .rule--center : filet noir centré, sur la moitié de la
-     page en ordinateur (pied de page, ouverture d'une section). */
-  .rule {
-    border: 0;
-    height: var(--border-width-hair);
-    background: var(--line);
-  }
-  .rule--ink,
-  .rule--center {
-    background: var(--fg);
-  }
-  .rule--center {
-    width: min(100%, var(--container-prose));
-    margin-inline: auto;
-  }
-  .ornament {
-    display: block;
-    width: var(--spacing-xl);
-    height: var(--border-width-hair);
-    margin-inline: auto;
-    background: var(--accent);
-  }
 
   /* ============================================================== BOUTONS
      Langage des maquettes : bouton noir plein aux bords entièrement arrondis (pilule), texte
@@ -403,21 +397,20 @@
     --btn-bg: transparent;
     --btn-edge: var(--fg);
   }
-  /* lien souligné d'un filet : même famille que les boutons, sans pilule */
+  /* bouton écrit comme un lien : même famille que les boutons, sans pilule ni soulignement (14/12) ;
+     au survol, il passe au gris taupe comme les liens */
   .btn--link {
     --btn-fg: var(--fg);
     --btn-bg: transparent;
     --btn-edge: transparent;
     padding-inline: 0;
     border-radius: 0;
-    text-decoration: underline;
-    text-decoration-thickness: var(--border-width-hair);
-    text-underline-offset: 0.2em;
   }
   @media (hover: hover) {
     .btn--link:hover:not([disabled], [aria-disabled="true"]) {
       background-color: transparent;
       border-color: transparent;
+      color: var(--fg-soft);
     }
   }
   .btn--link:focus-visible {
@@ -457,8 +450,8 @@
     height: var(--spacing-m);
   }
   /* « Fermer » des panneaux et des fenêtres (components/ui/BoutonFermer.tsx, revue du 06/12) : le
-     mot puis une croix au fil, à la taille des notes, au même dessin partout ; le mot se souligne
-     au survol comme un lien discret. Zone sensible de 48 px, l'encre alignée sur le bord du panneau */
+     mot puis une croix au fil, à la taille des notes, au même dessin partout ; au survol, il passe
+     au gris taupe comme les liens (plus de soulignement depuis le 14/12). Zone sensible de 48 px, l'encre alignée sur le bord du panneau */
   .fermer {
     display: inline-flex;
     flex: none;
@@ -475,17 +468,11 @@
     letter-spacing: var(--tracking-snug);
     line-height: var(--leading-label);
     color: var(--fg);
-  }
-  .fermer__mot {
-    text-decoration-line: underline;
-    text-decoration-thickness: var(--border-width-hair);
-    text-decoration-color: transparent;
-    text-underline-offset: 0.2em;
-    transition: text-decoration-color var(--dur-vif) var(--ease);
+    transition: color var(--dur-vif) var(--ease);
   }
   @media (hover: hover) {
-    .fermer:hover .fermer__mot {
-      text-decoration-color: currentColor;
+    .fermer:hover {
+      color: var(--fg-soft);
     }
   }
   .fermer:focus-visible {
@@ -505,8 +492,11 @@
   }
 
   /* ================================================================ LIENS
-     Navigation et liens des maquettes : en bas de casse, soulignés d'un filet très fin
-     (le lien de la page en cours reste souligné ; .link--quiet ne se souligne qu'au survol). */
+     Navigation et liens des maquettes, en bas de casse. Plus aucun soulignement (demande du 14/12 :
+     « je veux plus de traits du tout dans le site ») : au survol, un lien seul passe au gris taupe ;
+     dans un groupe (en-tête, menu, pied de page, sommaires, rubriques), le lien survolé garde
+     l'encre et les autres s'estompent (le geste choisi le 14/12, styles/layout.css), et la page en
+     cours se lit de la même façon, à l'encre au milieu des autres en gris. */
   .link {
     position: relative;
     display: inline-flex;
@@ -519,64 +509,23 @@
     letter-spacing: var(--tracking-snug);
     line-height: var(--leading-label);
     padding-block: var(--spacing-2xs);
-    background-image: linear-gradient(currentColor, currentColor);
-    background-size: 100% var(--border-width-hair);
-    background-position: 0 100%;
-    background-repeat: no-repeat;
-    transition: background-size var(--dur-vif) var(--ease);
   }
   @media (hover: hover) {
+    .link {
+      transition: color var(--dur-vif) var(--ease);
+    }
     .link:hover {
-      background-size: 0% var(--border-width-hair);
-      background-position: 100% 100%;
+      color: var(--fg-soft);
     }
   }
-  .link--quiet {
-    background-size: 0% var(--border-width-hair);
-    background-position: 100% 100%;
-  }
-  @media (hover: hover) {
-    .link--quiet:hover {
-      background-size: 100% var(--border-width-hair);
-      background-position: 0 100%;
-    }
-  }
-  .link[aria-current="page"] {
-    background-size: 100% var(--border-width-hair);
-  }
-  /* lien ou bouton précédé d'une icône au fil (.icone, cahier du 23/11) : le filet ne souligne que
-     les mots, il commence après l'icône */
-  .link--icone {
-    --decalage: calc(var(--size-icon) + var(--spacing-2xs));
-    background-size: calc(100% - var(--decalage)) var(--border-width-hair);
-    background-position: var(--decalage) 100%;
-  }
-  .link--icone.link--quiet {
-    background-size: 0% var(--border-width-hair);
-    background-position: 100% 100%;
-  }
-  /* zone sensible élargie de 8 px au-dessus et au-dessous : 56 px au doigt, le filet ne bouge pas */
+  /* lien ou bouton précédé d'une icône au fil (.icone, cahier du 23/11) : zone sensible élargie de
+     8 px au-dessus et au-dessous, 56 px au doigt */
   .link--icone::after {
     content: "";
     position: absolute;
     inset: calc(-1 * var(--spacing-3xs)) 0;
   }
-  @media (hover: hover) {
-    .link--icone:hover {
-      background-size: 0% var(--border-width-hair);
-      background-position: 100% 100%;
-    }
-    .link--icone.link--quiet:hover {
-      background-size: calc(100% - var(--decalage)) var(--border-width-hair);
-      background-position: var(--decalage) 100%;
-    }
-  }
 
-  .text-link {
-    text-decoration: underline;
-    text-decoration-thickness: var(--border-width-hair);
-    text-underline-offset: 0.2em;
-  }
   /* un bouton écrit dans une phrase (« posez la question à l'assistante ») se lit comme ses liens */
   button.text-link {
     display: inline;
@@ -828,12 +777,12 @@
   }
 
   /* ============================================== CHOIX SEGMENTÉ (radios)
-     Libellés en bas de casse, un filet noir sous le choix actif. Fonctionne avec des boutons
+     Libellés en bas de casse, le choix actif à l'encre, les autres en gris taupe (plus de filet
+     depuis le 14/12). Fonctionne avec des boutons
      role="radio" (aria-checked) ou de vrais <input type="radio"> masqués. */
   .segmented {
     display: inline-grid;
     grid-auto-flow: column;
-    border-bottom: var(--border-width-hair) solid var(--line);
   }
   .segmented__item {
     display: inline-flex;
@@ -848,17 +797,12 @@
     line-height: var(--leading-label);
     letter-spacing: var(--tracking-snug);
     color: var(--fg-soft);
-    border-bottom: var(--border-width-hair) solid transparent;
-    margin-bottom: calc(-1 * var(--border-width-hair));
     cursor: pointer;
-    transition:
-      color var(--dur) var(--ease),
-      border-color var(--dur) var(--ease);
+    transition: color var(--dur) var(--ease);
   }
   .segmented__item[aria-checked="true"],
   .segmented__item:has(input:checked) {
     color: var(--fg);
-    border-bottom-color: var(--accent);
   }
   .segmented__item:has(input:focus-visible) {
     outline: var(--border-width-hair) solid var(--fg);
@@ -1016,8 +960,6 @@
   }
 
   .notice {
-    border-top: var(--border-width-hair) solid var(--line);
-    border-bottom: var(--border-width-hair) solid var(--line);
     padding-block: var(--spacing-s);
   }
 
@@ -1056,10 +998,7 @@
   }
 
   /* panneau dépliant (FAQ, matières, guide des tailles, filtres) : comme les filtres de la
-     maquette, intitulé en bas de casse, filet fin dessous, « + » fermé et « − » ouvert */
-  .disclosure {
-    border-bottom: var(--border-width-hair) solid var(--line);
-  }
+     maquette, intitulé en bas de casse, « + » fermé et « − » ouvert ; plus de filet dessous (14/12) */
   .disclosure > summary {
     list-style: none;
     display: flex;
@@ -1122,8 +1061,11 @@
   .table th,
   .table td {
     padding: var(--spacing-2xs) var(--spacing-xs);
-    border-bottom: var(--border-width-hair) solid var(--line);
     text-align: left;
+  }
+  /* plus de filets entre les lignes (14/12) : une ligne sur deux légèrement teintée */
+  .table tbody tr:nth-child(odd) {
+    background: color-mix(in oklab, var(--fg) 5%, transparent);
   }
   .table th {
     font-size: var(--text-step--2);
@@ -1164,7 +1106,6 @@
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 0 var(--spacing-2xs);
       padding-block: var(--spacing-2xs);
-      border-bottom: var(--border-width-hair) solid var(--line);
     }
     .table--empilee :is(th, td) {
       padding: 0;

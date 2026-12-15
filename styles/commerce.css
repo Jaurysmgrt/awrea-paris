@@ -358,7 +358,6 @@
   .totals__total {
     padding-top: var(--spacing-2xs);
     margin-top: var(--spacing-3xs);
-    border-top: var(--border-width-hair) solid var(--line);
     font-size: var(--text-step-0);
     line-height: var(--leading-label);
   }
@@ -373,7 +372,6 @@
   /* le calculateur ouvre la fenêtre « Trouver ma taille » ; un filet le sépare du tableau */
   .size-finder {
     padding-bottom: var(--spacing-l);
-    border-bottom: var(--border-width-hair) solid var(--line);
   }
   .size-finder > .form__row {
     margin-top: var(--spacing-m);
@@ -403,7 +401,6 @@
     gap: var(--spacing-s);
     align-content: start;
     padding-top: var(--spacing-m);
-    border-top: var(--border-width-hair) solid var(--line);
   }
   .review__meta {
     color: var(--fg-soft);
@@ -424,7 +421,6 @@
   }
   .review__reply {
     padding-left: var(--spacing-m);
-    border-left: var(--border-width-hair) solid var(--line);
   }
 
   /* ============================================== FICHE : TRAÇABILITÉ, PARTAGE */
@@ -447,14 +443,12 @@
     list-style: none;
     padding: 0;
     margin: 0;
-    border-top: var(--border-width-hair) solid var(--line);
   }
   .trace__item {
     display: grid;
     grid-template-columns: var(--spacing-l) minmax(0, 1fr);
     gap: var(--spacing-3xs) var(--spacing-xs);
     padding-block: var(--spacing-xs);
-    border-bottom: var(--border-width-hair) solid var(--line);
   }
   .trace__item > :last-child {
     grid-column: 2;
@@ -504,7 +498,6 @@
     padding: var(--spacing-xs) var(--spacing-gutter) calc(var(--spacing-xs) + env(safe-area-inset-bottom));
     background: var(--bg);
     color: var(--fg);
-    border-top: var(--border-width-hair) solid var(--line);
     transform: translateY(100%);
     visibility: hidden;
     transition:
@@ -567,7 +560,6 @@
     overflow-y: auto;
     overscroll-behavior: contain;
     padding: 0;
-    border: var(--border-width-hair) solid var(--line);
     color: var(--fg);
     background: var(--bg);
     opacity: 0;
@@ -663,7 +655,6 @@
       margin: 0;
       width: 100%;
       max-height: calc(100dvh - var(--header-h));
-      border-width: var(--border-width-hair) 0 0;
     }
     .privilege__panel {
       padding: calc(var(--spacing-touch) + var(--spacing-2xs)) var(--spacing-gutter) calc(var(--spacing-m) + env(safe-area-inset-bottom));

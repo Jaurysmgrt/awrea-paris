@@ -1,7 +1,7 @@
 "use client";
 /**
  * Filtres d'une liste de pièces (maquette PAGE PRODUIT) : la colonne « Filtrer par », ses groupes
- * Catégorie, Prix, Taille et Collection séparés de filets fins, « + » fermé et « − » ouvert.
+ * Catégorie, Prix, Taille et Collection, sans filet (14/12), « + » fermé et « − » ouvert.
  *
  * Accessibilité : chaque groupe est un vrai groupe de boutons radio (fieldset et légende), le choix
  * est annoncé par le lecteur d'écran, le nombre de pièces trouvées l'est poliment (role="status").

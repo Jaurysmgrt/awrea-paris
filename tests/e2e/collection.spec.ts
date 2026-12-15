@@ -15,6 +15,7 @@ import collectionsTexts from "../../content/site/fr/collections.json";
 import catalogue from "../../content/site/fr/catalogue.json";
 import fiche from "../../content/site/fr/fiche-piece.json";
 import { collections } from "../../data/demo/collections";
+import { products as demo } from "../../data/demo/products";
 
 const f = boutique.filtres;
 const plain = (s: string) => s.replace(/[\s ]+/g, " ").trim();
@@ -54,7 +55,7 @@ test.describe("Collection Hypnotic Lace (ordinateur)", () => {
       last = at;
     }
 
-    // « Filtrer par » : quatre groupes séparés de filets, Catégorie ouverte sur « Tout »
+    // « Filtrer par » : quatre groupes sans filet (14/12), Catégorie ouverte sur « Tout »
     await expect(filters(page).getByRole("heading", { name: f.titre })).toBeVisible();
     for (const g of Object.values(f.groupes)) await expect(filters(page).locator("summary", { hasText: g })).toBeVisible();
     await expect(filters(page).getByRole("radio", { name: f.tout.categorie, exact: true })).toBeChecked();
@@ -117,6 +118,22 @@ test.describe("Collection Hypnotic Lace (ordinateur)", () => {
     await page.goto("/collections/hypnotic-lace?categorie=inconnue&taille=XXXL&prix=gratuit");
     for (const handle of [...ROBES, ...MOINS_DE_100]) await expect(card(page, handle)).toBeVisible();
     await expect(filters(page).getByRole("radio", { name: f.tout.categorie, exact: true })).toBeChecked();
+  });
+
+  // demande du 15/12 : les pièces toujours du plus petit prix au plus grand, sans choix de tri
+  test("les pièces sont rangées du plus petit prix au plus grand, filtrées ou non", async ({ page }) => {
+    const prix = new Map(demo.map((p) => [p.handle, p.price]));
+    const ordre = async () => {
+      const hrefs = await page.locator("main .product-card__link").evaluateAll((els) => els.map((e) => e.getAttribute("href") ?? ""));
+      return hrefs.map((h) => prix.get(h.replace("/boutique/", "")) ?? NaN);
+    };
+    const croissant = (xs: number[]) => xs.length > 1 && xs.every((x, i) => i === 0 || x >= xs[i - 1]);
+    for (const path of ["/collections/hypnotic-lace", "/boutique", "/collections/hypnotic-lace?categorie=robe"]) {
+      await open(page, path);
+      expect(croissant(await ordre()), path).toBe(true);
+    }
+    // aucun choix de tri à faire
+    await expect(filters(page).getByText(/^Trier/)).toHaveCount(0);
   });
 
   test("le filtre Collection mène à toutes les pièces, avec la même sélection", async ({ page }) => {

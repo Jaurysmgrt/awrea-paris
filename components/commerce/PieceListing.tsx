@@ -1,7 +1,8 @@
 /**
  * Liste filtrable des pièces, commune à la page d'une collection et à toutes les pièces (maquette
  * PAGE PRODUIT) : la colonne « Filtrer par » (CollectionFilters), puis les cartes (ProductCard) :
- * photo à angles droits, nom et prix ; la mention des visuels provisoires une fois sous la grille.
+ * photo à angles droits, nom et prix, du plus petit prix au plus grand (15/12) ; la mention des
+ * visuels provisoires une fois sous la grille.
  *
  * La sélection est lue dans l'adresse et appliquée ici, côté serveur : une adresse filtrée se
  * partage et s'affiche telle quelle. Textes : documents « boutique » (filtres, liste vide) et
@@ -13,7 +14,7 @@ import type { CatalogueTexts } from "@/lib/commerce/texts";
 import type { Collection, Product } from "@/lib/commerce/types";
 import { ProductCard, ProvisionalGridNote } from "./ProductCard";
 import { CollectionFilters } from "./CollectionFilters";
-import { applyFilters, facets, readFilters, type FilterGroup, type FilterOption, type SearchParams } from "./piece-filters";
+import { applyFilters, byPrice, facets, readFilters, type FilterGroup, type FilterOption, type SearchParams } from "./piece-filters";
 import s from "./PieceListing.module.css";
 
 export type BoutiqueTexts = typeof import("@/content/site/fr/boutique.json");
@@ -49,7 +50,8 @@ export async function PieceListing({
     bands: available.bands,
     collections: current ? [] : inScope.map((c) => c.handle),
   });
-  const found = applyFilters(products, values, bands);
+  // toujours du plus petit prix au plus grand (15/12)
+  const found = byPrice(applyFilters(products, values, bands));
 
   const collectionOptions: FilterOption[] = current
     ? [{ value: "", label: f.tout.collection, href: "/boutique" }, ...inScope.map((c) => ({ value: c.handle, label: c.title, href: `/collections/${c.handle}` }))]

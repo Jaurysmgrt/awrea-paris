@@ -50,11 +50,12 @@
 
   /* =========================================================== EN-TÊTE
      Maquette EN-TÊTE DU SITE : le logo entier centré, la navigation centrée dessous, dans la police des textes
-     (Accueil souligné quand la page est active, chevrons fins des menus déroulants).
+     (la page en cours à l'encre, les autres entrées en gris taupe depuis le 14/12 ; chevrons fins des
+     menus déroulants).
      L'en-tête est collant : il défile jusqu'à ce que seule sa bande de navigation reste visible
      (top négatif de la hauteur de la partie haute), puis devient compact (data-compact, posé par
      components/layout/Menu.tsx) : le monogramme apparaît à gauche, la même navigation au centre,
-     sur un aplat plein souligné d'un filet (jamais de verre dépoli). Sa marge basse négative
+     sur un aplat plein, sans filet (jamais de verre dépoli). Sa marge basse négative
      (--header-h) garde le rythme des pages, qui réservent --header-h en haut : leur contenu
      commence toujours sous la navigation. Téléphone : une seule bande, bouton Menu à gauche, logo
      au centre, panier à droite. */
@@ -144,14 +145,11 @@
   .site-header__band {
     position: relative; /* repère des menus déroulants, qui occupent toute la largeur */
     height: var(--header-h);
-    border-bottom: var(--border-width-hair) solid transparent;
-    transition:
-      background-color var(--dur) var(--ease),
-      border-color var(--dur) var(--ease);
+    transition: background-color var(--dur) var(--ease);
   }
+  /* en-tête compact : un aplat plein, sans filet dessous (14/12, « plus de traits du tout ») */
   .site-header[data-compact="true"] .site-header__band {
     background-color: var(--bg);
-    border-bottom-color: var(--line);
   }
   .site-header__inner {
     height: 100%;
@@ -175,14 +173,9 @@
     align-items: center;
     gap: var(--spacing-s);
   }
-  /* la petite icône de compte, seule et sans filet : elle n'occupe que ses 20 px (la place manque à
-     768 px et entre 1024 et 1280 px), la zone sensible s'élargit de 8 px de chaque côté sans rien
-     déplacer ; de même pour « Rechercher » (la loupe seule jusqu'aux grands écrans) */
-  .site-header__account,
-  .site-header__envies,
-  .site-header__cart {
-    background-image: none;
-  }
+  /* la petite icône de compte n'occupe que ses 20 px (la place manque à 768 px et entre 1024 et
+     1280 px), la zone sensible s'élargit de 8 px de chaque côté sans rien déplacer ; de même pour
+     « Rechercher » (la loupe seule jusqu'aux grands écrans) */
   .site-header__account::after,
   .site-header__envies::after,
   .site-header__cart::after,
@@ -313,16 +306,10 @@
   /* « Rechercher » : la loupe seule tant que la navigation laisse peu de place à droite (16 px
      jusqu'à 1408 px de large avec le mot, contre 32 px entre deux entrées), le mot seul sur grand
      écran, où la place ne manque plus (demande du 07/12) */
-  .site-header__search {
-    background-image: none;
-  }
   .site-header__search-mot {
     display: none;
   }
   @media (min-width: 90rem) {
-    .site-header__search {
-      background-image: linear-gradient(currentColor, currentColor);
-    }
     .site-header__loupe {
       display: none;
     }
@@ -353,10 +340,13 @@
     display: flex;
     align-items: center;
   }
-  /* une sous-page en cours : l'entrée qui la contient reste soulignée */
-  .site-nav__trigger[data-current="true"] {
-    background-size: 100% var(--border-width-hair);
-    background-position: 0 100%;
+  /* page en cours (14/12, « plus de traits du tout ») : plus de filet. Dans la navigation de
+     l'en-tête, du menu et du pied de page, l'entrée de la page en cours (ou celle qui contient la
+     sous-page en cours) garde l'encre et les autres passent au gris taupe : la même lecture que le
+     survol choisi le 14/12. Spécificité nulle pour le groupe, le survol reprend la main. */
+  :where(:is(.site-nav__list, .site-menu__list, .site-footer__cols):has([aria-current="page"], [data-current="true"]))
+    :is(.link, .site-menu__entry):not([aria-current="page"], [data-current="true"]) {
+    color: var(--fg-soft);
   }
   .chevron {
     flex: none;
@@ -382,7 +372,6 @@
     padding: var(--spacing-xs) var(--spacing-gutter);
     background: var(--bg);
     color: var(--fg);
-    border-bottom: var(--border-width-hair) solid var(--line);
     opacity: 0;
     visibility: hidden;
     clip-path: inset(0 0 100% 0);
@@ -396,9 +385,7 @@
   .site-nav__sub .link {
     font-size: var(--text-step--1);
     color: var(--fg-soft);
-    transition:
-      color var(--dur-vif) var(--ease),
-      background-size var(--dur-vif) var(--ease);
+    transition: color var(--dur-vif) var(--ease);
   }
   .site-nav__sub .link:is(:hover, :focus-visible, [aria-current="page"]) {
     color: var(--fg);
@@ -484,7 +471,8 @@
   }
   /* entrées du menu dans la police des textes (Mulish, comme la navigation, demande du 07/12 : les
      grands titres « faisaient bizarre »), en 25 px, sans filets entre elles : de l'air plutôt que
-     des traits (refonte du 05/12) */
+     des traits (refonte du 05/12). En Mulish Light, entrées et sous-entrées (14/12 : « même les
+     petits titres sont en gras ») */
   .site-menu__list > li {
     transition:
       opacity var(--dur) var(--ease),
@@ -507,17 +495,12 @@
     padding-block: var(--spacing-2xs);
     font-family: var(--font-body);
     font-style: normal;
-    font-weight: var(--font-weight-regular);
+    font-weight: var(--font-weight-light);
     font-size: var(--text-step-1);
     line-height: var(--lh-step-1);
     letter-spacing: var(--tracking-snug);
     text-align: left;
     color: inherit;
-  }
-  .site-menu__entry[aria-current="page"] {
-    text-decoration: underline;
-    text-decoration-thickness: var(--border-width-hair);
-    text-underline-offset: 0.2em;
   }
   .site-menu__entry .chevron {
     width: var(--spacing-s);
@@ -532,6 +515,7 @@
   }
   .site-menu__sub .link {
     min-height: var(--spacing-touch);
+    font-weight: var(--font-weight-light);
   }
   .site-menu__prefs {
     align-self: end;
@@ -544,12 +528,14 @@
     display: grid;
     justify-items: start;
     padding-top: var(--spacing-xs);
-    border-top: var(--border-width-hair) solid var(--line);
     color: var(--fg-soft);
   }
   .site-menu__raccourcis .link {
     min-height: var(--spacing-touch);
     font-size: var(--text-step--1);
+  }
+  .site-menu__raccourcis .link[aria-current="page"] {
+    color: var(--fg);
   }
 
   /* ======================================================= RECHERCHE
@@ -580,7 +566,6 @@
     overflow-y: auto;
     overscroll-behavior: contain;
     background: var(--bg);
-    border-bottom: var(--border-width-hair) solid var(--line);
     clip-path: inset(0 0 100% 0);
     /* le panneau se referme à la vitesse d'un geste et s'ouvre un peu plus posément (13/12) */
     transition: clip-path var(--dur-vif) var(--ease);
@@ -704,23 +689,19 @@
     font-size: var(--text-step-0);
     line-height: var(--leading-label);
   }
-  .search__list li + li {
-    border-top: var(--border-width-hair) solid var(--line);
-  }
   .search__row {
     display: grid;
     gap: var(--spacing-3xs);
     padding-block: var(--spacing-s);
   }
+  /* survol des résultats (14/12) : le résultat sous la souris garde l'encre, les autres
+     s'estompent, comme dans l'en-tête ; plus de soulignement */
   @media (hover: hover) {
-    .search__row-title {
-      text-decoration: underline transparent;
-      text-decoration-thickness: var(--border-width-hair);
-      text-underline-offset: 0.2em;
-      transition: text-decoration-color var(--dur-vif) var(--ease);
+    .search__row {
+      transition: color var(--dur-vif) var(--ease);
     }
-    .search__row:hover .search__row-title {
-      text-decoration-color: currentColor;
+    .search__list:has(.search__row:hover) .search__row:not(:hover) {
+      color: var(--fg-soft);
     }
   }
 
@@ -766,10 +747,6 @@
   .site-footer__logo {
     --logo-h: var(--size-logo);
   }
-  .site-footer__mark .site-footer__rule {
-    width: min(100%, var(--container-prose));
-    margin: 0;
-  }
   .site-footer__cols {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -806,7 +783,6 @@
     justify-items: center;
     gap: var(--space-paragraph);
     padding-top: var(--space-paragraph);
-    border-top: var(--border-width-hair) solid var(--line);
     text-align: center;
   }
   .site-footer__copy,
@@ -883,17 +859,18 @@
   }
 
   /* survol des liens de l'en-tête, du menu et du pied de page (14/12, choix de la créatrice parmi
-     quatre essais filmés : « la 2 ») : le lien sous la souris garde sa couleur, les autres
-     s'estompent ; plus de filet qui se dessine. Le filet de la page en cours (aria-current) reste,
-     comme sur la maquette. Sans souris (téléphone, tablette tactile), rien ne change. */
+     quatre essais filmés : « la 2 ») : le lien sous la souris garde l'encre, même s'il était gris,
+     les autres s'estompent. Plus aucun filet, ni au survol ni pour la page en cours (14/12, « plus
+     de traits du tout ») : la page en cours se lit au même geste, plus haut. Sans souris
+     (téléphone, tablette tactile), seule la page en cours se distingue. */
   @media (hover: hover) {
-    :is(.site-header, .site-menu, .site-footer) .link--quiet {
+    :is(.site-header, .site-menu, .site-footer) :is(.link, .site-menu__entry) {
       transition: color var(--dur-vif) var(--ease);
     }
-    :is(.site-header, .site-menu, .site-footer) :is(.link--quiet, .link--icone.link--quiet):not([aria-current="page"]):hover {
-      background-size: 0% var(--border-width-hair);
+    :is(.site-header, .site-menu, .site-footer) :is(.link, .site-menu__entry):hover {
+      color: var(--fg);
     }
-    :is(.site-header, .site-menu, .site-footer):has(.link--quiet:hover) .link--quiet:not(:hover) {
+    :is(.site-header, .site-menu, .site-footer):has(:is(.link, .site-menu__entry):hover) :is(.link, .site-menu__entry):not(:hover) {
       color: var(--fg-soft);
     }
   }
@@ -1002,7 +979,6 @@
     overscroll-behavior: contain;
     background: var(--bg);
     color: var(--fg);
-    border-top: var(--border-width-hair) solid var(--accent);
     padding-block: var(--spacing-s) calc(var(--spacing-s) + env(safe-area-inset-bottom));
     animation: consent-in var(--dur) var(--ease) var(--dur) both;
   }
@@ -1062,7 +1038,6 @@
   }
   .consent__choices {
     border: 0;
-    border-top: var(--border-width-hair) solid var(--line);
     padding-top: var(--spacing-s);
   }
   .consent__list {
@@ -1084,7 +1059,6 @@
       inset: auto auto var(--spacing-m) var(--spacing-m);
       width: min(var(--container-panel), calc(100vw - 2 * var(--spacing-m)));
       max-height: calc(100dvh - 2 * var(--spacing-m));
-      border: var(--border-width-hair) solid var(--accent);
       /* en bas, le lien « Personnaliser » porte déjà sa zone de 48 px */
       padding-block: var(--spacing-l) var(--spacing-s);
     }
@@ -1207,7 +1181,6 @@
     height: 100dvh;
     max-height: 100dvh;
     border: 0;
-    border-left: var(--border-width-hair) solid var(--line);
     padding: 0;
     color: var(--fg);
     background: var(--bg);
@@ -1254,7 +1227,6 @@
     align-items: center;
     justify-content: space-between;
     padding: var(--spacing-xs) var(--spacing-m);
-    border-bottom: var(--border-width-hair) solid var(--line);
     min-height: var(--header-h);
   }
   .drawer__body {
@@ -1287,7 +1259,6 @@
     display: grid;
     gap: var(--spacing-xs);
     padding-block: var(--spacing-m);
-    border-top: var(--border-width-hair) solid var(--line);
   }
   .drawer__suggest-list {
     display: grid;
@@ -1328,12 +1299,10 @@
     display: grid;
     gap: var(--spacing-s);
     padding-top: var(--spacing-m);
-    border-top: var(--border-width-hair) solid var(--line);
   }
   /* pied compact : le total et « Commander » seulement, pour laisser la place aux pièces */
   .drawer__foot {
     padding: var(--spacing-s) var(--spacing-m);
-    border-top: var(--border-width-hair) solid var(--line);
     display: grid;
     gap: var(--spacing-xs);
   }

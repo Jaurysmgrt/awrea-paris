@@ -55,7 +55,9 @@
   html[data-ambiance] .scene[data-ambiance-scene] {
     --bg: var(--ambiance-bg);
     --fg: var(--ambiance-fg);
-    --fg-soft: color-mix(in oklab, var(--ambiance-fg) 68%, var(--ambiance-bg));
+    /* gris des petits textes du moment du soir : 56 % de l'encre, 3:1 au moins contre le texte et
+       4,5:1 contre le fond, de jour comme de nuit (les liens d'une phrase n'ont plus de filet, 14/12) */
+    --fg-soft: color-mix(in oklab, var(--ambiance-fg) 56%, var(--ambiance-bg));
     --line: color-mix(in oklab, var(--ambiance-fg) 22%, transparent);
     --accent: var(--ambiance-fg);
     --media-bg: color-mix(in oklab, var(--ambiance-fg) 8%, var(--ambiance-bg));
@@ -807,7 +809,6 @@
     align-items: center;
     gap: var(--spacing-s);
     padding: var(--spacing-s) var(--spacing-m);
-    border-bottom: var(--border-width-hair) solid var(--line);
   }
   /* le fil (messages puis suggestions) est la seule partie qui défile : en-tête, champ et pied
      gardent leur place, et rien ne se superpose sur un écran peu haut (14/12) */
@@ -884,10 +885,6 @@
     gap: var(--spacing-s);
     align-items: center;
     padding-block: var(--spacing-2xs);
-    border-top: var(--border-width-hair) solid var(--line);
-  }
-  .assistant__pieces li:last-child .assistant__piece {
-    border-bottom: var(--border-width-hair) solid var(--line);
   }
   .assistant__piece img {
     width: 100%;
@@ -900,19 +897,12 @@
     gap: var(--spacing-3xs);
   }
   .assistant__handoff {
-    border-top: var(--border-width-hair) solid var(--line);
     padding-top: var(--spacing-2xs);
   }
   /* les suggestions : une liste de questions au filet fin, comme un sommaire, sans pastilles */
   .assistant__suggestions {
     display: grid;
     padding: 0 var(--spacing-m) var(--spacing-m);
-  }
-  .assistant__suggestions li {
-    border-top: var(--border-width-hair) solid var(--line);
-  }
-  .assistant__suggestions li:last-child {
-    border-bottom: var(--border-width-hair) solid var(--line);
   }
   .assistant__suggestion {
     min-height: var(--spacing-touch);

@@ -33,7 +33,6 @@
   align-content: start;
   gap: var(--spacing-xs);
   padding-left: var(--spacing-m);
-  border-left: var(--border-width-hair) solid var(--line);
   scroll-snap-align: start;
 }
 .nom {
@@ -46,8 +45,8 @@
 .espace :global(.t-note) {
   color: var(--fg-soft);
 }
-/* le lien : typographique, une petite flèche ; au survol, le filet se dessine, la couleur s'avive
-   et la flèche avance à peine */
+/* le lien : typographique, une petite flèche ; au survol, la couleur s'avive et la flèche avance à
+   peine (sans filet depuis le 14/12) */
 .lien {
   justify-self: start;
   display: inline-flex;
@@ -59,13 +58,6 @@
   text-decoration: none;
   transition: color var(--dur) var(--ease);
 }
-.lien > span {
-  background-image: linear-gradient(currentColor, currentColor);
-  background-size: 0 var(--border-width-hair);
-  background-position: 0 100%;
-  background-repeat: no-repeat;
-  transition: background-size var(--dur) var(--ease);
-}
 .fleche {
   width: var(--spacing-m);
   height: var(--spacing-2xs);
@@ -74,10 +66,6 @@
 .lien:hover,
 .lien:focus-visible {
   color: var(--fg);
-}
-.lien:hover > span,
-.lien:focus-visible > span {
-  background-size: 100% var(--border-width-hair);
 }
 .lien:hover .fleche,
 .lien:focus-visible .fleche {
@@ -132,7 +120,6 @@
   }
   .espace:first-child {
     padding-left: 0;
-    border-left: 0;
   }
   .points {
     display: none;

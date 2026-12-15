@@ -13,7 +13,6 @@
   width: min(100%, var(--container-prose));
   margin: 0 auto;
   padding-top: var(--spacing-m);
-  border-top: var(--border-width-hair) solid var(--fg);
 }
 .date {
   display: grid;
@@ -104,7 +103,6 @@
   display: grid;
   gap: var(--spacing-xs);
   padding-block: var(--spacing-m);
-  border-block: var(--border-width-hair) solid var(--line);
 }
 .porteAttente {
   min-height: var(--spacing-3xl);

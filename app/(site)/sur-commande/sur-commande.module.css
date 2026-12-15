@@ -21,14 +21,13 @@
 .ancre {
   scroll-margin-top: var(--spacing-l);
 }
-/* les durées sous le texte officiel d'une étape (Delais.tsx, demande du 14/12) : un filet fin, un
-   petit titre, les valeurs, puis la note */
+/* les durées sous le texte officiel d'une étape (Delais.tsx, demande du 14/12) : un petit titre,
+   les valeurs, puis la note, sans filet au-dessus (14/12, « plus de traits du tout ») */
 .duree {
   display: grid;
   gap: var(--spacing-s);
   margin-top: var(--space-block);
   padding-top: var(--spacing-m);
-  border-top: var(--border-width-hair) solid var(--line);
 }
 .duree > :global(.t-label) {
   color: var(--fg);
