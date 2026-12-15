@@ -28,13 +28,15 @@
       "categorie": "Category",
       "prix": "Price",
       "taille": "Size",
-      "collection": "Collection"
+      "collection": "Collection",
+      "tri": "Sort by"
     },
     "tout": {
       "categorie": "All",
       "prix": "All prices",
       "taille": "All sizes",
-      "collection": "All collections"
+      "collection": "All collections",
+      "tri": "The Maison’s selection"
     },
     "prix": [
       {
@@ -54,6 +56,10 @@
         "min": 200
       }
     ],
+    "tri": {
+      "prix-croissant": "Price, low to high",
+      "prix-decroissant": "Price, high to low"
+    },
     "resultats": {
       "aucune": "No pieces",
       "une": "1 piece",

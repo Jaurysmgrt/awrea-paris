@@ -15,6 +15,7 @@ import collectionsTexts from "../../content/site/fr/collections.json";
 import catalogue from "../../content/site/fr/catalogue.json";
 import fiche from "../../content/site/fr/fiche-piece.json";
 import { collections } from "../../data/demo/collections";
+import { products as demo } from "../../data/demo/products";
 
 const f = boutique.filtres;
 const plain = (s: string) => s.replace(/[\s ]+/g, " ").trim();
@@ -54,7 +55,7 @@ test.describe("Collection Hypnotic Lace (ordinateur)", () => {
       last = at;
     }
 
-    // « Filtrer par » : quatre groupes séparés de filets, Catégorie ouverte sur « Tout »
+    // « Filtrer par » : quatre groupes et « Trier par », sans filet (14/12), Catégorie ouverte sur « Tout »
     await expect(filters(page).getByRole("heading", { name: f.titre })).toBeVisible();
     for (const g of Object.values(f.groupes)) await expect(filters(page).locator("summary", { hasText: g })).toBeVisible();
     await expect(filters(page).getByRole("radio", { name: f.tout.categorie, exact: true })).toBeChecked();
@@ -117,6 +118,48 @@ test.describe("Collection Hypnotic Lace (ordinateur)", () => {
     await page.goto("/collections/hypnotic-lace?categorie=inconnue&taille=XXXL&prix=gratuit");
     for (const handle of [...ROBES, ...MOINS_DE_100]) await expect(card(page, handle)).toBeVisible();
     await expect(filters(page).getByRole("radio", { name: f.tout.categorie, exact: true })).toBeChecked();
+  });
+
+  // demande du 15/12 : trier les pièces par prix, croissant ou décroissant
+  test("tri par prix : croissant, décroissant, avec les filtres, gardé quand on les efface", async ({ page }) => {
+    const prix = new Map(demo.map((p) => [p.handle, p.price]));
+    const ordre = async () => {
+      const hrefs = await page.locator("main .product-card__link").evaluateAll((els) => els.map((e) => e.getAttribute("href") ?? ""));
+      return hrefs.map((h) => prix.get(h.replace("/boutique/", "")) ?? NaN);
+    };
+    const range = (xs: number[], sens: 1 | -1) => xs.every((x, i) => i === 0 || sens * (x - xs[i - 1]) >= 0);
+
+    await open(page, "/collections/hypnotic-lace");
+    const maison = await ordre();
+    // « Trier par » : fermé, en dernier ; ouvert, l'ordre de la Maison est choisi
+    await filters(page).locator("summary", { hasText: f.groupes.tri }).click();
+    await expect(filters(page).getByRole("radio", { name: f.tout.tri, exact: true })).toBeChecked();
+    await option(page, f.tri["prix-croissant"]).click();
+    await expect(page).toHaveURL(/\/collections\/hypnotic-lace\?tri=prix-croissant$/);
+    await expect.poll(async () => range(await ordre(), 1)).toBe(true);
+    expect((await ordre()).length).toBe(maison.length);
+    // le tri ne compte pas comme un filtre : ni « Effacer les filtres », ni nombre de choix
+    await expect(page.getByRole("link", { name: f.effacer })).toHaveCount(0);
+
+    await option(page, f.tri["prix-decroissant"]).click();
+    await expect(page).toHaveURL(/tri=prix-decroissant$/);
+    await expect.poll(async () => range(await ordre(), -1)).toBe(true);
+
+    // avec un filtre, l'adresse se partage ; effacer les filtres garde le tri
+    await page.goto("/collections/hypnotic-lace?categorie=robe&tri=prix-croissant");
+    await expect(filters(page).getByRole("radio", { name: f.tri["prix-croissant"], exact: true })).toBeChecked();
+    for (const handle of ROBES) await expect(card(page, handle)).toBeVisible();
+    expect(range(await ordre(), 1)).toBe(true);
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+    await waitForHydration(page);
+    await page.getByRole("link", { name: f.effacer }).click();
+    await expect(page).toHaveURL(/\/collections\/hypnotic-lace\?tri=prix-croissant$/);
+    await expect.poll(async () => (await ordre()).length).toBe(maison.length);
+
+    // retour à l'ordre de la Maison
+    await option(page, f.tout.tri).click();
+    await expect(page).toHaveURL(/\/collections\/hypnotic-lace$/);
+    await expect.poll(ordre).toEqual(maison);
   });
 
   test("le filtre Collection mène à toutes les pièces, avec la même sélection", async ({ page }) => {
