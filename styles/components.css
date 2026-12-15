@@ -258,6 +258,14 @@
   .prose > * + * {
     margin-top: var(--space-paragraph);
   }
+  /* sur tablette et ordinateur, les paragraphes de lecture remplissent leur colonne, du bord de
+     leur titre au bord de leurs tableaux, jusqu'à --measure-large (14/12) ; sur téléphone, la
+     colonne est déjà toute la largeur de l'écran */
+  @media (min-width: 48rem) {
+    .prose p:where(:not(.t-center, .t-label, .eyebrow, .price, .badge, .t-h1, .t-h2, .t-h3, .t-h4, .t-display, .t-giant)) {
+      max-width: var(--measure-large);
+    }
+  }
   .prose h2 {
     font-size: var(--text-step-3);
     line-height: var(--lh-step-3);

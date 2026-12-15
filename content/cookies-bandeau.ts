@@ -21,7 +21,7 @@ export const bandeauCookies: Record<Locale, TextesBandeau> = {
   fr: {
     titre: "Cookies",
     texte:
-      "Les cookies nécessaires font fonctionner le site. Avec votre accord, d’autres mesurent l’audience, personnalisent votre visite et nous aident à faire connaître la maison. Vous pouvez changer d’avis à tout moment depuis « Gérer mes cookies », en bas de chaque page.",
+      "Les cookies nécessaires font fonctionner le site. Avec votre accord, d’autres mesurent l’audience, personnalisent votre visite et nous aident à faire connaître la Maison. Vous pouvez changer d’avis à tout moment depuis « Gérer mes cookies », en bas de chaque page.",
     politique: "Politique cookies",
     legende: "Choisir les cookies par catégorie",
     refuser: "Tout refuser",

@@ -24,7 +24,6 @@ export function AtelierNote({ t, moment, theme = "paper", link = true }: { t: Co
           <figcaption className="t-label t-soft atelier-note__caption">{m.legende}</figcaption>
         </figure>
         <div className="atelier-note__text stack-s">
-          <p className="eyebrow">{t.surtitre}</p>
           <h2 id={id} className="t-h3">
             {m.titre}
           </h2>

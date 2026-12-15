@@ -288,7 +288,9 @@ pastille « Nouveau » (sur la fiche). Depuis le 06/12, photos aux angles droits
   paragraphe où un espace dépasserait 2 fois l'espace normal reste au fer à gauche.
 - Chaque texte commence au même bord que son titre (contrôle automatique, à 2 px près).
 - **60 à 70 caractères par ligne** (`--measure`), jamais de colonne trop étroite (contrôle
-  automatique : 75 au plus, `tests/e2e/homogeneite.spec.ts`).
+  automatique : 75 au plus, `tests/e2e/homogeneite.spec.ts`). Depuis le 14/12, les longs textes de
+  lecture (pages pratiques et légales, journal) remplissent leur colonne sur tablette et ordinateur,
+  jusqu'à 115 caractères environ (`--measure-large`), plutôt que de former un petit bloc.
 - Titres et chapeaux des maquettes centrés quand la page le demande (classe `t-center`).
 
 ### Espacements

@@ -135,8 +135,11 @@ export function auditInPage(): DesignAudit {
     const lines = Math.round(p.getBoundingClientRect().height / parseFloat(cs.lineHeight));
     const chars = Math.round(p.getBoundingClientRect().width / advance);
     // les textes courts centrés prennent toute la largeur de la page, en lignes équilibrées
-    // (demande du 06/12) : la mesure de 75 caractères ne vaut que pour les textes de lecture
-    if (lines > 1 && chars > 75 && cs.textAlign !== "center") wide.push(`${describe(p)} ${chars} caractères`);
+    // (demande du 06/12) : la mesure ne vaut que pour les textes de lecture ; ceux des pages .prose
+    // remplissent leur colonne jusqu'à --measure-large, environ 115 caractères, comme le chapeau
+    // qui les annonce (demande du 14/12) ; les autres gardent 75 caractères au plus
+    const mesure = p.closest(".prose, .article-head") ? 120 : 75;
+    if (lines > 1 && chars > mesure && cs.textAlign !== "center") wide.push(`${describe(p)} ${chars} caractères`);
     if (cs.textAlign === "justify") {
       justified.push(describe(p));
       if (lines > 1) {
