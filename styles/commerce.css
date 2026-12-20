@@ -25,15 +25,16 @@
     opacity: 0;
     transition: opacity var(--dur) var(--ease);
   }
+  /* au survol, la photo s'approche lentement (20/12 : 3 % en 0,8 s ne se voyait pas) */
   .product-card__img img {
-    transition: transform var(--dur) var(--ease);
+    transition: transform calc(var(--dur) * 2) var(--ease);
   }
   @media (hover: hover) {
     .product-card__link:hover .product-card__img--alt {
       opacity: 1;
     }
     .product-card__link:hover .product-card__img img {
-      transform: scale(1.03);
+      transform: scale(1.06);
     }
   }
   /* vidéo au survol (CardVideo) : se fond par-dessus la seconde image dès qu'elle joue */

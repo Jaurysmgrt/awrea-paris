@@ -55,7 +55,7 @@ export function Media({ image, sizes = "(min-width: 64rem) 50vw, 100vw", priorit
     />
   );
   return (
-    <div className={`media ${ratio !== "auto" ? `media--${ratio}` : ""} ${className ?? ""}`}>
+    <div className={`media ${ratio !== "auto" ? `media--${ratio}` : ""} ${className ?? ""}`} data-survol={hoverOnly || undefined}>
       {hoverOnly ? (
         <picture>
           <source media="(hover: none)" srcSet={BLANK} />

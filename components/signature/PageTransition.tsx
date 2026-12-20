@@ -12,7 +12,7 @@
  */
 import { createContext, useCallback, useContext, useEffect, useRef } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { prefersReducedMotion, dur } from "@/lib/motion";
+import { prefersReducedMotion, dur, VOILE_LEVE } from "@/lib/motion";
 import { useLocale } from "@/components/providers/LocaleProvider";
 import { localizePath, stripLocale } from "@/lib/i18n/routing";
 
@@ -63,6 +63,8 @@ export function PageTransition({ children }: { children: React.ReactNode }) {
         return;
       }
       busy.current = true;
+      // les photos de la page qui arrive attendent que le voile se lève pour tomber (ApparitionPhotos)
+      document.documentElement.dataset.voile = "pose";
       // la page suivante est demandée dès le clic, pendant que le voile se pose : l'attente du
       // serveur ne s'ajoute plus au fondu (les pages, rendues à chaque visite, ne sont pas
       // préchargées). Le voile couvre vite (courbe rapide au départ) : la page change dessous.
@@ -79,6 +81,8 @@ export function PageTransition({ children }: { children: React.ReactNode }) {
       else if (lenis) lenis.scrollTo(0, { immediate: true, force: true });
       else window.scrollTo(0, 0);
       await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+      delete document.documentElement.dataset.voile;
+      window.dispatchEvent(new Event(VOILE_LEVE));
       await fade("idle");
       busy.current = false;
     },

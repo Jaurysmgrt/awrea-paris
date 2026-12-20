@@ -69,22 +69,34 @@
     transition: none;
   }
 
-  /* apparition des photos (components/signature/ApparitionPhotos.tsx) : fondu lent et léger recul
-     de l'image dans son cadre, une seule fois ; le fond gris du cadre tient la place en attendant */
+  /* apparition des photos (components/signature/ApparitionPhotos.tsx), « le tombé » (20/12 :
+     « pour les animations je trouve que rien ne change ») : la photo se dévoile de haut en bas,
+     comme un tissu qui tombe, pendant que l'image recule doucement dans son cadre ; une seule fois.
+     Le cadre entier est découvert (photo et fond gris) : rien n'attend à l'écran avant la photo. */
+  .media[data-apparition] {
+    transition: clip-path calc(var(--dur) * 1.5) var(--ease);
+    /* les photos d'une même rangée tombent l'une après l'autre, de gauche à droite, quatre au
+       plus : 0,4 s d'un bout à l'autre (--rang, posé le temps de l'apparition) */
+    transition-delay: calc(var(--rang, 0) * var(--dur-stagger) * 2);
+  }
+  .media[data-apparition="attente"] {
+    clip-path: inset(0 0 100% 0);
+  }
+  /* la découpe d'arrivée doit être de même forme que celle du départ, sinon rien ne glisse */
+  .media[data-apparition="vue"] {
+    clip-path: inset(0 0 0 0);
+  }
   .media[data-apparition] > :is(img, video),
   .media[data-apparition] > picture > img {
     transition:
-      opacity calc(var(--dur) * 1.5) var(--ease),
-      scale calc(var(--dur) * 2) var(--ease),
-      transform var(--dur) var(--ease);
-    /* les photos d'une même rangée se posent l'une après l'autre, de gauche à droite (20/12),
-       quatre au plus : 0,4 s d'un bout à l'autre (--rang, posé le temps de l'apparition) */
-    transition-delay: calc(var(--rang, 0) * var(--dur-stagger) * 2);
+      scale calc(var(--dur) * 2.5) var(--ease),
+      transform calc(var(--dur) * 2) var(--ease),
+      opacity var(--dur) var(--ease);
+    transition-delay: calc(var(--rang, 0) * var(--dur-stagger) * 2), 0s, 0s;
   }
   .media[data-apparition="attente"] > :is(img, video),
   .media[data-apparition="attente"] > picture > img {
-    opacity: 0;
-    scale: 1.04;
+    scale: 1.12;
   }
 
   /* ================================================ 5. CERTIFICAT */
