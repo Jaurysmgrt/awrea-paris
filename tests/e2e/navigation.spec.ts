@@ -197,11 +197,12 @@ test.describe("En-tête de la maquette : logo centré, navigation centrée desso
     await expect(header).toHaveAttribute("data-passage", "true");
     const etapes = nav.locator(`[id="${await savoir.getAttribute("aria-controls")}"]`);
     await expect(etapes.getByRole("link", { name: "La sélection" })).toHaveAttribute("href", "/sur-commande");
-    await expect(etapes.locator(".site-nav__carte")).toHaveCount(5);
+    // les cinq étapes en mots, sans photo (20/12) : le nom de chaque étape et sa courte phrase
+    await expect(etapes.locator(".site-nav__etape")).toHaveCount(5);
+    await expect(etapes.locator(".site-nav__etape-phrase")).toHaveCount(5);
+    await expect(etapes.locator(".site-nav__etape-phrase").first()).not.toBeEmpty();
+    await expect(etapes.locator("img")).toHaveCount(0);
     await expect(etapes.locator(".site-nav__prix")).toHaveCount(0);
-    // sous chaque photo d'étape, sa phrase du document « sur-commande » (20/12)
-    await expect(etapes.locator(".site-nav__phrase")).toHaveCount(5);
-    await expect(etapes.locator(".site-nav__phrase").first()).not.toBeEmpty();
 
     // la souris quitte la navigation vers la page : tout s'efface ensemble
     await page.mouse.move(720, 880, { steps: 6 });

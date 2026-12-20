@@ -371,8 +371,8 @@
   }
   /* menu déroulant, « La vitrine » (choix de la créatrice du 20/12, version A, « fondu d'ensemble ») :
      une feuille blanche pleine largeur sous la navigation, les liens en colonne à gauche, puis une
-     rangée de photos (les pièces, du plus petit prix au plus grand, avec leur nom et leur prix ; ou
-     les étapes de confection). Le mot survolé de la navigation sert de titre : aucun titre répété.
+     rangée de photos (les pièces, du plus petit prix au plus grand, avec leur nom et leur prix), ou
+     les étapes de confection en mots (leur nom et leur phrase, sans photo depuis le 20/12). Le mot survolé de la navigation sert de titre : aucun titre répété.
      Le haut de la page (logo et bande), la feuille et son contenu apparaissent ensemble, d'un seul
      fondu, sans aucun mouvement (--dur-panneau) ; d'une entrée à l'autre, la feuille change
      seulement de hauteur et son contenu passe en fondu enchaîné ; à la fermeture, tout s'efface
@@ -497,8 +497,8 @@
   .site-header .site-nav__panneau[data-open]:has(.site-nav__sub .link:hover) .site-nav__sub > li > .link:not(:hover) {
     color: var(--fg-soft);
   }
-  /* la rangée de photos : sept pièces ou cinq étapes sur grand écran, moins sur un écran plus étroit,
-     pour que chaque photo garde une taille lisible */
+  /* la rangée de photos des pièces : sept sur grand écran, moins sur un écran plus étroit, pour que
+     chaque photo garde une taille lisible */
   .site-nav__vitrine {
     --colonnes: 3;
     display: grid;
@@ -522,10 +522,10 @@
     }
   }
   @media (min-width: 90rem) {
-    .site-nav__vitrine:not(.site-nav__vitrine--etapes) {
+    .site-nav__vitrine {
       --colonnes: 7;
     }
-    .site-nav__vitrine:not(.site-nav__vitrine--etapes) > li:nth-child(n + 6):nth-child(-n + 7) {
+    .site-nav__vitrine > li:nth-child(n + 6):nth-child(-n + 7) {
       display: block;
     }
   }
@@ -542,22 +542,49 @@
   .site-nav__nom {
     margin-top: var(--spacing-3xs);
   }
-  .site-nav__prix,
-  .site-nav__phrase {
+  .site-nav__prix {
     color: var(--fg-soft);
   }
-  /* sous la photo d'une étape, sa phrase du document « sur-commande » (20/12 : « les images sont
-     rien », la phrase leur donne leur sens ; les titres seuls faisaient trop minimaliste) */
-  .site-nav__phrase {
+  /* les étapes de confection, en mots (20/12 : « les photos n'ont pas de sens pour le savoir-faire »,
+     les titres seuls faisaient trop minimaliste, le texte entier trop chargé) : le nom de chaque étape
+     en petit titre, sa courte phrase dessous, cinq colonnes sur grand écran, trois en dessous */
+  .site-nav__etapes {
+    --colonnes: 3;
+    display: grid;
+    grid-template-columns: repeat(var(--colonnes), minmax(0, 1fr));
+    gap: var(--spacing-s) var(--spacing-m);
+  }
+  @media (min-width: 64rem) {
+    .site-nav__etapes {
+      --colonnes: 5;
+    }
+  }
+  .site-nav__etape {
     display: block;
+    color: var(--fg);
+  }
+  .site-nav__etape-nom {
+    display: block;
+    font-family: var(--font-display);
+    font-style: var(--font-style-display);
+    font-weight: var(--font-weight-regular);
+    font-size: var(--text-step-1);
+    line-height: var(--lh-step-1);
+    letter-spacing: var(--tracking-display);
+  }
+  .site-nav__etape-phrase {
+    display: block;
+    margin-top: var(--spacing-2xs);
     font-size: var(--text-step--1);
     line-height: var(--leading-label);
+    text-wrap: pretty;
   }
   /* survol de la vitrine (20/12, « qu'on voie vraiment qu'on passe dessus ») : sous la souris, la
-     photo s'approche lentement, comme sur les cartes de la boutique, et son nom, son prix ou sa
-     phrase passent à l'encre ; les autres photos pâlissent et leurs noms passent au gris taupe. Au survol d'un lien,
-     toute la rangée pâlit un peu : le regard reste sur le lien, les autres liens s'estompent. Sans
-     souris, rien ne change ; animations apaisées : la photo pâlit sans s'approcher. */
+     photo s'approche lentement, comme sur les cartes de la boutique, et son nom et son prix passent
+     à l'encre ; les autres photos pâlissent et leurs noms passent au gris taupe. Au survol d'un lien,
+     toute la rangée de photos pâlit un peu : le regard reste sur le lien, les autres liens
+     s'estompent. Une étape survolée reste à l'encre, les autres passent au gris taupe. Sans souris,
+     rien ne change ; animations apaisées : la photo pâlit sans s'approcher. */
   @media (hover: hover) {
     .site-nav__photo {
       transition: opacity var(--dur-vif) var(--ease);
@@ -565,19 +592,20 @@
     .site-nav__photo > img {
       transition: scale var(--dur) var(--ease);
     }
-    .site-nav__carte :is(.site-nav__nom, .site-nav__prix, .site-nav__phrase) {
+    :is(.site-nav__nom, .site-nav__prix, .site-nav__etape-nom, .site-nav__etape-phrase) {
       transition: color var(--dur-vif) var(--ease);
     }
     .site-nav__carte:hover .site-nav__photo > img {
       scale: 1.05;
     }
-    .site-nav__carte:hover :is(.site-nav__nom, .site-nav__prix, .site-nav__phrase) {
+    .site-nav__carte:hover :is(.site-nav__nom, .site-nav__prix) {
       color: var(--fg);
     }
     .site-nav__vitrine:has(.site-nav__carte:hover) .site-nav__carte:not(:hover) .site-nav__photo {
       opacity: 0.4;
     }
-    .site-nav__vitrine:has(.site-nav__carte:hover) .site-nav__carte:not(:hover) .site-nav__nom {
+    .site-nav__vitrine:has(.site-nav__carte:hover) .site-nav__carte:not(:hover) .site-nav__nom,
+    .site-nav__etapes:has(.site-nav__etape:hover) .site-nav__etape:not(:hover) :is(.site-nav__etape-nom, .site-nav__etape-phrase) {
       color: var(--fg-soft);
     }
     .site-nav__panneau:has(.site-nav__sub .link:hover) .site-nav__photo {

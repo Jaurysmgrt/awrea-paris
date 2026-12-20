@@ -73,14 +73,15 @@ export interface NavEntry extends NavLink {
   vitrine?: NavVitrine;
 }
 
-/** Une photo de la vitrine : une pièce (nom et prix) ou une étape (son nom et sa phrase). */
+/** Une entrée de la vitrine : une pièce (sa photo, son nom et son prix) ou une étape (son nom et sa phrase). */
 export interface VitrineCarte {
   href: string;
   nom: string;
   prix?: number;
   /** la phrase de l'étape (« L’art du geste. »), tirée du document « sur-commande » (20/12) */
   phrase?: string;
-  image: Image;
+  /** photo de la pièce ; les étapes n'en ont plus (20/12) */
+  image?: Image;
 }
 
 /** content/site/fr/navigation.json */
@@ -210,20 +211,34 @@ const FERMETURE_MS = 600;
 const VITRINE = { sizes: "(min-width: 90rem) 12vw, 20vw" } as const;
 
 /**
- * La rangée de photos d'un menu déroulant. Elle n'est dans la page que pendant que son menu est
- * ouvert (et le temps de son fondu de sortie) ; ses photos sont préchargées une fois la page prête,
+ * La rangée d'un menu déroulant : les photos des pièces, ou les étapes de confection en mots (nom et
+ * courte phrase, sans photo depuis le 20/12). Elle n'est dans la page que pendant que son menu est
+ * ouvert (et le temps de son fondu de sortie) ; les photos sont préchargées une fois la page prête,
  * pour apparaître avec la feuille.
  */
 function Vitrine({ cartes, etapes, onDone }: { cartes: VitrineCarte[]; etapes: boolean; onDone: () => void }) {
+  if (etapes) {
+    return (
+      <ul className="site-nav__etapes">
+        {cartes.map((c) => (
+          <li key={c.href + c.nom}>
+            <Link href={c.href} className="site-nav__etape" onClick={onDone}>
+              <span className="site-nav__etape-nom">{c.nom}</span>
+              {c.phrase ? <span className="site-nav__etape-phrase">{c.phrase}</span> : null}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    );
+  }
   return (
-    <ul className={`site-nav__vitrine${etapes ? " site-nav__vitrine--etapes" : ""}`}>
+    <ul className="site-nav__vitrine">
       {cartes.map((c) => (
         <li key={c.href + c.nom}>
           <Link href={c.href} className="site-nav__carte" onClick={onDone}>
-            <Media image={c.image} ratio={etapes ? "look" : "portrait"} sizes={VITRINE.sizes} eager decorative className="site-nav__photo" />
+            {c.image ? <Media image={c.image} ratio="portrait" sizes={VITRINE.sizes} eager decorative className="site-nav__photo" /> : null}
             <span className="site-nav__nom">{c.nom}</span>
             {c.prix !== undefined ? <Price amount={c.prix} className="site-nav__prix" /> : null}
-            {c.phrase ? <span className="site-nav__phrase">{c.phrase}</span> : null}
           </Link>
         </li>
       ))}
@@ -345,6 +360,7 @@ export function HeaderBar({ nav, vitrines = [] }: { nav: NavigationDoc; vitrines
     if (!vitrinePrete) return;
     for (const cartes of vitrines) {
       for (const c of cartes ?? []) {
+        if (!c.image) continue;
         const { src, srcSet: set } = srcSet(c.image.src, c.image.width);
         const img = new window.Image();
         img.decoding = "async";

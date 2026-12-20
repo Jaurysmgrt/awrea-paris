@@ -6,10 +6,12 @@
  * interactive (HeaderBar, components/layout/Menu.tsx).
  *
  * Vitrine des menus déroulants (« La vitrine », choix de la créatrice du 20/12) : une entrée dont le
- * menu porte `vitrine` montre, à côté de ses liens, une rangée de photos. « pieces » : les pièces de
+ * menu porte `vitrine` montre, à côté de ses liens, une rangée. « pieces » : les photos des pièces de
  * la boutique, du plus petit prix au plus grand, comme les listes (15/12) ; « etapes » : les étapes de
- * confection de la page Savoir-faire (document « sur-commande », etapes.frise). Les photos et les noms
- * viennent donc du catalogue et des documents d'Édition, jamais du composant.
+ * confection de la page Savoir-faire (document « sur-commande », etapes.frise), sans photo depuis le
+ * 20/12 (« les photos n'ont pas de sens pour le savoir-faire ») : le nom de chaque étape et sa courte
+ * phrase. Les photos et les mots viennent donc du catalogue et des documents d'Édition, jamais du
+ * composant.
  */
 import { getDoc } from "@/lib/edition/read";
 import { getProducts } from "@/lib/commerce";
@@ -36,9 +38,7 @@ export async function Header() {
     }
     const etapes = surCommande?.etapes?.frise ?? [];
     const href = v.href ?? entry.sousMenu.find((s) => s.href)?.href ?? "/";
-    return etapes
-      .flatMap((e) => (e.image ? [{ href, nom: e.nom, phrase: e.titre, image: e.image }] : []))
-      .slice(0, v.nombre ?? 5);
+    return etapes.map((e) => ({ href, nom: e.nom, phrase: e.titre })).slice(0, v.nombre ?? 5);
   });
 
   return <HeaderBar nav={nav} vitrines={vitrines} />;
