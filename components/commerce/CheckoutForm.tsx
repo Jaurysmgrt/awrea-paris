@@ -28,7 +28,6 @@ import { track } from "@/lib/analytics/track";
 import { orderTaxes, ratesFor, shippingPrice as priceOf } from "@/lib/commerce/international";
 import type { RelayPoint } from "@/lib/commerce/relays";
 import { AddressField } from "./AddressField";
-import { ProvisionalNote } from "./ProvisionalNote";
 import { usePrivilege } from "./usePrivilege";
 import { PrivilegeAppareil } from "./PrivilegeAppareil";
 import { partCarteCadeau } from "@/lib/privilege/regles";
@@ -165,7 +164,6 @@ export function CheckoutForm({ paiement = "essai", stripeTest = false }: { paiem
                   </div>
                   <p className="t-label t-soft">{fill(t.ligne, { taille: l.size, n: l.quantity })}</p>
                   <p className="t-note t-left">{fill(t.delaiLigne, { delai: delaiText(tc, l.leadTime) })}</p>
-                  <ProvisionalNote image={l.image} />
                 </div>
               </li>
             ))}

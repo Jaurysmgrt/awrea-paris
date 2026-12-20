@@ -59,11 +59,11 @@ test.describe("Pages de la Maison", () => {
     await expect(main.locator('a[href="/collections/hypnotic-lace"]').first()).toBeVisible();
     await expect(main.locator('a[href="/sur-commande"]').first()).toBeVisible();
     await expect(main.locator(".product-card").first()).toBeVisible();
-    await expect(main.getByText(/visuel provisoire/i).first()).toBeVisible();
+    // plus aucune mention « visuel provisoire » depuis le 19/12 (demande de la créatrice)
+    await expect(main.getByText(/visuels? provisoires?/i)).toHaveCount(0);
     // depuis le 05/12, les cartes ne portent que le nom et le prix ; le délai de création est sur la fiche
     await expect(main.locator(".product-card .badge, .product-card__lead")).toHaveCount(0);
     await expect(main.locator(".product-card .price").first()).toBeVisible();
-    await expect(main.locator(".visuels-provisoires").first()).toBeVisible();
     // plus de séries, d'éditions numérotées ni de collections inventées
     await expect(main.getByText(/Lace is more|Lumière d’or|numérotée|édition limitée|pièces restantes/i)).toHaveCount(0);
   });
@@ -122,9 +122,10 @@ test.describe("Pages de la Maison", () => {
     expect((await logo.boundingBox())!.height).toBeLessThan(80);
   });
 
-  // cahier du 05/12 : les textes ne bougent jamais ; seuls le fond (qui glisse du blanc au noir quand un
-  // moment du soir passe le milieu de l'écran) et les photos (qui se posent une fois) s'animent
-  test("accueil : les textes restent fixes, le fond glisse vers le noir au moment du soir, les photos se posent", async ({ page }) => {
+  // cahier du 05/12 : les textes ne bougent jamais ; seules les photos (qui se posent une fois)
+  // s'animent. Depuis le 19/12 (« rends les fonds blancs du site le plus possible »), plus de moment du
+  // soir : le fond reste blanc cassé du haut au bas de la page, pied de page compris
+  test("accueil : les textes restent fixes, le fond reste blanc cassé partout, les photos se posent", async ({ page }) => {
     await open(page, "/");
     await expect(page.locator("[data-pending], [data-reveal], .reveal-img")).toHaveCount(0);
     for (const id of ["accueil-collection", "accueil-pieces", "accueil-sur-demande", "accueil-lettre"]) {
@@ -133,39 +134,41 @@ test.describe("Pages de la Maison", () => {
       await expect(titre).toHaveCSS("opacity", "1");
       await expect(titre).toHaveCSS("transform", "none");
     }
-    // le moment du soir au milieu de l'écran : toute la page passe au noir, puis revient au blanc cassé
+    // l'ancienne section noire de la collection au milieu de l'écran : la page reste blanc cassé
     const html = page.locator("html");
-    const soir = page.locator("main section", { has: page.locator("#accueil-collection") });
-    await soir.evaluate((el) => el.scrollIntoView({ block: "center" }));
-    await expect(html).toHaveAttribute("data-ambiance", "sombre");
-    await expect.poll(() => soir.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe("rgb(10, 10, 10)");
-    await expect.poll(() => page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe("rgb(10, 10, 10)");
-    await page.locator("#accueil-pieces").evaluate((el) => el.scrollIntoView({ block: "center" }));
-    await expect(html).toHaveAttribute("data-ambiance", "clair");
-    await expect.poll(() => page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe("rgb(247, 246, 243)");
+    const blanc = "rgb(247, 246, 243)";
+    const collection = page.locator("main section", { has: page.locator("#accueil-collection") });
+    await collection.evaluate((el) => el.scrollIntoView({ block: "center" }));
+    await expect(html).not.toHaveAttribute("data-ambiance", /.+/);
+    await expect.poll(() => collection.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe(blanc);
+    await expect.poll(() => page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe(blanc);
+    // aucune section de la page n'est noire
+    const noires = await page.locator("main .scene").evaluateAll((els) => els.filter((e) => getComputedStyle(e).backgroundColor === "rgb(10, 10, 10)").length);
+    expect(noires).toBe(0);
     // une photo vue s'est posée, entièrement visible
     const vue = page.locator('main .media[data-apparition="vue"]').first();
     await expect(vue).toHaveCount(1);
     await expect.poll(() => vue.locator("img, video").first().evaluate((el) => getComputedStyle(el).opacity)).toBe("1");
-    // le pied de page en bas : chaque page finit le soir
-    await page.locator("footer.site-footer").evaluate((el) => el.scrollIntoView({ block: "end" }));
-    await expect(html).toHaveAttribute("data-ambiance", "sombre");
+    // le pied de page en bas, sur le même blanc cassé
+    const pied = page.locator("footer.site-footer");
+    await pied.evaluate((el) => el.scrollIntoView({ block: "end" }));
+    await expect.poll(() => pied.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe(blanc);
+    await expect(html).not.toHaveAttribute("data-ambiance", /.+/);
     // la sortie du film : il s'assombrit en quittant l'écran
     await page.evaluate(() => window.scrollTo(0, 0));
     await page.evaluate(() => window.scrollTo(0, Math.round(window.innerHeight / 2)));
     await expect.poll(() => page.locator("[data-film]").evaluate((el) => Number(el.style.getPropertyValue("--sortie")))).toBeGreaterThan(0);
   });
 
-  test("accueil, animations apaisées : aucune photo n'attend, le fond change sans glisser", async ({ page }) => {
+  test("accueil, animations apaisées : aucune photo n'attend, le fond reste blanc cassé", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await open(page, "/");
     await expect(page.locator("html")).toHaveAttribute("data-motion", "reduce");
     await expect(page.locator("main [data-apparition]")).toHaveCount(0);
-    const soir = page.locator("main section", { has: page.locator("#accueil-collection") });
-    await soir.evaluate((el) => el.scrollIntoView({ block: "center" }));
-    await expect(page.locator("html")).toHaveAttribute("data-ambiance", "sombre");
-    const duree = await page.evaluate(() => getComputedStyle(document.documentElement).transitionDuration);
-    expect(duree.split(",").every((d) => parseFloat(d) < 0.05)).toBeTruthy();
+    const collection = page.locator("main section", { has: page.locator("#accueil-collection") });
+    await collection.evaluate((el) => el.scrollIntoView({ block: "center" }));
+    await expect(page.locator("html")).not.toHaveAttribute("data-ambiance", /.+/);
+    await expect.poll(() => collection.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe("rgb(247, 246, 243)");
   });
 
   test("La Maison : le texte À propos en entier, dans l'ordre, avec le portrait de la créatrice", async ({ page }) => {

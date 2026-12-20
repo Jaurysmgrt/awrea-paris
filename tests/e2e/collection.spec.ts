@@ -62,9 +62,10 @@ test.describe("Collection Hypnotic Lace (ordinateur)", () => {
     for (const label of [boutique.categories.robe, boutique.categories.body, boutique.categories.top]) await expect(option(page, label)).toBeVisible();
 
     for (const handle of [...ROBES, ...MOINS_DE_100]) await expect(card(page, handle)).toBeVisible();
-    // cartes épurées (refonte du 05/12) : photo, nom et prix ; les visuels provisoires dits une fois
+    // cartes épurées (refonte du 05/12) : photo, nom et prix ; plus aucune mention « visuels
+    // provisoires » depuis le 19/12 (demande de la créatrice)
     await expect(page.locator("main .product-card .badge")).toHaveCount(0);
-    await expect(page.locator("main .visuels-provisoires")).toHaveText(catalogue.visuelsProvisoires);
+    await expect(page.locator("main").getByText(/visuels? provisoires?/i)).toHaveCount(0);
     await expect(status(page)).toContainText(/\d+ pièces/);
     await expect(page.getByRole("button", { name: f.bouton, exact: true })).toBeHidden();
   });
@@ -252,20 +253,18 @@ test.describe("Fiche d'une pièce", () => {
     await expect
       .poll(() =>
         page.evaluate(() =>
-          [...document.querySelectorAll<HTMLElement>(".gallery :is(.visuel-provisoire, .loupe__caption)")]
+          [...document.querySelectorAll<HTMLElement>(".gallery .loupe__caption")]
             .filter((el) => getComputedStyle(el).opacity !== "0")
             .map((el) => el.getBoundingClientRect())
             .every((r) => r.left >= 0 && r.right <= innerWidth),
         ),
       )
       .toBe(true);
-    // ordinateur : « Visuel provisoire » et « Voir le détail en grand » partagent une seule légende
+    // ordinateur : une seule légende sous la loupe, et plus de mention « visuel provisoire » (19/12)
     await page.setViewportSize({ width: 1440, height: 900 });
     const loupe = page.locator(".gallery__slide--loupe");
-    if (await loupe.count()) {
-      await expect(loupe.locator("figure > figcaption")).toHaveCount(1);
-      await expect(loupe.locator(":scope > .visuel-provisoire")).toHaveCount(0);
-    }
+    if (await loupe.count()) await expect(loupe.locator("figure > figcaption")).toHaveCount(1);
+    await expect(page.locator(".gallery").getByText(/visuel provisoire/i)).toHaveCount(0);
   });
 
   test("version anglaise : « Made for you », le lien reste dans la langue", async ({ browser }) => {
@@ -313,7 +312,8 @@ test.describe("Fiche d'une pièce", () => {
     await expect(guide.getByRole("link", { name: fiche.mesures.lien })).toHaveAttribute("href", "/guide-des-tailles");
     await expect(guide.getByRole("link", { name: fiche.conseil.lien })).toHaveAttribute("href", "/contact");
     await page.keyboard.press("Escape");
-    await expect(main.getByText(catalogue.visuelProvisoire).first()).toBeVisible();
+    // plus de mention « visuel provisoire » sous les photos (demande de la créatrice du 19/12)
+    await expect(main.getByText(/visuel provisoire/i)).toHaveCount(0);
 
     // photos à angles droits, comme les cartes de la collection (refonte du 05/12)
     const radius = await main.locator(".gallery .media").first().evaluate((el) => parseFloat(getComputedStyle(el).borderTopLeftRadius));

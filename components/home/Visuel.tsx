@@ -1,12 +1,10 @@
 import type { Image } from "@/lib/commerce/types";
 import { Media } from "@/components/ui/Media";
-import { ProvisionalNote } from "@/components/commerce/ProvisionalNote";
 import styles from "./editorial.module.css";
 
 /**
- * Grande photo d'une page de la Maison, avec sa légende discrète : un crédit s'il y en a un, et la
- * mention « visuel provisoire » quand l'image est générée en attendant les photographies de la
- * Maison (RESSOURCES.md). Les grandes photos restent droites ; seules les cartes sont arrondies.
+ * Grande photo d'une page de la Maison, avec sa légende discrète : un crédit s'il y en a un (plus
+ * de mention « visuel provisoire » depuis le 19/12). Les grandes photos restent droites.
  */
 export function Visuel({
   image,
@@ -26,10 +24,9 @@ export function Visuel({
   return (
     <figure className={`${styles.visuel} ${className ?? ""}`}>
       <Media image={image} ratio={ratio} sizes={sizes} priority={priority} />
-      {legende || image.provisoire ? (
+      {legende ? (
         <figcaption className={styles.legende}>
-          {legende ? <span className="t-note">{legende}</span> : null}
-          <ProvisionalNote image={image} />
+          <span className="t-note">{legende}</span>
         </figcaption>
       ) : null}
     </figure>

@@ -4,8 +4,8 @@
  * Un seul marqueur, `provisoire: true`, sur les images du catalogue (lib/commerce/types.ts) comme
  * sur celles des documents de contenu, des blocs et des photos déposées (lib/edition/blocks.ts).
  *
- *  - Sur le site, la photo porte la mention discrète « visuel provisoire » (prop `provisoire` de
- *    components/ui/Media.tsx, ou components/commerce/ProvisionalNote.tsx).
+ *  - Sur le site, aucune mention depuis le 19/12 (demande de la créatrice : plus de « visuel
+ *    provisoire » sous les photos) ; les mentions légales disent que les visuels sont provisoires.
  *  - Dans l'éditeur, une pastille « Provisoire » la signale sur la page et dans le panneau de la
  *    photo ; la case « Photo provisoire » se décoche ; une photo remplacée par un envoi n'est plus
  *    provisoire, sauf si la créatrice coche la case.

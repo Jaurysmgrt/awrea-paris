@@ -12,8 +12,7 @@ import Link from "@/components/ui/Link";
 import { Section } from "@/components/ui/Section";
 import { Media } from "@/components/ui/Media";
 import { PageHeader } from "@/components/ui/PageHeader";
-import { ProductCard, ProvisionalGridNote } from "@/components/commerce/ProductCard";
-import { ProvisionalNote } from "@/components/commerce/ProvisionalNote";
+import { ProductCard } from "@/components/commerce/ProductCard";
 import { getDoc } from "@/lib/edition/read";
 import { fill } from "@/lib/edition/fill";
 import { getProductsByHandles } from "@/lib/commerce";
@@ -124,7 +123,6 @@ export async function DropView({ drop, notice, onBientot = false }: { drop: Drop
                 {images.map((img, i) => (
                   <li key={`${img.src}-${i}`} className={s.image}>
                     <Media image={img} ratio="portrait" sizes={i === 0 ? SIZES.first : SIZES.next} priority={i === 0} />
-                    <ProvisionalNote image={img} />
                   </li>
                 ))}
               </ul>
@@ -166,7 +164,6 @@ export async function DropView({ drop, notice, onBientot = false }: { drop: Drop
                 </li>
               ))}
             </ul>
-            <ProvisionalGridNote products={products} />
           </div>
         </Section>
       ) : null}

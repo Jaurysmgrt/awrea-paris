@@ -23,6 +23,8 @@ cassé et le noir. Rien n'est ajouté pour décorer ; ce qui reste est dessiné 
 ## Ce qui change
 
 1. **Ambiances au défilement** (`components/signature/Ambiance.tsx`, `styles/signature.css` § AMBIANCES).
+   Retirées le 19/12 (« rends les fonds blancs du site le plus possible ») : plus aucune section noire
+   ni gris pierre, pied de page en blanc cassé ; le composant reste en place, sans effet. Pour mémoire :
    Quand un moment du soir (section noire) atteint le milieu de l'écran, tout le fond glisse vers le
    noir en une seconde, l'en-tête, les textes, les filets et les boutons suivent ; la section suivante
    ramène le blanc cassé. Le pied de page, noir, termine chaque page le soir. Seules les pages qui ont
@@ -70,7 +72,8 @@ cassé et le noir. Rien n'est ajouté pour décorer ; ce qui reste est dessiné 
 
 - Sur téléphone, la bulle « Une question ? » passe au-dessus du texte pendant le défilement (comportement
   d'origine, gardé : elle s'efface déjà pendant la saisie et près de l'achat).
-- Pages sans moment du soir (Savoir-faire, Contact…) : leurs bandes gris pierre restent, comme avant.
+- Pages sans moment du soir (Savoir-faire, Contact…) : leurs bandes gris pierre passent en blanc cassé
+  le 19/12.
 - L'Atelier n'est pas touché.
 
 ## Vérifications

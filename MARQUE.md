@@ -208,17 +208,18 @@ formulation interdite transforme une publication automatique en proposition à v
 **Images.** Les vraies photos et vidéos de la Maison, et le portrait officiel de la créatrice. Aucune
 image de banque d'images. **Exception jusqu'aux shootings** : les photos provisoires générées des
 pièces (`ressources-awrea/PHOTOS IA EN ATTENDANT`, déclinées dans `public/media/img/`) sont admises.
-Chacune est marquée `provisoire: true` dans le catalogue et dans l'éditeur, porte la mention discrète
-« visuel provisoire » sur le site, n'est jamais envoyée aux flux Google et Meta, et se remplace dès
-que la vraie photo existe. Aucune autre image générée n'entre sur le site.
+Chacune est marquée `provisoire: true` dans le catalogue et dans l'éditeur, n'est jamais envoyée aux
+flux Google et Meta, et se remplace dès que la vraie photo existe. Depuis le 19/12, plus de mention
+« visuel provisoire » sous les photos (demande de la créatrice) : les mentions légales le disent. Aucune autre image générée n'entre sur le site.
 
 ## 3. Direction artistique (octobre 2026)
 
 Le langage des maquettes officielles (`ressources-awrea/DA PRÉSENTATION` : EN-TÊTE DU SITE, BAS DE
 PAGE, PAGE PRODUIT, FORMULAIRE CONTACT, NEWSLETTER) est étendu à tout le site : titres très grands en
 italique, filets noirs très fins, champs sans cadre soulignés d'un filet, boutons noirs en pilule,
-pastille « Nouveau » (sur la fiche). Depuis le 06/12, photos aux angles droits et pied de page noir
-(choix de la créatrice, `docs/DIRECTION-ARTISTIQUE-LUXE.md`). Primitives et classes : `DESIGN.md`.
+pastille « Nouveau » (sur la fiche). Depuis le 06/12, photos aux angles droits
+(choix de la créatrice, `docs/DIRECTION-ARTISTIQUE-LUXE.md`) ; depuis le 19/12, fonds en blanc cassé
+partout, pied de page compris. Primitives et classes : `DESIGN.md`.
 
 ### Couleurs — quatre, aucune autre
 
@@ -345,8 +346,8 @@ pastille « Nouveau » (sur la fiche). Depuis le 06/12, photos aux angles droits
   (`prefers-reduced-motion`) et ne ralentissent jamais l'affichage.
 - **Peu d'animations, choisies** (choix de la créatrice du 01/11/2026, revu le 06/12) : aucun texte
   ne bouge au défilement, aucun bouton n'est attiré par le curseur, aucun halo ne le suit. Depuis le
-  06/12, le fond glisse du blanc cassé au noir quand un moment du soir passe le milieu de l'écran, et
-  chaque photo se pose une fois en apparaissant. Restent aussi la sortie du film d'ouverture de
+  06/12, chaque photo se pose une fois en apparaissant ; le fond qui glissait du blanc cassé au noir
+  au moment du soir est retiré le 19/12 (fonds blancs partout). Restent aussi la sortie du film d'ouverture de
   l'accueil, le fondu blanc entre les pages et des survols rapides (`--dur-vif`).
 
 ### Interactions signature (adaptées)
@@ -430,3 +431,4 @@ du site et de l'Atelier pour la créatrice : `GUIDE-CREATRICE.md`.
 | 06/12/2026 | Créatrice | « Liquid glass » sur quelques boutons, « sans que ça fasse site qui vend des téléphones » : un calque d'atelier (voile et flou, ni couleurs ravivées ni ombre) sur la bulle « Une question ? » et le cœur des cartes seulement ; finitions discrètes : pilules qui s'enfoncent sous le doigt, cœur qui bat une fois, barre de défilement fine, aucun voile gris au toucher sur iPhone |
 | 06/12/2026 | Créatrice | La bulle « Une question ? » « vraiment » en verre liquide transparent : invisible sur le fond, le dessous se voit au travers, adouci pour garder le libellé lisible (contraste AA mesuré sur noir, blanc, photo et texte) ; le ton suit ce qui passe dessous |
 | 07/12/2026 | Maison | Titres en Cormorant Garamond (Light droite pour les grands, Italic pour les petits) à la place de Fraunces, « un peu manuscrite ça fait bizarre » ; entrées du menu en Mulish ; fenêtre privilège épurée, l’avantage « 10 % » en très grand, sans aplat (« reste épuré »). |
+| 19/12/2026 | Créatrice | « Rends les fonds blancs du site le plus possible » : fonds en blanc cassé partout, pied de page compris, plus de section noire ni gris pierre ni de moment du soir (le récapitulatif du paiement garde son encadré gris) ; mode Nuit inchangé. Menu toujours blanc sur le film de l'accueil, sous-menus sur le blanc cassé. Plus aucune mention « visuel provisoire » sur le site (« enlève tout ce qui est visuel provisoire »), les mentions légales le disant. |

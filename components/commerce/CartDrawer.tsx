@@ -13,7 +13,6 @@ import { earliestGiftDate, latestGiftDate } from "@/lib/commerce/international";
 import { longestLeadTime } from "@/lib/commerce/availability";
 import { delaiText, fill, type CatalogueTexts, type CommerceTexts } from "@/lib/commerce/texts";
 import type { Image } from "@/lib/commerce/types";
-import { ProvisionalNote } from "./ProvisionalNote";
 
 type Suggestion = { handle: string; title: string; tagline: string; price: number; image: Image };
 
@@ -149,7 +148,6 @@ export function CartDrawer() {
                         </button>
                       </div>
                       <p className="t-note t-left cart-line__lead">{fill(t.delaiLigne, { delai: delaiText(tc, l.leadTime) })}</p>
-                      <ProvisionalNote image={l.image} />
                       <div className="cart-line__qty">
                         <span className="t-note t-soft" aria-hidden="true">
                           {t.quantiteLibelle}
@@ -229,7 +227,6 @@ export function CartDrawer() {
                           <span className="suggest__text">
                             <span className="t-body">{s.title}</span>
                             <span className="price">{formatPrice(s.price, locale)}</span>
-                            <ProvisionalNote image={s.image} />
                           </span>
                         </Link>
                       </li>

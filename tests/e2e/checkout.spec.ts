@@ -30,7 +30,8 @@ test.describe("Parcours d’achat complet (mode test)", () => {
     await expect(drawer.locator(".cart-line__title", { hasText: "Le body Aura" })).toBeVisible();
     await expect(drawer.locator(".cart-line__lead").first()).toContainText(/Créée pour vous en \d/);
     await expect(drawer.getByText(/Chaque pièce est créée sur demande/)).toBeVisible();
-    await expect(drawer.getByText("Visuel provisoire").first()).toBeVisible();
+    // plus de mention « visuel provisoire » dans le panier depuis le 19/12
+    await expect(drawer.getByText(/visuel provisoire/i)).toHaveCount(0);
 
     // emballage cadeau + message
     await drawer.getByText(/Emballage cadeau avec un mot/).click();
@@ -197,13 +198,13 @@ test.describe("Parcours d’achat complet (mode test)", () => {
     await expect(page.locator("main a[href^='/rendez-vous']")).toHaveCount(0);
 
     // la collection Hypnotic Lace : ses sept pièces (l'agent Catalogue peut en ajouter d'autres
-    // pendant les essais), des cartes épurées : ni pastille ni délai, les visuels provisoires dits une fois
+    // pendant les essais), des cartes épurées : ni pastille ni délai, ni mention « visuels provisoires » (19/12)
     await page.goto("/collections/hypnotic-lace");
     for (const handle of ["body-aura", "robe-odessa", "robe-aria", "robe-sienna", "body-gaia", "top-evina", "top-kira"]) {
       await expect(page.locator(`.product-card a[href="/boutique/${handle}"]`).first()).toBeVisible();
     }
     await expect(page.locator(".product-card .badge")).toHaveCount(0);
-    await expect(page.locator("main .visuels-provisoires")).toHaveText(/Visuels provisoires/);
+    await expect(page.locator("main").getByText(/visuels? provisoires?/i)).toHaveCount(0);
     // l'ancienne collection mène à la nouvelle, les fiches retirées à la boutique (308)
     const old = await page.request.get("/collections/lace-is-more", { maxRedirects: 0 });
     expect(old.status()).toBe(308);

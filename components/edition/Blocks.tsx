@@ -7,9 +7,8 @@ import Link from "@/components/ui/Link";
 import { Media } from "@/components/ui/Media";
 import { VideoLazy } from "@/components/ui/VideoLazy";
 import { NewsletterForm } from "@/components/ui/NewsletterForm";
-import { ProductCard, ProvisionalGridNote } from "@/components/commerce/ProductCard";
+import { ProductCard } from "@/components/commerce/ProductCard";
 import { OutfitAdd } from "@/components/commerce/OutfitAdd";
-import { ProvisionalNote } from "@/components/commerce/ProvisionalNote";
 import { getProductsByHandles } from "@/lib/commerce";
 import { paragraphs } from "@/lib/edition/fill";
 import { stegaClean } from "@/lib/edition/stega";
@@ -49,12 +48,6 @@ async function Bloc({ b, first }: { b: Block; first: boolean }) {
         <figure className={`bloc bloc-image bloc-image--${stegaClean(h)}`}>
           <Media image={image} ratio="auto" sizes="100vw" priority={first} className="bloc-image__media" />
           {text(b.legende) ? <figcaption className="t-label media__caption container">{text(b.legende)}</figcaption> : null}
-          {/* photo pleine largeur : la mention « visuel provisoire » reste dans la colonne du texte */}
-          {image.provisoire ? (
-            <div className="media__caption container">
-              <ProvisionalNote image={image} />
-            </div>
-          ) : null}
         </figure>
       );
     }
@@ -73,7 +66,7 @@ async function Bloc({ b, first }: { b: Block; first: boolean }) {
             ) : null}
           </div>
           <div className="bloc-texte-image__media">
-            <Media image={img(b.image)} ratio="tall" sizes="(min-width: 64rem) 50vw, 100vw" provisoire={img(b.image).provisoire} />
+            <Media image={img(b.image)} ratio="tall" sizes="(min-width: 64rem) 50vw, 100vw" />
           </div>
         </div>
       );
@@ -91,7 +84,7 @@ async function Bloc({ b, first }: { b: Block; first: boolean }) {
         <ul className={`bloc container bloc-galerie bloc-galerie--${stegaClean(text(b.disposition) || "quinconce")}`}>
           {list.map((im, i) => (
             <li key={i} className="bloc-galerie__item">
-              <Media image={img(im)} ratio="tall" sizes="(min-width: 64rem) 33vw, 50vw" provisoire={img(im).provisoire} />
+              <Media image={img(im)} ratio="tall" sizes="(min-width: 64rem) 33vw, 50vw" />
             </li>
           ))}
         </ul>
@@ -111,7 +104,7 @@ async function Bloc({ b, first }: { b: Block; first: boolean }) {
       return (
         <div className="bloc container grid-12 bloc-tenue">
           <div className="bloc-tenue__media">
-            <Media image={img(b.image)} ratio="look" sizes="(min-width: 64rem) 50vw, 100vw" provisoire={img(b.image).provisoire} />
+            <Media image={img(b.image)} ratio="look" sizes="(min-width: 64rem) 50vw, 100vw" />
           </div>
           <div className="bloc-tenue__texte stack-m">
             <Title value={b.titre} first={first} />
@@ -134,11 +127,6 @@ async function Bloc({ b, first }: { b: Block; first: boolean }) {
               </span>
             ))}
           </div>
-          {img(b.image).provisoire ? (
-            <div className="media__caption">
-              <ProvisionalNote image={img(b.image)} />
-            </div>
-          ) : null}
         </figure>
       );
     }
@@ -186,7 +174,6 @@ async function Bloc({ b, first }: { b: Block; first: boolean }) {
                   </li>
                 ))}
               </ul>
-              <ProvisionalGridNote products={products} />
             </>
           ) : (
             <p className="t-note bloc-vide">Aucune pièce choisie pour l’instant.</p>
@@ -219,7 +206,7 @@ export function Blocks({ items, doc, path, editing = false, firstIsTitle = false
   return (
     <div className="blocs" data-ed-blocs={editing ? `${doc}|${path}` : undefined}>
       {list.map((b, i) => (
-        <section key={b.id ?? i} className="blocs__item scene" data-theme={b.type === "grande-image" ? "ink" : "ivory"} data-ed-bloc={editing ? i : undefined} data-ed-type={editing ? b.type : undefined}>
+        <section key={b.id ?? i} className={b.type === "grande-image" ? "blocs__item blocs__item--image scene" : "blocs__item scene"} data-theme="ivory" data-ed-bloc={editing ? i : undefined} data-ed-type={editing ? b.type : undefined}>
           <Bloc b={b} first={firstIsTitle && i === 0} />
         </section>
       ))}

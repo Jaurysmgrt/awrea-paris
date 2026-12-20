@@ -8,7 +8,6 @@ import { Media } from "@/components/ui/Media";
 import { Price } from "@/components/ui/Price";
 import { useTexts } from "@/components/content/Texts";
 import { delaiText, fill, type CatalogueTexts } from "@/lib/commerce/texts";
-import { ProvisionalNote } from "./ProvisionalNote";
 
 /**
  * Ajout rapide d'une pièce (compléter le look, liste d'envies) : taille, délai de fabrication, panier.
@@ -34,7 +33,6 @@ export function QuickAdd({ product, compact = false, retirer }: { product: Produ
     <div className={`quick-add ${compact ? "quick-add--compact" : ""}`}>
       <Link href={`/boutique/${product.handle}`} className="quick-add__media">
         <Media image={product.images[0]} sizes="8rem" />
-        <ProvisionalNote image={product.images[0]} />
       </Link>
       <div className="quick-add__body stack">
         <div>

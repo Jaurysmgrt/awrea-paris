@@ -59,8 +59,11 @@ base, compilation et parcours Playwright doivent être verts.
   sans cadre soulignés d'un filet, boutons noirs en pilule (`.btn`), pastille
   « Nouveau » (`.badge`) sur la fiche seulement ; détail dans `DESIGN.md`. Choix de la créatrice du
   06/12 (`docs/DIRECTION-ARTISTIQUE-LUXE.md`) : photos aux angles droits, cartes réduites au nom et au
-  prix, pied de page noir, fond qui glisse du blanc cassé au noir au moment du soir et photos qui se
-  posent une fois (jamais en animations apaisées). Demande du 14/12 (« je veux plus de traits du
+  prix et photos qui se posent une fois (jamais en animations apaisées). Demande du 19/12 (« rends
+  les fonds blancs du site le plus possible ») : fonds en blanc cassé partout, pied de page compris,
+  plus de section noire ni gris pierre ni de moment du soir (seul le récapitulatif du paiement garde
+  son encadré gris) ; mode Nuit inchangé ; menu toujours blanc sur le film de l'accueil, sous-menus sur
+  le blanc cassé. Demande du 14/12 (« je veux plus de traits du
   tout ») : aucun filet ni soulignement sur le site public, hors champs à remplir ; la page en cours
   et le survol se lisent par la couleur (l'entrée visée ou en cours à l'encre, les autres en gris
   taupe), les liens d'une phrase en gris taupe (à l'encre dans un petit texte gris). L'Atelier garde
@@ -97,7 +100,9 @@ base, compilation et parcours Playwright doivent être verts.
 - Aucun texte ni aucune image en dur dans les composants : tout vit dans les documents de contenu
   (`content/site/<langue>/`), modifiables dans l'éditeur visuel « Édition » (`lib/edition/`).
   Aucune image de banque d'images ; les photos provisoires générées des pièces (`provisoire: true`,
-  `RESSOURCES.md`) restent admises jusqu'aux shootings, signalées comme provisoires.
+  `RESSOURCES.md`) restent admises jusqu'aux shootings, repérées dans l'Atelier et l'Édition ; plus
+  aucune mention « visuel provisoire » sur le site public depuis le 19/12 (demande de la créatrice),
+  les mentions légales disant que les visuels des pièces sont provisoires.
 - Un seul `h1` par page. Mode Nuit (`html[data-mode="dark"]`) et animations apaisées
   (`html[data-motion="reduce"]`) à respecter dans tout nouveau composant. WCAG 2.1 AA (tests axe).
 - N'inventer aucune information sur l'entreprise : champ `[À COMPLÉTER]` via le registre légal.

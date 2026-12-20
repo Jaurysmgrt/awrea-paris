@@ -8,7 +8,6 @@ import { pageMetadata } from "@/lib/seo/metadata";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Section } from "@/components/ui/Section";
 import { Media } from "@/components/ui/Media";
-import { ProvisionalNote } from "@/components/commerce/ProvisionalNote";
 import { formatDate } from "@/lib/format";
 
 type Journal = typeof import("@/content/site/fr/journal.json");
@@ -37,7 +36,6 @@ export default async function JournalPage() {
                 <Link href={`/journal/${first.slug}`} tabIndex={-1} aria-hidden="true">
                   <Media image={first.cover} ratio="wide" priority sizes="(min-width: 64rem) 60vw, 100vw" />
                 </Link>
-                <ProvisionalNote image={first.cover} />
               </div>
               <div className="journal-lead__text stack">
                 <p className="t-label t-soft">
@@ -68,7 +66,6 @@ export default async function JournalPage() {
                       <Link href={`/journal/${a.slug}`} tabIndex={-1} aria-hidden="true">
                         <Media image={a.cover} ratio="landscape" sizes="(min-width: 64rem) 30vw, 100vw" />
                       </Link>
-                      <ProvisionalNote image={a.cover} />
                     </div>
                     <p className="t-label t-soft">
                       {a.category} · <time dateTime={a.date}>{formatDate(a.date, locale)}</time>

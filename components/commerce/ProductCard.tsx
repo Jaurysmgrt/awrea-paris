@@ -2,8 +2,6 @@ import Link from "@/components/ui/Link";
 import type { Product } from "@/lib/commerce/types";
 import { Media } from "@/components/ui/Media";
 import { Price } from "@/components/ui/Price";
-import { getDoc } from "@/lib/edition/read";
-import type { CatalogueTexts } from "@/lib/commerce/texts";
 import { WishlistButton } from "./WishlistButton";
 import { CardVideo } from "./CardVideo";
 
@@ -11,8 +9,7 @@ import { CardVideo } from "./CardVideo";
  * Carte d'une pièce (refonte du 05/12, d'après la maquette PAGE PRODUIT) : la photo à angles droits,
  * la seconde image puis la vidéo au survol ; dessous, sur une ligne, le nom dans la police des
  * textes (« Le body Aura ») et le prix (« 70 € »). Rien d'autre : le délai de fabrication est
- * dit sur la fiche, la mention des visuels provisoires une fois sous la grille
- * (ProvisionalGridNote).
+ * dit sur la fiche.
  */
 export function ProductCard({ product, sizes, priority, headingLevel = 3 }: { product: Product; sizes?: string; priority?: boolean; headingLevel?: 2 | 3 }) {
   const H = `h${headingLevel}` as "h2" | "h3";
@@ -37,9 +34,3 @@ export function ProductCard({ product, sizes, priority, headingLevel = 3 }: { pr
   );
 }
 
-/** Mention unique sous une grille de cartes : « Visuels provisoires… », si l'une des photos l'est. */
-export async function ProvisionalGridNote({ products, className }: { products: Pick<Product, "images">[]; className?: string }) {
-  if (!products.some((p) => p.images[0]?.provisoire)) return null;
-  const t = await getDoc<CatalogueTexts>("catalogue");
-  return <p className={`t-note t-left visuels-provisoires ${className ?? ""}`}>{t.visuelsProvisoires}</p>;
-}

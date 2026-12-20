@@ -13,7 +13,7 @@ import { Price } from "@/components/ui/Price";
 import { ProductGallery } from "@/components/commerce/ProductGallery";
 import { ProductForm } from "@/components/commerce/ProductForm";
 import { QuickAdd } from "@/components/commerce/QuickAdd";
-import { ProductCard, ProvisionalGridNote } from "@/components/commerce/ProductCard";
+import { ProductCard } from "@/components/commerce/ProductCard";
 import { ViewTracker } from "@/components/commerce/ViewTracker";
 import { shop } from "@/content/settings";
 import { getDoc } from "@/lib/edition/read";
@@ -195,12 +195,17 @@ export default async function ProductPage({ params }: { params: Promise<{ handle
                       <p>{t.matieresACompleter}</p>
                     )}
                     {product.lining ? <p>{product.lining}</p> : null}
-                    <h3>{tf.sections.entretien}</h3>
-                    <ul>
-                      {product.care.map((c) => (
-                        <li key={c}>{c}</li>
-                      ))}
-                    </ul>
+                    {/* l'entretien, renseigné par la Maison depuis l'Atelier ; rien tant qu'il est vide */}
+                    {product.care.length ? (
+                      <>
+                        <h3>{tf.sections.entretien}</h3>
+                        <ul>
+                          {product.care.map((c) => (
+                            <li key={c}>{c}</li>
+                          ))}
+                        </ul>
+                      </>
+                    ) : null}
                   </div>
                 </details>
                 {/* le lien vers les étapes de confection est dans le bloc « Créée pour vous » */}
@@ -236,7 +241,7 @@ export default async function ProductPage({ params }: { params: Promise<{ handle
       </Section>
 
       {look.length || voisines.length ? (
-        <Section theme="pearl" className="section" labelledBy="look-title">
+        <Section theme="ivory" className="section" labelledBy="look-title">
           <div className="container">
             <header className="section-head">
               <h2 id="look-title" className="t-h2">
@@ -260,7 +265,6 @@ export default async function ProductPage({ params }: { params: Promise<{ handle
                     </li>
                   ))}
                 </ul>
-                <ProvisionalGridNote products={voisines} />
               </>
             )}
           </div>

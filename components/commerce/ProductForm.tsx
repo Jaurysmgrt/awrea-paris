@@ -154,7 +154,7 @@ export function ProductForm({ product, stickyBar = false, aide }: { product: Pro
           <div className="table-scroll">
             <TableauTailles t={t.taille.tableau} legendeClassName="t-note table__legende" empilee />
           </div>
-          <p className="t-body">{product.fit}</p>
+          {product.fit ? <p className="t-body">{product.fit}</p> : null}
           {aide}
         </div>
       </dialog>

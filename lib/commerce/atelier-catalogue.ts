@@ -11,11 +11,11 @@ import { revalidatePath } from "next/cache";
 import { kv } from "@/lib/store";
 import type { StoredMedia } from "@/lib/agents/team/catalogue";
 import { DEMO_KEYS, demoHandlesPris, demoProducts } from "./catalog-demo";
-import { adresseDeCopie, LIBELLE_STATUT, nomDeCopie, PHOTOS_MAX, realignerParCle, type StatutPiece } from "./statut-pieces";
+import { aCompleter, adresseDeCopie, erreurComposition, FICHE_MAX, LIBELLE_STATUT, nomDeCopie, PHOTOS_MAX, realignerParCle, type StatutPiece } from "./statut-pieces";
 import { CATALOGUE_TRANSLATIONS_DOC, type CatalogueTranslations } from "./translations";
 import { DEFAULT_LOCALE, LOCALES } from "@/lib/edition/config";
 import { draftOf, publishContent, publishedDoc, saveDraftContent } from "@/lib/edition/store";
-import type { Category, Image, LeadTime, Product, Size } from "./types";
+import type { Category, Image, LeadTime, Material, Product, Size } from "./types";
 
 export type { StatutPiece };
 
@@ -39,6 +39,13 @@ export interface PieceAtelier {
   sizes: Size[];
   images: PhotoPiece[];
   description: string[];
+  /** rubriques de la fiche : détails, composition, doublure, entretien, coupe, taille de la mannequin */
+  details: string[];
+  materials: Material[];
+  lining: string;
+  care: string[];
+  fit: string;
+  model: string;
   seo: { title: string; description: string };
   statut: StatutPiece;
 }
@@ -77,6 +84,12 @@ function depuisProduit(p: Product, statut: StatutPiece): PieceAtelier {
     sizes: p.variants.map((v) => v.size),
     images: p.images.map((im) => ({ ...im, cle: im.src })),
     description: p.description,
+    details: p.details,
+    materials: p.materials,
+    lining: p.lining ?? "",
+    care: p.care,
+    fit: p.fit,
+    model: p.model,
     seo: p.seo,
     statut,
   };
@@ -124,31 +137,119 @@ export interface TextesPiece {
   tagline?: string;
   description?: string[];
   seo?: { title: string; description: string };
+  details?: string[];
+  materials?: Material[];
+  lining?: string;
+  care?: string[];
+  fit?: string;
+  model?: string;
 }
 
+/** Rubriques de la fiche traduites dans l'Édition (document « catalogue-pieces »). */
+const RUBRIQUES_TRADUITES = ["details", "care", "fit", "model"] as const;
+type RubriqueTraduite = (typeof RUBRIQUES_TRADUITES)[number];
+
+const estACompleter = (v: unknown) => (Array.isArray(v) ? v.some((x) => typeof x === "string" && aCompleter(x)) : typeof v === "string" && aCompleter(v));
+
 /**
- * Nom, accroche, description et référencement : seuls les textes qui changent sont écrits. Une
- * pièce renommée garde un titre Google à son nouveau nom, si ce titre reprenait l'ancien.
+ * Après un changement d'une rubrique en français : une traduction encore « à compléter » est
+ * retirée, la version anglaise reprend le nouveau texte français en attendant sa traduction ; une
+ * vraie traduction est gardée et signalée à relire. Renvoie vrai quand une traduction est à relire.
+ */
+async function suivreTraductions(handle: string, rubriques: RubriqueTraduite[], titre: string): Promise<boolean> {
+  let aRelire = false;
+  for (const locale of LOCALES.filter((l) => l !== DEFAULT_LOCALE)) {
+    const nettoyer = (doc: unknown): CatalogueTranslations | null => {
+      const d = doc as CatalogueTranslations | null;
+      const t = d?.pieces?.[handle];
+      if (!d || !t) return null;
+      const retirees = rubriques.filter((r) => estACompleter(t[r]));
+      if (rubriques.some((r) => t[r] !== undefined && !estACompleter(t[r]) && String(t[r]).trim())) aRelire = true;
+      if (!retirees.length) return null;
+      const reste = { ...t };
+      for (const r of retirees) delete reste[r];
+      return { ...d, pieces: { ...d.pieces, [handle]: reste } };
+    };
+    const publie = nettoyer(await publishedDoc(CATALOGUE_TRANSLATIONS_DOC, locale));
+    if (publie) await publishContent(CATALOGUE_TRANSLATIONS_DOC, locale, publie, "atelier", `Fiche de ${titre} : texte anglais « à compléter » retiré, le texte français le remplace`);
+    const brouillon = await draftOf(CATALOGUE_TRANSLATIONS_DOC, locale);
+    const brouillonNettoye = brouillon ? nettoyer(brouillon.content) : null;
+    if (brouillonNettoye) await saveDraftContent(CATALOGUE_TRANSLATIONS_DOC, locale, brouillonNettoye, "atelier");
+  }
+  return aRelire;
+}
+
+/** Une liste de la fiche (détails, entretien) : assez courte pour être lue. */
+function verifierListe(liste: string[] | undefined, max: number, quoi: string) {
+  if (!liste) return;
+  if (liste.length > max) throw new CatalogueError(`${max} lignes au plus pour ${quoi}.`);
+  if (liste.some((l) => l.length > FICHE_MAX.ligne)) throw new CatalogueError(`Une ligne de ${quoi} dépasse ${FICHE_MAX.ligne} caractères : coupez-la en deux.`);
+}
+
+const memeListe = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
+
+/**
+ * Textes de la fiche : nom, accroche, description, référencement, et depuis le 19/12 les autres
+ * rubriques de la fiche publique (détails, composition, doublure, entretien, coupe, taille portée
+ * par la mannequin). Seuls les textes qui changent sont écrits. Une pièce renommée garde un titre
+ * Google à son nouveau nom, si ce titre reprenait l'ancien.
  */
 export async function modifierTextes(handle: string, t: TextesPiece): Promise<{ title: string; summary: string }> {
   const p = await lirePiece(handle);
   if (!p) throw new CatalogueError("Cette pièce n’existe pas.");
   if (t.description && !t.description.length) throw new CatalogueError("La description ne peut pas être vide : la fiche de la pièce l’affiche sur le site.");
+  verifierListe(t.details, FICHE_MAX.details, "les détails");
+  verifierListe(t.care, FICHE_MAX.care, "l’entretien");
+  const materials = t.materials?.map((m) => ({ name: m.name.trim(), percent: m.percent }));
+  const erreur = materials ? erreurComposition(materials) : null;
+  if (erreur) throw new CatalogueError(erreur);
   const title = t.title?.trim();
   let seo = t.seo && (t.seo.title !== p.seo.title || t.seo.description !== p.seo.description) ? t.seo : undefined;
   if (title && title !== p.title && !seo && p.seo.title.includes(p.title)) seo = { title: p.seo.title.replace(p.title, title), description: p.seo.description };
+  const lining = t.lining?.trim();
+  const fit = t.fit?.trim();
+  const model = t.model?.trim();
   const change: TextesPiece = {
     ...(title && title !== p.title ? { title } : {}),
     ...(t.tagline !== undefined && t.tagline.trim() !== p.tagline ? { tagline: t.tagline.trim() } : {}),
-    ...(t.description && JSON.stringify(t.description) !== JSON.stringify(p.description) ? { description: t.description } : {}),
+    ...(t.description && !memeListe(t.description, p.description) ? { description: t.description } : {}),
     ...(seo ? { seo } : {}),
+    ...(t.details && !memeListe(t.details, p.details) ? { details: t.details } : {}),
+    ...(materials && !memeListe(materials, p.materials) ? { materials } : {}),
+    ...(lining !== undefined && lining !== p.lining ? { lining } : {}),
+    ...(t.care && !memeListe(t.care, p.care) ? { care: t.care } : {}),
+    ...(fit !== undefined && fit !== p.fit ? { fit } : {}),
+    ...(model !== undefined && model !== p.model ? { model } : {}),
   };
   if (!Object.keys(change).length) return { title: p.title, summary: `${p.title} : aucun changement` };
   const patches = (await kv.get<Record<string, Partial<Product>>>(DEMO_KEYS.patches)) ?? {};
   await kv.set(DEMO_KEYS.patches, { ...patches, [handle]: { ...(patches[handle] ?? {}), ...change } });
+  const rubriques = RUBRIQUES_TRADUITES.filter((r) => change[r] !== undefined);
+  let aRelire = false;
+  let traductions = true;
+  if (rubriques.length)
+    aRelire = await suivreTraductions(handle, rubriques, change.title ?? p.title).catch((e) => {
+      traductions = false;
+      console.error("[atelier/fiche] textes traduits", e);
+      return false;
+    });
   rafraichirCatalogue(handle);
-  const quoi = [change.title && "nom", change.tagline !== undefined && "accroche", change.description && "description", change.seo && "référencement"].filter(Boolean).join(", ");
-  return { title: change.title ?? p.title, summary: `${change.title ?? p.title} : ${quoi} mis à jour` };
+  const quoi = [
+    change.title && "nom",
+    change.tagline !== undefined && "accroche",
+    change.description && "description",
+    change.seo && "référencement",
+    change.details && "détails",
+    change.materials && "composition",
+    change.lining !== undefined && "doublure",
+    change.care && "entretien",
+    change.fit !== undefined && "coupe",
+    change.model !== undefined && "taille de la mannequin",
+  ]
+    .filter(Boolean)
+    .join(", ");
+  const summary = `${change.title ?? p.title} : ${quoi} mis à jour`;
+  return { title: change.title ?? p.title, summary: aRelire || !traductions ? `${summary}. La version anglaise de la fiche est à relire dans l’Édition.` : summary };
 }
 
 /** En ligne, brouillon ou archivée. */

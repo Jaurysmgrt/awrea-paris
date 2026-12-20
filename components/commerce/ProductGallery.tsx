@@ -6,7 +6,6 @@ import { VideoLazy } from "@/components/ui/VideoLazy";
 import { LaceLoupe } from "@/components/signature/LaceLoupe";
 import { useTexts } from "@/components/content/Texts";
 import { fill, type CatalogueTexts } from "@/lib/commerce/texts";
-import { ProvisionalNote } from "./ProvisionalNote";
 
 /**
  * Galerie : empilée sur grand écran, carrousel à défilement magnétique sur mobile. La loupe
@@ -53,12 +52,11 @@ export function ProductGallery({ product }: { product: Product }) {
             {s.kind === "image" ? (
               <>
                 <Media image={s.img} priority={i === 0} eager sizes="(min-width: 64rem) 50vw, 88vw" />
-                <ProvisionalNote image={s.img} />
               </>
             ) : s.kind === "video" && product.video ? (
               <VideoLazy src={product.video.src} poster={product.video.poster} label={product.video.alt} className="media media--portrait" />
             ) : s.kind === "loupe" ? (
-              <LaceLoupe image={s.img} hint={false} eager note={<ProvisionalNote image={s.img} />} />
+              <LaceLoupe image={s.img} hint={false} eager />
             ) : null}
           </li>
         ))}

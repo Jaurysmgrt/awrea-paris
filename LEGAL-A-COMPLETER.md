@@ -73,11 +73,16 @@ personne qui s’occupe du site : l’Atelier ne les règle pas encore (`ACTIVAT
 | Le top Kira (`top-kira`) | [À COMPLÉTER] | [À COMPLÉTER] | [À COMPLÉTER] | [À COMPLÉTER] |
 
 - [ ] Composition en pourcentage de chaque matière : mention obligatoire pour un textile vendu
-  (règlement (UE) n° 1007/2011), à reporter aussi sur l’étiquette cousue.
+  (règlement (UE) n° 1007/2011), à reporter aussi sur l’étiquette cousue. Depuis le 19/12, la
+  créatrice la renseigne elle-même dans l’Atelier (Produits › la pièce › Fiche de la pièce), avec
+  la doublure et les conseils d’entretien ; l’Atelier refuse une composition qui ne fait pas 100 %.
 - [ ] Origine des matières et lieu de confection de chaque pièce (« artisans français ») pour la
   rubrique Fabrication de la fiche (champ `trace` de la pièce, `data/demo/products.ts`).
-- [ ] Mention « visuel provisoire » sous chaque photo générée en attendant les prises de vue : à
-  faire valider (transparence sur les images générées).
+- [ ] Visuels générés en attendant les prises de vue : la mention « visuel provisoire » sous chaque
+  photo est retirée du site le 19/12 à la demande de la créatrice ; seules les mentions légales
+  (section Crédits) et l’article 8 des CGV disent que certains visuels sont provisoires. À faire
+  valider (transparence sur les images générées : chaque visuel doit montrer fidèlement la pièce
+  vendue, sa coupe, sa matière et sa couleur).
 - [ ] Images générées hors du site : elles ne sont envoyées ni à Google ni à Meta (flux produits,
   données structurées), faute de pouvoir y porter la mention « visuel provisoire », et parce que
   ces plateformes encadrent les images produites par IA (Google Merchant Center demande de garder

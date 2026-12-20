@@ -10,7 +10,7 @@ import { Section } from "@/components/ui/Section";
 import { SplitTitle } from "@/components/ui/SplitTitle";
 import { NewsletterForm } from "@/components/ui/NewsletterForm";
 import { Repli } from "@/components/ui/Repli";
-import { ProductCard, ProvisionalGridNote } from "@/components/commerce/ProductCard";
+import { ProductCard } from "@/components/commerce/ProductCard";
 import { Visuel } from "@/components/home/Visuel";
 import { SortieFilm } from "@/components/home/SortieFilm";
 import { VideoLazy } from "@/components/ui/VideoLazy";
@@ -102,7 +102,7 @@ export default async function HomePage() {
       </Section>
 
       {/* ------------------------------------------------ LA COLLECTION (TEXTE DE COLLECTION, officiel) */}
-      <Section theme="ink" className="section--tall" labelledBy="accueil-collection">
+      <Section theme="ivory" className="section--tall" labelledBy="accueil-collection">
         <div className={`container ${ed.split} ${ed.flip}`}>
           <Visuel image={col.image} sizes="(min-width: 64rem) 45vw, (min-width: 48rem) 31rem, 100vw" />
           <div className={ed.texte}>
@@ -148,7 +148,6 @@ export default async function HomePage() {
                 </li>
               ))}
             </ul>
-            <ProvisionalGridNote products={selection} />
             <div className={`${ed.action} ${ed.centre}`}>
               <Link href={t.selection.cta.href} className="btn">
                 {t.selection.cta.label}
@@ -159,7 +158,7 @@ export default async function HomePage() {
       ) : null}
 
       {/* ------------------------------------------------ CRÉATION SUR DEMANDE */}
-      <Section theme="pearl" className="section--tall" labelledBy="accueil-sur-demande">
+      <Section theme="ivory" className="section--tall" labelledBy="accueil-sur-demande">
         <div className={`container ${ed.split}`}>
           <Visuel image={surDemande.image} ratio="look" sizes="(min-width: 64rem) 45vw, (min-width: 48rem) 31rem, 100vw" />
           <div className={ed.texte}>

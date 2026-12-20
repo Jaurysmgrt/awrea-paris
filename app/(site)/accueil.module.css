@@ -23,12 +23,15 @@
   position: absolute;
   inset: 0;
   z-index: 1;
+  /* accroché à la hauteur de l'en-tête et non à celle de l'écran (19/12, « les mots sont invisibles
+     quand une vidéo de couleur blanche est derrière ») : sur les images les plus claires du film, le
+     blanc du logo et du menu garde au moins 4,8:1, du téléphone de 360 px à l'écran de 1920 px */
   background: linear-gradient(
     to bottom,
     color-mix(in oklab, var(--color-ink) 70%, transparent),
-    color-mix(in oklab, var(--color-ink) 52%, transparent) 20%,
-    color-mix(in oklab, var(--color-ink) 22%, transparent) 34%,
-    transparent 50%
+    color-mix(in oklab, var(--color-ink) 56%, transparent) calc(var(--spacing-header) * 3),
+    color-mix(in oklab, var(--color-ink) 30%, transparent) calc(var(--spacing-header) * 4.5),
+    transparent 55%
   );
   pointer-events: none;
 }

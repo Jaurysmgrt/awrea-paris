@@ -10,7 +10,6 @@ import { getCustomerSession } from "@/lib/auth/customer";
 import { getDoc } from "@/lib/edition/read";
 import { getLocale } from "@/lib/i18n/server";
 import { fill } from "@/lib/edition/fill";
-import { getProduct } from "@/lib/commerce";
 
 type Params = { params: Promise<{ serial: string }> };
 
@@ -29,9 +28,7 @@ export default async function CertificatPage({ params }: Params) {
   const { serial } = await params;
   const c = await getCertificate(serial);
   if (!c) notFound();
-  const [session, qr, t, piece] = await Promise.all([getCustomerSession(), certificateQr(c.serial), getDoc<CertificatTexts>("certificat"), getProduct(c.productHandle).catch(() => null)]);
-  // la photo du certificat est celle de la pièce : provisoire tant que la Maison n'a pas ses prises de vue
-  const provisoire = Boolean(piece?.images.concat(piece.detailImage ?? []).some((i) => i.src === c.image && i.provisoire));
+  const [session, qr, t] = await Promise.all([getCustomerSession(), certificateQr(c.serial), getDoc<CertificatTexts>("certificat")]);
   const mine = Boolean(session && (c.customerId === session.id || c.ownerEmailHash === emailHash(session.email)));
 
   return (
@@ -39,7 +36,7 @@ export default async function CertificatPage({ params }: Params) {
       <div className="container certificate-page__grid">
         {c.image ? (
           <div className="certificate-page__media no-print">
-            <Media image={{ src: c.image, alt: c.productTitle, width: 1200, height: 1800 }} sizes="(min-width: 64rem) 30vw, 80vw" priority provisoire={provisoire} />
+            <Media image={{ src: c.image, alt: c.productTitle, width: 1200, height: 1800 }} sizes="(min-width: 64rem) 30vw, 80vw" priority />
           </div>
         ) : null}
         <div className="stack-l">

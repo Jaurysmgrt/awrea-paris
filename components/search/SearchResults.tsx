@@ -2,22 +2,18 @@
 /**
  * Résultats de recherche regroupés (Pièces, Collections, Journal, La maison) : partagés par la
  * recherche plein écran et la page /recherche. Une pièce y a la carte de la boutique (photo, nom,
- * prix ; ProductCard) et la mention des visuels provisoires est dite une fois sous la grille
- * (visite du site du 08/12 : la recherche avait sa propre carte, une mention par pièce).
+ * prix ; ProductCard ; visite du site du 08/12 : la recherche avait sa propre carte).
  */
 import Link from "@/components/ui/Link";
 import { Media } from "@/components/ui/Media";
 import { formatPrice } from "@/lib/format";
 import { useLocale } from "@/components/providers/LocaleProvider";
-import { useTexts } from "@/components/content/Texts";
-import type { CatalogueTexts } from "@/lib/commerce/texts";
 import type { SearchEntry, SearchKind } from "@/lib/search/match";
 
 type Group = { kind: SearchKind; label: string; items: SearchEntry[] };
 
 export function SearchResults({ groups, onNavigate, maxPieces = 8, maxRows = 6 }: { groups: Group[]; onNavigate?: () => void; maxPieces?: number; maxRows?: number }) {
   const locale = useLocale();
-  const tc = useTexts<CatalogueTexts>("catalogue");
   return (
     <>
       {groups.map((g) => (
@@ -44,7 +40,6 @@ export function SearchResults({ groups, onNavigate, maxPieces = 8, maxRows = 6 }
                   </li>
                 ))}
               </ul>
-              {g.items.slice(0, maxPieces).some((r) => r.image?.provisoire) ? <p className="t-note t-left visuels-provisoires">{tc.visuelsProvisoires}</p> : null}
             </>
           ) : (
             <ul className="search__list">

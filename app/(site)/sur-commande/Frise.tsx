@@ -31,7 +31,7 @@ export function Frise({ etapes, officiel, apres, id = "frise-etapes", className 
         <li key={e.numero} className={s.etape}>
           {e.image ? (
             <div className={s.photo}>
-              <Media image={e.image} ratio="portrait" sizes="(min-width: 64rem) 40vw, 100vw" provisoire={e.image.provisoire} />
+              <Media image={e.image} ratio="portrait" sizes="(min-width: 64rem) 40vw, 100vw" />
             </div>
           ) : null}
           <div className={s.texte}>

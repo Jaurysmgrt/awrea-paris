@@ -5,7 +5,7 @@ import { getDoc } from "@/lib/edition/read";
 import { fill } from "@/lib/edition/fill";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Section } from "@/components/ui/Section";
-import { ProductCard, ProvisionalGridNote } from "@/components/commerce/ProductCard";
+import { ProductCard } from "@/components/commerce/ProductCard";
 import { getProductsByHandles } from "@/lib/commerce";
 import { getSharedWishlist } from "@/lib/customers";
 
@@ -40,7 +40,6 @@ export default async function SharedWishlistPage({ params }: { params: Promise<{
                   </li>
                 ))}
               </ul>
-              <ProvisionalGridNote products={products} />
             </>
           ) : (
             <p className="t-lead">{p.vide}</p>

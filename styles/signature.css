@@ -291,8 +291,9 @@
     position: relative;
     overflow: hidden;
   }
+  /* fond d'attente des vidéos : le gris léger des photos, plus de bloc noir (19/12) */
   .video {
-    background-color: var(--color-ink);
+    background-color: var(--media-bg);
     background-size: cover;
     background-position: center;
   }
@@ -384,10 +385,6 @@
     gap: var(--spacing-2xs) var(--spacing-s);
     margin-top: var(--spacing-2xs);
   }
-  /* « Visuel provisoire » et « Voir le détail en grand » sur la même ligne, au bord de la photo */
-  .loupe__caption > .visuel-provisoire {
-    margin-top: 0;
-  }
   .loupe__hint-touch {
     display: none;
   }
@@ -407,7 +404,8 @@
     max-height: 100dvh;
     border: 0;
     padding: 0;
-    background: var(--color-ink);
+    /* la photo agrandie sur le fond de la page (blanc cassé, noir en mode Nuit) depuis le 19/12 */
+    background: var(--bg);
     overflow: auto;
   }
   .zoom-dialog img {

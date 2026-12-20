@@ -54,7 +54,7 @@ export default async function GuideDesTaillesPage() {
       </Section>
 
       {/* ------------------------------------------------ PRENDRE SES MESURES */}
-      <Section theme="pearl" className="section--tall" labelledBy="tailles-mesures">
+      <Section theme="ivory" className="section--tall" labelledBy="tailles-mesures">
         <div className="container-prose">
           <div className={`${ed.tete} ${styles.tete}`}>
             <h2 id="tailles-mesures" className="t-h2">
