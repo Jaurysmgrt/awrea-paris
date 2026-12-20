@@ -189,6 +189,28 @@ test.describe("Collection sur téléphone", () => {
     await expect(card(page, "body-aura")).toBeVisible();
     await expect(card(page, "robe-odessa")).toHaveCount(0);
   });
+
+  // 20/12 : sur la photo de détail (la loupe), la dernière, le doigt ne ramenait plus aux précédentes
+  test("galerie de la fiche : on glisse vers la photo de détail, puis on revient en arrière", async ({ page }) => {
+    await open(page, "/boutique/robe-odessa");
+    const track = page.locator(".gallery__track");
+    const compteur = page.locator(".gallery__count");
+    await track.scrollIntoViewIfNeeded();
+    await expect(compteur).toHaveText("1 / 2");
+    const cdp = await page.context().newCDPSession(page);
+    const glisser = async (depart: number, dx: number) => {
+      const box = (await track.boundingBox())!;
+      const x = box.x + box.width * depart;
+      const y = box.y + box.height / 2;
+      await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [{ x, y }] });
+      for (let k = 1; k <= 12; k++) await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ x: x + (dx * k) / 12, y }] });
+      await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+    };
+    await glisser(0.6, -200);
+    await expect(compteur).toHaveText("2 / 2");
+    await glisser(0.4, 200);
+    await expect(compteur).toHaveText("1 / 2");
+  });
 });
 
 test.describe("Fiche d'une pièce", () => {
@@ -212,10 +234,13 @@ test.describe("Fiche d'une pièce", () => {
     const bloc = main.locator("div", { has: page.getByRole("heading", { level: 2, name: fiche.pourVous.titre }) }).last();
     await expect(bloc.getByRole("heading", { level: 2, name: fiche.pourVous.titre })).toBeVisible();
     await expect(bloc.getByText(fiche.pourVous.texte)).toBeVisible();
-    // trois repères en mots seuls : plus aucune icône dans le bloc (20/12, « elles font trop IA »)
+    // trois repères, chacun avec sa petite icône (ciseaux, étiquette, coche), et l'horloge du délai :
+    // quatre icônes décoratives au trait un peu plus appuyé (20/12, l'étiquette à la place du losange)
     const points = bloc.locator("li");
     await expect(points).toHaveText(fiche.pourVous.points.map((p) => p.texte));
-    await expect(bloc.locator("svg")).toHaveCount(0);
+    await expect(bloc.locator("svg[aria-hidden='true']")).toHaveCount(4);
+    await expect(points.locator("svg")).toHaveCount(3);
+    expect(await bloc.locator("svg").first().evaluate((el) => getComputedStyle(el).strokeWidth)).toBe("1.5px");
     await expect(bloc.locator("[data-delai]")).toContainText(/Délai de confection\s:\s3\s+à\s+4\s+semaines/);
     // près du bouton : juste dessous, avant les rubriques
     const [actions, tete, rubriques] = await Promise.all([main.locator(".product-form__actions").boundingBox(), bloc.boundingBox(), main.locator(".product__details").boundingBox()]);
