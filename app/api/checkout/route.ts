@@ -17,7 +17,7 @@ import { z } from "zod";
 import { CART_COOKIE, noterCommandeOuverte, readCart } from "@/lib/commerce/cart";
 import { assertCanBuy } from "@/lib/drops";
 import { getAllProducts } from "@/lib/commerce";
-import { fill, type CommerceTexts } from "@/lib/commerce/texts";
+import { fill, type CatalogueTexts, type CommerceTexts } from "@/lib/commerce/texts";
 import { getDoc } from "@/lib/edition/read";
 import { getOrders, saveOrder } from "@/lib/commerce/orders";
 import { kv } from "@/lib/store";
@@ -41,6 +41,7 @@ import { rateLimit } from "@/lib/security/rate-limit";
 import { siteUrl } from "@/lib/seo/metadata";
 import { getLocale } from "@/lib/i18n/server";
 import { localizePath } from "@/lib/i18n/routing";
+import { trouverVariante } from "@/lib/commerce/couleurs";
 
 export const dynamic = "force-dynamic";
 
@@ -98,9 +99,10 @@ export async function POST(req: Request) {
   // textes enregistrés avec la commande (remise, lignes de la facture) : en français ; refus et
   // messages à la cliente : dans la langue de sa page (ils s'affichaient en français sous /en, 08/12)
   const langue = (brut as { langue?: unknown } | null)?.langue === "en" ? "en" : "fr";
-  const [tCommerce, tPage] = await Promise.all([
+  const [tCommerce, tPage, tCatalogue] = await Promise.all([
     getDoc<CommerceTexts>("commerce", undefined, { plain: true }),
     getDoc<CommerceTexts>("commerce", langue, { plain: true }),
+    getDoc<CatalogueTexts>("catalogue", langue, { plain: true }),
   ]);
   const te = tPage.commande.stripe.erreurs;
   const tr = tPage.commande.refus;
@@ -155,10 +157,11 @@ export async function POST(req: Request) {
   const products = await getAllProducts();
   const lines: Order["lines"] = [];
   for (const l of cart.lines) {
-    const p = products.find((x) => x.handle === l.productHandle);
-    const v = p?.variants.find((x) => x.id === l.variantId);
+    const trouvee = trouverVariante(products, l.variantId);
+    const p = trouvee?.p.handle === l.productHandle ? trouvee.p : undefined;
+    const v = p ? trouvee!.v : undefined;
     if (!p || !v) return NextResponse.json({ error: fill(tPage.commande.plusProposee, { piece: l.title }) }, { status: 409 });
-    lines.push({ title: p.title, size: v.size, quantity: l.quantity, unitPrice: p.price, handle: p.handle });
+    lines.push({ title: p.title, size: v.size, ...(trouvee!.couleur ? { color: trouvee!.couleur } : {}), quantity: l.quantity, unitPrice: p.price, handle: p.handle });
   }
 
   const total = Math.max(0, gross - (carte?.amount ?? 0));
@@ -238,7 +241,7 @@ export async function POST(req: Request) {
           locale,
           retour: `${origine}${localizePath(`/commande/confirmation?n=${encodeURIComponent(order.number)}&t=${encodeURIComponent(token)}`, locale)}&s={CHECKOUT_SESSION_ID}`,
           abandon: `${origine}${localizePath("/commande?paiement=annule", locale)}`,
-          libelles: { commande: ts.ligneCommande, livraison: ts.ligneLivraison, emballage: tPage.panier.emballage, taille: ts.ligneTaille },
+          libelles: { commande: ts.ligneCommande, livraison: ts.ligneLivraison, emballage: tPage.panier.emballage, taille: ts.ligneTaille, couleurs: tCatalogue.couleurs },
         });
         return NextResponse.json({ ok: true, redirect: url });
       } catch (e) {

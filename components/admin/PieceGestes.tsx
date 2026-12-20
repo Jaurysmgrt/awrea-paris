@@ -1,7 +1,7 @@
 "use client";
 /**
  * Gestes sur une pièce, depuis sa fiche dans l'Atelier : la mettre en ligne, la passer en
- * brouillon, l'archiver ou la dupliquer. Retirer une pièce du site demande une confirmation ; la
+ * brouillon, l'archiver, la dupliquer ou, pour un brouillon, la supprimer (20/12). Retirer une pièce du site demande une confirmation ; la
  * copie s'ouvre aussitôt, en brouillon. Le résultat s'affiche en mots simples, sans recharger.
  */
 import { useRouter } from "next/navigation";
@@ -107,6 +107,19 @@ export function PieceGestes({
             }
           >
             Archiver
+          </button>
+        ) : null}
+        {statut === "brouillon" ? (
+          <button
+            type="button"
+            className="btn btn--link"
+            disabled={busy}
+            onClick={async () => {
+              const r = await envoyer(`/pieces/${handle}/supprimer`, {}, `Supprimer le brouillon « ${title} » ? Il quitte l’Atelier pour de bon.`);
+              if (r) router.push(atelier.href("/catalogue"));
+            }}
+          >
+            Supprimer
           </button>
         ) : null}
       </div>

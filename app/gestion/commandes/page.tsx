@@ -16,6 +16,7 @@ import { atelierHref, atelierApi } from "@/lib/admin/path";
 import type { Order } from "@/lib/commerce/types";
 import { OrderStageControl } from "./_components/OrderStageControl";
 import { compterParEtape, estEtape, estPeriode, ETAPES_FILTRE, filtrerCommandes, PERIODES, type FiltreEtape, type Periode } from "@/lib/admin/commandes";
+import { tailleEtCouleurFr } from "@/lib/commerce/couleurs";
 
 export const dynamic = "force-dynamic";
 
@@ -180,7 +181,7 @@ export default async function CommandesPage({ searchParams }: { searchParams: Pr
                       </span>
                     </th>
                     <td role="cell" data-titre="Cliente">{o.name}<br /><span className="t-note table__mail">{o.email.split("@")[0]}<wbr />@{o.email.split("@").slice(1).join("@")}</span></td>
-                    <td role="cell" data-titre="Pièces">{o.lines.map((l) => `${l.title} (${l.size})`).join(", ")}{o.gift?.wrap ? <><br /><span className="t-note">Cadeau : « {o.gift.message} »</span></> : null}</td>
+                    <td role="cell" data-titre="Pièces">{o.lines.map((l) => `${l.title} (${tailleEtCouleurFr(l.size, l.color)})`).join(", ")}{o.gift?.wrap ? <><br /><span className="t-note">Cadeau : « {o.gift.message} »</span></> : null}</td>
                     <td role="cell" className="table__nombre" data-titre="Total">{formatPrice(o.total)}</td>
                     <td role="cell" data-titre="Étape">
                       <span className={classeEtape(o.status)}>{statusLabel[o.status]}</span>

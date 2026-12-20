@@ -10,6 +10,7 @@ import { PieceEditor } from "@/components/admin/PieceEditor";
 import { PieceGestes } from "@/components/admin/PieceGestes";
 import { PieceFiche } from "@/components/admin/PieceFiche";
 import { PiecePhotos } from "@/components/admin/PiecePhotos";
+import { PieceCouleurs } from "@/components/admin/PieceCouleurs";
 import { PieceTextes } from "@/components/admin/PieceTextes";
 
 const CLASSE_STATUT = {
@@ -172,6 +173,18 @@ export default async function PiecePage({
               provisoire: im.provisoire,
             }))}
           />
+      </section>
+
+      <section className="panel" aria-labelledby="couleurs-title">
+        <h2 id="couleurs-title" className="t-h3">
+          Couleurs
+        </h2>
+        <p className="t-note">Les couleurs proposées sur la fiche, avec les photos de chacune.</p>
+        <PieceCouleurs
+          handle={p.handle}
+          initial={p.couleurs}
+          photos={p.images.map((im) => ({ src: im.src, apercu: imageAt(im.src, 480), alt: im.alt }))}
+        />
       </section>
 
       <section className="panel" aria-labelledby="infos-title">

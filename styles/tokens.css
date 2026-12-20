@@ -311,6 +311,15 @@
      peine le début de la suivante (l'interlignage de 32 px garde ces lignes confortables) */
   --measure-large: 52em;
 
+  /* pastilles des couleurs d'une pièce (fiche, 20/12) : la couleur du tissu, jamais une couleur de
+     l'interface ; tirées des quatre couleurs de la Maison, l'ivoire est un mélange du blanc et du
+     gris pierre. Elles ne changent pas en mode Nuit : un tissu noir reste noir. */
+  --teinte-blanc: var(--color-ivory);
+  --teinte-noir: var(--color-ink);
+  --teinte-ivoire: color-mix(in oklab, var(--color-pearl) 45%, var(--color-ivory));
+  --teinte-pierre: var(--color-pearl);
+  --teinte-taupe: var(--color-taupe);
+
   /* rôles de couleur de la scène courante (bascule noir / blanc) */
   --bg: var(--color-ivory);
   --fg: var(--color-ink);

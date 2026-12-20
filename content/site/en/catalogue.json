@@ -44,6 +44,19 @@
       "legende": "Body measurements, in centimetres."
     }
   },
+  "couleurs": {
+    "legende": "Colour",
+    "choisie": "Colour: {couleur}",
+    "ligne": "{taille} · {couleur}",
+    "annonce": "{piece} in size {taille}, {couleur}, is in your bag.",
+    "noms": {
+      "blanc": "White",
+      "noir": "Black",
+      "ivoire": "Ivory",
+      "pierre": "Stone",
+      "taupe": "Taupe"
+    }
+  },
   "mesures": {
     "titre": "Find my size",
     "aide": "Your measurements, taken against the skin, in centimetres. One is enough; three are more precise.",

@@ -44,6 +44,19 @@
       "legende": "Mesures du corps, en centimètres."
     }
   },
+  "couleurs": {
+    "legende": "Couleur",
+    "choisie": "Couleur : {couleur}",
+    "ligne": "{taille} · {couleur}",
+    "annonce": "{piece} en taille {taille}, {couleur}, est dans votre panier.",
+    "noms": {
+      "blanc": "Blanc",
+      "noir": "Noir",
+      "ivoire": "Ivoire",
+      "pierre": "Pierre",
+      "taupe": "Taupe"
+    }
+  },
   "mesures": {
     "titre": "Trouver ma taille",
     "aide": "Vos mesures, prises à même la peau, en centimètres. Une seule suffit ; trois sont plus justes.",

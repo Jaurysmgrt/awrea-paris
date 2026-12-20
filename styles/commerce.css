@@ -229,6 +229,71 @@
     outline-offset: var(--spacing-3xs);
   }
 
+  /* ============================================================== COULEURS
+     Pastilles rondes sous les tailles (20/12) : la couleur du tissu, bordée d'un filet discret pour
+     qu'un blanc se lise sur le blanc et un noir sur le noir ; la couleur choisie est entourée d'un
+     anneau à l'encre, à distance. Cible tactile de 48 px, comme les tailles. */
+  .color-picker {
+    border: 0;
+    display: grid;
+    gap: var(--spacing-2xs);
+  }
+  /* la cible tactile (48 px) déborde la pastille (24 px) : la première pastille s'aligne sur le
+     bord du texte, et les cibles se touchent, les pastilles gardant 24 px entre elles */
+  .color-picker__options {
+    display: flex;
+    flex-wrap: wrap;
+    margin-inline-start: calc((var(--spacing-m) - var(--spacing-touch)) / 2);
+  }
+  .pastille {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    inline-size: var(--spacing-touch);
+    block-size: var(--spacing-touch);
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+  }
+  .pastille input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .pastille__teinte {
+    inline-size: var(--spacing-m);
+    block-size: var(--spacing-m);
+    border-radius: var(--radius-pill);
+    background: var(--pastille);
+    box-shadow:
+      0 0 0 var(--border-width-hair) var(--line),
+      0 0 0 var(--spacing-3xs) transparent;
+    transition: box-shadow var(--dur-vif) var(--ease);
+  }
+  .pastille__teinte--blanc { --pastille: var(--teinte-blanc); }
+  .pastille__teinte--noir { --pastille: var(--teinte-noir); }
+  .pastille__teinte--ivoire { --pastille: var(--teinte-ivoire); }
+  .pastille__teinte--pierre { --pastille: var(--teinte-pierre); }
+  .pastille__teinte--taupe { --pastille: var(--teinte-taupe); }
+  .pastille:hover .pastille__teinte {
+    box-shadow:
+      0 0 0 var(--border-width-hair) var(--line),
+      0 0 0 calc(var(--spacing-3xs) * 0.5) var(--bg),
+      0 0 0 calc(var(--spacing-3xs) * 0.5 + var(--border-width-hair)) var(--fg-soft);
+  }
+  .pastille:has(input:checked) .pastille__teinte {
+    box-shadow:
+      0 0 0 var(--border-width-hair) var(--line),
+      0 0 0 calc(var(--spacing-3xs) * 0.5) var(--bg),
+      0 0 0 calc(var(--spacing-3xs) * 0.5 + var(--border-width-hair)) var(--fg);
+  }
+  .pastille:has(input:focus-visible) {
+    outline: var(--border-width-focus) solid var(--fg);
+    outline-offset: calc(var(--spacing-3xs) * -0.5);
+  }
+  html[data-motion="reduce"] .pastille__teinte {
+    transition: none;
+  }
+
   /* ============================================================ AJOUT RAPIDE */
   .quick-add {
     display: grid;

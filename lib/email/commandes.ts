@@ -31,6 +31,7 @@ import { pieceTitle } from "@/lib/commerce/translations";
 import { commandeEnLangue, langueDe } from "@/lib/commerce/langue";
 import { localizePath, type Locale } from "@/lib/i18n/routing";
 import type { Order, OrderStage } from "@/lib/commerce/types";
+import { tailleEtCouleur } from "@/lib/commerce/couleurs";
 
 /** Étapes qui envoient un e-mail de suivi, et le document de chacune. */
 export const STAGE_EMAILS = {
@@ -101,10 +102,11 @@ async function orderDetail(order: Order, langue: Locale): Promise<{ items: Email
   const t = ((await readDoc("suivi-commande", langue).catch(() => null)) as { detail?: DetailTexts } | null)?.detail;
   if (!t) return { items: [], totals: [] };
   const vue = await commandeEnLangue(order, langue);
+  const couleurs = ((await readDoc("catalogue", langue).catch(() => null)) as Pick<CatalogueTexts, "couleurs"> | null)?.couleurs;
   return {
     items: vue.lines.map((l) => ({
       title: l.title,
-      meta: [fill(t.taille, { taille: l.size }), l.quantity > 1 ? fill(t.quantite, { n: l.quantity }) : null].filter(Boolean).join(" · "),
+      meta: [fill(t.taille, { taille: tailleEtCouleur(l.size, l.color, couleurs) }), l.quantity > 1 ? fill(t.quantite, { n: l.quantity }) : null].filter(Boolean).join(" · "),
       price: formatPrice(l.unitPrice * l.quantity, langue),
     })),
     totals: [

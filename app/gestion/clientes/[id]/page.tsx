@@ -19,6 +19,7 @@ import { NotesInternes } from "@/components/admin/NotesInternes";
 import { EffacerCliente } from "@/components/admin/EffacerCliente";
 import { DesinscrireFiche, ModifierFiche } from "@/components/admin/FicheCrm";
 import { ficheDetaillee, libelleLettre, libelleSource } from "@/lib/crm";
+import { tailleEtCouleurFr } from "@/lib/commerce/couleurs";
 
 export const dynamic = "force-dynamic";
 
@@ -70,7 +71,7 @@ export default async function ClientePage({ params }: { params: Promise<{ id: st
                   · {statusLabel[o.status]} · {formatPrice(o.total)}
                 </p>
                 <p className="t-note">
-                  <When iso={o.createdAt} /> · {o.lines.map((l) => `${l.title} (${l.size})`).join(", ")}
+                  <When iso={o.createdAt} /> · {o.lines.map((l) => `${l.title} (${tailleEtCouleurFr(l.size, l.color)})`).join(", ")}
                 </p>
               </li>
             ))}

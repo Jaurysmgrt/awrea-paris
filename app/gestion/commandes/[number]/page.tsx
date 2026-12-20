@@ -24,6 +24,7 @@ import { CommandeGestes } from "@/components/admin/CommandeGestes";
 import { gestesPossibles, historiqueDe, NOTE_MAX, notesDe } from "@/lib/admin/commandes-suivi";
 import { boutiqueReelle, stripeConfigure } from "@/lib/config/boutique";
 import { PaiementCommande } from "@/components/admin/PaiementCommande";
+import { tailleEtCouleurFr } from "@/lib/commerce/couleurs";
 
 export const dynamic = "force-dynamic";
 
@@ -285,7 +286,7 @@ export default async function CommandePage({ params }: { params: Promise<{ numbe
             {order.lines.map((l, i) => (
               <tr key={`${l.handle}-${i}`}>
                 <th scope="row">{l.title}</th>
-                <td>{l.size}</td>
+                <td>{tailleEtCouleurFr(l.size, l.color)}</td>
                 {hide ? null : <td className="table__nombre">{formatPrice(l.unitPrice * l.quantity)}</td>}
               </tr>
             ))}

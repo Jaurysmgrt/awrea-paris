@@ -409,6 +409,31 @@ Atelier › **Catalogue**, cliquez sur le nom de la pièce, puis rubrique **Fich
 3. **Enregistrer la fiche**. La fiche publique affiche, sous le titre **Composition** :
    « 100 % maille (50 % polyester, 50 % élasthanne) ».
 
+### Proposer une pièce en plusieurs couleurs
+
+Atelier › **Catalogue**, cliquez sur le nom de la pièce, puis rubrique **Couleurs**.
+
+1. **Ajouter une couleur**, deux fois : une ligne par couleur. Choisissez son nom dans la liste
+   (blanc, noir, ivoire, pierre, taupe).
+2. Sous chaque couleur, cochez les photos qui la montrent. Une photo cochée dans aucune couleur (un
+   détail, le dos) se montre avec toutes les couleurs.
+3. La première couleur est celle que la fiche montre d’abord ; **Montrer d’abord** fait monter une
+   autre couleur en tête.
+4. **Enregistrer les couleurs**. Dès qu’il y a deux couleurs, la fiche publique affiche une pastille
+   ronde par couleur sous les tailles ; la cliente choisit la sienne, la galerie montre ses photos,
+   et le panier, la commande, l’e-mail et l’Atelier disent la taille et la couleur, par exemple
+   « Taille M · Noir ».
+
+Le top Evina se propose ainsi en blanc et en noir depuis le 20/12. Pour revenir à une seule couleur,
+**Retirer** la couleur en trop, puis **Enregistrer les couleurs**.
+
+### Supprimer un brouillon
+
+Sur la fiche d’une pièce en brouillon, le bouton **Supprimer** (à côté de **Dupliquer**) la retire de
+l’Atelier, après une confirmation. Seul un brouillon se supprime : pour une pièce en ligne,
+**Mettre en brouillon** d’abord. Une pièce que vous voulez garder sans la montrer se range plutôt
+avec **Archiver**.
+
 ![La page Catalogue](docs/guide/07-catalogue.png)
 
 ## 8. Suivre les commandes et faire avancer les étapes

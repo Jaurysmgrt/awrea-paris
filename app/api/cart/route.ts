@@ -9,6 +9,7 @@ import { getDoc } from "@/lib/edition/read";
 import { fill, type CommerceTexts } from "@/lib/commerce/texts";
 import { INTL_LOCALE, type Locale } from "@/lib/i18n/routing";
 import { panierEnLangue } from "@/lib/commerce/langue";
+import { trouverVariante } from "@/lib/commerce/couleurs";
 
 export const dynamic = "force-dynamic";
 
@@ -49,7 +50,7 @@ export async function POST(req: Request) {
   if (action.type === "add" || action.type === "addMany") {
     const ids = action.type === "add" ? [action.variantId] : action.variantIds;
     const products = await getAllProducts();
-    const handles = ids.map((id) => products.find((p) => p.variants.some((v) => v.id === id))?.handle).filter((h): h is string => Boolean(h));
+    const handles = ids.map((id) => trouverVariante(products, id)?.p.handle).filter((h): h is string => Boolean(h));
     const blocked = await assertCanBuy(handles);
     if (blocked) return NextResponse.json({ error: blocked, cart: await lu() }, { status: 403 });
   }

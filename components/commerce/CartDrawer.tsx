@@ -13,6 +13,7 @@ import { earliestGiftDate, latestGiftDate } from "@/lib/commerce/international";
 import { longestLeadTime } from "@/lib/commerce/availability";
 import { delaiText, fill, type CatalogueTexts, type CommerceTexts } from "@/lib/commerce/texts";
 import type { Image } from "@/lib/commerce/types";
+import { tailleEtCouleur } from "@/lib/commerce/couleurs";
 
 type Suggestion = { handle: string; title: string; tagline: string; price: number; image: Image };
 
@@ -142,7 +143,7 @@ export function CartDrawer() {
                         <span className="price">{formatPrice(l.unitPrice * l.quantity, locale)}</span>
                       </div>
                       <div className="cart-line__row">
-                        <p className="t-note t-soft cart-line__meta">{fill(t.taille, { taille: l.size })}</p>
+                        <p className="t-note t-soft cart-line__meta">{fill(t.taille, { taille: tailleEtCouleur(l.size, l.color, tc.couleurs) })}</p>
                         <button type="button" className="link link--quiet" disabled={busy} onClick={() => dispatch({ type: "remove", lineId: l.id }, { announce: fill(t.retiree, { piece: l.title }) })}>
                           {t.retirer}
                         </button>

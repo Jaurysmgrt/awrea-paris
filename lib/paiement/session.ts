@@ -11,6 +11,7 @@ import type Stripe from "stripe";
 import { shop } from "@/content/settings";
 import { formatPrice } from "@/lib/format";
 import type { Order } from "@/lib/commerce/types";
+import { tailleEtCouleur, type CouleursTexts } from "@/lib/commerce/couleurs";
 
 /** Durée de validité d'une page de paiement (Stripe exige au moins 30 minutes). */
 export const SESSION_MINUTES = 45;
@@ -22,7 +23,7 @@ export interface OptionsSession {
   /** adresse de retour si la cliente renonce ou si le paiement n'aboutit pas */
   abandon: string;
   maintenant?: Date;
-  libelles: { commande: string; livraison: string; emballage: string; taille: string };
+  libelles: { commande: string; livraison: string; emballage: string; taille: string; couleurs?: CouleursTexts };
 }
 
 type Ligne = Stripe.Checkout.SessionCreateParams.LineItem;
@@ -35,7 +36,7 @@ const ligne = (nom: string, montant: number, quantite = 1, description?: string)
 /** Lignes détaillées de la commande, ou null si leur somme ne donne pas exactement le total. */
 export function lignesDetaillees(order: Order, l: OptionsSession["libelles"]): Ligne[] | null {
   if (order.discount?.amount || order.giftCard?.amount || order.taxes?.export) return null;
-  const lignes: Ligne[] = order.lines.map((x) => ligne(x.title, x.unitPrice, x.quantity, l.taille.replace("{taille}", x.size)));
+  const lignes: Ligne[] = order.lines.map((x) => ligne(x.title, x.unitPrice, x.quantity, l.taille.replace("{taille}", tailleEtCouleur(x.size, x.color, l.couleurs))));
   if (order.gift?.wrap) lignes.push(ligne(l.emballage, shop.giftWrapPrice));
   if (order.shipping.price > 0) lignes.push(ligne(`${l.livraison} · ${order.shipping.method}`, order.shipping.price));
   const somme = lignes.reduce((s, x) => s + (x.price_data?.unit_amount ?? 0) * (x.quantity ?? 1), 0);
@@ -48,7 +49,7 @@ export function parametresSession(order: Order, o: OptionsSession): Stripe.Check
   const metadata = { commande: order.id, numero: order.number };
   // la remise (privilège de bienvenue, code) se lit aussi sur la page de Stripe, sous la ligne unique
   const remise = order.discount?.amount ? ` · ${order.discount.label}${o.locale === "en" ? ":" : " :"} −${formatPrice(order.discount.amount, o.locale)}` : "";
-  const pieces = order.lines.map((x) => `${x.title} (${x.size})${x.quantity > 1 ? ` × ${x.quantity}` : ""}`).join(", ") + remise;
+  const pieces = order.lines.map((x) => `${x.title} (${tailleEtCouleur(x.size, x.color, o.libelles.couleurs)})${x.quantity > 1 ? ` × ${x.quantity}` : ""}`).join(", ") + remise;
   const lignes = lignesDetaillees(order, o.libelles) ?? [ligne(o.libelles.commande.replace("{commande}", order.number), order.total, 1, pieces)];
   const maintenant = o.maintenant ?? new Date();
   return {

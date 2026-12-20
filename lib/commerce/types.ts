@@ -7,9 +7,22 @@
  */
 
 import type { Paiement } from "@/lib/paiement/types";
+import type { Teinte } from "./couleurs";
 
 export type Size = "XS" | "S" | "M" | "L" | "XL" | "XXL" | "TU";
 export type Category = "robe" | "body" | "top" | "jupe" | "accessoire";
+
+/** Teintes qu'une pièce peut proposer (pastilles de la fiche, 20/12) : liste dans ./couleurs. */
+export type { Teinte };
+
+/**
+ * Une couleur proposée pour une pièce. La première couleur de la liste est celle des tailles de
+ * base (mêmes références) ; `photos` donne les adresses (`Image.src`) des photos de cette couleur.
+ */
+export interface CouleurPiece {
+  teinte: Teinte;
+  photos: string[];
+}
 
 export interface Image {
   src: string; // chemin sans extension de taille, ex. /media/img/odessa-1
@@ -105,6 +118,8 @@ export interface Product {
   publishedAt: string;
   /** couleur principale (flux produits) ; à défaut, déduite des textes */
   color?: string;
+  /** couleurs proposées sur la fiche, réglées dans l'Atelier ; pastilles à partir de deux */
+  couleurs?: CouleurPiece[];
 }
 
 export interface Collection {
@@ -142,6 +157,8 @@ export interface CartLine {
   productHandle: string;
   title: string;
   size: Size;
+  /** couleur choisie, quand la pièce en propose plusieurs */
+  color?: Teinte;
   quantity: number;
   unitPrice: number;
   image: Image;
@@ -240,6 +257,8 @@ export interface Order {
   lines: {
     title: string;
     size: Size;
+    /** couleur choisie, quand la pièce en propose plusieurs */
+    color?: Teinte;
     quantity: number;
     unitPrice: number;
     handle: string;

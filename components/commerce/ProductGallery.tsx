@@ -6,6 +6,8 @@ import { VideoLazy } from "@/components/ui/VideoLazy";
 import { LaceLoupe } from "@/components/signature/LaceLoupe";
 import { useTexts } from "@/components/content/Texts";
 import { fill, type CatalogueTexts } from "@/lib/commerce/texts";
+import { imagesCouleur } from "@/lib/commerce/couleurs";
+import { useCouleur } from "./Couleur";
 
 /**
  * Galerie : empilée sur grand écran, carrousel à défilement magnétique sur mobile. La loupe
@@ -17,12 +19,18 @@ import { fill, type CatalogueTexts } from "@/lib/commerce/texts";
  * bord de l'écran, était coupée : « Voir l… », « Visuel p… »).
  */
 export function ProductGallery({ product }: { product: Product }) {
+  // la couleur choisie sur la fiche : ses photos d'abord ; la galerie repart de la première photo
+  const { teinte } = useCouleur();
+  return <Galerie key={teinte ?? ""} product={product} images={imagesCouleur(product, teinte)} />;
+}
+
+function Galerie({ product, images }: { product: Product; images: Product["images"] }) {
   const t = useTexts<CatalogueTexts>("catalogue");
   const track = useRef<HTMLUListElement>(null);
   const [index, setIndex] = useState(0);
   const detail = product.detailImage;
   const slides = [
-    ...product.images.map((img, i) => ({ kind: "image" as const, key: img.src + i, img })),
+    ...images.map((img, i) => ({ kind: "image" as const, key: img.src + i, img })),
     ...(product.video ? [{ kind: "video" as const, key: "video" }] : []),
     ...(detail ? [{ kind: "loupe" as const, key: "loupe", img: detail }] : []),
   ];

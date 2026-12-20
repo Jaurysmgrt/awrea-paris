@@ -21,6 +21,7 @@ import { orderAccessToken, orderLink } from "@/lib/commerce/order-access";
 import { confirmerRetour } from "@/lib/paiement/suivi";
 import { RelirePanier, ViderPanier } from "@/components/commerce/ViderPanier";
 import { OrderTotals } from "@/components/commerce/OrderTotals";
+import { tailleEtCouleur } from "@/lib/commerce/couleurs";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = (await getDoc<CommerceTexts>("commerce", { plain: true })).confirmation;
@@ -107,7 +108,7 @@ export default async function ConfirmationPage({
                     // les lignes, la remise et la livraison recomposent le total
                     <li key={i} className="confirmation__line">
                       <span className="t-body">{l.title}</span>
-                      <span className="t-label t-soft">{fill(commerce.commande.ligne, { taille: l.size, n: l.quantity })}</span>
+                      <span className="t-label t-soft">{fill(commerce.commande.ligne, { taille: tailleEtCouleur(l.size, l.color, catalogue.couleurs), n: l.quantity })}</span>
                       <span className="price">{formatPrice(l.unitPrice * l.quantity, locale)}</span>
                     </li>
                   ))}
