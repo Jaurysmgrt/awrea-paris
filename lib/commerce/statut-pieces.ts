@@ -49,23 +49,51 @@ export const lignes = (texte: string): string[] =>
 /** Texte encore à remplir par la Maison (« [À COMPLÉTER : …] ») : l'Atelier le montre vide. */
 export const aCompleter = (texte: string) => /^\s*\[À COMPLÉTER/i.test(texte);
 
-/** Rubriques de la fiche : 12 détails et 10 conseils d'entretien au plus, 8 matières au plus. */
-export const FICHE_MAX = { details: 12, care: 10, materials: 8, ligne: 200 } as const;
+/** Rubriques de la fiche : 12 détails et 10 conseils d'entretien au plus, 8 matières au plus, chacune détaillée en 6 fibres au plus. */
+export const FICHE_MAX = { details: 12, care: 10, materials: 8, fibres: 6, ligne: 200 } as const;
+
+type Part = { name: string; percent: number };
+const pourcentEntier = (p: Part) => Number.isInteger(p.percent) && p.percent >= 1 && p.percent <= 100;
+const enDouble = (l: readonly Part[]) => new Set(l.map((x) => x.name.trim().toLocaleLowerCase("fr"))).size !== l.length;
+const totalDe = (l: readonly Part[]) => l.reduce((s, x) => s + x.percent, 0);
 
 /**
  * Composition d'une pièce : chaque matière une fois, un pourcentage entier de 1 à 100, 100 % au
- * total. Renvoie la phrase à montrer à la créatrice, ou null quand la composition est juste. Une
- * composition vide est admise : la fiche dit alors qu'elle est à compléter.
+ * total. Une matière peut être détaillée (demande du 20/12 : de la maille faite de 50 % polyester
+ * et 50 % élasthanne) : son détail suit les mêmes règles. Renvoie la phrase à montrer à la
+ * créatrice, ou null quand la composition est juste. Une composition vide est admise : la fiche
+ * dit alors qu'elle est à compléter.
  */
-export function erreurComposition(materials: readonly { name: string; percent: number }[]): string | null {
+export function erreurComposition(materials: readonly (Part & { fibres?: readonly Part[] })[]): string | null {
   if (!materials.length) return null;
   if (materials.length > FICHE_MAX.materials) return `${FICHE_MAX.materials} matières au plus.`;
   if (materials.some((m) => !m.name.trim())) return "Chaque ligne de la composition a besoin du nom de sa matière.";
-  if (materials.some((m) => !Number.isInteger(m.percent) || m.percent < 1 || m.percent > 100)) return "Chaque matière a un pourcentage entier, de 1 à 100.";
-  const noms = materials.map((m) => m.name.trim().toLocaleLowerCase("fr"));
-  if (new Set(noms).size !== noms.length) return "Une même matière apparaît deux fois : réunissez ses pourcentages sur une seule ligne.";
-  const total = materials.reduce((s, m) => s + m.percent, 0);
-  return total === 100 ? null : `La composition doit faire 100 % au total ; elle fait ${total} %.`;
+  if (!materials.every(pourcentEntier)) return "Chaque matière a un pourcentage entier, de 1 à 100.";
+  if (enDouble(materials)) return "Une même matière apparaît deux fois : réunissez ses pourcentages sur une seule ligne.";
+  const total = totalDe(materials);
+  if (total !== 100) return `La composition doit faire 100 % au total ; elle fait ${total} %.`;
+  for (const m of materials) {
+    const fibres = m.fibres ?? [];
+    if (!fibres.length) continue;
+    const nom = m.name.trim().toLocaleLowerCase("fr");
+    if (fibres.length > FICHE_MAX.fibres) return `Le détail de la matière « ${nom} » compte ${FICHE_MAX.fibres} fibres au plus.`;
+    if (fibres.some((f) => !f.name.trim())) return `Chaque ligne du détail de la matière « ${nom} » a besoin du nom de sa fibre.`;
+    if (!fibres.every(pourcentEntier)) return `Chaque fibre de la matière « ${nom} » a un pourcentage entier, de 1 à 100.`;
+    if (enDouble(fibres)) return `Une même fibre apparaît deux fois dans la matière « ${nom} » : réunissez ses pourcentages sur une seule ligne.`;
+    const t = totalDe(fibres);
+    if (t !== 100) return `Le détail de la matière « ${nom} » doit faire 100 % au total ; il fait ${t} %.`;
+  }
+  return null;
+}
+
+/**
+ * Une matière telle que la cliente la lit : 100 % maille (50 % polyester, 50 % élasthanne), le
+ * détail entre parenthèses quand la Maison l'a donné. Même phrase sur la fiche, pour l'assistante,
+ * les moteurs et le certificat (chacun choisit l'espace placée avant le signe pour cent).
+ */
+export function texteMatiere(m: Part & { fibres?: readonly Part[] }, espace = " "): string {
+  const part = (x: Part) => `${x.percent}${espace}% ${x.name.toLocaleLowerCase("fr")}`;
+  return m.fibres?.length ? `${part(m)} (${m.fibres.map(part).join(", ")})` : part(m);
 }
 
 /**

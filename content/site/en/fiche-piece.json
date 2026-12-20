@@ -3,11 +3,12 @@
   "sections": {
     "piece": "Description",
     "matieres": "Composition & care",
+    "composition": "Composition",
     "entretien": "Care",
     "livraison": "Delivery and returns"
   },
   "surDemande": {
-    "lien": "See how your piece is made",
+    "lien": "Discover the making",
     "guide": "Size guide"
   },
   "pourVous": {

@@ -4,7 +4,8 @@
  * composition, entretien ») : les rubriques que la cliente lit sur la fiche publique, rangées comme
  * elle les voit. La pièce (détails), les matières (composition en pourcentages, doublure,
  * entretien), la taille (coupe, taille portée par la mannequin). Un texte encore « à compléter »
- * est montré vide. Seules les rubriques changées sont envoyées.
+ * est montré vide. Seules les rubriques changées sont envoyées. Depuis le 20/12, chaque matière
+ * peut être détaillée en fibres (une maille de 50 % polyester et 50 % élasthanne), 100 % au total.
  */
 import { useRouter } from "next/navigation";
 import { useId, useMemo, useState } from "react";
@@ -21,14 +22,29 @@ export interface FicheInitiale {
   model: string;
 }
 
-type Ligne = { name: string; percent: string };
+type Part = { name: string; percent: string };
+/** une matière, et son détail en fibres quand la créatrice l'ouvre */
+type Ligne = Part & { fibres?: Part[] };
 
+const vide = (): Part => ({ name: "", percent: "" });
 const liste = (l: string[]) => (l.some(aCompleter) ? "" : l.join("\n"));
 const texte = (t: string) => (aCompleter(t) ? "" : t);
-const versLignes = (m: Material[]): Ligne[] => (m.length ? m.map((x) => ({ name: x.name, percent: String(x.percent) })) : [{ name: "", percent: "" }]);
-/** lignes remplies seulement ; un pourcentage illisible devient NaN, refusé par la vérification */
+const versLignes = (m: Material[]): Ligne[] =>
+  m.length
+    ? m.map((x) => ({ name: x.name, percent: String(x.percent), ...(x.fibres?.length ? { fibres: x.fibres.map((f) => ({ name: f.name, percent: String(f.percent) })) } : {}) }))
+    : [vide()];
+const remplie = (x: Part) => Boolean(x.name.trim() || x.percent.trim());
+/** un pourcentage illisible devient NaN, refusé par la vérification */
+const nombre = (t: string) => (t.trim() ? Number(t.replace(",", ".")) : NaN);
+/** lignes remplies seulement, matières comme fibres */
 const composition = (l: Ligne[]): Material[] =>
-  l.filter((x) => x.name.trim() || x.percent.trim()).map((x) => ({ name: x.name.trim(), percent: x.percent.trim() ? Number(x.percent.replace(",", ".")) : NaN }));
+  l
+    .filter((x) => remplie(x) || x.fibres?.some(remplie))
+    .map((x) => {
+      const fibres = (x.fibres ?? []).filter(remplie).map((f) => ({ name: f.name.trim(), percent: nombre(f.percent) }));
+      return { name: x.name.trim(), percent: nombre(x.percent), ...(fibres.length ? { fibres } : {}) };
+    });
+const totalDe = (l: { percent: number }[]) => l.reduce((s, m) => s + (Number.isFinite(m.percent) ? m.percent : 0), 0);
 
 export function PieceFiche({ handle, initial }: { handle: string; initial: FicheInitiale }) {
   const atelier = useAtelier();
@@ -45,9 +61,19 @@ export function PieceFiche({ handle, initial }: { handle: string; initial: Fiche
   const [message, setMessage] = useState("");
 
   const change = (k: keyof typeof depart) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => setF((x) => ({ ...x, [k]: e.target.value }));
-  const changeMatiere = (i: number, k: keyof Ligne) => (e: React.ChangeEvent<HTMLInputElement>) => setMatieres((l) => l.map((x, j) => (j === i ? { ...x, [k]: e.target.value } : x)));
+  const changeMatiere = (i: number, k: keyof Part) => (e: React.ChangeEvent<HTMLInputElement>) => setMatieres((l) => l.map((x, j) => (j === i ? { ...x, [k]: e.target.value } : x)));
+  /** le détail d'une matière : l'ouvrir, changer une fibre, en ajouter, en retirer (la dernière referme le détail) */
+  const fibresDe = (i: number, maj: (f: Part[]) => Part[]) =>
+    setMatieres((l) =>
+      l.map((x, j) => {
+        if (j !== i) return x;
+        const fibres = maj(x.fibres ?? []);
+        return fibres.length ? { ...x, fibres } : { name: x.name, percent: x.percent };
+      }),
+    );
+  const changeFibre = (i: number, n: number, k: keyof Part) => (e: React.ChangeEvent<HTMLInputElement>) => fibresDe(i, (f) => f.map((x, j) => (j === n ? { ...x, [k]: e.target.value } : x)));
   const compo = composition(matieres);
-  const total = compo.reduce((s, m) => s + (Number.isFinite(m.percent) ? m.percent : 0), 0);
+  const total = totalDe(compo);
   const compoChangee = JSON.stringify(compo) !== matieresDepart;
   const dirty = compoChangee || (Object.keys(depart) as (keyof typeof depart)[]).some((k) => f[k] !== depart[k]);
 
@@ -104,37 +130,97 @@ export function PieceFiche({ handle, initial }: { handle: string; initial: Fiche
         <fieldset className="stack-s" aria-describedby={`${id}-compo-aide`}>
           <legend className="field__label">Composition</legend>
           <p className="t-note" id={`${id}-compo-aide`}>
-            Une matière par ligne avec son pourcentage, 100 % au total. Total actuel : {total} %.
+            Une matière par ligne avec son pourcentage, 100 % au total. Total actuel : {total} %. Le bouton Détailler donne les fibres d’une matière, par exemple une maille de 50 % polyester et 50 % élasthanne.
           </p>
           <ul className="fiche-matieres">
-            {matieres.map((m, i) => (
-              <li key={i} className="fiche-matieres__ligne">
-                <div className="field">
-                  <label className="field__label" htmlFor={`${id}-matiere-${i}`}>
-                    Matière {i + 1}
-                  </label>
-                  <input id={`${id}-matiere-${i}`} className="field__input" maxLength={60} value={m.name} onChange={changeMatiere(i, "name")} placeholder="dentelle" />
-                </div>
-                <div className="field">
-                  <label className="field__label" htmlFor={`${id}-pourcent-${i}`}>
-                    Pourcentage<span className="sr-only"> de la matière {i + 1}</span>
-                  </label>
-                  <input id={`${id}-pourcent-${i}`} className="field__input" inputMode="numeric" maxLength={3} value={m.percent} onChange={changeMatiere(i, "percent")} />
-                </div>
-                <button
-                  type="button"
-                  className="btn btn--link"
-                  onClick={() => setMatieres((l) => (l.length > 1 ? l.filter((_, j) => j !== i) : [{ name: "", percent: "" }]))}
-                  aria-label={m.name.trim() ? `Retirer ${m.name.trim()}` : `Retirer la matière ${i + 1}`}
-                >
-                  Retirer
-                </button>
-              </li>
-            ))}
+            {matieres.map((m, i) => {
+              const nom = m.name.trim();
+              const fibres = m.fibres;
+              const totalFibres = fibres ? totalDe(fibres.filter(remplie).map((f) => ({ percent: nombre(f.percent) }))) : 0;
+              return (
+                <li key={i} className="fiche-matieres__matiere">
+                  <div className="fiche-matieres__ligne">
+                    <div className="field">
+                      <label className="field__label" htmlFor={`${id}-matiere-${i}`}>
+                        Matière {i + 1}
+                      </label>
+                      <input id={`${id}-matiere-${i}`} className="field__input" maxLength={60} value={m.name} onChange={changeMatiere(i, "name")} placeholder="dentelle" />
+                    </div>
+                    <div className="field">
+                      <label className="field__label" htmlFor={`${id}-pourcent-${i}`}>
+                        Pourcentage<span className="sr-only"> de la matière {i + 1}</span>
+                      </label>
+                      <input id={`${id}-pourcent-${i}`} className="field__input" inputMode="numeric" maxLength={3} value={m.percent} onChange={changeMatiere(i, "percent")} />
+                    </div>
+                    <div className="fiche-matieres__gestes">
+                      {fibres ? null : (
+                        <button type="button" className="btn btn--link" onClick={() => fibresDe(i, () => [vide()])} aria-label={nom ? `Détailler ${nom}` : `Détailler la matière ${i + 1}`}>
+                          Détailler
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        className="btn btn--link"
+                        onClick={() => setMatieres((l) => (l.length > 1 ? l.filter((_, j) => j !== i) : [vide()]))}
+                        aria-label={nom ? `Retirer ${nom}` : `Retirer la matière ${i + 1}`}
+                      >
+                        Retirer
+                      </button>
+                    </div>
+                  </div>
+                  {fibres ? (
+                    <fieldset className="fiche-fibres" aria-describedby={`${id}-fibres-aide-${i}`}>
+                      <legend className="field__label">Détail de la matière {i + 1}</legend>
+                      <p className="t-note" id={`${id}-fibres-aide-${i}`}>
+                        Ses fibres, 100 % au total. Total actuel : {totalFibres} %.
+                      </p>
+                      <ul className="fiche-matieres">
+                        {fibres.map((f, n) => (
+                          <li key={n} className="fiche-matieres__ligne">
+                            <div className="field">
+                              <label className="field__label" htmlFor={`${id}-fibre-${i}-${n}`}>
+                                Fibre {n + 1}
+                                <span className="sr-only"> de la matière {i + 1}</span>
+                              </label>
+                              <input id={`${id}-fibre-${i}-${n}`} className="field__input" maxLength={60} value={f.name} onChange={changeFibre(i, n, "name")} placeholder="polyester" />
+                            </div>
+                            <div className="field">
+                              <label className="field__label" htmlFor={`${id}-fibre-pourcent-${i}-${n}`}>
+                                Pourcentage
+                                <span className="sr-only">
+                                  {" "}
+                                  de la fibre {n + 1} de la matière {i + 1}
+                                </span>
+                              </label>
+                              <input id={`${id}-fibre-pourcent-${i}-${n}`} className="field__input" inputMode="numeric" maxLength={3} value={f.percent} onChange={changeFibre(i, n, "percent")} />
+                            </div>
+                            <button
+                              type="button"
+                              className="btn btn--link"
+                              onClick={() => fibresDe(i, (l) => l.filter((_, j) => j !== n))}
+                              aria-label={f.name.trim() ? `Retirer ${f.name.trim()} du détail` : `Retirer la fibre ${n + 1} de la matière ${i + 1}`}
+                            >
+                              Retirer
+                            </button>
+                          </li>
+                        ))}
+                      </ul>
+                      {fibres.length < FICHE_MAX.fibres ? (
+                        <div>
+                          <button type="button" className="btn btn--outline" onClick={() => fibresDe(i, (l) => [...l, vide()])} aria-label={`Ajouter une fibre à la matière ${i + 1}`}>
+                            Ajouter une fibre
+                          </button>
+                        </div>
+                      ) : null}
+                    </fieldset>
+                  ) : null}
+                </li>
+              );
+            })}
           </ul>
           {matieres.length < FICHE_MAX.materials ? (
             <div>
-              <button type="button" className="btn btn--outline" onClick={() => setMatieres((l) => [...l, { name: "", percent: "" }])}>
+              <button type="button" className="btn btn--outline" onClick={() => setMatieres((l) => [...l, vide()])}>
                 Ajouter une matière
               </button>
             </div>

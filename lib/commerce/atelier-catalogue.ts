@@ -200,7 +200,11 @@ export async function modifierTextes(handle: string, t: TextesPiece): Promise<{ 
   if (t.description && !t.description.length) throw new CatalogueError("La description ne peut pas être vide : la fiche de la pièce l’affiche sur le site.");
   verifierListe(t.details, FICHE_MAX.details, "les détails");
   verifierListe(t.care, FICHE_MAX.care, "l’entretien");
-  const materials = t.materials?.map((m) => ({ name: m.name.trim(), percent: m.percent }));
+  const materials = t.materials?.map((m) => ({
+    name: m.name.trim(),
+    percent: m.percent,
+    ...(m.fibres?.length ? { fibres: m.fibres.map((f) => ({ name: f.name.trim(), percent: f.percent })) } : {}),
+  }));
   const erreur = materials ? erreurComposition(materials) : null;
   if (erreur) throw new CatalogueError(erreur);
   const title = t.title?.trim();

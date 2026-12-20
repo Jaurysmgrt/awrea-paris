@@ -212,10 +212,10 @@ test.describe("Fiche d'une pièce", () => {
     const bloc = main.locator("div", { has: page.getByRole("heading", { level: 2, name: fiche.pourVous.titre }) }).last();
     await expect(bloc.getByRole("heading", { level: 2, name: fiche.pourVous.titre })).toBeVisible();
     await expect(bloc.getByText(fiche.pourVous.texte)).toBeVisible();
-    // trois repères, chacun avec sa petite icône au trait, décorative
+    // trois repères en mots seuls : plus aucune icône dans le bloc (20/12, « elles font trop IA »)
     const points = bloc.locator("li");
     await expect(points).toHaveText(fiche.pourVous.points.map((p) => p.texte));
-    for (const li of await points.all()) await expect(li.locator("svg[aria-hidden='true']")).toHaveCount(1);
+    await expect(bloc.locator("svg")).toHaveCount(0);
     await expect(bloc.locator("[data-delai]")).toContainText(/Délai de confection\s:\s3\s+à\s+4\s+semaines/);
     // près du bouton : juste dessous, avant les rubriques
     const [actions, tete, rubriques] = await Promise.all([main.locator(".product-form__actions").boundingBox(), bloc.boundingBox(), main.locator(".product__details").boundingBox()]);
@@ -275,7 +275,7 @@ test.describe("Fiche d'une pièce", () => {
     const titre = page.getByRole("heading", { level: 2, name: "Made for you" });
     await expect(titre).toBeVisible();
     await expect(page.locator("main [data-delai]")).toHaveText(/^Making time: \d+ to \d+ weeks, before dispatch\.$/);
-    await expect(page.locator("main").getByRole("link", { name: "See how your piece is made" })).toHaveAttribute("href", "/en/sur-commande#etapes");
+    await expect(page.locator("main").getByRole("link", { name: "Discover the making" })).toHaveAttribute("href", "/en/sur-commande#etapes");
     await ctx.close();
   });
 

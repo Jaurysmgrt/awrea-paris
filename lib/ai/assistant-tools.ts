@@ -14,6 +14,7 @@ import * as z from "zod/v4";
 import { getAllProducts, getProduct } from "@/lib/commerce";
 import { leadTimeText } from "@/lib/commerce/availability";
 import { getOrder, statusLabel, trackingUrl } from "@/lib/commerce/orders";
+import { texteMatiere } from "@/lib/commerce/statut-pieces";
 import type { LeadTime, Order, Product } from "@/lib/commerce/types";
 import { ORDER_STAGES, orderTimeline } from "@/lib/customers/order-timeline";
 import { listOrders } from "@/lib/customers";
@@ -112,7 +113,7 @@ export function assistantTools(ctx: AssistantContext) {
         if (size && !p.variants.some((v) => v.size === size)) return false;
         if (max_price_eur && p.price / 100 > max_price_eur) return false;
         if (!words.length) return true;
-        const hay = norm([p.title, p.tagline, ...p.description, ...p.details, ...p.tags, ...p.materials.map((m) => m.name), p.collection].join(" "));
+        const hay = norm([p.title, p.tagline, ...p.description, ...p.details, ...p.tags, ...p.materials.flatMap((m) => [m.name, ...(m.fibres ?? []).map((f) => f.name)]), p.collection].join(" "));
         return words.some((w) => hay.includes(w));
       });
       list.slice(0, 4).forEach((p) => ctx.pieces.set(p.handle, pieceCard(p)));
@@ -137,7 +138,7 @@ export function assistantTools(ctx: AssistantContext) {
         coupe: known(p.fit) ? p.fit : null,
         tailles: p.variants.map((v) => v.size),
         fabrication: "Créée sur demande, après la commande, dans la taille choisie, par des artisans français. Aucun stock.",
-        matieres: p.materials.length ? p.materials.map((m) => `${m.percent} % ${m.name}`) : null,
+        matieres: p.materials.length ? p.materials.map((m) => texteMatiere(m)) : null,
         doublure: p.lining && known(p.lining) ? p.lining : null,
         entretien: care.length ? care : null,
         mannequin: known(p.model) ? p.model : null,

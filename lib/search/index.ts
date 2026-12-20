@@ -76,7 +76,7 @@ export async function buildSearchIndex(locale: Locale = "fr"): Promise<SearchEnt
           p.tagline,
           categoryLabel(p.category),
           collectionTitle.get(p.collection) ?? "",
-          p.materials.map((m) => m.name).join(" "),
+          p.materials.flatMap((m) => [m.name, ...(m.fibres ?? []).map((f) => f.name)]).join(" "),
           p.tags.join(" "),
           // pièces créées sur demande : on les trouve aussi par « sur demande », « délai »…
           "créée sur demande artisans français délai de fabrication",

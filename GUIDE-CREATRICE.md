@@ -395,6 +395,20 @@ Tant que l’assistante n’est pas branchée (`ACTIVATION.md`, étape 8), la fi
 matières et l’entretien restent à compléter, même s’ils sont dans vos notes. Si une tournure du
 texte est à revoir, la fiche vous attend d’abord dans Atelier › **À valider**.
 
+### Compléter la composition d’une pièce
+
+Atelier › **Catalogue**, cliquez sur le nom de la pièce, puis rubrique **Fiche de la pièce** ›
+**Les matières**.
+
+1. Une matière par ligne avec son pourcentage, 100 % au total. **Ajouter une matière** ouvre une
+   ligne de plus.
+2. **Détailler**, au bout de la ligne d’une matière, donne ce qui la compose. Pour une maille faite
+   de 50 % polyester et 50 % élasthanne : écrivez « maille » et 100, cliquez sur **Détailler**,
+   écrivez « polyester » et 50, puis **Ajouter une fibre**, « élasthanne » et 50. Le détail fait
+   lui aussi 100 % au total ; retirer sa dernière fibre le referme.
+3. **Enregistrer la fiche**. La fiche publique affiche, sous le titre **Composition** :
+   « 100 % maille (50 % polyester, 50 % élasthanne) ».
+
 ![La page Catalogue](docs/guide/07-catalogue.png)
 
 ## 8. Suivre les commandes et faire avancer les étapes
