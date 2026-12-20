@@ -59,7 +59,7 @@ export async function Footer() {
   };
 
   return (
-    <footer className="site-footer scene" data-theme="ivory">
+    <footer className="site-footer scene" data-theme="ink">
       <div className="container site-footer__inner">
         <section className="site-footer__news" aria-labelledby="pied-lettre-titre">
           <NewsletterBlock source="footer" compact titleId="pied-lettre-titre" />

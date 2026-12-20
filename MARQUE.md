@@ -217,25 +217,24 @@ flux Google et Meta, et se remplace dès que la vraie photo existe. Depuis le 19
 Le langage des maquettes officielles (`ressources-awrea/DA PRÉSENTATION` : EN-TÊTE DU SITE, BAS DE
 PAGE, PAGE PRODUIT, FORMULAIRE CONTACT, NEWSLETTER) est étendu à tout le site : titres très grands en
 italique, filets noirs très fins, champs sans cadre soulignés d'un filet, boutons noirs en pilule,
-pastille « Nouveau » (sur la fiche). Depuis le 06/12, photos aux angles droits
-(choix de la créatrice, `docs/DIRECTION-ARTISTIQUE-LUXE.md`) ; depuis le 19/12, fonds en blanc cassé
-partout, pied de page compris. Primitives et classes : `DESIGN.md`.
+pastille « Nouveau » (sur la fiche). Depuis le 06/12, photos aux angles droits et pied de page noir
+(choix de la créatrice, `docs/DIRECTION-ARTISTIQUE-LUXE.md`). Primitives et classes : `DESIGN.md`.
 
 ### Couleurs — quatre, aucune autre
 
 | Rôle | Valeur | Token |
 | --- | --- | --- |
 | Noir | `#0A0A0A` | `--color-ink` |
-| Blanc cassé | `#F7F6F3` | `--color-ivory` |
+| Blanc (blanc pur depuis le 20/12, blanc cassé `#F7F6F3` auparavant) | `#FFFFFF` | `--color-ivory` |
 | Gris pierre | `#E4E2DD` | `--color-pearl` |
 | Gris taupe (textes secondaires) | `#8C8780` | `--color-taupe` |
 
 - **La dorure fait partie de l'identité dans les mots, les photos et les bijoux, jamais comme couleur
   de l'interface** : aucun doré dans les filets, survols, halos, icônes, boutons, pastilles ni
   e-mails.
-- Le taupe pur fait 3,3:1 sur le blanc cassé : il sert aux grands textes et aux textes secondaires
+- Le taupe pur fait 3,6:1 sur le blanc : il sert aux grands textes et aux textes secondaires
   sur fond noir (5,6:1). Les petits textes secondaires sur fond clair utilisent `--color-taupe-deep`
-  (taupe mêlé de noir : 5,5:1 sur blanc cassé, 4,6:1 sur gris pierre). WCAG AA partout.
+  (taupe mêlé de noir : 6:1 sur le blanc, 4,6:1 sur gris pierre). WCAG AA partout.
 - Filets : noirs (ou blanc cassé sur noir) et très fins (1 px), comme sur les maquettes de
   `ressources-awrea/DA PRÉSENTATION`. Aucune ombre.
 - Arrondis, seulement ceux des maquettes : boutons et pastilles noirs en pilule
@@ -346,8 +345,8 @@ partout, pied de page compris. Primitives et classes : `DESIGN.md`.
   (`prefers-reduced-motion`) et ne ralentissent jamais l'affichage.
 - **Peu d'animations, choisies** (choix de la créatrice du 01/11/2026, revu le 06/12) : aucun texte
   ne bouge au défilement, aucun bouton n'est attiré par le curseur, aucun halo ne le suit. Depuis le
-  06/12, chaque photo se pose une fois en apparaissant ; le fond qui glissait du blanc cassé au noir
-  au moment du soir est retiré le 19/12 (fonds blancs partout). Restent aussi la sortie du film d'ouverture de
+  06/12, le fond glisse du blanc au noir quand un moment du soir passe le milieu de l'écran, et
+  chaque photo se pose une fois en apparaissant. Restent aussi la sortie du film d'ouverture de
   l'accueil, le fondu blanc entre les pages et des survols rapides (`--dur-vif`).
 
 ### Interactions signature (adaptées)
@@ -431,4 +430,4 @@ du site et de l'Atelier pour la créatrice : `GUIDE-CREATRICE.md`.
 | 06/12/2026 | Créatrice | « Liquid glass » sur quelques boutons, « sans que ça fasse site qui vend des téléphones » : un calque d'atelier (voile et flou, ni couleurs ravivées ni ombre) sur la bulle « Une question ? » et le cœur des cartes seulement ; finitions discrètes : pilules qui s'enfoncent sous le doigt, cœur qui bat une fois, barre de défilement fine, aucun voile gris au toucher sur iPhone |
 | 06/12/2026 | Créatrice | La bulle « Une question ? » « vraiment » en verre liquide transparent : invisible sur le fond, le dessous se voit au travers, adouci pour garder le libellé lisible (contraste AA mesuré sur noir, blanc, photo et texte) ; le ton suit ce qui passe dessous |
 | 07/12/2026 | Maison | Titres en Cormorant Garamond (Light droite pour les grands, Italic pour les petits) à la place de Fraunces, « un peu manuscrite ça fait bizarre » ; entrées du menu en Mulish ; fenêtre privilège épurée, l’avantage « 10 % » en très grand, sans aplat (« reste épuré »). |
-| 19/12/2026 | Créatrice | « Rends les fonds blancs du site le plus possible » : fonds en blanc cassé partout, pied de page compris, plus de section noire ni gris pierre ni de moment du soir (le récapitulatif du paiement garde son encadré gris) ; mode Nuit inchangé. Menu toujours blanc sur le film de l'accueil, sous-menus sur le blanc cassé. Plus aucune mention « visuel provisoire » sur le site (« enlève tout ce qui est visuel provisoire »), les mentions légales le disant. |
+| 19/12/2026 | Créatrice | « Rends les fonds blancs du site le plus possible », précisé le 20/12 (« je voulais juste changer la couleur du fond blanc et garder le noir comme il était ; le blanc n'était pas assez blanc ») : le blanc cassé `#F7F6F3` devient un blanc pur `#FFFFFF` ; sections noires, gris pierre et pied de page noir inchangés ; mode Nuit inchangé. Menu toujours blanc sur le film de l'accueil ; sous-menus toujours sur le blanc, bande de navigation comprise, même au-dessus d'une section noire (« la barre noire des sous-menus, on peut pas faire autre chose ? »). Plus aucune mention « visuel provisoire » sur le site (« enlève tout ce qui est visuel provisoire »), les mentions légales le disant. |

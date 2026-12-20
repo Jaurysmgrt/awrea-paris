@@ -6,13 +6,13 @@ type Introuvable = typeof import("@/content/site/fr/introuvable.json");
 
 /**
  * Page introuvable (adresse inconnue ou contenu retiré) : un seul message, la collection en cours.
- * Sur le fond blanc cassé du site depuis le 19/12 (« rends les fonds blancs du site le plus
- * possible »), noire en mode Nuit comme le reste du site.
+ * Noire dans les deux modes (data-nuit="noir", comme Rendez-vous) : seule section de la page, elle ne
+ * devient pas un aplat ivoire au milieu du site noir en mode Nuit.
  */
 export default async function NotFound() {
   const t = await getDoc<Introuvable>("introuvable");
   return (
-    <Section theme="ivory" className="not-found">
+    <Section theme="ink" className="not-found" data-nuit="noir">
       <div className="container-prose t-center stack-m not-found__inner">
         <h1 className="t-giant">{t.titre}</h1>
         <p className="t-lead t-center">{t.texte}</p>

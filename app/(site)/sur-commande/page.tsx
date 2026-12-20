@@ -57,7 +57,7 @@ export default async function SurCommandePage() {
       </Section>
 
       {/* ------------------------------------------------ L'ENGAGEMENT, LE SUIVI, LE CONSEIL */}
-      <Section theme="ivory" className="section--tall" labelledBy="commande-espaces">
+      <Section theme="pearl" className="section--tall" labelledBy="commande-espaces">
         <div className="container">
           <h2 id="commande-espaces" className="sr-only">
             {t.espaces.titre}

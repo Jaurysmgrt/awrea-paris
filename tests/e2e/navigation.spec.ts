@@ -118,9 +118,9 @@ test.describe("En-tête de la maquette : logo centré, navigation centrée desso
     await expect(collections).toHaveAttribute("aria-expanded", "false");
   });
 
-  test("sur le film de l'accueil, toutes les entrées restent blanches ; le sous-menu s'ouvre sur le blanc cassé (19/12)", async ({ page }) => {
+  test("sur le film de l'accueil, toutes les entrées restent blanches ; le sous-menu s'ouvre sur le blanc (19/12)", async ({ page }) => {
     // « les mots sont invisibles quand une vidéo de couleur blanche est derrière » : ni gris ni encre
-    // sur le film, et plus de bande noire sous les menus déroulants
+    // sur le film
     await page.setViewportSize({ width: 1440, height: 900 });
     await acceptCookies(page);
     await page.goto("/");
@@ -128,7 +128,7 @@ test.describe("En-tête de la maquette : logo centré, navigation centrée desso
     const header = page.locator(".site-header");
     await expect(header).toHaveAttribute("data-compact", "false");
     const nav = mainNav(page);
-    const blanc = "rgb(247, 246, 243)";
+    const blanc = "rgb(255, 255, 255)";
     const couleurs = () => page.locator(".site-header :is(.site-nav__list > li > :is(a, button), .site-header__outils :is(a, button))").evaluateAll((els) => els.filter((e) => (e as HTMLElement).offsetParent).map((e) => getComputedStyle(e).color));
     await expect.poll(async () => [...new Set(await couleurs())]).toEqual([blanc]);
     // le survol d'une entrée ne grise pas les autres, et ne la passe pas à l'encre
@@ -142,6 +142,44 @@ test.describe("En-tête de la maquette : logo centré, navigation centrée desso
     await expect.poll(() => sous.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe(blanc);
     const lien = sous.getByRole("link", { name: "Hypnotic Lace" });
     await expect.poll(() => lien.evaluate((el) => getComputedStyle(el).color)).not.toBe(blanc);
+  });
+
+  test("au-dessus d'une section noire, le sous-menu s'ouvre sur le blanc avec la bande, texte à l'encre (20/12)", async ({ page }) => {
+    // « la barre noire des sous-menus, on peut pas faire autre chose ? » : les sections noires restent,
+    // le menu déroulant ne devient plus une bande noire
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await acceptCookies(page);
+    await page.goto("/");
+    await waitForHydration(page);
+    const blanc = "rgb(255, 255, 255)";
+    const noir = "rgb(10, 10, 10)";
+    const soir = page.locator("main section", { has: page.locator("#accueil-collection") });
+    await soir.evaluate((el) => el.scrollIntoView({ block: "center" }));
+    await expect(page.locator("html")).toHaveAttribute("data-ambiance", "sombre");
+    const header = page.locator(".site-header");
+    await expect(header).toHaveAttribute("data-compact", "true");
+    const bande = page.locator(".site-header__band");
+    await expect.poll(() => bande.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe(noir);
+    const nav = mainNav(page);
+    // ouvert d'un clic de souris à sa place, sans faire défiler : la page reste au moment du soir
+    const collections = nav.getByRole("button", { name: "Collections" });
+    const boite = (await collections.boundingBox())!;
+    const cliquer = () => page.mouse.click(boite.x + boite.width / 2, boite.y + boite.height / 2);
+    await cliquer();
+    await expect(collections).toHaveAttribute("aria-expanded", "true");
+    await expect(page.locator("html")).toHaveAttribute("data-ambiance", "sombre");
+    const sous = nav.locator(`[id="${await collections.getAttribute("aria-controls")}"]`);
+    await expect.poll(() => sous.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe(blanc);
+    await expect.poll(() => bande.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe(blanc);
+    // les entrées et les sous-entrées se lisent sur le blanc comme sur une page blanche (encre et gris
+    // taupe), plus en blanc sur noir
+    await expect.poll(() => collections.evaluate((el) => getComputedStyle(el).color)).not.toBe(blanc);
+    await expect.poll(() => sous.getByRole("link", { name: "Hypnotic Lace" }).evaluate((el) => getComputedStyle(el).color)).not.toBe(blanc);
+    // refermé, la bande retrouve le noir de la section
+    await cliquer();
+    await expect(collections).toHaveAttribute("aria-expanded", "false");
+    await expect(page.locator("html")).toHaveAttribute("data-ambiance", "sombre");
+    await expect.poll(() => bande.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe(noir);
   });
 
   test("« Rechercher une pièce » ouvre la recherche ; l'icône du panier ouvre le tiroir, celle des envies mène à la liste", async ({ page }) => {
@@ -318,9 +356,9 @@ test.describe("Téléphone : Menu, logo au centre, compte, envies et panier ; me
 });
 
 test.describe("Pied de page de la maquette et lettre de la Maison", () => {
-  // depuis le 19/12 (« rends les fonds blancs du site le plus possible »), le pied de page est sur le
-  // blanc cassé, la pastille Instagram noire ; depuis le 14/12, le monogramme seul, sans filet dessous
-  test("monogramme sans filet, quatre colonnes, Instagram en pastille noire sur le pied de page blanc cassé, © Awrea Paris 2026 et paiement sécurisé", async ({ page }) => {
+  // depuis le 05/12, le pied de page est noir (chaque page finit le soir) : la pastille Instagram s'inverse
+  // depuis le 14/12 (« je veux plus de traits du tout »), le monogramme seul, sans filet dessous
+  test("monogramme sans filet, quatre colonnes, Instagram en pastille claire sur le pied de page noir, © Awrea Paris 2026 et paiement sécurisé", async ({ page }) => {
     await acceptCookies(page);
     await page.goto("/boutique");
     const footer = page.locator("footer.site-footer");
@@ -344,8 +382,8 @@ test.describe("Pied de page de la maquette et lettre de la Maison", () => {
     await expect(insta).toHaveAttribute("target", "_blank");
     await expect(insta).toHaveAttribute("rel", /noopener/);
     await insta.scrollIntoViewIfNeeded();
-    await expect.poll(() => footer.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe("rgb(247, 246, 243)");
-    await expect.poll(() => insta.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe("rgb(10, 10, 10)");
+    await expect.poll(() => footer.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe("rgb(10, 10, 10)");
+    await expect.poll(() => insta.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe("rgb(255, 255, 255)");
     const copy = footer.getByText("© Awrea Paris 2026", { exact: true });
     await expect(copy).toBeVisible();
     // dernière ligne (14/12) : le © à gauche, le paiement sécurisé et ses moyens à droite, sans logo
@@ -424,10 +462,8 @@ test.describe("Pied de page de la maquette et lettre de la Maison", () => {
     }
   });
 
-  test("page introuvable : blanc cassé le jour (19/12), noire en mode Nuit, sans aplat ivoire (07/12)", async ({ page }) => {
+  test("mode Nuit : la page introuvable reste noire, sans aplat ivoire (07/12)", async ({ page }) => {
     await acceptCookies(page);
-    await page.goto("/une-adresse-qui-n-existe-pas");
-    await expect.poll(() => page.locator("main > .not-found").evaluate((el) => getComputedStyle(el).backgroundColor)).toBe("rgb(247, 246, 243)");
     await page.emulateMedia({ colorScheme: "dark" });
     await page.goto("/une-adresse-qui-n-existe-pas");
     await expect(page.locator("html")).toHaveAttribute("data-mode", "dark");
@@ -481,28 +517,33 @@ test.describe("Pied de page de la maquette et lettre de la Maison", () => {
     await page.waitForSelector("body");
     await expect(page.locator("html")).toHaveAttribute("data-mode", "dark");
     const bg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-    expect(bg).not.toBe("rgb(247, 246, 243)"); // jamais de blanc cassé en mode Nuit
+    expect(bg).not.toBe("rgb(255, 255, 255)"); // jamais de blanc en mode Nuit
     // la pastille Instagram s'inverse : blanc cassé sur fond noir
-    await expect.poll(() => page.locator(".site-footer__social").evaluate((el) => getComputedStyle(el).backgroundColor)).toBe("rgb(247, 246, 243)");
+    await expect.poll(() => page.locator(".site-footer__social").evaluate((el) => getComputedStyle(el).backgroundColor)).toBe("rgb(255, 255, 255)");
     // l'appareil repasse en clair pendant la visite : le site suit aussitôt
     await page.emulateMedia({ colorScheme: "light" });
     await expect(page.locator("html")).toHaveAttribute("data-mode", "light");
   });
 
-  // depuis le 19/12 (« rends les fonds blancs du site le plus possible »), plus de moment du soir : en
-  // mode Nuit, toute la page reste noire, la section de la collection comme le reste, texte clair
-  test("mode Nuit : toute la page en noir, sans glissement d'ambiance", async ({ page }) => {
+  // depuis le 05/12 (cahier de la créatrice : « le fond peut évoluer progressivement du blanc vers le noir
+  // et inversement »), la page glisse d'une ambiance à l'autre ; en mode Nuit, le moment du soir s'inverse
+  test("mode Nuit : les ambiances s'inversent, la section noire du mode Jour passe en ivoire", async ({ page }) => {
     await acceptCookies(page);
     await page.emulateMedia({ colorScheme: "dark" });
     await page.goto("/");
     await waitForHydration(page);
     const html = page.locator("html");
-    await expect(html).not.toHaveAttribute("data-ambiance", /.+/);
+    await expect(html).toHaveAttribute("data-ambiance", "sombre");
+    expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).not.toBe("rgb(255, 255, 255)");
+    // la section de la collection (noire en mode Jour) au milieu de l'écran : toute la page passe en ivoire, texte noir
     const section = page.locator("main section", { has: page.locator("#accueil-collection") });
     await section.evaluate((el) => el.scrollIntoView({ block: "center" }));
-    await expect.poll(() => section.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe("rgb(10, 10, 10)");
-    await expect.poll(() => page.locator("#accueil-collection").evaluate((el) => getComputedStyle(el).color)).toBe("rgb(247, 246, 243)");
-    await expect(html).not.toHaveAttribute("data-ambiance", /.+/);
+    await expect(html).toHaveAttribute("data-ambiance", "clair");
+    await expect.poll(() => section.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe("rgb(255, 255, 255)");
+    await expect.poll(() => page.locator("#accueil-collection").evaluate((el) => getComputedStyle(el).color)).toBe("rgb(10, 10, 10)");
+    // de retour en haut, la page retrouve les noirs
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await expect(html).toHaveAttribute("data-ambiance", "sombre");
     await expect.poll(() => page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe("rgb(10, 10, 10)");
   });
 

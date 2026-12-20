@@ -241,7 +241,7 @@ export default async function ProductPage({ params }: { params: Promise<{ handle
       </Section>
 
       {look.length || voisines.length ? (
-        <Section theme="ivory" className="section" labelledBy="look-title">
+        <Section theme="pearl" className="section" labelledBy="look-title">
           <div className="container">
             <header className="section-head">
               <h2 id="look-title" className="t-h2">

@@ -50,7 +50,7 @@ export default async function AtelierPage() {
         </ol>
       </Section>
 
-      <Section theme="ivory" className="section--tall" labelledBy="atelier-fin">
+      <Section theme="ink" className="section--tall" labelledBy="atelier-fin">
         <div className={`container ${ed.centre}`}>
           <div className={ed.tete}>
             <h2 id="atelier-fin" className="t-h2">

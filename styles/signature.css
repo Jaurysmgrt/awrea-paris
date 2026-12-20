@@ -291,9 +291,8 @@
     position: relative;
     overflow: hidden;
   }
-  /* fond d'attente des vidéos : le gris léger des photos, plus de bloc noir (19/12) */
   .video {
-    background-color: var(--media-bg);
+    background-color: var(--color-ink);
     background-size: cover;
     background-position: center;
   }
@@ -404,8 +403,7 @@
     max-height: 100dvh;
     border: 0;
     padding: 0;
-    /* la photo agrandie sur le fond de la page (blanc cassé, noir en mode Nuit) depuis le 19/12 */
-    background: var(--bg);
+    background: var(--color-ink);
     overflow: auto;
   }
   .zoom-dialog img {

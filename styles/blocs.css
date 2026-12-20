@@ -10,8 +10,7 @@
   .blocs__item + .blocs__item {
     padding-top: 0;
   }
-  /* grande image : pleine largeur, sans marge, sur le fond blanc cassé du site (19/12) */
-  .blocs__item--image {
+  .blocs__item[data-theme="ink"] {
     padding-block: 0;
   }
 

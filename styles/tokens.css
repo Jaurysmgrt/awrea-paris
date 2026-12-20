@@ -5,7 +5,7 @@
  * (vérifié par `npm run audit:tokens`). Référence de la marque : MARQUE.md ; ressources
  * officielles et langage des maquettes : RESSOURCES.md, DESIGN.md.
  *
- * Couleurs : noir, blanc cassé, gris pierre, gris taupe. La dorure vit dans les mots, les photos et
+ * Couleurs : noir, blanc, gris pierre, gris taupe. La dorure vit dans les mots, les photos et
  * les bijoux, jamais dans l'interface.
  * Polices : Cormorant Garamond pour les titres (grands titres en Light droite, petits titres en
  * Italic, depuis le 07/12) ; Mulish Regular pour les textes, la navigation, les menus, les boutons et les formulaires
@@ -13,7 +13,7 @@
  * 8 px : chaque espacement est un multiple de 8. Texte courant : 18 px sur 32 px, chapeaux 20 px sur
  * 32 px (1,6), 60 à 70 caractères par ligne ; jamais de texte sous 16 px.
  * Langage des maquettes : filets noirs très fins, champs soulignés, boutons et pastilles noirs en
- * pilule. Refonte « luxe » du 05/12 : photos à angles droits, deux ambiances (blanc cassé, noir)
+ * pilule. Refonte « luxe » du 05/12 : photos à angles droits, deux ambiances (blanc, noir)
  * entre lesquelles le fond glisse au défilement (components/signature/Ambiance.tsx).
  */
 
@@ -22,7 +22,7 @@
 @property --ambiance-bg {
   syntax: "<color>";
   inherits: true;
-  initial-value: #f7f6f3;
+  initial-value: #ffffff;
 }
 @property --ambiance-fg {
   syntax: "<color>";
@@ -33,16 +33,18 @@
 @theme {
   /* --------------------------------------------------------------- COULEURS
      Quatre couleurs, aucune autre. Les nuances sont des mélanges de celles-ci.
-     Noms historiques conservés : ink = noir, ivory = blanc cassé, pearl = gris pierre. */
+     Noms historiques conservés : ink = noir, ivory = blanc (blanc pur depuis le 20/12, à la demande
+     de la créatrice : « le blanc n’était pas assez blanc » ; blanc cassé #f7f6f3 auparavant),
+     pearl = gris pierre. */
   --color-*: initial;
   --color-ink: #0a0a0a;
-  --color-ivory: #f7f6f3;
+  --color-ivory: #ffffff;
   --color-pearl: #e4e2dd;
   --color-taupe: #8c8780;
   --color-transparent: transparent;
   --color-current: currentColor;
   /* rôles dérivés (contrastes AA vérifiés : voir MARQUE.md) */
-  /* taupe des petits textes sur fond clair : 5,5:1 sur blanc cassé, 4,6:1 sur gris pierre
+  /* taupe des petits textes sur fond clair : 6:1 sur le blanc, 4,6:1 sur gris pierre
      (le taupe pur, 3,3:1, reste réservé aux grands textes et aux fonds noirs, où il atteint 5,6:1) */
   --color-taupe-deep: color-mix(in oklab, var(--color-taupe) 74%, var(--color-ink));
   --color-ink-soft: var(--color-taupe-deep);
@@ -307,7 +309,7 @@
      peine le début de la suivante (l'interlignage de 32 px garde ces lignes confortables) */
   --measure-large: 52em;
 
-  /* rôles de couleur de la scène courante (bascule noir / blanc cassé) */
+  /* rôles de couleur de la scène courante (bascule noir / blanc) */
   --bg: var(--color-ivory);
   --fg: var(--color-ink);
   --fg-soft: var(--color-ink-soft);

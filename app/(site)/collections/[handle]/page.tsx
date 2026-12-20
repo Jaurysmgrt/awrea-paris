@@ -115,7 +115,7 @@ export default async function CollectionPage({ params, searchParams }: { params:
       </Section>
 
       {c.moodboard.length ? (
-        <Section theme="ivory" className="section--tall" labelledBy="moodboard-title">
+        <Section theme="pearl" className="section--tall" labelledBy="moodboard-title">
           <div className="container">
             <header className="section-head">
               <p className="eyebrow">{t.collection.moodboard.surtitre}</p>

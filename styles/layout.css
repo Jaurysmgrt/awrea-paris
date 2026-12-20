@@ -60,7 +60,8 @@
      commence toujours sous la navigation. Téléphone : une seule bande, bouton Menu à gauche, logo
      au centre, panier à droite. */
   .site-header {
-    /* couleurs de la page, gardées pour le menu déroulant quand la bande est posée sur le film */
+    /* couleurs de la page, gardées pour le menu déroulant du mode Nuit quand la bande est posée
+       sur le film */
     --page-fg: var(--fg);
     --page-fg-soft: var(--fg-soft);
     position: sticky;
@@ -123,8 +124,8 @@
   }
   /* sur le film, toutes les entrées et les icônes restent blanches, sans gris ni encre au survol
      (19/12, « les mots sont invisibles quand une vidéo de couleur blanche est derrière ») : le gris
-     des entrées qui ne sont pas la page en cours disparaissait dans l'image. Le menu déroulant,
-     posé sur le fond de la page, reprend les couleurs de la page (--page-fg, plus bas). */
+     des entrées qui ne sont pas la page en cours disparaissait dans l'image. Le menu déroulant
+     garde ses propres couleurs (plus bas). */
   .site-header[data-accueil="true"]:not([data-compact="true"]) .site-header__band {
     --fg: var(--color-ivory);
     --fg-soft: var(--color-ivory);
@@ -368,10 +369,11 @@
   [aria-expanded="true"] > .chevron {
     rotate: 180deg;
   }
-  /* menu déroulant (refonte du 05/12) : une bande pleine largeur juste sous la navigation, sur le
-     fond de la page (blanc cassé depuis le 19/12, plus jamais noir hors mode Nuit), les
+  /* menu déroulant (refonte du 05/12) : une bande pleine largeur juste sous la navigation, les
      sous-entrées sur une seule ligne centrée ; aucun cadre, aucun filet. Elle se déplie vers le
-     bas en un geste rapide. */
+     bas en un geste rapide. Toujours sur le blanc, texte à l'encre (choix de la créatrice du 20/12,
+     « la barre noire des sous-menus, on peut pas faire autre chose ? »), même au-dessus d'une
+     section noire ; en mode Nuit, sur le noir de la page. */
   .site-nav__sub {
     --fg: var(--page-fg);
     --fg-soft: var(--page-fg-soft);
@@ -402,6 +404,20 @@
     transition: color var(--dur-vif) var(--ease);
   }
   .site-nav__sub .link:is(:hover, :focus-visible, [aria-current="page"]) {
+    color: var(--fg);
+  }
+  html:not([data-mode="dark"]) .site-nav__sub {
+    --bg: var(--color-ivory);
+    --fg: var(--color-ink);
+    --fg-soft: var(--color-ink-soft);
+  }
+  /* sous-menu ouvert au-dessus d'une section noire : la bande de navigation passe au blanc avec
+     lui, d'un seul tenant (hors film de l'accueil, où la bande reste posée sur l'image) */
+  html:not([data-mode="dark"]) .site-header:is([data-compact="true"], :not([data-accueil="true"])):has(.site-nav__sub[data-open="true"]) .site-header__band {
+    --bg: var(--color-ivory);
+    --fg: var(--color-ink);
+    --fg-soft: var(--color-ink-soft);
+    background-color: var(--bg);
     color: var(--fg);
   }
   .site-nav__sub[data-open="true"] {
@@ -726,11 +742,10 @@
   }
 
   /* ======================================================== PIED DE PAGE
-     Maquette BAS DE PAGE : la lettre en version compacte, le monogramme, quatre colonnes centrées
-     aux intitulés en capitales espacées, Instagram dans une pastille noire (blanc cassé en mode
-     Nuit), « © Awrea Paris 2026 » dessous. Sur le fond blanc cassé du site depuis le 19/12 (« rends
-     les fonds blancs du site le plus possible ») : il ne passe plus au noir, il se détache de la
-     page par le blanc seul. Deux colonnes sur téléphone, quatre dès la tablette. */
+     Maquette BAS DE PAGE : la lettre en version compacte, un filet noir centré, quatre colonnes
+     centrées aux intitulés en capitales espacées et aux liens soulignés, Instagram dans une
+     pastille noire (blanc cassé en mode Nuit), « © Awrea Paris 2026 » centré dessous. Deux
+     colonnes sur téléphone, quatre dès la tablette. */
   .site-footer {
     padding-block: var(--space-section) var(--spacing-l);
   }

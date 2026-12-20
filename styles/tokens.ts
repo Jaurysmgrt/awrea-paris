@@ -5,7 +5,7 @@
  */
 export const palette = {
   ink: "#0a0a0a", // noir
-  ivory: "#f7f6f3", // blanc cassé
+  ivory: "#ffffff", // blanc (blanc pur depuis le 20/12, blanc cassé #f7f6f3 auparavant)
   pearl: "#e4e2dd", // gris pierre
   taupe: "#8c8780", // gris taupe (grands textes, fonds noirs)
   taupeDeep: "#66635e", // taupe des petits textes sur fond clair (contraste AA)

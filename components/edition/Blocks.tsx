@@ -206,7 +206,7 @@ export function Blocks({ items, doc, path, editing = false, firstIsTitle = false
   return (
     <div className="blocs" data-ed-blocs={editing ? `${doc}|${path}` : undefined}>
       {list.map((b, i) => (
-        <section key={b.id ?? i} className={b.type === "grande-image" ? "blocs__item blocs__item--image scene" : "blocs__item scene"} data-theme="ivory" data-ed-bloc={editing ? i : undefined} data-ed-type={editing ? b.type : undefined}>
+        <section key={b.id ?? i} className="blocs__item scene" data-theme={b.type === "grande-image" ? "ink" : "ivory"} data-ed-bloc={editing ? i : undefined} data-ed-type={editing ? b.type : undefined}>
           <Bloc b={b} first={firstIsTitle && i === 0} />
         </section>
       ))}

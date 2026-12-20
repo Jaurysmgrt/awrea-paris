@@ -134,17 +134,18 @@ l'œil sur les captures de la page Livraison et retours, de la fiche et de l'acc
 
 ### Couleurs
 
-Inchangées : noir `#0A0A0A`, blanc cassé `#F7F6F3`, gris pierre `#E4E2DD`, gris taupe `#8C8780`.
+Inchangées : noir `#0A0A0A`, blanc (blanc pur `#FFFFFF` depuis le 20/12, blanc cassé `#F7F6F3` auparavant), gris pierre `#E4E2DD`, gris taupe `#8C8780`.
 La dorure fait partie de l'identité dans les mots, les photos et les bijoux, jamais comme couleur de
 l'interface.
 
 ### Refonte « luxe discret » du 05/12 (branche `claude/refonte-luxe`)
 
-Validée par la créatrice le 06/12 ; prime sur les lignes ci-dessous quand elles diffèrent : photos aux
-angles droits qui se posent une fois, cartes réduites au nom et au prix, « Rechercher » en toutes
-lettres, menus déroulants en bande. Depuis le 19/12 : fonds en blanc cassé partout (plus de moment du
-soir, de section noire ni gris pierre, pied de page blanc cassé), menu blanc sur le film de l'accueil,
-sous-menus sur le blanc cassé, plus aucune mention « visuel provisoire ». Détail, références et écarts aux maquettes : `docs/DIRECTION-ARTISTIQUE-LUXE.md`.
+Validée par la créatrice le 06/12 ; prime sur les lignes ci-dessous quand elles diffèrent : ambiances qui glissent du blanc au noir au
+défilement, photos aux angles droits qui se posent une fois, cartes réduites au nom et au prix,
+« Rechercher » en toutes lettres, menus déroulants en bande, pied de page noir. Depuis le 19/12, plus
+aucune mention « visuel provisoire » ; depuis le 20/12, blanc pur à la place du blanc cassé, menu blanc
+sur le film de l'accueil et sous-menus toujours sur le blanc, bande de navigation comprise, même
+au-dessus d'une section noire (mode Nuit inchangé). Détail, références et écarts aux maquettes : `docs/DIRECTION-ARTISTIQUE-LUXE.md`.
 Demande du 06/12 : vrai verre liquide transparent sur la bulle « Une question ? » (`--verre-liquide-*`,
 ton selon ce qui passe dessous), et nulle part ailleurs ; le cœur des cartes seul sur la photo, sans
 pastille ni voile, un liseré clair à peine visible (`--coeur-lisere`, seconde demande du 06/12 :

@@ -11,10 +11,10 @@ import styles from "./rendez-vous.module.css";
 
 /**
  * Prendre rendez-vous (dossier de la créatrice du 02/11) : une grande photographie pleine largeur
- * sous la navigation, puis une section centrée sur le fond blanc cassé du site (noire jusqu'au
- * 19/12), le titre, le texte, un seul bouton « Prendre rendez-vous » et sa petite phrase. La
- * réservation s'ouvre derrière le bouton (components/appointments/PriseDeRendezVous.tsx).
- * Textes : content/site/fr/rendez-vous.json.
+ * sous la navigation, puis une section noire centrée, le titre, le texte, un seul bouton
+ * « Prendre rendez-vous » et sa petite phrase. La réservation s'ouvre derrière le bouton
+ * (components/appointments/PriseDeRendezVous.tsx). La section reste noire en mode Nuit, avec son
+ * bouton ivoire (data-nuit="noir", styles/tokens.css). Textes : content/site/fr/rendez-vous.json.
  */
 type RendezVous = typeof import("@/content/site/fr/rendez-vous.json");
 const TYPES = ["visio", "sur-mesure"] as const;
@@ -34,7 +34,7 @@ export default async function RendezVousPage({ searchParams }: { searchParams: P
   const initial = TYPES.find((x) => x === type);
   const a = t.accroche;
   return (
-    <Section theme="ivory" className={styles.page} labelledBy="rdv-titre">
+    <Section theme="ink" className={styles.page} labelledBy="rdv-titre" data-nuit="noir">
       <figure className={styles.photo}>
         {/* photo 3:2 recadrée en hauteur (64 % de l'écran, 78 % dès 1024 px) : elle couvre plus que la
             largeur de l'écran sur téléphone, d'où la largeur annoncée au navigateur */}

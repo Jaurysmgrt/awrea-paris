@@ -11,9 +11,7 @@
  * finit dans le noir : chaque page éditoriale se termine le soir.
  *
  * Seules les pages qui ont un moment du soir glissent ainsi : la boutique, les fiches et le tunnel
- * d'achat gardent leurs couleurs fixes. Depuis le 19/12 (« rends les fonds blancs du site le plus
- * possible »), plus aucune section ni le pied de page ne sont noirs : toutes les sections ont le
- * même ton, et ce composant ne fait rien. Il reste en place pour un moment du soir à venir. Le mode Nuit inverse les moments, comme ses sections.
+ * d'achat gardent leurs couleurs fixes. Le mode Nuit inverse les moments, comme ses sections.
  * Animations apaisées : la couleur change sans glissement (--dur-ambiance suit --dur).
  * Performance : deux IntersectionObserver, aucune lecture de position au défilement.
  */
