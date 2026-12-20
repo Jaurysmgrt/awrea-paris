@@ -22,6 +22,7 @@ import { absolute } from "@/lib/seo/metadata";
 import { palette } from "@/styles/tokens";
 import { identity } from "@/content/brand/identity";
 import { seal, unseal } from "@/lib/security/seal";
+import { texteMatiere } from "@/lib/commerce/statut-pieces";
 import type { Order, Product } from "@/lib/commerce/types";
 import type { CustomerSession } from "@/lib/customers/types";
 
@@ -215,7 +216,7 @@ async function issue(order: Order): Promise<{ certificate: Certificate; claimCod
         creationNumber: creation,
         collection: collections.find((c) => c.handle === p.collection)?.title,
         madeOn: order.createdAt.slice(0, 10),
-        materials: p.materials.map((m) => `${m.percent}\u202f% ${m.name.toLowerCase()}`).join(", "), // espace fine insécable
+        materials: p.materials.map((m) => texteMatiere(m, "\u202f")).join(", "), // espace fine insécable
         orderNumber: order.number,
         ownerEmailHash: order.email ? emailHash(order.email) : undefined,
         claimCodeHash: codeHash(claimCode),

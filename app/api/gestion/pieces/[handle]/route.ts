@@ -25,7 +25,19 @@ const Body = z
     // une entrée par ligne
     details: z.string().max(3000).optional(),
     materials: z
-      .array(z.object({ name: z.string().trim().min(1).max(60), percent: z.number().int().min(1).max(100) }).strict())
+      .array(
+        z
+          .object({
+            name: z.string().trim().min(1).max(60),
+            percent: z.number().int().min(1).max(100),
+            // le détail d'une matière (20/12) : 50 % polyester, 50 % élasthanne pour une maille
+            fibres: z
+              .array(z.object({ name: z.string().trim().min(1).max(60), percent: z.number().int().min(1).max(100) }).strict())
+              .max(6)
+              .optional(),
+          })
+          .strict(),
+      )
       .max(8)
       .optional(),
     lining: z.string().trim().max(200).optional(),

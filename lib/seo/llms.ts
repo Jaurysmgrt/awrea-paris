@@ -20,10 +20,11 @@ import type { CatalogueTexts } from "@/lib/commerce/texts";
 import { formatPrice } from "@/lib/format";
 import { kv } from "@/lib/store";
 import { absolute } from "./metadata";
+import { texteMatiere } from "@/lib/commerce/statut-pieces";
 import type { Product } from "@/lib/commerce/types";
 
 /** Matières connues, ou rien : une composition encore inconnue n'est jamais inventée. */
-const materialsOf = (p: Product) => p.materials.map((m) => `${m.percent} % ${m.name.toLowerCase()}`).join(", ");
+const materialsOf = (p: Product) => p.materials.map((m) => texteMatiere(m)).join(", ");
 
 export async function buildLlms(full: boolean): Promise<string> {
   const [products, collections, articles, notes, t] = await Promise.all([

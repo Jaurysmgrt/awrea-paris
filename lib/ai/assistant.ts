@@ -25,6 +25,7 @@ import { formatPrice } from "@/lib/format";
 import { getAllProducts, getCurrentCollection, getProduct } from "@/lib/commerce";
 import { leadTimeText } from "@/lib/commerce/availability";
 import { getOrder } from "@/lib/commerce/orders";
+import { texteMatiere } from "@/lib/commerce/statut-pieces";
 import type { Order, Product } from "@/lib/commerce/types";
 import { listOrders } from "@/lib/customers";
 import type { CustomerSession } from "@/lib/customers/types";
@@ -258,7 +259,7 @@ export async function runDemoAssistant(turns: ChatTurn[], send: (e: StreamEvent)
     const p = mentioned[0];
     if (p) addCard(p);
     const care = p?.care.filter(known) ?? [];
-    const mat = p?.materials.map((m) => `${m.percent} % ${m.name.toLowerCase()}`).join(", ") ?? "";
+    const mat = p?.materials.map((m) => texteMatiere(m)).join(", ") ?? "";
     const info = [mat ? `Composition : ${mat}.` : "", care.length ? `Entretien : ${care.join(" ")}` : ""].filter(Boolean).join(" ");
     await say(info || "La Maison n’a pas encore donné la composition ni les conseils d’entretien de ses pièces. Je préfère ne pas vous répondre au hasard : laissez-moi votre adresse e-mail, et la créatrice vous répondra elle-même.");
   } else if (mentioned.length) {

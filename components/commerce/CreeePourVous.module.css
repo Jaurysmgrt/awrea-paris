@@ -1,8 +1,8 @@
 /*
  * Bloc « Créée pour vous » de la fiche d'une pièce (CreeePourVous.tsx, cahier du 23/11). Tokens
  * seulement. Entre deux filets très fins (celui du dessous est le filet des rubriques), au fer à
- * gauche comme le reste de la colonne ; serré, pour rester compact sur téléphone. Les icônes prennent
- * la couleur du texte : noires en mode Jour, ivoire en mode Nuit.
+ * gauche comme le reste de la colonne ; serré, pour rester compact sur téléphone. En mots seuls,
+ * sans icône (20/12).
  */
 .bloc {
   display: grid;
@@ -21,9 +21,6 @@
   list-style: none;
 }
 .point {
-  display: flex;
-  align-items: center;
-  gap: var(--spacing-xs);
   font-family: var(--font-body);
   font-style: normal;
   font-weight: var(--font-weight-regular);
@@ -31,17 +28,10 @@
   line-height: var(--leading-label);
   color: var(--fg);
 }
-/* le délai de confection : l'information à retenir, à la couleur du texte ; l'icône reste en face
-   de la première ligne si la phrase passe à la ligne */
+/* le délai de confection : l'information à retenir, à la couleur du texte */
 .delai {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--spacing-xs);
   margin: 0;
   color: var(--fg);
-}
-.delai > :global(.icone) {
-  margin-top: calc((var(--leading-note) - var(--size-icon)) / 2);
 }
 .lien {
   margin: 0;
