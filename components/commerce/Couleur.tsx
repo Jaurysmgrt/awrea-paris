@@ -5,7 +5,7 @@
  * cette couleur. La couleur vit dans l'adresse (`?couleur=noir`) : un lien partagé ou un retour
  * arrière rouvre la même couleur. La première couleur de la pièce ne s'écrit pas dans l'adresse.
  */
-import { createContext, useCallback, useContext, useId, useMemo, useSyncExternalStore, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useId, useMemo, useState, useSyncExternalStore, type ReactNode } from "react";
 import type { CouleurPiece } from "@/lib/commerce/types";
 import { couleursDe, estTeinte, type Teinte } from "@/lib/commerce/couleurs";
 import { useTexts } from "@/components/content/Texts";
@@ -17,9 +17,11 @@ interface ValeurCouleur {
   couleurs: CouleurPiece[];
   teinte: Teinte | null;
   choisir: (t: Teinte) => void;
+  /** vrai dès que la visiteuse a choisi une couleur sur la page : la galerie passe alors en fondu */
+  choisie: boolean;
 }
 
-const Contexte = createContext<ValeurCouleur>({ couleurs: [], teinte: null, choisir: () => {} });
+const Contexte = createContext<ValeurCouleur>({ couleurs: [], teinte: null, choisir: () => {}, choisie: false });
 
 const ecouter = (rappel: () => void) => {
   window.addEventListener(EVENEMENT, rappel);
@@ -36,8 +38,10 @@ export function CouleurProvider({ couleurs: brutes, children }: { couleurs?: Cou
   const couleurs = useMemo(() => couleursDe({ couleurs: brutes }), [brutes]);
   const demandee = useSyncExternalStore(ecouter, lireAdresse, surLeServeur);
   const teinte = estTeinte(demandee) && couleurs.some((c) => c.teinte === demandee) ? demandee : (couleurs[0]?.teinte ?? null);
+  const [choisie, setChoisie] = useState(false);
   const choisir = useCallback(
     (t: Teinte) => {
+      setChoisie(true);
       const url = new URL(window.location.href);
       if (t === couleurs[0]?.teinte) url.searchParams.delete("couleur");
       else url.searchParams.set("couleur", t);
@@ -46,7 +50,7 @@ export function CouleurProvider({ couleurs: brutes, children }: { couleurs?: Cou
     },
     [couleurs],
   );
-  const valeur = useMemo(() => ({ couleurs, teinte, choisir }), [couleurs, teinte, choisir]);
+  const valeur = useMemo(() => ({ couleurs, teinte, choisir, choisie }), [couleurs, teinte, choisir, choisie]);
   return <Contexte.Provider value={valeur}>{children}</Contexte.Provider>;
 }
 

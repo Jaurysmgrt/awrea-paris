@@ -1031,6 +1031,23 @@
   .disclosure__body {
     padding-bottom: var(--spacing-m);
   }
+  /* le volet s'ouvre en glissant et son contenu se pose en fondu, puis se referme de même
+     (revue des animations du 20/12 : il s'ouvrait d'un coup). La hauteur glisse là où le
+     navigateur sait animer une hauteur automatique ; ailleurs, le fondu seul. Animations
+     apaisées : --dur presque nul, le volet s'ouvre aussitôt. */
+  .disclosure::details-content {
+    interpolate-size: allow-keywords;
+    overflow: clip;
+    contain: layout;
+    transition:
+      block-size var(--dur-panneau) var(--ease),
+      opacity var(--dur-panneau) var(--ease),
+      content-visibility var(--dur-panneau) allow-discrete;
+  }
+  .disclosure:not([open])::details-content {
+    block-size: 0;
+    opacity: 0;
+  }
   /* un volet qui s'ouvre sur un titre (Composition, 20/12) : le titre suit le volet de près */
   .disclosure__body > :is(h2, h3):first-child {
     margin-top: 0;

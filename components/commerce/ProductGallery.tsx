@@ -19,12 +19,13 @@ import { useCouleur } from "./Couleur";
  * bord de l'écran, était coupée : « Voir l… », « Visuel p… »).
  */
 export function ProductGallery({ product }: { product: Product }) {
-  // la couleur choisie sur la fiche : ses photos d'abord ; la galerie repart de la première photo
-  const { teinte } = useCouleur();
-  return <Galerie key={teinte ?? ""} product={product} images={imagesCouleur(product, teinte)} />;
+  // la couleur choisie sur la fiche : ses photos d'abord ; la galerie repart de la première photo,
+  // et ses photos se posent en fondu quand la visiteuse change de couleur (jamais à l'arrivée)
+  const { teinte, choisie } = useCouleur();
+  return <Galerie key={teinte ?? ""} product={product} images={imagesCouleur(product, teinte)} fondu={choisie} />;
 }
 
-function Galerie({ product, images }: { product: Product; images: Product["images"] }) {
+function Galerie({ product, images, fondu }: { product: Product; images: Product["images"]; fondu: boolean }) {
   const t = useTexts<CatalogueTexts>("catalogue");
   const track = useRef<HTMLUListElement>(null);
   const [index, setIndex] = useState(0);
@@ -53,7 +54,7 @@ function Galerie({ product, images }: { product: Product; images: Product["image
   }, []);
 
   return (
-    <div className="gallery">
+    <div className="gallery" data-fondu={fondu || undefined}>
       <ul ref={track} className="gallery__track" aria-label={fill(t.galerie.photos, { piece: product.title })}>
         {slides.map((s, i) => (
           <li key={s.key} data-index={i} data-active={i === index || undefined} className={`gallery__slide gallery__slide--${s.kind}`}>

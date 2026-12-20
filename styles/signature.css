@@ -12,16 +12,18 @@
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
+    /* la page suivante se découvre lentement, comme une photo qui se pose (20/12 : 0,48 s, le
+       voile faisait l'effet d'un éclair blanc) ; il couvre toujours à la vitesse d'un geste */
     transition:
-      opacity calc(var(--dur) * 0.6) var(--ease),
-      visibility 0s linear calc(var(--dur) * 0.6);
+      opacity var(--dur) var(--ease),
+      visibility 0s linear var(--dur);
   }
   .page-fade[data-state="cover"] {
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
     transition:
-      opacity calc(var(--dur) * 0.35) var(--ease),
+      opacity var(--dur-vif) var(--ease),
       visibility 0s;
   }
   html[data-mode="dark"] .page-fade {
@@ -75,6 +77,9 @@
       opacity calc(var(--dur) * 1.5) var(--ease),
       scale calc(var(--dur) * 2) var(--ease),
       transform var(--dur) var(--ease);
+    /* les photos d'une même rangée se posent l'une après l'autre, de gauche à droite (20/12),
+       quatre au plus : 0,4 s d'un bout à l'autre (--rang, posé le temps de l'apparition) */
+    transition-delay: calc(var(--rang, 0) * var(--dur-stagger) * 2);
   }
   .media[data-apparition="attente"] > :is(img, video),
   .media[data-apparition="attente"] > picture > img {
