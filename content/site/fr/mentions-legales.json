@@ -147,7 +147,7 @@
       "titre": "Crédits",
       "blocs": [
         {
-          "texte": "Les photographies des pièces sont, pour l’instant, des visuels provisoires générés en attendant les prises de vue de la collection. Chacune porte la mention « visuel provisoire ». Le portrait de la créatrice et les photographies de la Maison sont l’œuvre de {{creditsPhotos}}."
+          "texte": "Les photographies des pièces sont, pour l’instant, des visuels provisoires générés en attendant les prises de vue de la collection. Le portrait de la créatrice et les photographies de la Maison sont l’œuvre de {{creditsPhotos}}."
         }
       ]
     },

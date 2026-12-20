@@ -59,11 +59,11 @@ test.describe("Pages de la Maison", () => {
     await expect(main.locator('a[href="/collections/hypnotic-lace"]').first()).toBeVisible();
     await expect(main.locator('a[href="/sur-commande"]').first()).toBeVisible();
     await expect(main.locator(".product-card").first()).toBeVisible();
-    await expect(main.getByText(/visuel provisoire/i).first()).toBeVisible();
+    // plus aucune mention « visuel provisoire » depuis le 19/12 (demande de la créatrice)
+    await expect(main.getByText(/visuels? provisoires?/i)).toHaveCount(0);
     // depuis le 05/12, les cartes ne portent que le nom et le prix ; le délai de création est sur la fiche
     await expect(main.locator(".product-card .badge, .product-card__lead")).toHaveCount(0);
     await expect(main.locator(".product-card .price").first()).toBeVisible();
-    await expect(main.locator(".visuels-provisoires").first()).toBeVisible();
     // plus de séries, d'éditions numérotées ni de collections inventées
     await expect(main.getByText(/Lace is more|Lumière d’or|numérotée|édition limitée|pièces restantes/i)).toHaveCount(0);
   });
@@ -72,7 +72,7 @@ test.describe("Pages de la Maison", () => {
   // en blanc, rien d'écrit sur l'image (inspiration Dior) ; plus d'aspect catalogue
   test("accueil : dès l'arrivée, le film plein écran, le logo et le menu en blanc posés dessus", async ({ page }) => {
     const logo = page.getByRole("link", { name: "Awrea Paris, page d’accueil" });
-    const ivoire = "rgb(247, 246, 243)";
+    const ivoire = "rgb(255, 255, 255)";
     for (const vp of [
       { width: 1440, height: 900 },
       { width: 1280, height: 720 },
@@ -142,7 +142,7 @@ test.describe("Pages de la Maison", () => {
     await expect.poll(() => page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe("rgb(10, 10, 10)");
     await page.locator("#accueil-pieces").evaluate((el) => el.scrollIntoView({ block: "center" }));
     await expect(html).toHaveAttribute("data-ambiance", "clair");
-    await expect.poll(() => page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe("rgb(247, 246, 243)");
+    await expect.poll(() => page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe("rgb(255, 255, 255)");
     // une photo vue s'est posée, entièrement visible
     const vue = page.locator('main .media[data-apparition="vue"]').first();
     await expect(vue).toHaveCount(1);

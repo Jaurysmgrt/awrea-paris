@@ -1,15 +1,11 @@
 import type { Image } from "@/lib/commerce/types";
 import { imageAt, isSized } from "@/lib/media";
-import { ProvisionalNote } from "@/components/commerce/ProvisionalNote";
 
 /**
  * Image responsive. Les visuels locaux existent en 480, 960 et pleine largeur (WebP) ; une image
- * venue d'une adresse complète est servie telle quelle.
- *
- * `provisoire` (facultatif) : pour une photo provisoire (image générée en attendant les prises de
- * vue, `image.provisoire`), la mention discrète « visuel provisoire » suit la photo, juste dessous,
- * jamais en surimpression : la même mention sur toutes les pages (texte du document « catalogue »).
- * Passer `provisoire={image.provisoire}` là où la page ne l'affiche pas déjà elle-même.
+ * venue d'une adresse complète est servie telle quelle. Aucune mention « visuel provisoire » sous
+ * les photos depuis le 19/12 (demande de la créatrice) : le repère `image.provisoire` ne sert plus
+ * qu'à l'Atelier et à l'Édition, pour savoir quelles photos remplacer après les prises de vue.
  */
 export function srcSet(src: string, width?: number): { src: string; srcSet: string } {
   if (!isSized(src)) return { src, srcSet: "" };
@@ -30,8 +26,6 @@ type Props = {
   decorative?: boolean;
   /** image réservée au survol (seconde vue d'une carte) : jamais téléchargée sur écran tactile */
   hoverOnly?: boolean;
-  /** affiche la mention « visuel provisoire » sous la photo (photo provisoire) */
-  provisoire?: boolean;
   /**
    * chargement immédiat sans priorité haute : pour les photos d'un carrousel (galerie d'une pièce),
    * qu'un chargement différé laisserait en case grise tant qu'on ne les a pas fait défiler
@@ -42,7 +36,7 @@ type Props = {
 const BLANK = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
 
 // ecriture-ok : requête média, sans espace avant les deux-points (une espace insécable la rendrait invalide)
-export function Media({ image, sizes = "(min-width: 64rem) 50vw, 100vw", priority, className, imgClassName, ratio = "portrait", alt, decorative, hoverOnly, provisoire, eager }: Props) {
+export function Media({ image, sizes = "(min-width: 64rem) 50vw, 100vw", priority, className, imgClassName, ratio = "portrait", alt, decorative, hoverOnly, eager }: Props) {
   const { src, srcSet: set } = srcSet(image.src, image.width);
   const img = (
     // eslint-disable-next-line @next/next/no-img-element
@@ -60,7 +54,7 @@ export function Media({ image, sizes = "(min-width: 64rem) 50vw, 100vw", priorit
       style={image.focal ? { objectPosition: `${image.focal.x}% ${image.focal.y}%` } : undefined}
     />
   );
-  const media = (
+  return (
     <div className={`media ${ratio !== "auto" ? `media--${ratio}` : ""} ${className ?? ""}`}>
       {hoverOnly ? (
         <picture>
@@ -71,14 +65,5 @@ export function Media({ image, sizes = "(min-width: 64rem) 50vw, 100vw", priorit
         img
       )}
     </div>
-  );
-  if (!provisoire) return media;
-  return (
-    <>
-      {media}
-      <div className="media__caption">
-        <ProvisionalNote image={{ provisoire: true }} />
-      </div>
-    </>
   );
 }

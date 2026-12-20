@@ -11,7 +11,6 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Section } from "@/components/ui/Section";
 import { Media } from "@/components/ui/Media";
-import { ProvisionalNote } from "@/components/commerce/ProvisionalNote";
 import { formatDate } from "@/lib/format";
 
 type Journal = typeof import("@/content/site/fr/journal.json");
@@ -57,7 +56,6 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         </div>
         <div className="container">
           <Media image={a.cover} ratio="wide" priority sizes="100vw" />
-          <ProvisionalNote image={a.cover} />
         </div>
       </Section>
       <Section theme="ivory" className="section">
@@ -80,7 +78,6 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
                   <figure key={i} className="article-figure">
                     <Media image={b} ratio="auto" sizes="(min-width: 48rem) 42rem, 100vw" />
                     {b.caption ? <figcaption className="t-note media__caption">{b.caption}</figcaption> : null}
-                    <ProvisionalNote image={b} />
                   </figure>
                 );
               case "moodboard":
@@ -93,7 +90,6 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
                         </li>
                       ))}
                     </ul>
-                    <ProvisionalNote image={{ provisoire: b.images.some((im) => im.provisoire) }} />
                   </div>
                 );
             }

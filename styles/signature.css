@@ -384,10 +384,6 @@
     gap: var(--spacing-2xs) var(--spacing-s);
     margin-top: var(--spacing-2xs);
   }
-  /* « Visuel provisoire » et « Voir le détail en grand » sur la même ligne, au bord de la photo */
-  .loupe__caption > .visuel-provisoire {
-    margin-top: 0;
-  }
   .loupe__hint-touch {
     display: none;
   }

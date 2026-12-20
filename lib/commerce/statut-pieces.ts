@@ -37,6 +37,38 @@ export const paragraphes = (texte: string): string[] =>
     .filter(Boolean);
 
 /**
+ * Liste saisie dans l'Atelier, une entrée par ligne (détails, conseils d'entretien) → entrées. Un
+ * tiret, une puce ou un astérisque tapé en tête de ligne est retiré : la fiche fait la liste.
+ */
+export const lignes = (texte: string): string[] =>
+  texte
+    .split(/\r?\n/)
+    .map((l) => l.replace(/^\s*[-–—•*·]+\s*/, "").trim())
+    .filter(Boolean);
+
+/** Texte encore à remplir par la Maison (« [À COMPLÉTER : …] ») : l'Atelier le montre vide. */
+export const aCompleter = (texte: string) => /^\s*\[À COMPLÉTER/i.test(texte);
+
+/** Rubriques de la fiche : 12 détails et 10 conseils d'entretien au plus, 8 matières au plus. */
+export const FICHE_MAX = { details: 12, care: 10, materials: 8, ligne: 200 } as const;
+
+/**
+ * Composition d'une pièce : chaque matière une fois, un pourcentage entier de 1 à 100, 100 % au
+ * total. Renvoie la phrase à montrer à la créatrice, ou null quand la composition est juste. Une
+ * composition vide est admise : la fiche dit alors qu'elle est à compléter.
+ */
+export function erreurComposition(materials: readonly { name: string; percent: number }[]): string | null {
+  if (!materials.length) return null;
+  if (materials.length > FICHE_MAX.materials) return `${FICHE_MAX.materials} matières au plus.`;
+  if (materials.some((m) => !m.name.trim())) return "Chaque ligne de la composition a besoin du nom de sa matière.";
+  if (materials.some((m) => !Number.isInteger(m.percent) || m.percent < 1 || m.percent > 100)) return "Chaque matière a un pourcentage entier, de 1 à 100.";
+  const noms = materials.map((m) => m.name.trim().toLocaleLowerCase("fr"));
+  if (new Set(noms).size !== noms.length) return "Une même matière apparaît deux fois : réunissez ses pourcentages sur une seule ligne.";
+  const total = materials.reduce((s, m) => s + m.percent, 0);
+  return total === 100 ? null : `La composition doit faire 100 % au total ; elle fait ${total} %.`;
+}
+
+/**
  * Photos d'une pièce : 8 au plus ; la première est la principale, celle des listes.
  */
 export const PHOTOS_MAX = 8;

@@ -107,8 +107,9 @@ ils sont marqués comme officiels dans leurs documents de contenu.
 Recadrées en 2:3, déclinées en 480, 960 et 1 600 px (WebP) dans `public/media/img/`. Deux fichiers
 (Body Gaïa, Robe Aria) portaient le filigrane de l'outil de génération : le recadrage l'écarte. Chaque
 photo est marquée « provisoire » dans le catalogue et dans l'éditeur visuel, pour être repérée et
-remplacée dès les vrais shootings ; une mention discrète « visuel provisoire » l'accompagne sur le site
-(transparence sur les images générées, à faire valider : LEGAL-A-COMPLETER.md). Cette exception
+remplacée dès les vrais shootings. La mention « visuel provisoire » sous les photos est retirée du site
+le 19/12 à la demande de la créatrice ; les mentions légales disent que les visuels des pièces sont
+provisoires (transparence sur les images générées, à faire valider : LEGAL-A-COMPLETER.md). Cette exception
 remplace la règle « aucune image générée » jusqu'à leur remplacement.
 
 ### Autres fichiers

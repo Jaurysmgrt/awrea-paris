@@ -93,11 +93,6 @@
       opacity: 0;
     }
   }
-  /* mention unique sous une grille de cartes (ProvisionalGridNote) */
-  .visuels-provisoires {
-    margin-top: var(--spacing-l);
-  }
-
   /* bouton liste d'envies */
   .wish {
     display: inline-flex;

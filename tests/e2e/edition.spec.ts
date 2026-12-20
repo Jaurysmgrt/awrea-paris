@@ -200,12 +200,13 @@ test.describe("Éditeur visuel", () => {
       uploaded.push(draft.image.src);
       await expect(photo).not.toHaveAttribute("data-ed-provisoire");
 
-      // le public ne voit jamais le brouillon : le visuel d'attente et sa mention restent en ligne
+      // le public ne voit jamais le brouillon : le visuel d'attente reste en ligne, sans mention
+      // « visuel provisoire » sous la photo depuis le 19/12
       const visitor = await browser.newContext();
       const pub = await visitor.newPage();
       await pub.goto("/contact");
       await expect(pub.locator("img[src*='contact-sacs']").first()).toBeVisible();
-      await expect(pub.getByText("Visuel provisoire").first()).toBeVisible();
+      await expect(pub.getByText(/visuel provisoire/i)).toHaveCount(0);
       await visitor.close();
 
       // la case se coche à la main : la photo redevient un visuel d'attente

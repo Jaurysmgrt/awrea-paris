@@ -134,16 +134,18 @@ l'œil sur les captures de la page Livraison et retours, de la fiche et de l'acc
 
 ### Couleurs
 
-Inchangées : noir `#0A0A0A`, blanc cassé `#F7F6F3`, gris pierre `#E4E2DD`, gris taupe `#8C8780`.
+Inchangées : noir `#0A0A0A`, blanc (blanc pur `#FFFFFF` depuis le 20/12, blanc cassé `#F7F6F3` auparavant), gris pierre `#E4E2DD`, gris taupe `#8C8780`.
 La dorure fait partie de l'identité dans les mots, les photos et les bijoux, jamais comme couleur de
 l'interface.
 
 ### Refonte « luxe discret » du 05/12 (branche `claude/refonte-luxe`)
 
-Validée par la créatrice le 06/12 ; prime sur les lignes ci-dessous quand elles diffèrent : ambiances qui glissent du blanc cassé au noir au
-défilement, photos aux angles droits qui se posent une fois, cartes réduites au nom et au prix, mention
-« Visuels provisoires » une fois par grille, « Rechercher » en toutes lettres, menus déroulants en bande,
-pied de page noir. Détail, références et écarts aux maquettes : `docs/DIRECTION-ARTISTIQUE-LUXE.md`.
+Validée par la créatrice le 06/12 ; prime sur les lignes ci-dessous quand elles diffèrent : ambiances qui glissent du blanc au noir au
+défilement, photos aux angles droits qui se posent une fois, cartes réduites au nom et au prix,
+« Rechercher » en toutes lettres, menus déroulants en bande, pied de page noir. Depuis le 19/12, plus
+aucune mention « visuel provisoire » ; depuis le 20/12, blanc pur à la place du blanc cassé, menu blanc
+sur le film de l'accueil et sous-menus toujours sur le blanc, bande de navigation comprise, même
+au-dessus d'une section noire (mode Nuit inchangé). Détail, références et écarts aux maquettes : `docs/DIRECTION-ARTISTIQUE-LUXE.md`.
 Demande du 06/12 : vrai verre liquide transparent sur la bulle « Une question ? » (`--verre-liquide-*`,
 ton selon ce qui passe dessous), et nulle part ailleurs ; le cœur des cartes seul sur la photo, sans
 pastille ni voile, un liseré clair à peine visible (`--coeur-lisere`, seconde demande du 06/12 :
@@ -183,7 +185,6 @@ par la mannequin (`product.model`, donnée par la Maison) s'affiche sous le choi
 | Sommaire des pages légales | `LegalView`, `.legal__toc` | deux niveaux (rubriques numérotées quand les titres ne le sont pas, intertitres en retrait) ; à gauche du texte et toujours visible sur ordinateur, au-dessus sur téléphone |
 | Cartes de la page collection | `.media--card`, `.product-card__media` | photo aux angles arrondis (16 px) ; `.media--soft` pour les vignettes (8 px) |
 | Carte « Le body Aura, 70 € » | `components/commerce/ProductCard.tsx`, `.product-card__body` | sous la photo, au fer à gauche : la pastille « Nouveau », le nom dans la police des textes, 18 px (`.t-body`), le prix à la ligne, puis le délai de fabrication (`.product-card__lead`) |
-| Mention « visuel provisoire » | `ProvisionalNote`, `.visuel-provisoire` | note de 16 px en texte secondaire, sur sa ligne, juste sous la photo provisoire, jamais en surimpression ; `Media` l'ajoute avec la prop `provisoire` |
 | Titres « Contact », « Collection Hypnotic Lace » | `PageHeader` (`.page-head--center`) | très grand titre en Cormorant Garamond Light, centré ; `align="left"` quand une photo ou un formulaire l'accompagne ; `giant` pour les pages éditoriales |
 | Filtres « Catégorie + », « Prix + » | `.disclosure` | intitulé en bas de casse, sans filet (14/12/2026), « + » fermé, « − » ouvert ; le choix d'un filtre passe à l'encre, les autres restent en gris taupe ; les pièces de la collection et de la boutique toujours rangées du plus petit prix au plus grand, sans choix de tri (15/12/2026, « automatique […] pas besoin de filtre ») ; `.disclosure--question` (FAQ) : question en Cormorant Garamond italique 25 / 32 px |
 | Navigation « Accueil », « Collections ⌄ » | `.link`, `.t-nav` | police des textes, 18 px, en bas de casse, sans interlettrage ajouté ; la page en cours garde l'encre et les autres entrées passent au gris taupe, sans soulignement (14/12/2026, « plus de traits du tout ») ; au survol (souris seulement), l'entrée visée garde sa couleur et les autres liens de l'en-tête et du menu s'estompent (`--fg-soft`), sans filet qui se dessine (14/12/2026, choix de la créatrice parmi quatre essais filmés) |

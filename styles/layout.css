@@ -60,6 +60,10 @@
      commence toujours sous la navigation. Téléphone : une seule bande, bouton Menu à gauche, logo
      au centre, panier à droite. */
   .site-header {
+    /* couleurs de la page, gardées pour le menu déroulant du mode Nuit quand la bande est posée
+       sur le film */
+    --page-fg: var(--fg);
+    --page-fg-soft: var(--fg-soft);
     position: sticky;
     top: 0;
     z-index: var(--z-header);
@@ -117,6 +121,14 @@
   }
   .site-header[data-accueil="true"]:not([data-compact="true"]) {
     color: var(--color-ivory);
+  }
+  /* sur le film, toutes les entrées et les icônes restent blanches, sans gris ni encre au survol
+     (19/12, « les mots sont invisibles quand une vidéo de couleur blanche est derrière ») : le gris
+     des entrées qui ne sont pas la page en cours disparaissait dans l'image. Le menu déroulant
+     garde ses propres couleurs (plus bas). */
+  .site-header[data-accueil="true"]:not([data-compact="true"]) .site-header__band {
+    --fg: var(--color-ivory);
+    --fg-soft: var(--color-ivory);
   }
   /* accueil sur téléphone : le logo entier en grand au-dessus de la bande, comme sur ordinateur
      (retour du 01/11 : « quand on arrive, je veux voir le logo ») ; la bande garde Menu et Panier,
@@ -357,10 +369,14 @@
   [aria-expanded="true"] > .chevron {
     rotate: 180deg;
   }
-  /* menu déroulant (refonte du 05/12) : une bande pleine largeur juste sous la navigation, sur le
-     fond de la page, les sous-entrées sur une seule ligne centrée ; aucun cadre, un seul filet en
-     bas. Elle se déplie vers le bas en un geste rapide. */
+  /* menu déroulant (refonte du 05/12) : une bande pleine largeur juste sous la navigation, les
+     sous-entrées sur une seule ligne centrée ; aucun cadre, aucun filet. Elle se déplie vers le
+     bas en un geste rapide. Toujours sur le blanc, texte à l'encre (choix de la créatrice du 20/12,
+     « la barre noire des sous-menus, on peut pas faire autre chose ? »), même au-dessus d'une
+     section noire ; en mode Nuit, sur le noir de la page. */
   .site-nav__sub {
+    --fg: var(--page-fg);
+    --fg-soft: var(--page-fg-soft);
     position: absolute;
     top: 100%;
     left: 0;
@@ -388,6 +404,20 @@
     transition: color var(--dur-vif) var(--ease);
   }
   .site-nav__sub .link:is(:hover, :focus-visible, [aria-current="page"]) {
+    color: var(--fg);
+  }
+  html:not([data-mode="dark"]) .site-nav__sub {
+    --bg: var(--color-ivory);
+    --fg: var(--color-ink);
+    --fg-soft: var(--color-ink-soft);
+  }
+  /* sous-menu ouvert au-dessus d'une section noire : la bande de navigation passe au blanc avec
+     lui, d'un seul tenant (hors film de l'accueil, où la bande reste posée sur l'image) */
+  html:not([data-mode="dark"]) .site-header:is([data-compact="true"], :not([data-accueil="true"])):has(.site-nav__sub[data-open="true"]) .site-header__band {
+    --bg: var(--color-ivory);
+    --fg: var(--color-ink);
+    --fg-soft: var(--color-ink-soft);
+    background-color: var(--bg);
     color: var(--fg);
   }
   .site-nav__sub[data-open="true"] {

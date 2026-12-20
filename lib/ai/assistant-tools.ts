@@ -33,8 +33,6 @@ export interface PieceCard {
   image: string;
   /** délai de fabrication : la pièce est créée après la commande */
   leadTime: LeadTime;
-  /** photo générée en attendant les photographies de la Maison */
-  provisoire: boolean;
 }
 
 export interface AssistantContext {
@@ -53,7 +51,7 @@ const known = (s: string) => !/\[\s*À COMPLÉTER/i.test(s) && s.trim().length >
 const UNKNOWN = "Information pas encore communiquée par la Maison : ne la devinez pas, proposez de transmettre la question à la créatrice.";
 
 export function pieceCard(p: Product): PieceCard {
-  return { handle: p.handle, title: p.title, price: formatPrice(p.price), image: p.images[0]?.src ?? "", leadTime: p.leadTime, provisoire: Boolean(p.images[0]?.provisoire) };
+  return { handle: p.handle, title: p.title, price: formatPrice(p.price), image: p.images[0]?.src ?? "", leadTime: p.leadTime };
 }
 
 function summary(p: Product) {

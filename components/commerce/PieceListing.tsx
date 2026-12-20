@@ -12,7 +12,7 @@ import Link from "@/components/ui/Link";
 import { getDoc } from "@/lib/edition/read";
 import type { CatalogueTexts } from "@/lib/commerce/texts";
 import type { Collection, Product } from "@/lib/commerce/types";
-import { ProductCard, ProvisionalGridNote } from "./ProductCard";
+import { ProductCard } from "./ProductCard";
 import { CollectionFilters } from "./CollectionFilters";
 import { applyFilters, byPrice, facets, readFilters, type FilterGroup, type FilterOption, type SearchParams } from "./piece-filters";
 import s from "./PieceListing.module.css";
@@ -93,7 +93,6 @@ export async function PieceListing({
               </li>
             ))}
           </ul>
-          <ProvisionalGridNote products={found} />
         </>
       ) : (
         <div className={s.empty}>

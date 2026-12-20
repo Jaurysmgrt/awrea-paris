@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 import path from "node:path";
 import { accepterConfirmation, adminLogin as login, ATELIER, ATELIER_EMAIL, PERSONAL_PASSWORD, SETUP_PASSWORD } from "./admin-auth";
+import { acceptCookies } from "./helpers";
 
 test.describe("Tableau de bord Atelier et agents (mode démonstration)", () => {
   test("accès protégé", async ({ request }) => {
@@ -94,6 +95,54 @@ test.describe("Tableau de bord Atelier et agents (mode démonstration)", () => {
       if (await row.getByRole("button", { name: "Enregistrer" }).isEnabled()) {
         await row.getByRole("button", { name: "Enregistrer" }).click();
         await expect(row.getByRole("status")).toContainText("C’est enregistré");
+      }
+    }
+  });
+
+  test("fiche : la créatrice renseigne la composition et l’entretien, la fiche publique les montre (19/12)", async ({ page }) => {
+    // la connexion peut attendre un code neuf (30 s), puis la fiche est remise en état
+    test.setTimeout(120_000);
+    // la fiche publique est visitée ensuite : sans bandeau des cookies devant les rubriques
+    await acceptCookies(page);
+    await login(page);
+    await page.goto(`${ATELIER}/catalogue/top-evina`);
+    const fiche = page.locator("section", { has: page.getByRole("heading", { level: 2, name: "Fiche de la pièce" }) });
+    const enregistrer = fiche.getByRole("button", { name: "Enregistrer la fiche" });
+    // un texte « à compléter » est montré vide, rien ne s'enregistre tant que rien ne change
+    await expect(fiche.getByLabel("Entretien", { exact: true })).toHaveValue("");
+    await expect(enregistrer).toBeDisabled();
+    try {
+      // une composition qui ne fait pas 100 % est refusée, la phrase dit le total
+      await fiche.getByLabel("Matière 1", { exact: true }).fill("dentelle");
+      await fiche.getByLabel("Pourcentage de la matière 1", { exact: true }).fill("80");
+      await enregistrer.click();
+      await expect(fiche.getByRole("alert")).toContainText("elle fait 80 %");
+      await fiche.getByRole("button", { name: "Ajouter une matière" }).click();
+      await fiche.getByLabel("Matière 2", { exact: true }).fill("élasthanne");
+      await fiche.getByLabel("Pourcentage de la matière 2", { exact: true }).fill("20");
+      // le tiret tapé en tête de ligne est retiré : la fiche fait la liste
+      await fiche.getByLabel("Entretien", { exact: true }).fill("- Lavage à la main, à l’eau froide\nSéchage à plat");
+      await enregistrer.click();
+      await expect(fiche.getByRole("status")).toContainText("C’est enregistré");
+      await expect(fiche.getByLabel("Entretien", { exact: true })).toHaveValue("Lavage à la main, à l’eau froide\nSéchage à plat");
+
+      await page.goto("/boutique/top-evina");
+      const matieres = page.locator("details", { has: page.locator("summary", { hasText: "Composition & entretien" }) });
+      await matieres.locator("summary").click();
+      await expect(matieres.getByRole("listitem").filter({ hasText: "80 % dentelle" })).toBeVisible();
+      await expect(matieres.getByRole("listitem").filter({ hasText: "20 % élasthanne" })).toBeVisible();
+      await expect(matieres.getByRole("listitem").filter({ hasText: /^Lavage à la main, à l’eau froide$/ })).toBeVisible();
+      await expect(matieres.getByText(/À COMPLÉTER/)).toHaveCount(0);
+      // la version anglaise reprend le texte français tant que sa traduction était « à compléter »
+      await page.goto("/en/boutique/top-evina");
+      await expect(page.locator("main").getByText(/À COMPLÉTER.*entretien/)).toHaveCount(0);
+    } finally {
+      await page.goto(`${ATELIER}/catalogue/top-evina`);
+      for (let n = await fiche.getByRole("button", { name: /^Retirer/ }).count(); n > 0; n--) await fiche.getByRole("button", { name: /^Retirer/ }).first().click();
+      await fiche.getByLabel("Entretien", { exact: true }).fill("");
+      if (await enregistrer.isEnabled()) {
+        await enregistrer.click();
+        await expect(fiche.getByRole("status")).toContainText("C’est enregistré");
       }
     }
   });

@@ -16,7 +16,7 @@ import type { LeadTime } from "@/lib/commerce/types";
 import type { AssistantTexts } from "./AssistantLauncher";
 
 /** Carte d'une pièce envoyée par le serveur (lib/ai/assistant-tools.ts, PieceCard). */
-type Piece = { handle: string; title: string; price: string; image: string; leadTime?: LeadTime; provisoire?: boolean };
+type Piece = { handle: string; title: string; price: string; image: string; leadTime?: LeadTime };
 type Msg = { role: "user" | "assistant"; content: string; pieces?: Piece[]; handoff?: string; error?: boolean };
 
 const STORAGE = "awrea_assistant";
@@ -199,7 +199,6 @@ export default function AssistantPanel({ open, onClose }: { open: boolean; onClo
                             <span className="t-h4">{p.title}</span>
                             <span className="t-label t-soft">{p.price}</span>
                             {p.leadTime ? <span className="t-note">{fill(catalogue.surDemande.carte, { delai: delaiText(catalogue, p.leadTime) })}</span> : null}
-                            {p.provisoire ? <span className="t-note t-soft">{catalogue.visuelProvisoire}</span> : null}
                           </span>
                         </Link>
                       </li>

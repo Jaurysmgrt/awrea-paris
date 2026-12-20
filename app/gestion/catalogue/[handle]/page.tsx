@@ -8,6 +8,7 @@ import { imageAt } from "@/lib/media";
 import { atelierApi, atelierHref } from "@/lib/admin/path";
 import { PieceEditor } from "@/components/admin/PieceEditor";
 import { PieceGestes } from "@/components/admin/PieceGestes";
+import { PieceFiche } from "@/components/admin/PieceFiche";
 import { PiecePhotos } from "@/components/admin/PiecePhotos";
 import { PieceTextes } from "@/components/admin/PieceTextes";
 
@@ -27,7 +28,8 @@ const CATEGORIES = {
 /**
  * Fiche d'une pièce dans l'Atelier (refonte du 07/11) : son statut et ses
  * gestes (mettre en ligne, en brouillon, archiver, dupliquer), son prix et son délai, ses textes,
- * ses photos. Une pièce en brouillon ou archivée n'est jamais visible sur le site.
+ * sa fiche (détails, composition, doublure, entretien, coupe, taille de la mannequin, depuis le
+ * 19/12), ses photos. Une pièce en brouillon ou archivée n'est jamais visible sur le site.
  */
 export default async function PiecePage({
   params,
@@ -141,6 +143,17 @@ export default async function PiecePage({
                 seoTitle: p.seo.title,
                 seoDescription: p.seo.description,
               }}
+            />
+          </section>
+
+          <section className="panel" aria-labelledby="fiche-title">
+            <h2 id="fiche-title" className="t-h3">
+              Fiche de la pièce
+            </h2>
+            <p className="t-note">Composition, entretien, détails et taille, tels que vos clientes les lisent sur la fiche.</p>
+            <PieceFiche
+              handle={p.handle}
+              initial={{ details: p.details, materials: p.materials, lining: p.lining, care: p.care, fit: p.fit, model: p.model }}
             />
           </section>
         </>

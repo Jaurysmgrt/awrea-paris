@@ -9,7 +9,6 @@ import { useEffect, useRef, useState } from "react";
 import type { Look, Product } from "@/lib/commerce/types";
 import { Media } from "@/components/ui/Media";
 import { QuickAdd } from "@/components/commerce/QuickAdd";
-import { ProvisionalNote } from "@/components/commerce/ProvisionalNote";
 import { Icon } from "@/components/ui/Icon";
 import { useTexts } from "@/components/content/Texts";
 import { fill, type CatalogueTexts } from "@/lib/commerce/texts";
@@ -66,7 +65,6 @@ export function ShopTheLook({ look, products, priority }: { look: Look; products
           </div>
         ) : null}
       </div>
-      <ProvisionalNote image={look.image} />
       <figcaption className="look__caption">
         <span className="t-h4">{look.title}</span>
         <span className="t-note">{look.note}</span>

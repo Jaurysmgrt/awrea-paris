@@ -586,6 +586,17 @@
     border-radius: var(--radius-soft);
     background: var(--media-bg);
   }
+  /* composition d'une pièce (PieceFiche) : la matière, son pourcentage, le geste pour la retirer */
+  .fiche-matieres {
+    display: grid;
+    gap: var(--spacing-s);
+  }
+  .fiche-matieres__ligne {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) calc(var(--spacing-xs) * 8) auto;
+    align-items: end;
+    gap: var(--spacing-s);
+  }
   .piece-infos {
     display: grid;
     gap: var(--spacing-s);

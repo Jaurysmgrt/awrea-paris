@@ -8,7 +8,6 @@ import { pageMetadata } from "@/lib/seo/metadata";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Section } from "@/components/ui/Section";
 import { Media } from "@/components/ui/Media";
-import { ProvisionalNote } from "@/components/commerce/ProvisionalNote";
 
 /**
  * Les collections de la Maison, dans le langage des maquettes : grand titre centré, puis chaque
@@ -39,7 +38,6 @@ export default async function CollectionsPage() {
                 <Link href={`/collections/${c.handle}`} aria-hidden="true" tabIndex={-1}>
                   <Media image={c.cover} ratio="tall" sizes="(min-width: 64rem) 45vw, 100vw" className="media--card" />
                 </Link>
-                <ProvisionalNote image={c.cover} />
               </div>
               <div className="collection-row__text stack-m cadre-une-ligne">
                 {c.season || c.current ? <p className="eyebrow">{[c.season, c.current ? t.enCours : ""].filter(Boolean).join(" · ")}</p> : null}

@@ -12,7 +12,6 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Section } from "@/components/ui/Section";
 import { Media } from "@/components/ui/Media";
-import { ProvisionalNote } from "@/components/commerce/ProvisionalNote";
 import { ModelePage, type ModeleContent } from "@/components/edition/ModelePage";
 import { PieceListing } from "@/components/commerce/PieceListing";
 import { FILTER_KEYS, hasFilterParams, type SearchParams } from "@/components/commerce/piece-filters";
@@ -129,7 +128,6 @@ export default async function CollectionPage({ params, searchParams }: { params:
                 <li key={`${m.image.src}-${i}`} className={`moodboard__item moodboard__item--${m.span ?? "tall"}`}>
                   <figure>
                     <Media image={m.image} ratio="auto" sizes="(min-width: 64rem) 40vw, 100vw" className="moodboard__media media--card" />
-                    <ProvisionalNote image={m.image} />
                     {m.caption ? <figcaption className="t-note media__caption">{m.caption}</figcaption> : null}
                   </figure>
                 </li>

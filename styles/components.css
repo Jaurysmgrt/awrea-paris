@@ -43,15 +43,13 @@
       color var(--dur) var(--ease);
   }
 
+  /* les sections « lettre » restent sur le blanc cassé uni (19/12, « rends les fonds blancs du site
+     le plus possible ») : le grain de papier ne vit plus que sur les objets, certificat et enveloppe */
   .scene[data-theme="paper"] {
     background-color: var(--color-ivory);
-    background-image: url("/media/texture/paper.webp");
-    background-size: var(--size-paper-tile);
   }
-  /* papier de nuit : le grain reste, la feuille devient noire */
   html[data-mode="dark"] .scene[data-theme="paper"] {
     background-color: var(--color-night);
-    background-blend-mode: multiply;
   }
 
   /* toutes les sections au même rythme (06/12) : la grande section ne creuse plus davantage */
@@ -852,17 +850,6 @@
   }
   .media__caption {
     margin-top: var(--spacing-2xs);
-  }
-  /* mention « visuel provisoire » (ProvisionalNote, avec .t-note : 18 px, texte secondaire) :
-     petite note discrète sous la photo, sur sa propre ligne, jamais en surimpression */
-  .visuel-provisoire {
-    display: block;
-    margin-top: var(--spacing-3xs);
-    font-style: normal;
-    letter-spacing: var(--tracking-text);
-  }
-  .media__caption > .visuel-provisoire {
-    margin-top: 0;
   }
   /* adresse web ou e-mail dans un texte (LegalText) : elle se coupe à n'importe quel caractère
      plutôt que de déborder sur téléphone, jamais par la césure, pour ne pas y ajouter de trait
