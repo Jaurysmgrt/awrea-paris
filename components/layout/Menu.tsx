@@ -6,8 +6,12 @@
  *   Logo entier centré, puis les cinq entrées centrées dans la police des textes : Accueil, Savoir-faire ⌄,
  *   Collections ⌄, Contact, Mon Panier ⌄. Les menus déroulants sont des boutons de divulgation
  *   (aria-expanded) : ouverture au clic, au clavier (Entrée, Espace), au survol en confort ;
- *   Échap, un clic ailleurs ou le focus qui s'en va les referment. Ils s'ouvrent en une bande
- *   pleine largeur sous la navigation, sur une ligne, sans cadre (refonte du 05/12). « Rechercher »
+ *   Échap, un clic ailleurs ou le focus qui s'en va les referment. Ils s'ouvrent en une feuille
+ *   blanche pleine largeur sous la navigation (« La vitrine », choix de la créatrice du 20/12) : les
+ *   liens en colonne à gauche, puis une rangée de photos (les pièces, du plus petit prix au plus
+ *   grand, ou les étapes de confection). Le haut de la page et la feuille apparaissent d'un même
+ *   fondu, sans mouvement ; d'une entrée à l'autre, la feuille change seulement de hauteur et son
+ *   contenu passe en fondu enchaîné ; tout s'efface ensemble à la fermeture. « Rechercher »
  *   reste à droite (la loupe seule jusqu'à 1440 px, faute de place, le mot au-delà), suivi de la
  *   petite icône de compte (demande du 07/12) ; sur téléphone, l'icône de compte et « Panier ». Au défilement, l'en-tête devient compact : le monogramme à gauche, la
  *   même navigation au centre, « Rechercher » à droite (styles/layout.css).
@@ -23,10 +27,13 @@
 import Link from "@/components/ui/Link";
 import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
-import { useCallback, useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { Logo } from "@/components/brand/Logo";
 import { Chevron } from "@/components/ui/Chevron";
 import { Icon } from "@/components/ui/Icon";
+import { Media, srcSet } from "@/components/ui/Media";
+import { Price } from "@/components/ui/Price";
+import type { Image } from "@/lib/commerce/types";
 import { useCart } from "@/components/commerce/CartProvider";
 import { useWishlist } from "@/components/commerce/WishlistProvider";
 import { useTexts } from "@/components/content/Texts";
@@ -49,8 +56,29 @@ export interface NavLink {
   type?: NavType;
 }
 
+/**
+ * Rangée de photos d'un menu déroulant (ordinateur et tablette) : « pieces », les pièces de la
+ * boutique ; « etapes », les étapes de confection de la page Savoir-faire (Header.tsx).
+ */
+export interface NavVitrine {
+  type: "pieces" | "etapes";
+  /** nombre de photos au plus (7 pièces, 5 étapes) ; les écrans plus étroits en montrent moins */
+  nombre?: number;
+  /** adresse des photos d'étapes (la page Savoir-faire) */
+  href?: string;
+}
+
 export interface NavEntry extends NavLink {
   sousMenu?: NavLink[];
+  vitrine?: NavVitrine;
+}
+
+/** Une photo de la vitrine : une pièce (nom et prix) ou une étape (son nom). */
+export interface VitrineCarte {
+  href: string;
+  nom: string;
+  prix?: number;
+  image: Image;
 }
 
 /** content/site/fr/navigation.json */
@@ -166,7 +194,41 @@ function SousEntree({ item, a, className }: { item: NavLink; a: Actions; classNa
 
 type Ouverture = { i: number; par: "clic" | "survol" } | null;
 
-export function HeaderBar({ nav }: { nav: NavigationDoc }) {
+/**
+ * Un court temps d'attente avant d'ouvrir au survol : le menu ne surgit pas quand la souris ne fait
+ * que traverser la navigation. Le même temps vaut pour passer d'une entrée à l'autre ou refermer en
+ * passant sur « Accueil » ou « Contact » : la main qui descend en diagonale vers les liens de gauche
+ * traverse d'autres entrées sans changer le menu. Quitter l'en-tête referme aussitôt.
+ */
+const INTENTION_MS = 120;
+/** après la fermeture, le temps du fondu de sortie (--dur-vif, 0,32 s), avec de la marge */
+const FERMETURE_MS = 600;
+
+/** largeur des photos de la vitrine : sept par rangée dès 1440 px, cinq au plus en dessous */
+const VITRINE = { sizes: "(min-width: 90rem) 12vw, 20vw" } as const;
+
+/**
+ * La rangée de photos d'un menu déroulant. Elle n'est dans la page que pendant que son menu est
+ * ouvert (et le temps de son fondu de sortie) ; ses photos sont préchargées une fois la page prête,
+ * pour apparaître avec la feuille.
+ */
+function Vitrine({ cartes, etapes, onDone }: { cartes: VitrineCarte[]; etapes: boolean; onDone: () => void }) {
+  return (
+    <ul className={`site-nav__vitrine${etapes ? " site-nav__vitrine--etapes" : ""}`}>
+      {cartes.map((c) => (
+        <li key={c.href + c.nom}>
+          <Link href={c.href} className="site-nav__carte" onClick={onDone}>
+            <Media image={c.image} ratio={etapes ? "look" : "portrait"} sizes={VITRINE.sizes} eager decorative className="site-nav__photo" />
+            <span className="site-nav__nom">{c.nom}</span>
+            {c.prix !== undefined ? <Price amount={c.prix} className="site-nav__prix" /> : null}
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export function HeaderBar({ nav, vitrines = [] }: { nav: NavigationDoc; vitrines?: (VitrineCarte[] | null)[] }) {
   const t = useTexts<SiteTexts>("site").entete;
   const pieces = usePieces();
   // chemin sans préfixe de langue : « /en/boutique » se repère comme « /boutique »
@@ -179,6 +241,23 @@ export function HeaderBar({ nav }: { nav: NavigationDoc }) {
   const [searchMounted, setSearchMounted] = useState(false);
   const [compact, setCompact] = useState(false);
   const [ouvert, setOuvert] = useState<Ouverture>(null);
+  // passage d'une entrée à une autre (la feuille change seulement de hauteur), puis fondu de sortie
+  const actif = ouvert?.i ?? null;
+  const [precedent, setPrecedent] = useState<number | null>(null);
+  const [passage, setPassage] = useState(false);
+  const [fermeture, setFermeture] = useState(false);
+  // photos de la vitrine préchargées une fois la page prête (jamais sur téléphone : la navigation y est masquée)
+  const [vitrinePrete, setVitrinePrete] = useState(false);
+  // menus dont le contenu est dans la page : celui qui est ouvert, et ceux qui finissent de s'effacer
+  const [montes, setMontes] = useState<number[]>([]);
+  if (actif !== precedent) {
+    setPrecedent(actif);
+    setPassage(actif !== null && precedent !== null);
+    setFermeture(actif === null);
+    if (actif !== null && !vitrinePrete) setVitrinePrete(true);
+    if (actif !== null && !montes.includes(actif)) setMontes([...montes, actif]);
+  }
+  const intention = useRef<number | undefined>(undefined);
   const topRef = useRef<HTMLDivElement>(null);
   const bandRef = useRef<HTMLDivElement>(null);
   const navRef = useRef<HTMLElement>(null);
@@ -238,6 +317,71 @@ export function HeaderBar({ nav }: { nav: NavigationDoc }) {
     };
   }, [pathname]);
 
+  // la feuille prend la hauteur du menu ouvert (et la suit si la fenêtre change de taille)
+  useLayoutEffect(() => {
+    if (actif === null) return;
+    const band = bandRef.current;
+    const panneau = document.getElementById(`${uid}-sous-menu-${actif}`);
+    if (!band || !panneau) return;
+    const poser = () => band.style.setProperty("--feuille-h", `${panneau.offsetHeight}px`);
+    poser();
+    const suivi = new ResizeObserver(poser);
+    suivi.observe(panneau);
+    return () => suivi.disconnect();
+  }, [actif, uid]);
+
+  // un menu refermé a fini de s'effacer : son contenu quitte la page
+  useEffect(() => {
+    if (montes.every((i) => i === actif)) return;
+    const id = window.setTimeout(() => setMontes((m) => m.filter((i) => i === actif)), FERMETURE_MS);
+    return () => window.clearTimeout(id);
+  }, [montes, actif]);
+
+  // photos de la vitrine en cache avant la première ouverture : elles apparaissent avec la feuille
+  useEffect(() => {
+    if (!vitrinePrete) return;
+    for (const cartes of vitrines) {
+      for (const c of cartes ?? []) {
+        const { src, srcSet: set } = srcSet(c.image.src, c.image.width);
+        const img = new window.Image();
+        img.decoding = "async";
+        if (set) {
+          img.sizes = VITRINE.sizes;
+          img.srcset = set;
+        }
+        img.src = src;
+      }
+    }
+  }, [vitrinePrete, vitrines]);
+
+  // la fermeture a fini son fondu : les durées de l'en-tête redeviennent les siennes
+  useEffect(() => {
+    if (!fermeture) return;
+    const id = window.setTimeout(() => setFermeture(false), FERMETURE_MS);
+    return () => window.clearTimeout(id);
+  }, [fermeture]);
+
+  // photos de la vitrine : une fois la page chargée et le navigateur au repos, sur un écran à souris
+  // ou dès que la main approche de la navigation
+  useEffect(() => {
+    if (!window.matchMedia("(min-width: 48rem)").matches) return;
+    // Safari n'a pas toujours requestIdleCallback : un court délai le remplace
+    const auRepos = typeof window.requestIdleCallback === "function";
+    let attente: number | undefined;
+    const pret = () => {
+      attente = auRepos ? window.requestIdleCallback(() => setVitrinePrete(true), { timeout: 2000 }) : window.setTimeout(() => setVitrinePrete(true), 200);
+    };
+    if (document.readyState === "complete") pret();
+    else window.addEventListener("load", pret, { once: true });
+    return () => {
+      window.removeEventListener("load", pret);
+      if (attente === undefined) return;
+      if (auRepos) window.cancelIdleCallback(attente);
+      else window.clearTimeout(attente);
+    };
+  }, []);
+  useEffect(() => () => window.clearTimeout(intention.current), []);
+
   // menu déroulant ouvert : Échap le referme (le focus revient sur son bouton), un clic ailleurs aussi
   useEffect(() => {
     if (!ouvert) return;
@@ -262,7 +406,19 @@ export function HeaderBar({ nav }: { nav: NavigationDoc }) {
 
   return (
     <>
-      <header className="site-header" data-compact={compact} data-accueil={pathname === "/"}>
+      <header
+        className="site-header"
+        data-compact={compact}
+        data-accueil={pathname === "/"}
+        data-ouvert={actif !== null || undefined}
+        data-passage={passage || undefined}
+        data-fermeture={fermeture || undefined}
+        onPointerLeave={(e) => {
+          if (e.pointerType !== "mouse") return;
+          window.clearTimeout(intention.current);
+          setOuvert((o) => (o?.par === "survol" ? null : o));
+        }}
+      >
         {/* partie haute (tablette et ordinateur, et l'accueil sur téléphone) : le logo entier, centré ;
             inerte une fois compact */}
         <div ref={topRef} className="site-header__top" inert={compact}>
@@ -273,6 +429,9 @@ export function HeaderBar({ nav }: { nav: NavigationDoc }) {
         </div>
 
         <div ref={bandRef} className="site-header__band">
+          {/* la feuille blanche des menus déroulants, commune à toutes les entrées : elle apparaît en
+              fondu avec le haut de la page et prend la hauteur du menu ouvert */}
+          <div className="site-header__feuille" aria-hidden="true" />
           <div className="site-header__inner container">
             <button type="button" className="site-header__menu link link--quiet" aria-haspopup="dialog" aria-expanded={menuOpen} aria-controls="site-menu" onClick={(e) => {
                 menuOuvertAuClavier = e.detail === 0;
@@ -289,7 +448,14 @@ export function HeaderBar({ nav }: { nav: NavigationDoc }) {
               <span className="sr-only">{t.accueil}</span>
             </Link>
 
-            <nav ref={navRef} className="site-nav" aria-label={t.navigation}>
+            <nav
+              ref={navRef}
+              className="site-nav"
+              aria-label={t.navigation}
+              onPointerEnter={(e) => {
+                if (e.pointerType === "mouse") setVitrinePrete(true);
+              }}
+            >
               <ul className="site-nav__list">
                 {nav.principal.map((entry, i) => {
                   const open = ouvert?.i === i;
@@ -299,10 +465,18 @@ export function HeaderBar({ nav }: { nav: NavigationDoc }) {
                       key={i}
                       className="site-nav__item"
                       onPointerEnter={(e) => {
-                        if (e.pointerType === "mouse" && entry.sousMenu && ouvert?.par !== "clic") setOuvert({ i, par: "survol" });
+                        if (e.pointerType !== "mouse" || ouvert?.par === "clic") return;
+                        window.clearTimeout(intention.current);
+                        // une entrée sans menu referme celui qui était ouvert au survol
+                        if (!entry.sousMenu) {
+                          if (ouvert) intention.current = window.setTimeout(() => setOuvert((o) => (o?.par === "survol" ? null : o)), INTENTION_MS);
+                          return;
+                        }
+                        if (ouvert?.i === i) return;
+                        intention.current = window.setTimeout(() => setOuvert((o) => (o?.par === "clic" ? o : { i, par: "survol" })), INTENTION_MS);
                       }}
                       onPointerLeave={(e) => {
-                        if (e.pointerType === "mouse") setOuvert((o) => (o?.i === i && o.par === "survol" ? null : o));
+                        if (e.pointerType === "mouse") window.clearTimeout(intention.current);
                       }}
                       onBlur={(e) => {
                         if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setOuvert((o) => (o?.i === i ? null : o));
@@ -317,19 +491,26 @@ export function HeaderBar({ nav }: { nav: NavigationDoc }) {
                             aria-controls={subId(i)}
                             aria-label={panier ? pieces.nom(entry.label, count) : undefined}
                             data-current={entry.sousMenu.some((s) => isCurrent(pathname, s.href)) || undefined}
-                            onClick={() => setOuvert((o) => (o?.i === i && o.par === "clic" ? null : { i, par: "clic" }))}
+                            onClick={() => {
+                              // un clic l'emporte sur l'ouverture au survol qui attendait encore
+                              window.clearTimeout(intention.current);
+                              setOuvert((o) => (o?.i === i && o.par === "clic" ? null : { i, par: "clic" }));
+                            }}
                           >
                             {entry.label}
                             {panier ? <Compteur n={count} /> : null}
                             <Chevron />
                           </button>
-                          <ul id={subId(i)} className="site-nav__sub" data-open={open}>
-                            {entry.sousMenu.map((s, j) => (
-                              <li key={j}>
-                                <SousEntree item={s} a={actions} className="link link--quiet" />
-                              </li>
-                            ))}
-                          </ul>
+                          <div id={subId(i)} className="site-nav__panneau" data-open={open}>
+                            <ul className="site-nav__sub">
+                              {entry.sousMenu.map((s, j) => (
+                                <li key={j}>
+                                  <SousEntree item={s} a={actions} className="link link--quiet" />
+                                </li>
+                              ))}
+                            </ul>
+                            {vitrines[i]?.length && montes.includes(i) ? <Vitrine cartes={vitrines[i]} etapes={entry.vitrine?.type === "etapes"} onDone={fermer} /> : null}
+                          </div>
                         </>
                       ) : entry.href ? (
                         <Link href={entry.href} className="link link--quiet" aria-current={isCurrent(pathname, entry.href) ? "page" : undefined}>

@@ -107,8 +107,10 @@ test.describe("En-tête de la maquette : logo centré, navigation centrée desso
     const sousCollections = nav.locator(`[id="${await collections.getAttribute("aria-controls")}"]`);
     await expect(sousCollections.getByRole("link", { name: "Hypnotic Lace" })).toHaveAttribute("href", "/collections/hypnotic-lace");
     await expect(sousCollections.getByRole("link", { name: "Toutes les collections" })).toHaveAttribute("href", "/collections");
-    for (let i = 0; i < 4; i++) await page.keyboard.press("Tab");
-    await expect(nav.getByRole("link", { name: "Contact" })).toBeFocused();
+    // Tab parcourt les liens, puis les photos des pièces (la vitrine), puis sort du menu
+    const contact = nav.getByRole("link", { name: "Contact" });
+    for (let i = 0; i < 16 && !(await contact.evaluate((el) => el === document.activeElement)); i++) await page.keyboard.press("Tab");
+    await expect(contact).toBeFocused();
     await expect(collections).toHaveAttribute("aria-expanded", "false");
 
     // un clic ailleurs referme aussi
@@ -139,9 +141,74 @@ test.describe("En-tête de la maquette : logo centré, navigation centrée desso
     await page.keyboard.press("Enter");
     await expect(collections).toHaveAttribute("aria-expanded", "true");
     const sous = nav.locator(`[id="${await collections.getAttribute("aria-controls")}"]`);
-    await expect.poll(() => sous.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe(blanc);
+    // le haut de la page et la feuille passent au blanc ensemble, texte à l'encre (« La vitrine », 20/12)
+    const feuille = page.locator(".site-header__feuille");
+    await expect.poll(() => feuille.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe(blanc);
+    await expect.poll(() => page.locator(".site-header__band").evaluate((el) => getComputedStyle(el).backgroundColor)).toBe(blanc);
+    await expect.poll(() => page.locator(".site-header__top").evaluate((el) => getComputedStyle(el).backgroundColor)).toBe(blanc);
     const lien = sous.getByRole("link", { name: "Hypnotic Lace" });
     await expect.poll(() => lien.evaluate((el) => getComputedStyle(el).color)).not.toBe(blanc);
+    await expect.poll(() => collections.evaluate((el) => getComputedStyle(el).color)).not.toBe(blanc);
+    // refermé, tout redevient blanc sur le film
+    await page.keyboard.press("Escape");
+    await expect(collections).toHaveAttribute("aria-expanded", "false");
+    await expect.poll(async () => [...new Set(await couleurs())]).toEqual([blanc]);
+    await expect.poll(() => page.locator(".site-header__band").evaluate((el) => getComputedStyle(el).backgroundColor)).toBe("rgba(0, 0, 0, 0)");
+  });
+
+  test("« La vitrine » : au survol, les liens puis les pièces par prix ou les étapes ; d'une entrée à l'autre sans refermer (20/12)", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await acceptCookies(page);
+    await page.goto("/contact");
+    await waitForHydration(page);
+    const nav = mainNav(page);
+    const header = page.locator(".site-header");
+    const collections = nav.getByRole("button", { name: "Collections" });
+    const savoir = nav.getByRole("button", { name: "Savoir-faire" });
+
+    // la souris qui ne fait que traverser n'ouvre rien ; posée un instant sur l'entrée, le menu s'ouvre
+    await collections.hover();
+    await expect(collections).toHaveAttribute("aria-expanded", "true");
+    await expect(header).toHaveAttribute("data-ouvert", "true");
+    const panneau = nav.locator(`[id="${await collections.getAttribute("aria-controls")}"]`);
+    await expect(panneau).toBeVisible();
+
+    // les pièces, du plus petit prix au plus grand, avec leur nom et leur prix, menant à leur fiche
+    const cartes = panneau.locator(".site-nav__carte");
+    await expect(cartes.first()).toBeVisible();
+    const prix = await cartes.evaluateAll((els) => els.filter((e) => (e as HTMLElement).offsetParent).map((e) => Number((e.querySelector(".site-nav__prix")?.textContent ?? "").replace(/[^\d,]/g, "").replace(",", "."))));
+    expect(prix.length).toBeGreaterThan(2);
+    expect(prix.length).toBeLessThanOrEqual(7);
+    expect(prix).toEqual([...prix].sort((a, b) => a - b));
+    await expect(cartes.first()).toHaveAttribute("href", /^\/boutique\//);
+    // aucun titre répété : le mot de la navigation sert de titre
+    await expect(panneau.getByText("Collections", { exact: true })).toHaveCount(0);
+
+    // vers « Savoir-faire » : la feuille reste ouverte, seul son contenu change ; les étapes de confection
+    await savoir.hover();
+    await expect(savoir).toHaveAttribute("aria-expanded", "true");
+    await expect(collections).toHaveAttribute("aria-expanded", "false");
+    await expect(header).toHaveAttribute("data-passage", "true");
+    const etapes = nav.locator(`[id="${await savoir.getAttribute("aria-controls")}"]`);
+    await expect(etapes.getByRole("link", { name: "La sélection" })).toHaveAttribute("href", "/sur-commande");
+    await expect(etapes.locator(".site-nav__carte")).toHaveCount(5);
+    await expect(etapes.locator(".site-nav__prix")).toHaveCount(0);
+
+    // la souris quitte la navigation vers la page : tout s'efface ensemble
+    await page.mouse.move(720, 880, { steps: 6 });
+    await expect(savoir).toHaveAttribute("aria-expanded", "false");
+    await expect(header).not.toHaveAttribute("data-ouvert", /.*/);
+    await expect(etapes).toBeHidden();
+    await expect.poll(() => page.locator(".site-header__feuille").evaluate((el) => getComputedStyle(el).opacity)).toBe("0");
+
+    // une photo mène à sa pièce, et le menu se referme
+    await collections.hover();
+    await expect(collections).toHaveAttribute("aria-expanded", "true");
+    const premiere = cartes.first();
+    const adresse = (await premiere.getAttribute("href"))!;
+    await premiere.click();
+    await expect(page).toHaveURL(new RegExp(`${adresse}$`));
+    await expect(collections).toHaveAttribute("aria-expanded", "false");
   });
 
   test("au-dessus d'une section noire, le sous-menu s'ouvre sur le blanc avec la bande, texte à l'encre (20/12)", async ({ page }) => {
@@ -169,7 +236,7 @@ test.describe("En-tête de la maquette : logo centré, navigation centrée desso
     await expect(collections).toHaveAttribute("aria-expanded", "true");
     await expect(page.locator("html")).toHaveAttribute("data-ambiance", "sombre");
     const sous = nav.locator(`[id="${await collections.getAttribute("aria-controls")}"]`);
-    await expect.poll(() => sous.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe(blanc);
+    await expect.poll(() => page.locator(".site-header__feuille").evaluate((el) => getComputedStyle(el).backgroundColor)).toBe(blanc);
     await expect.poll(() => bande.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe(blanc);
     // les entrées et les sous-entrées se lisent sur le blanc comme sur une page blanche (encre et gris
     // taupe), plus en blanc sur noir

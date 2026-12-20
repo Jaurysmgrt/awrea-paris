@@ -261,6 +261,8 @@
   --verre-panneau-clair: blur(1.5rem) contrast(0.4) brightness(1.4); /* 24 px de flou */
   --verre-panneau-sombre: blur(1.5rem) contrast(0.82) brightness(0.32);
   --verre-voile-panneau: 72%;
+  /* voile du fond de la page derrière un menu déroulant de l'en-tête (« La vitrine », 20/12) */
+  --voile-menu: 72%;
   --goutte-x: 1.06;
   --goutte-y: 0.92;
 
