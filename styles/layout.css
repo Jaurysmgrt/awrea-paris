@@ -542,8 +542,50 @@
   .site-nav__nom {
     margin-top: var(--spacing-3xs);
   }
-  .site-nav__prix {
+  .site-nav__prix,
+  .site-nav__phrase {
     color: var(--fg-soft);
+  }
+  /* sous la photo d'une étape, sa phrase du document « sur-commande » (20/12 : « les images sont
+     rien », la phrase leur donne leur sens ; les titres seuls faisaient trop minimaliste) */
+  .site-nav__phrase {
+    display: block;
+    font-size: var(--text-step--1);
+    line-height: var(--leading-label);
+  }
+  /* survol de la vitrine (20/12, « qu'on voie vraiment qu'on passe dessus ») : sous la souris, la
+     photo s'approche lentement, comme sur les cartes de la boutique, et son nom, son prix ou sa
+     phrase passent à l'encre ; les autres photos pâlissent et leurs noms passent au gris taupe. Au survol d'un lien,
+     toute la rangée pâlit un peu : le regard reste sur le lien, les autres liens s'estompent. Sans
+     souris, rien ne change ; animations apaisées : la photo pâlit sans s'approcher. */
+  @media (hover: hover) {
+    .site-nav__photo {
+      transition: opacity var(--dur-vif) var(--ease);
+    }
+    .site-nav__photo > img {
+      transition: scale var(--dur) var(--ease);
+    }
+    .site-nav__carte :is(.site-nav__nom, .site-nav__prix, .site-nav__phrase) {
+      transition: color var(--dur-vif) var(--ease);
+    }
+    .site-nav__carte:hover .site-nav__photo > img {
+      scale: 1.05;
+    }
+    .site-nav__carte:hover :is(.site-nav__nom, .site-nav__prix, .site-nav__phrase) {
+      color: var(--fg);
+    }
+    .site-nav__vitrine:has(.site-nav__carte:hover) .site-nav__carte:not(:hover) .site-nav__photo {
+      opacity: 0.4;
+    }
+    .site-nav__vitrine:has(.site-nav__carte:hover) .site-nav__carte:not(:hover) .site-nav__nom {
+      color: var(--fg-soft);
+    }
+    .site-nav__panneau:has(.site-nav__sub .link:hover) .site-nav__photo {
+      opacity: 0.6;
+    }
+    html[data-motion="reduce"] .site-nav__carte:hover .site-nav__photo > img {
+      scale: none;
+    }
   }
   /* menu ouvert : tout le haut de la page passe au blanc, texte à l'encre, au rythme de la feuille */
   html:not([data-mode="dark"]) .site-header[data-ouvert] {

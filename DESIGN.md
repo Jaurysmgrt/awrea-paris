@@ -149,12 +149,16 @@ au-dessus d'une section noire (mode Nuit inchangé). Depuis le 20/12 (« La vitr
 « fondu d'ensemble », choisie parmi plusieurs essais filmés), chaque menu déroulant est une feuille blanche
 pleine largeur : les liens en colonne à gauche (`--container-card`), puis une rangée de photos, les pièces
 de la boutique du plus petit prix au plus grand avec leur nom et leur prix (7 dès 1440 px, 5 dès 1024 px,
-3 en dessous), ou les cinq étapes de confection (3 sous 1024 px). Le mot survolé de la navigation sert de
+3 en dessous), ou les cinq étapes de confection avec leur nom et leur phrase du document « sur-commande »
+(3 sous 1024 px ; la phrase depuis le 20/12 : « les images sont rien », les titres seuls faisaient trop minimaliste). Le mot survolé de la navigation sert de
 titre, aucun titre répété. Ouverture après 120 ms de survol ; le haut de la page, la feuille et son contenu
 apparaissent d'un même fondu, sans mouvement (`--dur-panneau`) ; d'une entrée à l'autre, la feuille change
 seulement de hauteur et le contenu passe en fondu enchaîné ; tout s'efface ensemble (`--dur-vif`) ; un voile
-du fond de la page (`--voile-menu`, 72 %) éclaircit le reste de l'écran ; aucune photo ne s'estompe au
-survol. Réglage dans l'Édition : `vitrine` (`pieces` ou `etapes`, `nombre`) sur l'entrée de
+du fond de la page (`--voile-menu`, 72 %) éclaircit le reste de l'écran. Survol (20/12, « qu'on voie vraiment
+qu'on passe dessus ») : la photo sous la souris s'approche lentement (×1,05 en `--dur`), son nom et son prix
+passent à l'encre, les autres photos pâlissent (40 %) et leurs noms passent au gris taupe ; au survol d'un
+lien, toute la rangée pâlit un peu (60 %) et les autres liens s'estompent ; animations apaisées : la photo
+pâlit sans s'approcher. Réglage dans l'Édition : `vitrine` (`pieces` ou `etapes`, `nombre`) sur l'entrée de
 `navigation.json` ; photos chargées une fois la page prête, jamais sur téléphone. Détail, références et écarts aux maquettes : `docs/DIRECTION-ARTISTIQUE-LUXE.md`.
 Demande du 06/12 : vrai verre liquide transparent sur la bulle « Une question ? » (`--verre-liquide-*`,
 ton selon ce qui passe dessous), et nulle part ailleurs ; le cœur des cartes seul sur la photo, sans

@@ -183,6 +183,12 @@ test.describe("En-tête de la maquette : logo centré, navigation centrée desso
     await expect(cartes.first()).toHaveAttribute("href", /^\/boutique\//);
     // aucun titre répété : le mot de la navigation sert de titre
     await expect(panneau.getByText("Collections", { exact: true })).toHaveCount(0);
+    // au survol d'une photo, elle s'approche, son nom passe à l'encre et les autres pâlissent (20/12)
+    await cartes.nth(1).hover();
+    await expect.poll(() => cartes.nth(0).locator(".site-nav__photo").evaluate((el) => getComputedStyle(el).opacity)).toBe("0.4");
+    await expect.poll(() => cartes.nth(1).locator(".site-nav__photo").evaluate((el) => getComputedStyle(el).opacity)).toBe("1");
+    await expect.poll(() => cartes.nth(1).locator(".site-nav__photo img").evaluate((el) => getComputedStyle(el).scale)).toBe("1.05");
+    await expect(collections).toHaveAttribute("aria-expanded", "true");
 
     // vers « Savoir-faire » : la feuille reste ouverte, seul son contenu change ; les étapes de confection
     await savoir.hover();
@@ -193,6 +199,9 @@ test.describe("En-tête de la maquette : logo centré, navigation centrée desso
     await expect(etapes.getByRole("link", { name: "La sélection" })).toHaveAttribute("href", "/sur-commande");
     await expect(etapes.locator(".site-nav__carte")).toHaveCount(5);
     await expect(etapes.locator(".site-nav__prix")).toHaveCount(0);
+    // sous chaque photo d'étape, sa phrase du document « sur-commande » (20/12)
+    await expect(etapes.locator(".site-nav__phrase")).toHaveCount(5);
+    await expect(etapes.locator(".site-nav__phrase").first()).not.toBeEmpty();
 
     // la souris quitte la navigation vers la page : tout s'efface ensemble
     await page.mouse.move(720, 880, { steps: 6 });

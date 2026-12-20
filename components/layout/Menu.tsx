@@ -73,11 +73,13 @@ export interface NavEntry extends NavLink {
   vitrine?: NavVitrine;
 }
 
-/** Une photo de la vitrine : une pièce (nom et prix) ou une étape (son nom). */
+/** Une photo de la vitrine : une pièce (nom et prix) ou une étape (son nom et sa phrase). */
 export interface VitrineCarte {
   href: string;
   nom: string;
   prix?: number;
+  /** la phrase de l'étape (« L’art du geste. »), tirée du document « sur-commande » (20/12) */
+  phrase?: string;
   image: Image;
 }
 
@@ -221,6 +223,7 @@ function Vitrine({ cartes, etapes, onDone }: { cartes: VitrineCarte[]; etapes: b
             <Media image={c.image} ratio={etapes ? "look" : "portrait"} sizes={VITRINE.sizes} eager decorative className="site-nav__photo" />
             <span className="site-nav__nom">{c.nom}</span>
             {c.prix !== undefined ? <Price amount={c.prix} className="site-nav__prix" /> : null}
+            {c.phrase ? <span className="site-nav__phrase">{c.phrase}</span> : null}
           </Link>
         </li>
       ))}

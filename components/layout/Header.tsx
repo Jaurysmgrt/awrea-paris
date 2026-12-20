@@ -37,7 +37,7 @@ export async function Header() {
     const etapes = surCommande?.etapes?.frise ?? [];
     const href = v.href ?? entry.sousMenu.find((s) => s.href)?.href ?? "/";
     return etapes
-      .flatMap((e) => (e.image ? [{ href, nom: e.nom, image: e.image }] : []))
+      .flatMap((e) => (e.image ? [{ href, nom: e.nom, phrase: e.titre, image: e.image }] : []))
       .slice(0, v.nombre ?? 5);
   });
 
