@@ -369,65 +369,226 @@
   [aria-expanded="true"] > .chevron {
     rotate: 180deg;
   }
-  /* menu déroulant (refonte du 05/12) : une bande pleine largeur juste sous la navigation, les
-     sous-entrées sur une seule ligne centrée ; aucun cadre, aucun filet. Elle se déplie vers le
-     bas en un geste rapide. Toujours sur le blanc, texte à l'encre (choix de la créatrice du 20/12,
-     « la barre noire des sous-menus, on peut pas faire autre chose ? »), même au-dessus d'une
-     section noire ; en mode Nuit, sur le noir de la page. */
-  .site-nav__sub {
-    --fg: var(--page-fg);
-    --fg-soft: var(--page-fg-soft);
+  /* menu déroulant, « La vitrine » (choix de la créatrice du 20/12, version A, « fondu d'ensemble ») :
+     une feuille blanche pleine largeur sous la navigation, les liens en colonne à gauche, puis une
+     rangée de photos (les pièces, du plus petit prix au plus grand, avec leur nom et leur prix ; ou
+     les étapes de confection). Le mot survolé de la navigation sert de titre : aucun titre répété.
+     Le haut de la page (logo et bande), la feuille et son contenu apparaissent ensemble, d'un seul
+     fondu, sans aucun mouvement (--dur-panneau) ; d'une entrée à l'autre, la feuille change
+     seulement de hauteur et son contenu passe en fondu enchaîné ; à la fermeture, tout s'efface
+     ensemble (--dur-vif). Toujours sur le blanc, texte à l'encre (20/12), même au-dessus d'une
+     section noire ou du film de l'accueil ; en mode Nuit, sur le noir de la page. Derrière, un voile
+     du fond de la page éclaircit le reste de l'écran. Aucun cadre, aucun filet. */
+  .site-header__feuille,
+  .site-nav__panneau {
     position: absolute;
     top: 100%;
     left: 0;
     right: 0;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: var(--spacing-3xs) var(--spacing-l);
-    padding: var(--spacing-xs) var(--spacing-gutter);
-    background: var(--bg);
+  }
+  /* la feuille : une seule surface pour toutes les entrées, qui prend la hauteur du menu ouvert
+     (--feuille-h, mesurée par components/layout/Menu.tsx) */
+  .site-header__feuille {
+    height: var(--feuille-h, 0);
+    background-color: var(--bg);
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity var(--dur-vif) var(--ease),
+      visibility 0s linear var(--dur-vif);
+  }
+  .site-header[data-ouvert] .site-header__feuille {
+    opacity: 1;
+    visibility: visible;
+    transition:
+      opacity var(--dur-panneau) var(--ease),
+      visibility 0s;
+  }
+  .site-header[data-ouvert][data-passage] .site-header__feuille {
+    transition:
+      height var(--dur-panneau) var(--ease),
+      visibility 0s;
+  }
+  /* le voile sur le reste de la page, sous l'en-tête */
+  .site-header::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    height: 100vh;
+    z-index: -1;
+    pointer-events: none;
+    background-color: color-mix(in oklab, var(--bg) var(--voile-menu), transparent);
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity var(--dur-vif) var(--ease),
+      visibility 0s linear var(--dur-vif);
+  }
+  .site-header[data-ouvert]::after {
+    opacity: 1;
+    visibility: visible;
+    transition:
+      opacity var(--dur-panneau) var(--ease),
+      visibility 0s;
+  }
+  /* le contenu d'un menu : posé sur la feuille, il apparaît et s'efface avec elle */
+  .site-nav__panneau {
+    --fg: var(--page-fg);
+    --fg-soft: var(--page-fg-soft);
+    display: grid;
+    grid-template-columns: var(--container-card) minmax(0, 1fr);
+    column-gap: var(--spacing-l);
+    align-items: start;
+    padding-block: var(--spacing-m) var(--spacing-l);
+    /* aligné sur la grille de la page, même sur un très grand écran */
+    padding-inline: max(var(--spacing-gutter), calc((100% - var(--container-max)) / 2 + var(--spacing-gutter)));
     color: var(--fg);
     opacity: 0;
     visibility: hidden;
-    clip-path: inset(0 0 100% 0);
+    pointer-events: none;
     transition:
       opacity var(--dur-vif) var(--ease),
-      clip-path var(--dur-vif) var(--ease),
       visibility 0s linear var(--dur-vif);
   }
-  /* sous-entrées d'un cran plus discrètes que les entrées (finitions du 06/12) : 16 px et gris,
-     l'encre au survol, au clavier et pour la page en cours ; la bande se lit comme un second niveau */
-  .site-nav__sub .link {
-    font-size: var(--text-step--1);
-    color: var(--fg-soft);
-    transition: color var(--dur-vif) var(--ease);
+  .site-nav__panneau[data-open="true"] {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition:
+      opacity var(--dur-panneau) var(--ease),
+      visibility 0s;
   }
-  .site-nav__sub .link:is(:hover, :focus-visible, [aria-current="page"]) {
-    color: var(--fg);
+  /* d'une entrée à l'autre : l'ancien contenu s'efface, puis le nouveau apparaît */
+  .site-header[data-passage] .site-nav__panneau:not([data-open="true"]) {
+    transition:
+      opacity calc(var(--dur-vif) / 2) var(--ease),
+      visibility 0s linear calc(var(--dur-vif) / 2);
   }
-  html:not([data-mode="dark"]) .site-nav__sub {
+  .site-header[data-passage] .site-nav__panneau[data-open="true"] {
+    transition:
+      opacity var(--dur-vif) var(--ease) calc(var(--dur-vif) / 2),
+      visibility 0s;
+  }
+  html:not([data-mode="dark"]) :is(.site-header__feuille, .site-nav__panneau) {
     --bg: var(--color-ivory);
     --fg: var(--color-ink);
     --fg-soft: var(--color-ink-soft);
   }
-  /* sous-menu ouvert au-dessus d'une section noire : la bande de navigation passe au blanc avec
-     lui, d'un seul tenant (hors film de l'accueil, où la bande reste posée sur l'image) */
-  html:not([data-mode="dark"]) .site-header:is([data-compact="true"], :not([data-accueil="true"])):has(.site-nav__sub[data-open="true"]) .site-header__band {
+  html:not([data-mode="dark"]) .site-header::after {
+    --bg: var(--color-ivory);
+  }
+  /* les liens, en colonne, à l'encre ; au survol, les autres s'estompent (règle du survol, plus bas) */
+  .site-nav__sub {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    /* le premier lien s'aligne sur le haut des photos */
+    margin-top: calc(-1 * var(--spacing-2xs));
+  }
+  /* à l'encre, même quand la souris est sur une entrée de la navigation (la règle du survol
+     estompe les autres liens de l'en-tête) ; au survol d'un de ces liens, seuls les autres liens du
+     menu s'estompent */
+  .site-header .site-nav__panneau[data-open] .site-nav__sub > li > .link {
+    color: var(--fg);
+  }
+  .site-header .site-nav__panneau[data-open]:has(.site-nav__sub .link:hover) .site-nav__sub > li > .link:not(:hover) {
+    color: var(--fg-soft);
+  }
+  /* la rangée de photos : sept pièces ou cinq étapes sur grand écran, moins sur un écran plus étroit,
+     pour que chaque photo garde une taille lisible */
+  .site-nav__vitrine {
+    --colonnes: 3;
+    display: grid;
+    grid-template-columns: repeat(var(--colonnes), minmax(0, 1fr));
+    gap: var(--spacing-xs);
+  }
+  .site-nav__vitrine > li:nth-child(n + 8) {
+    display: none;
+  }
+  @media (max-width: 63.99rem) {
+    .site-nav__vitrine > li:nth-child(n + 4) {
+      display: none;
+    }
+  }
+  @media (min-width: 64rem) {
+    .site-nav__vitrine {
+      --colonnes: 5;
+    }
+    .site-nav__vitrine > li:nth-child(n + 6) {
+      display: none;
+    }
+  }
+  @media (min-width: 90rem) {
+    .site-nav__vitrine:not(.site-nav__vitrine--etapes) {
+      --colonnes: 7;
+    }
+    .site-nav__vitrine:not(.site-nav__vitrine--etapes) > li:nth-child(n + 6):nth-child(-n + 7) {
+      display: block;
+    }
+  }
+  .site-nav__carte {
+    display: block;
+    color: var(--fg);
+  }
+  .site-nav__nom,
+  .site-nav__prix {
+    display: block;
+    font-size: var(--text-step--1);
+    line-height: var(--leading-label);
+  }
+  .site-nav__nom {
+    margin-top: var(--spacing-3xs);
+  }
+  .site-nav__prix {
+    color: var(--fg-soft);
+  }
+  /* menu ouvert : tout le haut de la page passe au blanc, texte à l'encre, au rythme de la feuille */
+  html:not([data-mode="dark"]) .site-header[data-ouvert] {
+    color: var(--color-ink);
+  }
+  html:not([data-mode="dark"]) .site-header[data-ouvert] :is(.site-header__top, .site-header__band) {
     --bg: var(--color-ivory);
     --fg: var(--color-ink);
     --fg-soft: var(--color-ink-soft);
     background-color: var(--bg);
-    color: var(--fg);
   }
-  .site-nav__sub[data-open="true"] {
-    opacity: 1;
-    visibility: visible;
-    clip-path: inset(0 0 0 0);
-    transition:
-      opacity var(--dur-vif) var(--ease),
-      clip-path var(--dur-vif) var(--ease),
-      visibility 0s;
+  html[data-mode="dark"] .site-header[data-ouvert] {
+    color: var(--page-fg);
+  }
+  html[data-mode="dark"] .site-header[data-ouvert] :is(.site-header__top, .site-header__band) {
+    --fg: var(--page-fg);
+    --fg-soft: var(--page-fg-soft);
+    background-color: var(--bg);
+  }
+  /* le haut de la page change de couleur exactement au rythme de la feuille : à l'ouverture
+     (--dur-panneau) comme à la fermeture (--dur-vif, data-fermeture), sans aucun à-coup */
+  .site-header[data-ouvert] {
+    transition-duration: var(--dur-panneau);
+  }
+  .site-header[data-fermeture] {
+    transition-duration: var(--dur-vif);
+  }
+  .site-header[data-ouvert] :is(.site-header__top, .site-header__band) {
+    transition: background-color var(--dur-panneau) var(--ease);
+  }
+  .site-header[data-fermeture] :is(.site-header__top, .site-header__band) {
+    transition: background-color var(--dur-vif) var(--ease);
+  }
+  .site-header[data-ouvert] .site-header__inner .link:not(.site-nav__panneau .link) {
+    transition: color var(--dur-panneau) var(--ease);
+  }
+  .site-header[data-fermeture] .site-header__inner .link:not(.site-nav__panneau .link) {
+    transition: color var(--dur-vif) var(--ease);
+  }
+  /* menu ouvert : son entrée reste à l'encre, comme un titre, les autres en gris taupe */
+  .site-header[data-ouvert] .site-nav__list > .site-nav__item > .link:not([aria-expanded="true"], :hover) {
+    color: var(--fg-soft);
+  }
+  .site-header[data-ouvert] .site-nav__list > .site-nav__item > .link[aria-expanded="true"] {
+    color: var(--fg);
   }
 
   /* ============================================================== MENU

@@ -63,7 +63,8 @@ base, compilation et parcours Playwright doivent être verts.
   posent une fois (jamais en animations apaisées). Demande du 19/12, précisée le 20/12 (« le blanc
   n'était pas assez blanc ») : le blanc cassé devient un blanc pur, les noirs et les gris pierre
   restent ; menu toujours blanc sur le film de l'accueil, sous-menus toujours sur le blanc (bande
-  comprise, même au-dessus d'une section noire ; mode Nuit inchangé). Demande du 14/12 (« je veux plus de traits du
+  comprise, même au-dessus d'une section noire ; mode Nuit inchangé), en « vitrine » depuis le 20/12 (liens
+  à gauche, photos des pièces par prix ou des étapes, un seul fondu ; `DESIGN.md`). Demande du 14/12 (« je veux plus de traits du
   tout ») : aucun filet ni soulignement sur le site public, hors champs à remplir ; la page en cours
   et le survol se lisent par la couleur (l'entrée visée ou en cours à l'encre, les autres en gris
   taupe), les liens d'une phrase en gris taupe (à l'encre dans un petit texte gris). L'Atelier garde

@@ -6,7 +6,8 @@
       "sousMenu": [
         { "label": "The making, step by step", "href": "/sur-commande" },
         { "label": "The craftsmanship in detail", "href": "/atelier" }
-      ]
+      ],
+      "vitrine": { "type": "etapes", "href": "/sur-commande" }
     },
     {
       "label": "Collections",
@@ -14,7 +15,8 @@
         { "label": "Hypnotic Lace", "href": "/collections/hypnotic-lace" },
         { "label": "All collections", "href": "/collections" },
         { "label": "Search for a piece", "href": "/recherche", "type": "recherche" }
-      ]
+      ],
+      "vitrine": { "type": "pieces", "nombre": 7 }
     },
     { "label": "Contact", "href": "/contact" }
   ],
