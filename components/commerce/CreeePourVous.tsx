@@ -1,12 +1,13 @@
 import Link from "@/components/ui/Link";
+import { Icon, isIconName } from "@/components/ui/Icon";
 import s from "./CreeePourVous.module.css";
 
 /**
  * « Créée pour vous » : la pièce faite sur demande, expliquée sur sa fiche, juste sous le bouton
  * d'ajout au panier (cahier de la créatrice du 23/11). Un titre court, une phrase, trois repères
  * (confectionnée une à une, son numéro de création, vérifiée avant son départ : la pièce unique, 14/12),
- * en mots seuls depuis le 20/12 (« les petites icônes font trop IA » : comme sur les fiches des
- * grandes maisons, aucun pictogramme) ; puis le délai de confection de la pièce, dit une seule fois sur la fiche
+ * chacun avec sa petite icône (ciseaux, étiquette, coche ; l'horloge pour le délai), au trait un peu
+ * plus appuyé que celui de l'en-tête (choix de la créatrice du 20/12, à la place du losange) ; puis le délai de confection de la pièce, dit une seule fois sur la fiche
  * (`data-delai`) et jamais présenté comme le délai total ; enfin un lien discret vers les étapes de
  * la page Savoir-faire (/sur-commande#etapes). Compact : rien n'y est replié, rien n'y est ajouté.
  * Textes : documents « fiche-piece » (pourVous, surDemande.lien) et « catalogue » (surDemande.fiche).
@@ -25,12 +26,14 @@ export function CreeePourVous({ t, delai, lien }: { t: TextesCreeePourVous; dela
       <ul className={s.points}>
         {t.points.map((p) => (
           <li key={p.texte} className={s.point}>
-            {p.texte}
+            {isIconName(p.icon) ? <Icon name={p.icon} className="icone" /> : null}
+            <span>{p.texte}</span>
           </li>
         ))}
       </ul>
       <p className={`t-note t-left ${s.delai}`} data-delai>
-        {delai}
+        <Icon name="horloge" className="icone" />
+        <span>{delai}</span>
       </p>
       <p className={s.lien}>
         <Link href="/sur-commande#etapes" className="link">

@@ -31,13 +31,15 @@ export const paths = {
   enveloppe: "M3.5 6h17v12h-17zM3.5 6.5L12 13l8.5-6.5",
   cintre: "M10 6a2 2 0 1 1 2 2v2M12 10l-8.5 7h17z",
   aiguille: "M4.5 19.5L17 7M17 7l1.6-1.6a1.4 1.4 0 0 1 2 2L19 9zM19.8 6.4c1.2 3.6-1.6 6.1-5.6 7.6S8 17.6 9.5 20",
+  // l'étiquette de la pièce, pour son numéro de création (bloc « Créée pour vous », 20/12)
+  etiquette: "M3.5 12.5L12 4h8v8l-8.5 8.5zM17 8a1 1 0 1 1-2 0a1 1 0 1 1 2 0z",
   domicile: "M4 11l8-6.5 8 6.5M6 9.5V19.5h12V9.5M10 19.5v-5h4v5",
 } as const;
 
 export type IconName = keyof typeof paths;
 
 /** Icônes de couture : leurs courbes demandent des extrémités et des angles arrondis. */
-export const ROUND = new Set<IconName>(["coeur", "ciseaux", "horloge", "colis", "coche", "etoffe", "regle", "enveloppe", "cintre", "aiguille", "domicile"]);
+export const ROUND = new Set<IconName>(["coeur", "ciseaux", "horloge", "colis", "coche", "etoffe", "regle", "enveloppe", "cintre", "aiguille", "domicile", "etiquette"]);
 
 /** Vrai pour un nom d'icône connu (icônes choisies dans un document de contenu). */
 export const isIconName = (name: unknown): name is IconName => typeof name === "string" && Object.hasOwn(paths, name);

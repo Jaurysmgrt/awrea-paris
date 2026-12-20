@@ -329,10 +329,13 @@
   }
 
   /* ================================================== 6. LOUPE DENTELLE */
+  /* le doigt fait défiler la page et glisse d'une photo à l'autre (pan-x) : avec pan-y seul, la
+     photo de détail, dernière du carrousel du téléphone, empêchait de revenir aux précédentes
+     (20/12). La loupe ne s'ouvre qu'après un appui tenu, qui bloque alors le défilement. */
   .loupe__stage {
     position: relative;
     cursor: none;
-    touch-action: pan-y;
+    touch-action: pan-x pan-y;
     -webkit-touch-callout: none;
     user-select: none;
   }
