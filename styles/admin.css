@@ -586,6 +586,54 @@
     border-radius: var(--radius-soft);
     background: var(--media-bg);
   }
+  /* couleurs d'une pièce (PieceCouleurs, 20/12) : la pastille, le nom, les gestes ; puis les
+     photos de la couleur, à cocher */
+  .piece-couleurs {
+    display: grid;
+    gap: var(--spacing-m);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .piece-couleurs__couleur {
+    padding-bottom: var(--spacing-m);
+    border-bottom: var(--border-width-hair) solid var(--line);
+  }
+  .piece-couleurs__tete {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: var(--spacing-s);
+  }
+  .piece-couleurs__tete .pastille__teinte {
+    margin-bottom: var(--spacing-2xs);
+  }
+  .piece-couleurs__gestes {
+    display: flex;
+    gap: var(--spacing-xs);
+  }
+  .piece-couleurs__photos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, calc(var(--spacing-2xl) * 2.5));
+    gap: var(--spacing-s);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .piece-couleurs__photo {
+    display: grid;
+    gap: var(--spacing-3xs);
+    cursor: pointer;
+  }
+  .piece-couleurs__photo img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border-radius: var(--radius-soft);
+    background: var(--media-bg);
+  }
+
   /* composition d'une pièce (PieceFiche) : la matière, son pourcentage, le geste pour la retirer */
   .fiche-matieres {
     display: grid;

@@ -15,6 +15,7 @@ import { boutiqueReelle } from "@/lib/config/boutique";
 import { longestLeadTime, MAX_PER_LINE, overLineLimit } from "./availability";
 import { earliestGiftDate, latestGiftDate } from "./international";
 import type { Cart, Product } from "./types";
+import { imagesCouleur, trouverVariante } from "./couleurs";
 
 export const CART_COOKIE = "awrea_cart";
 const MAX_AGE = 60 * 60 * 24 * 30;
@@ -66,29 +67,25 @@ export class CartError extends Error {
 
 /* ------------------------------------------------------------------- DÉMO */
 
-function findVariant(products: Product[], variantId: string) {
-  for (const p of products) {
-    const v = p.variants.find((x) => x.id === variantId);
-    if (v) return { p, v };
-  }
-  return null;
-}
+/** Pièce, taille et couleur d'une référence (les couleurs ont leurs propres références). */
+const findVariant = (products: Product[], variantId: string) => trouverVariante(products, variantId);
 
 export function computeDemoCart(state: DemoState, products: Product[]): Cart {
   const lines = state.l
     .map((l) => {
       const found = findVariant(products, l.v);
       if (!found) return null;
-      const { p, v } = found;
+      const { p, v, couleur } = found;
       return {
         id: v.id,
         variantId: v.id,
         productHandle: p.handle,
         title: p.title,
         size: v.size,
+        ...(couleur ? { color: couleur } : {}),
         quantity: l.q,
         unitPrice: p.price,
-        image: p.images[0],
+        image: imagesCouleur(p, couleur)[0] ?? p.images[0],
         leadTime: p.leadTime,
       };
     })

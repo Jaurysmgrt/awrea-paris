@@ -15,7 +15,8 @@ import { aCompleter, adresseDeCopie, erreurComposition, FICHE_MAX, LIBELLE_STATU
 import { CATALOGUE_TRANSLATIONS_DOC, type CatalogueTranslations } from "./translations";
 import { DEFAULT_LOCALE, LOCALES } from "@/lib/edition/config";
 import { draftOf, publishContent, publishedDoc, saveDraftContent } from "@/lib/edition/store";
-import type { Category, Image, LeadTime, Material, Product, Size } from "./types";
+import type { Category, CouleurPiece, Image, LeadTime, Material, Product, Size } from "./types";
+import { COULEURS_MAX, NOM_TEINTE } from "./couleurs";
 
 export type { StatutPiece };
 
@@ -47,6 +48,8 @@ export interface PieceAtelier {
   fit: string;
   model: string;
   seo: { title: string; description: string };
+  /** couleurs proposées sur la fiche (pastilles), avec les photos de chacune */
+  couleurs: CouleurPiece[];
   statut: StatutPiece;
 }
 
@@ -91,6 +94,7 @@ function depuisProduit(p: Product, statut: StatutPiece): PieceAtelier {
     fit: p.fit,
     model: p.model,
     seo: p.seo,
+    couleurs: p.couleurs ?? [],
     statut,
   };
 }
@@ -384,4 +388,40 @@ export async function changerPhotos(handle: string, c: ChangementPhotos): Promis
           ? `${p.title} : nouvelle photo principale`
           : `${p.title} : texte de la photo enregistré`;
   return { title: p.title, summary: traductions ? summary : `${summary}. Les textes anglais des photos sont à relire dans l’Édition.` };
+}
+
+/**
+ * Supprimer une pièce en brouillon (demande du 20/12 : « quand on fait un brouillon il n'y a pas
+ * l'option supprimer »). Seul un brouillon se supprime : une pièce en ligne ou archivée passe
+ * d'abord en brouillon. La pièce quitte l'Atelier ; son adresse reste prise, pour qu'une nouvelle
+ * pièce n'hérite jamais de ses réglages.
+ */
+export async function supprimerBrouillon(handle: string): Promise<{ title: string; summary: string }> {
+  const p = await lirePiece(handle);
+  if (!p) throw new CatalogueError("Cette pièce n’existe pas.");
+  if (p.statut !== "brouillon") throw new CatalogueError("Seule une pièce en brouillon peut être supprimée : passez-la d’abord en brouillon.");
+  const retirees = (await kv.get<string[]>(DEMO_KEYS.removed)) ?? [];
+  if (!retirees.includes(handle)) await kv.set(DEMO_KEYS.removed, [...retirees, handle]);
+  rafraichirCatalogue(handle);
+  return { title: p.title, summary: `${p.title} : brouillon supprimé` };
+}
+
+/**
+ * Couleurs d'une pièce, depuis sa fiche dans l'Atelier (20/12 : « qu'on puisse le mettre si on en
+ * a envie sur des fiches dans l'Atelier »). Chaque couleur dit quelles photos la montrent ; la
+ * première couleur garde les références des tailles. Moins de deux couleurs : aucune pastille.
+ */
+export async function changerCouleurs(handle: string, couleurs: CouleurPiece[]): Promise<{ title: string; summary: string }> {
+  const p = await lirePiece(handle);
+  if (!p) throw new CatalogueError("Cette pièce n’existe pas.");
+  if (couleurs.length > COULEURS_MAX) throw new CatalogueError(`${COULEURS_MAX} couleurs au plus par pièce.`);
+  if (new Set(couleurs.map((c) => c.teinte)).size !== couleurs.length) throw new CatalogueError("Chaque couleur ne peut être choisie qu’une fois.");
+  const photos = new Set(p.images.map((im) => im.src));
+  if (couleurs.some((c) => c.photos.some((src) => !photos.has(src)))) throw new CatalogueError("Une photo n’est plus sur la pièce : rechargez la page.");
+  const propres = couleurs.map((c) => ({ teinte: c.teinte, photos: [...new Set(c.photos)] }));
+  const patches = (await kv.get<Record<string, Partial<Product>>>(DEMO_KEYS.patches)) ?? {};
+  await kv.set(DEMO_KEYS.patches, { ...patches, [handle]: { ...(patches[handle] ?? {}), couleurs: propres } });
+  rafraichirCatalogue(handle);
+  const summary = propres.length >= 2 ? `${p.title} : couleurs ${propres.map((c) => NOM_TEINTE[c.teinte].toLowerCase()).join(", ")}` : `${p.title} : une seule couleur, aucune pastille sur la fiche`;
+  return { title: p.title, summary };
 }

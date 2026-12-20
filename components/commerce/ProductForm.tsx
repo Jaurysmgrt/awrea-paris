@@ -13,6 +13,8 @@ import { useLocale } from "@/components/providers/LocaleProvider";
 import { formatPrice } from "@/lib/format";
 import { delaiText, fill, type CatalogueTexts } from "@/lib/commerce/texts";
 import { prefersReducedMotion } from "@/lib/motion";
+import { variantesCouleur } from "@/lib/commerce/couleurs";
+import { ChoixCouleur, useCouleur } from "./Couleur";
 
 /**
  * Commande d'une pièce créée sur demande : le délai de fabrication d'abord, bien visible, puis le
@@ -33,13 +35,18 @@ export function ProductForm({ product, stickyBar = false, aide }: { product: Pro
   const actionsRef = useRef<HTMLDivElement>(null);
   const [barVisible, setBarVisible] = useState(false);
   const delai = delaiText(t, product.leadTime);
+  // la couleur choisie sur la fiche (pastilles sous les tailles) : sa référence pour cette taille
+  const { teinte, couleurs } = useCouleur();
 
   const add = async () => {
     if (!variant) {
       setShowError(true);
       return;
     }
-    await dispatch({ type: "add", variantId: variant.id }, { openAfter: true, announce: fill(t.achat.annonceTaille, { piece: product.title, taille: variant.size }) });
+    const ref = variantesCouleur(product, teinte).find((x) => x.size === variant.size) ?? variant;
+    const taille = variant.size === "TU" ? t.taille.unique : variant.size;
+    const announce = teinte && couleurs.length ? fill(t.couleurs.annonce, { piece: product.title, taille, couleur: t.couleurs.noms[teinte] }) : fill(t.achat.annonceTaille, { piece: product.title, taille: variant.size });
+    await dispatch({ type: "add", variantId: ref.id }, { openAfter: true, announce });
   };
 
   // barre d'achat : visible tant que les boutons principaux sont hors de l'écran
@@ -96,6 +103,8 @@ export function ProductForm({ product, stickyBar = false, aide }: { product: Pro
           {t.taille.trouver}
         </button>
       </div>
+      {/* pastilles des couleurs, sous les tailles (20/12) ; rien pour une pièce d'une seule couleur */}
+      <ChoixCouleur />
       {/* taille et mesures de la mannequin, données par la Maison (jamais inventées) : sous le choix
           de la taille, là où la cliente hésite (06/12) ; rien tant que la ligne est vide */}
       {product.model ? <p className="t-note t-left">{product.model}</p> : null}

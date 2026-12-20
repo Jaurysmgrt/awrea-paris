@@ -6,13 +6,14 @@
  */
 import type { Order } from "@/lib/commerce/types";
 import { logAction } from "./log";
+import { tailleEtCouleurFr } from "@/lib/commerce/couleurs";
 
 export async function onOrderCreated(order: Order) {
   await logAction({
     agent: "commandes-confection",
     kind: "commande",
     status: "info",
-    summary: `Nouvelle commande ${order.number} : ${order.lines.map((l) => `${l.title} (${l.size})`).join(", ")}`,
+    summary: `Nouvelle commande ${order.number} : ${order.lines.map((l) => `${l.title} (${tailleEtCouleurFr(l.size, l.color)})`).join(", ")}`,
     target: { type: "order", id: order.id, label: order.number },
   });
 }

@@ -32,6 +32,7 @@ import { usePrivilege } from "./usePrivilege";
 import { PrivilegeAppareil } from "./PrivilegeAppareil";
 import { partCarteCadeau } from "@/lib/privilege/regles";
 import { useChampsManquants } from "@/components/ui/useChampsManquants";
+import { tailleEtCouleur } from "@/lib/commerce/couleurs";
 
 type Pay = "card" | "apple-pay" | "google-pay" | "paypal";
 
@@ -162,7 +163,7 @@ export function CheckoutForm({ paiement = "essai", stripeTest = false }: { paiem
                     <span className="t-body">{l.title}</span>
                     <span className="price">{formatPrice(l.unitPrice * l.quantity, locale)}</span>
                   </div>
-                  <p className="t-label t-soft">{fill(t.ligne, { taille: l.size, n: l.quantity })}</p>
+                  <p className="t-label t-soft">{fill(t.ligne, { taille: tailleEtCouleur(l.size, l.color, tc.couleurs), n: l.quantity })}</p>
                   <p className="t-note t-left">{fill(t.delaiLigne, { delai: delaiText(tc, l.leadTime) })}</p>
                 </div>
               </li>

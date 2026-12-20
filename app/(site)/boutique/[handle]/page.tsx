@@ -28,6 +28,7 @@ import { ShareButton } from "@/components/commerce/ShareButton";
 import { pieceEnApercu } from "@/lib/commerce/apercu";
 import { ApercuBandeau } from "@/components/admin/ApercuBandeau";
 import s from "./fiche.module.css";
+import { CouleurProvider } from "@/components/commerce/Couleur";
 
 /**
  * Fiche d'une pièce, dans le langage de la maquette PAGE PRODUIT : photos aux angles arrondis
@@ -113,128 +114,131 @@ export default async function ProductPage({ params }: { params: Promise<{ handle
           <ViewTracker handle={product.handle} title={product.title} price={product.price} collection={product.collection} />
         </>
       )}
-      <Section theme="ivory" className="product">
-        {apercu ? (
-          <div className="container">
-            <ApercuBandeau handle={product.handle} statut={apercu.statut} />
-          </div>
-        ) : null}
-        <div className="container product__grid">
-          <div className={`product__gallery ${s.galerie}`}>
-            <ProductGallery product={product} />
-          </div>
+      {/* couleur choisie : partagée par la galerie et le choix de la taille (20/12) */}
+      <CouleurProvider couleurs={product.couleurs}>
+        <Section theme="ivory" className="product">
+          {apercu ? (
+            <div className="container">
+              <ApercuBandeau handle={product.handle} statut={apercu.statut} />
+            </div>
+          ) : null}
+          <div className="container product__grid">
+            <div className={`product__gallery ${s.galerie}`}>
+              <ProductGallery product={product} />
+            </div>
 
-          <div className="product__info">
-            <div className="product__colonne stack-m" data-zone-achat>
-              <Breadcrumbs items={[{ name: tf.filAriane, path: "/boutique" }, { name: product.title, path: `/boutique/${product.handle}` }]} />
-              <header className={s.tete}>
-                {collection || product.isNew ? (
-                  <div className={s.surtitre}>
-                    {collection ? (
-                      <p className="eyebrow">
-                        <Link href={`/collections/${collection.handle}`} className="link-plain">
-                          {collection.title}
-                        </Link>
-                      </p>
-                    ) : null}
-                    {product.isNew ? <span className="badge">{t.nouveau}</span> : null}
+            <div className="product__info">
+              <div className="product__colonne stack-m" data-zone-achat>
+                <Breadcrumbs items={[{ name: tf.filAriane, path: "/boutique" }, { name: product.title, path: `/boutique/${product.handle}` }]} />
+                <header className={s.tete}>
+                  {collection || product.isNew ? (
+                    <div className={s.surtitre}>
+                      {collection ? (
+                        <p className="eyebrow">
+                          <Link href={`/collections/${collection.handle}`} className="link-plain">
+                            {collection.title}
+                          </Link>
+                        </p>
+                      ) : null}
+                      {product.isNew ? <span className="badge">{t.nouveau}</span> : null}
+                    </div>
+                  ) : null}
+                  <div className={s.identite}>
+                    <h1 className={s.nom}>{product.title}</h1>
+                    <Price amount={product.price} className="product__price" />
                   </div>
-                ) : null}
-                <div className={s.identite}>
-                  <h1 className={s.nom}>{product.title}</h1>
-                  <Price amount={product.price} className="product__price" />
-                </div>
-                <p className="t-lead">{product.tagline}</p>
-              </header>
+                  <p className="t-lead">{product.tagline}</p>
+                </header>
 
-              {apercu ? (
-                // aperçu : les tailles se voient, rien ne s'ajoute au panier
-                <fieldset disabled className="apercu-commande">
-                  <ProductForm product={product} aide={aideTaille} />
-                </fieldset>
-              ) : (
-                <DropGate drop={dropInfo}>
-                  <ProductForm product={product} stickyBar aide={aideTaille} />
-                </DropGate>
-              )}
+                {apercu ? (
+                  // aperçu : les tailles se voient, rien ne s'ajoute au panier
+                  <fieldset disabled className="apercu-commande">
+                    <ProductForm product={product} aide={aideTaille} />
+                  </fieldset>
+                ) : (
+                  <DropGate drop={dropInfo}>
+                    <ProductForm product={product} stickyBar aide={aideTaille} />
+                  </DropGate>
+                )}
 
-              {/* la pièce créée sur demande, juste sous le bouton (cahier du 23/11) : trois repères, le
-                  délai de confection, dit une seule fois sur la fiche, et le lien vers les étapes */}
-              <CreeePourVous t={tf.pourVous} delai={fill(t.surDemande.fiche, { delai })} lien={tf.surDemande.lien} />
+                {/* la pièce créée sur demande, juste sous le bouton (cahier du 23/11) : trois repères, le
+                    délai de confection, dit une seule fois sur la fiche, et le lien vers les étapes */}
+                <CreeePourVous t={tf.pourVous} delai={fill(t.surDemande.fiche, { delai })} lien={tf.surDemande.lien} />
 
-              <div className="product__details">
-                <details className="disclosure">
-                  <summary>{tf.sections.piece}</summary>
-                  <div className="disclosure__body prose">
-                    {product.description.map((d) => (
-                      <p key={d}>{d}</p>
-                    ))}
-                    {product.details.length ? (
-                      <ul>
-                        {product.details.map((d) => (
-                          <li key={d}>{d}</li>
-                        ))}
-                      </ul>
-                    ) : null}
-                    {/* « Coupe et taille » retirée (cahier du 10/11) : la coupe, le guide complet et le
-                        rendez-vous de conseil passent dans la fenêtre du guide des tailles ; la taille
-                        portée par la mannequin est sous le choix de la taille (ProductForm, 06/12) */}
-                  </div>
-                </details>
-                <details className="disclosure">
-                  <summary>{tf.sections.matieres}</summary>
-                  <div className="disclosure__body prose">
-                    {/* le titre « Composition » répond à celui de l'entretien (demande du 20/12) ; une
-                        matière détaillée par la Maison dit aussi ce qui la compose */}
-                    <h3>{tf.sections.composition}</h3>
-                    {product.materials.length ? (
-                      <ul className="liste-sans-puce">
-                        {product.materials.map((m) => (
-                          <li key={m.name}>{texteMatiere(m)}</li>
-                        ))}
-                      </ul>
-                    ) : (
-                      <p>{t.matieresACompleter}</p>
-                    )}
-                    {product.lining ? <p>{product.lining}</p> : null}
-                    {/* l'entretien, renseigné par la Maison depuis l'Atelier ; rien tant qu'il est vide */}
-                    {product.care.length ? (
-                      <>
-                        <h3>{tf.sections.entretien}</h3>
-                        <ul className="liste-sans-puce">
-                          {product.care.map((c) => (
-                            <li key={c}>{c}</li>
+                <div className="product__details">
+                  <details className="disclosure">
+                    <summary>{tf.sections.piece}</summary>
+                    <div className="disclosure__body prose">
+                      {product.description.map((d) => (
+                        <p key={d}>{d}</p>
+                      ))}
+                      {product.details.length ? (
+                        <ul>
+                          {product.details.map((d) => (
+                            <li key={d}>{d}</li>
                           ))}
                         </ul>
-                      </>
-                    ) : null}
-                  </div>
-                </details>
-                {/* le lien vers les étapes de confection est dans le bloc « Créée pour vous » */}
-                <Traceability product={product} />
-                <details className="disclosure">
-                  <summary>{tf.sections.livraison}</summary>
-                  <div className="disclosure__body prose">
-                    <p>
-                      {fill(t.surDemande.livraison, { delai })} {tf.livraison}
-                    </p>
-                    <p>
-                      {fill(tf.retours, { jours: shop.returnDays })} <Link href="/livraison-retours">{tf.conditions}</Link>.
-                    </p>
-                  </div>
-                </details>
-              </div>
-              <div className="product__foot">
-                <p className="t-label t-soft">
-                  {tf.categories[product.category]}
-                  {reference ? <> · {fill(tf.reference, { ref: reference })}</> : null}
-                </p>
-                <ShareButton title={`${product.title}, Awrea Paris`} text={product.tagline} path={`/boutique/${product.handle}`} />
+                      ) : null}
+                      {/* « Coupe et taille » retirée (cahier du 10/11) : la coupe, le guide complet et le
+                          rendez-vous de conseil passent dans la fenêtre du guide des tailles ; la taille
+                          portée par la mannequin est sous le choix de la taille (ProductForm, 06/12) */}
+                    </div>
+                  </details>
+                  <details className="disclosure">
+                    <summary>{tf.sections.matieres}</summary>
+                    <div className="disclosure__body prose">
+                      {/* le titre « Composition » répond à celui de l'entretien (demande du 20/12) ; une
+                          matière détaillée par la Maison dit aussi ce qui la compose */}
+                      <h3>{tf.sections.composition}</h3>
+                      {product.materials.length ? (
+                        <ul className="liste-sans-puce">
+                          {product.materials.map((m) => (
+                            <li key={m.name}>{texteMatiere(m)}</li>
+                          ))}
+                        </ul>
+                      ) : (
+                        <p>{t.matieresACompleter}</p>
+                      )}
+                      {product.lining ? <p>{product.lining}</p> : null}
+                      {/* l'entretien, renseigné par la Maison depuis l'Atelier ; rien tant qu'il est vide */}
+                      {product.care.length ? (
+                        <>
+                          <h3>{tf.sections.entretien}</h3>
+                          <ul className="liste-sans-puce">
+                            {product.care.map((c) => (
+                              <li key={c}>{c}</li>
+                            ))}
+                          </ul>
+                        </>
+                      ) : null}
+                    </div>
+                  </details>
+                  {/* le lien vers les étapes de confection est dans le bloc « Créée pour vous » */}
+                  <Traceability product={product} />
+                  <details className="disclosure">
+                    <summary>{tf.sections.livraison}</summary>
+                    <div className="disclosure__body prose">
+                      <p>
+                        {fill(t.surDemande.livraison, { delai })} {tf.livraison}
+                      </p>
+                      <p>
+                        {fill(tf.retours, { jours: shop.returnDays })} <Link href="/livraison-retours">{tf.conditions}</Link>.
+                      </p>
+                    </div>
+                  </details>
+                </div>
+                <div className="product__foot">
+                  <p className="t-label t-soft">
+                    {tf.categories[product.category]}
+                    {reference ? <> · {fill(tf.reference, { ref: reference })}</> : null}
+                  </p>
+                  <ShareButton title={`${product.title}, Awrea Paris`} text={product.tagline} path={`/boutique/${product.handle}`} />
+                </div>
               </div>
             </div>
           </div>
-        </div>
-      </Section>
+        </Section>
+      </CouleurProvider>
 
       <Section theme="ivory" className="section">
         <div className="container">
