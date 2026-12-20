@@ -300,6 +300,14 @@
     background: var(--accent);
     transform: translateY(-50%);
   }
+  /* liste sans puce (composition et entretien de la fiche, 20/12 : « enlever les bullet points, pas
+     besoin ») : chaque ligne au bord de son titre */
+  .prose ul.liste-sans-puce {
+    padding-left: 0;
+  }
+  .prose ul.liste-sans-puce li::before {
+    content: none;
+  }
   /* liens dans une phrase (14/12) : plus soulignés ; ils se distinguent du texte par le gris taupe
      (3:1 au moins contre le texte, 4,5:1 contre le fond, en mode Jour comme en mode Nuit : WCAG
      1.4.1 et 1.4.3) et reprennent l'encre au survol et au clavier */
@@ -1022,6 +1030,10 @@
   }
   .disclosure__body {
     padding-bottom: var(--spacing-m);
+  }
+  /* un volet qui s'ouvre sur un titre (Composition, 20/12) : le titre suit le volet de près */
+  .disclosure__body > :is(h2, h3):first-child {
+    margin-top: 0;
   }
   /* questions de la FAQ : petits titres en Cormorant Garamond (25 px sur 32 px, souvent sur plusieurs lignes) */
   .disclosure--question > summary {

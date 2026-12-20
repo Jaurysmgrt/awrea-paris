@@ -597,6 +597,33 @@
     align-items: end;
     gap: var(--spacing-s);
   }
+  /* une matière et, si la créatrice l'ouvre, son détail en fibres (20/12), en retrait sous elle */
+  .fiche-matieres__matiere {
+    display: grid;
+    gap: var(--spacing-s);
+  }
+  .fiche-matieres__gestes {
+    display: flex;
+    gap: var(--spacing-s);
+    align-items: end;
+  }
+  .fiche-fibres {
+    display: grid;
+    gap: var(--spacing-s);
+    margin: 0;
+    padding: 0 0 0 var(--spacing-m);
+    border: 0;
+    border-inline-start: var(--border-width-hair) solid var(--line);
+  }
+  /* sur téléphone, le nom de la matière garde la place : un pourcentage tient en trois chiffres */
+  @media (max-width: 47.99rem) {
+    .fiche-matieres__ligne {
+      grid-template-columns: minmax(0, 1fr) calc(var(--spacing-xs) * 4) auto;
+    }
+    .fiche-fibres {
+      padding-left: var(--spacing-s);
+    }
+  }
   .piece-infos {
     display: grid;
     gap: var(--spacing-s);

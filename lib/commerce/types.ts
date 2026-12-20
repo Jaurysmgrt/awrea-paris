@@ -44,9 +44,17 @@ export interface LeadTime {
   max: number;
 }
 
+/** Une fibre dans le détail d'une matière : la maille faite de 50 % polyester et 50 % élasthanne. */
+export interface Fibre {
+  name: string;
+  percent: number;
+}
+
 export interface Material {
   name: string;
   percent: number;
+  /** détail de la matière, 100 % au total ; absent quand la Maison ne le donne pas (demande du 20/12) */
+  fibres?: Fibre[];
 }
 
 /** Fiche de traçabilité : qui a fait quoi, où, en combien de temps, et d'où viennent les matières. */

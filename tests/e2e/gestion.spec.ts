@@ -120,6 +120,15 @@ test.describe("Tableau de bord Atelier et agents (mode démonstration)", () => {
       await fiche.getByRole("button", { name: "Ajouter une matière" }).click();
       await fiche.getByLabel("Matière 2", { exact: true }).fill("élasthanne");
       await fiche.getByLabel("Pourcentage de la matière 2", { exact: true }).fill("20");
+      // une matière se détaille en fibres, 100 % au total elles aussi (20/12)
+      await fiche.getByRole("button", { name: "Détailler dentelle" }).click();
+      await fiche.getByLabel("Fibre 1 de la matière 1", { exact: true }).fill("polyamide");
+      await fiche.getByLabel("Pourcentage de la fibre 1 de la matière 1", { exact: true }).fill("90");
+      await enregistrer.click();
+      await expect(fiche.getByRole("alert")).toContainText("il fait 90 %");
+      await fiche.getByRole("button", { name: "Ajouter une fibre à la matière 1" }).click();
+      await fiche.getByLabel("Fibre 2 de la matière 1", { exact: true }).fill("élasthanne");
+      await fiche.getByLabel("Pourcentage de la fibre 2 de la matière 1", { exact: true }).fill("10");
       // le tiret tapé en tête de ligne est retiré : la fiche fait la liste
       await fiche.getByLabel("Entretien", { exact: true }).fill("- Lavage à la main, à l’eau froide\nSéchage à plat");
       await enregistrer.click();
@@ -129,7 +138,8 @@ test.describe("Tableau de bord Atelier et agents (mode démonstration)", () => {
       await page.goto("/boutique/top-evina");
       const matieres = page.locator("details", { has: page.locator("summary", { hasText: "Composition & entretien" }) });
       await matieres.locator("summary").click();
-      await expect(matieres.getByRole("listitem").filter({ hasText: "80 % dentelle" })).toBeVisible();
+      await expect(matieres.getByRole("heading", { name: "Composition", exact: true })).toBeVisible();
+      await expect(matieres.getByRole("listitem").filter({ hasText: "80 % dentelle (90 % polyamide, 10 % élasthanne)" })).toBeVisible();
       await expect(matieres.getByRole("listitem").filter({ hasText: "20 % élasthanne" })).toBeVisible();
       await expect(matieres.getByRole("listitem").filter({ hasText: /^Lavage à la main, à l’eau froide$/ })).toBeVisible();
       await expect(matieres.getByText(/À COMPLÉTER/)).toHaveCount(0);

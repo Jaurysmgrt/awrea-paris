@@ -3,6 +3,7 @@ import Link from "@/components/ui/Link";
 import { OuvrirAssistante } from "@/components/assistant/OuvrirAssistante";
 import { getAllProducts, getCollection, getProduct, getProductsByHandles, getPublicProducts } from "@/lib/commerce";
 import { piecesVoisines } from "@/lib/commerce/voisines";
+import { texteMatiere } from "@/lib/commerce/statut-pieces";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { productSchema } from "@/lib/seo/schema";
 import { getLocale } from "@/lib/i18n/server";
@@ -183,12 +184,13 @@ export default async function ProductPage({ params }: { params: Promise<{ handle
                 <details className="disclosure">
                   <summary>{tf.sections.matieres}</summary>
                   <div className="disclosure__body prose">
+                    {/* le titre « Composition » répond à celui de l'entretien (demande du 20/12) ; une
+                        matière détaillée par la Maison dit aussi ce qui la compose */}
+                    <h3>{tf.sections.composition}</h3>
                     {product.materials.length ? (
-                      <ul>
+                      <ul className="liste-sans-puce">
                         {product.materials.map((m) => (
-                          <li key={m.name}>
-                            {m.percent} % {m.name.toLowerCase()}
-                          </li>
+                          <li key={m.name}>{texteMatiere(m)}</li>
                         ))}
                       </ul>
                     ) : (
@@ -199,7 +201,7 @@ export default async function ProductPage({ params }: { params: Promise<{ handle
                     {product.care.length ? (
                       <>
                         <h3>{tf.sections.entretien}</h3>
-                        <ul>
+                        <ul className="liste-sans-puce">
                           {product.care.map((c) => (
                             <li key={c}>{c}</li>
                           ))}

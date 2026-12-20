@@ -3,11 +3,12 @@
   "sections": {
     "piece": "Description",
     "matieres": "Composition & entretien",
+    "composition": "Composition",
     "entretien": "Entretien",
     "livraison": "Livraison et retours"
   },
   "surDemande": {
-    "lien": "Voir comment votre pièce est faite",
+    "lien": "Découvrir la confection",
     "guide": "Guide des tailles"
   },
   "pourVous": {

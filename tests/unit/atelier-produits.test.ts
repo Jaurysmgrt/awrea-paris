@@ -5,7 +5,7 @@
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { aCompleter, adresseDeCopie, erreurComposition, LIBELLE_STATUT, lignes, nomDeCopie, paragraphes, realignerParCle, STATUTS } from "@/lib/commerce/statut-pieces";
+import { aCompleter, adresseDeCopie, erreurComposition, LIBELLE_STATUT, lignes, nomDeCopie, paragraphes, realignerParCle, STATUTS, texteMatiere } from "@/lib/commerce/statut-pieces";
 
 test("statuts : trois, chacun nommé", () => {
   assert.deepEqual([...STATUTS], ["en-ligne", "brouillon", "archivee"]);
@@ -51,6 +51,25 @@ test("fiche : la composition fait 100 %, chaque matière une fois", () => {
   assert.match(erreurComposition([{ name: "", percent: 100 }]) ?? "", /nom de sa matière/);
   assert.match(erreurComposition([{ name: "Soie", percent: 99.5 }, { name: "Lin", percent: 0.5 }]) ?? "", /entier/);
   assert.match(erreurComposition([{ name: "Soie", percent: Number.NaN }]) ?? "", /entier/);
+});
+
+test("fiche : une matière détaillée en fibres fait aussi 100 % (20/12)", () => {
+  const maille = (fibres: { name: string; percent: number }[]) => [{ name: "Maille", percent: 100, fibres }];
+  assert.equal(erreurComposition(maille([{ name: "Polyester", percent: 50 }, { name: "Élasthanne", percent: 50 }])), null);
+  assert.equal(erreurComposition(maille([])), null);
+  assert.match(erreurComposition(maille([{ name: "Polyester", percent: 50 }])) ?? "", /maille.*il fait 50 %/);
+  assert.match(erreurComposition(maille([{ name: "", percent: 100 }])) ?? "", /nom de sa fibre/);
+  assert.match(erreurComposition(maille([{ name: "Polyester", percent: 50 }, { name: "polyester", percent: 50 }])) ?? "", /deux fois/);
+  assert.match(erreurComposition(maille([{ name: "Polyester", percent: 49.5 }, { name: "Lin", percent: 50.5 }])) ?? "", /entier/);
+  assert.match(erreurComposition(maille(Array.from({ length: 7 }, (_, n) => ({ name: `f${n}`, percent: n ? 14 : 16 })))) ?? "", /6 fibres au plus/);
+  // la composition elle-même reste vérifiée d'abord
+  assert.match(erreurComposition([{ name: "Maille", percent: 90, fibres: [{ name: "Polyester", percent: 100 }] }]) ?? "", /elle fait 90 %/);
+});
+
+test("fiche : une matière se lit avec son détail entre parenthèses", () => {
+  assert.equal(texteMatiere({ name: "Dentelle", percent: 80 }), "80 % dentelle");
+  assert.equal(texteMatiere({ name: "Maille", percent: 100, fibres: [{ name: "Polyester", percent: 50 }, { name: "Élasthanne", percent: 50 }] }), "100 % maille (50 % polyester, 50 % élasthanne)");
+  assert.equal(texteMatiere({ name: "Soie", percent: 100, fibres: [] }, "\u202f"), "100\u202f% soie");
 });
 
 test("fiche : un texte « à compléter » est reconnu, un vrai texte non", () => {

@@ -14,6 +14,7 @@ import { shop } from "@/content/settings";
 import { formatPrice } from "@/lib/format";
 import { leadTimeText } from "@/lib/commerce/availability";
 import { MENTION_FRANCHISE, vatFranchise } from "@/lib/commerce/tva";
+import { texteMatiere } from "@/lib/commerce/statut-pieces";
 import type { Collection, Product } from "@/lib/commerce/types";
 import { faqVars } from "@/content/fr/faq";
 import { legalFields } from "@/content/legal/fields";
@@ -76,7 +77,7 @@ const known = (s: string) => !/\[\s*À COMPLÉTER/i.test(s);
 
 /** Ligne d'une pièce pour le contexte de l'assistante et des agents. */
 export function pieceLine(p: Product): string {
-  const materials = p.materials.length ? p.materials.map((m) => `${m.percent} % ${m.name.toLowerCase()}`).join(", ") : "composition non communiquée";
+  const materials = p.materials.length ? p.materials.map((m) => texteMatiere(m)).join(", ") : "composition non communiquée";
   const care = p.care.filter(known);
   return `${p.title} (${p.handle}, ${p.category}) : ${formatPrice(p.price)}, création sur demande, ${leadTimeText(p.leadTime)} de fabrication. Tailles : ${p.variants.map((v) => v.size).join(", ")}. ${p.tagline} Matières : ${materials}. Entretien : ${care.length ? care.join(" ") : "non communiqué"}.`;
 }
