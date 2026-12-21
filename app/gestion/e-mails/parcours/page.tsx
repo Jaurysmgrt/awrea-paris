@@ -64,32 +64,6 @@ export default async function ParcoursPage() {
         <p className="t-lead">Des suites d’e-mails qui partent seules, chaque matin. Rien ne part pour de vrai sans votre accord.</p>
       </header>
 
-      <section className="panel stack-m" aria-labelledby="envois-titre">
-        <div className="panel__head">
-          <h2 id="envois-titre" className="t-h3">
-            Envois
-          </h2>
-          <span className={mode === "reel" ? "status status--done" : "status status--proposed"}>{mode === "reel" ? "Envois réels" : "Simulation"}</span>
-        </div>
-        <p className="t-note t-left">{mode === "reel" ? "Les e-mails des parcours actifs partent pour de vrai." : "Rien ne part. Le journal dit ce qui serait parti, à qui et quel jour."}</p>
-        <ul className="liste-simple">
-          <li className="liste-simple__ligne">
-            <span>Feu vert de la personne qui s’occupe du site</span>
-            <span className="liste-simple__montant">{variable ? "Donné" : "Pas encore donné"}</span>
-          </li>
-          <li className="liste-simple__ligne">
-            <span>Votre accord</span>
-            <span className="liste-simple__montant">{interrupteur.actif ? "Donné" : "Pas donné"}</span>
-            {interrupteur.actif && interrupteur.le ? (
-              <span className="t-note">
-                Par {interrupteur.par}, le <When iso={interrupteur.le} />
-              </span>
-            ) : null}
-          </li>
-        </ul>
-        <AccordEnvoisReels actif={interrupteur.actif} parcoursActifs={actifs} variable={variable} />
-      </section>
-
       <section className="panel stack-m" aria-labelledby="liste-titre">
         <h2 id="liste-titre" className="t-h3">
           Vos parcours
@@ -154,6 +128,51 @@ export default async function ParcoursPage() {
         </ul>
       </section>
 
+      <section className="panel stack-m" aria-labelledby="emails-titre">
+        <h2 id="emails-titre" className="t-h3">
+          E-mails des parcours
+        </h2>
+        <p className="t-note t-left">Des e-mails de la lettre, avec le lien de désinscription. Les e-mails de commande et de rendez-vous n’entrent jamais dans un parcours.</p>
+        {emails.length ? (
+          <ul className="liste-simple">
+            {emails.map((e) => (
+              <li key={e.id}>
+                <Link className="liste-simple__ligne" href={atelierHref(`/e-mails/${e.id}`)}>
+                  <span className="liste-simple__titre">{e.nom}</span>
+                  <span className="t-note">{e.pret ? (e.brouillon ? "Prêt, avec des changements pas encore publiés" : "Prêt") : e.raison}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        ) : null}
+        <NouvelEmail />
+      </section>
+      <section className="panel stack-m" aria-labelledby="envois-titre">
+        <div className="panel__head">
+          <h2 id="envois-titre" className="t-h3">
+            Envois
+          </h2>
+          <span className={mode === "reel" ? "status status--done" : "status status--proposed"}>{mode === "reel" ? "Envois réels" : "Simulation"}</span>
+        </div>
+        <p className="t-note t-left">{mode === "reel" ? "Les e-mails des parcours actifs partent pour de vrai." : "Rien ne part. Le journal dit ce qui serait parti, à qui et quel jour."}</p>
+        <ul className="liste-simple">
+          <li className="liste-simple__ligne">
+            <span>Feu vert de la personne qui s’occupe du site</span>
+            <span className="liste-simple__montant">{variable ? "Donné" : "Pas encore donné"}</span>
+          </li>
+          <li className="liste-simple__ligne">
+            <span>Votre accord</span>
+            <span className="liste-simple__montant">{interrupteur.actif ? "Donné" : "Pas donné"}</span>
+            {interrupteur.actif && interrupteur.le ? (
+              <span className="t-note">
+                Par {interrupteur.par}, le <When iso={interrupteur.le} />
+              </span>
+            ) : null}
+          </li>
+        </ul>
+        <AccordEnvoisReels actif={interrupteur.actif} parcoursActifs={actifs} variable={variable} />
+      </section>
+
       <section className="panel stack-m" aria-labelledby="reglages-titre">
         <h2 id="reglages-titre" className="t-h3">
           Rythme
@@ -209,25 +228,6 @@ export default async function ParcoursPage() {
       <JournalParcours titre="Journal de simulation" lignes={simules} vide="Rien encore. Activez un parcours, puis lancez un passage." />
       {reels.length ? <JournalParcours titre="Journal des envois" lignes={reels} /> : null}
 
-      <section className="panel stack-m" aria-labelledby="emails-titre">
-        <h2 id="emails-titre" className="t-h3">
-          E-mails des parcours
-        </h2>
-        <p className="t-note t-left">Des e-mails de la lettre, avec le lien de désinscription. Les e-mails de commande et de rendez-vous n’entrent jamais dans un parcours.</p>
-        {emails.length ? (
-          <ul className="liste-simple">
-            {emails.map((e) => (
-              <li key={e.id}>
-                <Link className="liste-simple__ligne" href={atelierHref(`/e-mails/${e.id}`)}>
-                  <span className="liste-simple__titre">{e.nom}</span>
-                  <span className="t-note">{e.pret ? (e.brouillon ? "Prêt, avec des changements pas encore publiés" : "Prêt") : e.raison}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        ) : null}
-        <NouvelEmail />
-      </section>
     </div>
   );
 }

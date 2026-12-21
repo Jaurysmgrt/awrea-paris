@@ -50,7 +50,6 @@ export default async function EnvoyesPage() {
   const [partis, docs] = await Promise.all([kv.list<Parti>("email:outbox", 300), emailIds()]);
   const noms = Object.fromEntries(docs.map((d) => [d.id, d.label]));
   const liste = [...partis].sort((a, b) => b.date.localeCompare(a.date));
-  const simulation = liste.length > 0 && liste.every((m) => !m.delivered);
   return (
     <div className="admin-page stack-l">
       <header className="admin-page__head">
@@ -59,9 +58,8 @@ export default async function EnvoyesPage() {
       </header>
       <section className="panel" aria-labelledby="envoyes-titre">
         <h2 id="envoyes-titre" className="t-h3">
-          Derniers e-mails partis
+          Derniers e-mails
         </h2>
-        {simulation ? <p className="t-note">L’envoi des e-mails n’est pas encore branché : ils sont gardés ici, sans partir. La personne qui s’occupe du site le branche (Réglages, Connexions).</p> : null}
         {liste.length ? (
           <ul className="envoyes">
             {liste.map((m, i) => (
@@ -69,7 +67,7 @@ export default async function EnvoyesPage() {
                 <details>
                   <summary>
                     <span className="t-label t-soft">
-                      <When iso={m.date} /> · {(m.tag && (noms[m.tag] ?? TYPES[m.tag])) || "E-mail"}
+                      <When iso={m.date} /> · {(m.tag && (noms[m.tag] ?? TYPES[m.tag])) || "E-mail"} · {m.delivered ? "Parti" : "Gardé, pas parti"}
                     </span>
                     <span className="t-body t-left">{m.subject}</span>
                     <span className="t-note t-left">À {m.to}</span>
