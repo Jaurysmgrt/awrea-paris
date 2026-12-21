@@ -473,6 +473,16 @@
   .gallery {
     position: relative;
   }
+  /* changement de couleur sur la fiche : les photos de la couleur choisie se posent en fondu
+     (revue des animations du 20/12 : elles changeaient d'un coup) ; jamais à l'arrivée sur la page */
+  .gallery[data-fondu] .gallery__slide :is(img, video) {
+    animation: galerie-fondu var(--dur) var(--ease) both;
+  }
+  @keyframes galerie-fondu {
+    from {
+      opacity: 0;
+    }
+  }
   .gallery__track {
     display: grid;
     gap: var(--spacing-s);

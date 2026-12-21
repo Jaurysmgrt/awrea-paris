@@ -83,3 +83,10 @@ export function loadGsap() {
   }
   return loading;
 }
+
+/**
+ * Signal du fondu entre les pages (components/signature/PageTransition.tsx) : pendant que le voile
+ * couvre l'écran, <html data-voile="pose"> ; quand il commence à s'effacer, l'événement VOILE_LEVE.
+ * Les photos de la page qui arrive attendent ce moment pour tomber (ApparitionPhotos).
+ */
+export const VOILE_LEVE = "awrea:voile-leve";
