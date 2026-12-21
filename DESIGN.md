@@ -238,16 +238,16 @@ et les animations apaisées par la durée unique (`--dur`). Trois vitesses en d�
 et les fondus, `--dur-ambiance` (1 s) pour le fond qui passe au noir du soir ; une seule courbe, `--ease`,
 qui part vite et se pose sans rebond.
 
-Les photos « tombent » (21/12, « pour les animations je trouve que rien ne change ») : une photo qui
-arrive à l'écran se découvre de haut en bas, comme un tissu qui tombe (`clip-path`, 1,2 s), pendant
-que l'image recule dans son cadre (de 112 % à 100 %, 2 s), une seule fois
-(`components/signature/ApparitionPhotos.tsx`, `.media[data-apparition]` dans `styles/signature.css`).
-Les photos d'une même rangée tombent l'une après l'autre (`--rang` × 2 × `--dur-stagger`, quatre au
-plus, 0,4 s d'un bout à l'autre). À l'arrivée sur le site, les photos déjà à l'écran s'affichent
-aussitôt ; d'une page à l'autre, celles de la page qui arrive tombent quand le voile du fondu se lève
-(`VOILE_LEVE`, `lib/motion.ts`). La seconde photo d'une carte (survol, `data-survol`) et les photos
-hors de l'écran sur le côté n'en ont pas. Au survol d'une pièce, la seconde photo se pose et la photo
-s'approche lentement (6 % en 1,6 s). Les textes ne bougent jamais ; rien en animations apaisées ; le
+Les photos arrivent en « fondu léger » (21/12 : choix de la créatrice parmi quatre façons filmées sur
+téléphone, à la place du « tombé » qu'elle n'aimait pas) : une photo qui arrive à l'écran passe de
+transparente à nette (1,2 s) pendant que l'image se pose dans son cadre (de 104 % à 100 %, 1,6 s), une
+seule fois (`components/signature/ApparitionPhotos.tsx`, `.media[data-apparition]` dans
+`styles/signature.css`). Les photos d'une même rangée arrivent à la fois. À l'arrivée sur le site, les
+photos déjà à l'écran s'affichent aussitôt ; d'une page à l'autre, celles de la page qui arrive se
+fondent quand le voile du fondu se lève (`VOILE_LEVE`, `lib/motion.ts`).
+La seconde photo d'une carte (survol, `data-survol`) et les photos hors de l'écran sur le côté n'en ont pas.
+Au survol d'une pièce, la seconde photo se pose et la photo s'approche
+lentement (6 % en 1,6 s). Les textes ne bougent jamais ; rien en animations apaisées ; le
 menu (« La vitrine », fondu d'ensemble) ne change pas.
 
 ### Contrôles automatiques

@@ -63,7 +63,7 @@ export function PageTransition({ children }: { children: React.ReactNode }) {
         return;
       }
       busy.current = true;
-      // les photos de la page qui arrive attendent que le voile se lève pour tomber (ApparitionPhotos)
+      // les photos de la page qui arrive attendent que le voile se lève pour se fondre (ApparitionPhotos)
       document.documentElement.dataset.voile = "pose";
       // la page suivante est demandée dès le clic, pendant que le voile se pose : l'attente du
       // serveur ne s'ajoute plus au fondu (les pages, rendues à chaque visite, ne sont pas

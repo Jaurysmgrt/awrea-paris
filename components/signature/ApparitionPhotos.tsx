@@ -1,14 +1,12 @@
 "use client";
 /**
- * Apparition des photos, « le tombé » (20/12, à la place du fondu léger du 05/12, jugé invisible :
- * « pour les animations je trouve que rien ne change ») : une photo qui entre dans l'écran se
- * dévoile de haut en bas, comme un tissu qui tombe, pendant que l'image recule doucement dans son
- * cadre, une seule fois. Les photos qui entrent ensemble (une rangée de la boutique) tombent l'une
- * après l'autre, de gauche à droite, quatre au plus : leur rang (`--rang`) ne vit que le temps de
- * l'apparition, pour ne pas retarder ensuite le survol.
+ * Apparition des photos, « le fondu léger » (21/12 : choix de la créatrice parmi quatre façons
+ * filmées sur téléphone, à la place du « tombé » du 20/12, qu'elle n'aimait pas) : une photo qui
+ * entre dans l'écran passe de transparente à nette pendant que l'image se pose dans son cadre, une
+ * seule fois ; les photos qui entrent ensemble (une rangée de la boutique) arrivent à la fois.
  *
  * À l'arrivée sur le site, les photos déjà à l'écran s'affichent aussitôt (aucun retard sur la
- * première image). En passant d'une page à l'autre, les photos de la page qui arrive tombent
+ * première image). En passant d'une page à l'autre, les photos de la page qui arrive se fondent
  * quand le voile du fondu se lève (PageTransition, VOILE_LEVE) : le changement de page se voit sur
  * les photos. Les textes ne bougent jamais ; la seconde photo d'une carte (survol) et les photos
  * hors de l'écran sur le côté (galerie du téléphone) ne sont pas concernées. Rien en animations
@@ -18,10 +16,7 @@ import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { VOILE_LEVE } from "@/lib/motion";
 
-/** rang le plus haut d'une rangée qui tombe (le quatrième), et durée pendant laquelle il compte (ms) */
-const RANG_MAX = 3;
-const FIN_DU_RANG = 1600;
-/** sécurité : les photos tombent même si le voile ne prévient pas (ms) */
+/** sécurité : les photos arrivent même si le voile ne prévient pas (ms) */
 const ATTENTE_MAX = 4500;
 
 export function ApparitionPhotos({ active = true }: { active?: boolean }) {
@@ -40,16 +35,12 @@ export function ApparitionPhotos({ active = true }: { active?: boolean }) {
 
     const io = new IntersectionObserver(
       (entries) => {
-        const vues = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top || a.boundingClientRect.left - b.boundingClientRect.left);
-        vues.forEach((e, i) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
           const m = e.target as HTMLElement;
-          m.style.setProperty("--rang", String(Math.min(i, RANG_MAX)));
           m.dataset.apparition = "vue";
           io.unobserve(m);
-          window.setTimeout(() => m.style.removeProperty("--rang"), FIN_DU_RANG);
-        });
+        }
       },
       { rootMargin: "0px 0px -8% 0px" },
     );
@@ -62,7 +53,7 @@ export function ApparitionPhotos({ active = true }: { active?: boolean }) {
     const observer = () => {
       for (const m of medias) {
         const r = m.getBoundingClientRect();
-        // une photo hors de l'écran sur le côté (galerie qui glisse) s'affiche sans tomber
+        // une photo hors de l'écran sur le côté (galerie qui glisse) s'affiche aussitôt, sans fondu
         if (r.right <= 0 || r.left >= window.innerWidth) delete m.dataset.apparition;
         else io.observe(m);
       }
