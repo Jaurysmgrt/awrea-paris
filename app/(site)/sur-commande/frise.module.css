@@ -1,70 +1,151 @@
 /*
- * Les cinq étapes de confection (Frise.tsx, refonte du 07/12). Tokens seulement.
- * Téléphone et tablette : pour chaque étape, la photographie, puis le numéro, le nom, la phrase et le
- * texte, au bord de la photo. Ordinateur : la photo et le texte côte à côte, la photo passant d'un
- * côté à l'autre d'une étape à la suivante, le texte centré sur la hauteur de la photo.
+ * Les cinq étapes de confection en frise chronologique (Frise.tsx ; 21/12 : « refait une frise
+ * chronologique »). Tokens seulement.
+ * Téléphone et tablette : les étapes l'une sous l'autre ; à gauche, la ligne fine qui descend d'un
+ * point à l'autre, chaque point sur la ligne du nom de l'étape ; à droite, le nom, la photographie, la
+ * phrase et le texte. Ordinateur : les cinq étapes côte à côte ; les photographies en une rangée, à
+ * la même hauteur, puis la ligne qui court sur toute la largeur, un point au début de chaque étape, et
+ * dessous les noms, les phrases et les textes, chacun sur la même ligne que ceux des autres étapes
+ * (sous-grille). Ligne et points à l'encre, comme le texte (blanc sur le noir du mode Nuit).
  */
 .frise {
+  --pas: var(--space-block); /* entre deux étapes, l'une sous l'autre */
+  --rail: var(--spacing-m); /* la colonne de la ligne, sur téléphone */
   display: grid;
-  gap: var(--space-section);
+  row-gap: var(--pas);
   margin: var(--space-block) 0 0;
   padding: 0;
   list-style: none;
 }
 .etape {
   display: grid;
-  gap: var(--space-block);
+  grid-template-columns: var(--rail) minmax(0, 1fr);
+  /* quatre rangées déclarées (nom, photo, phrase, texte) : la ligne les traverse toutes */
+  grid-template-rows: repeat(4, auto);
+  column-gap: var(--spacing-s);
+  align-content: start;
 }
-.photo {
-  display: grid;
-  gap: var(--spacing-2xs);
-}
-.texte {
-  display: grid;
-  align-content: center;
-  max-width: var(--container-text);
-}
-/* le texte officiel de l'étape : numéro, nom, phrase et texte, l'un sous l'autre */
+/* le nom, la phrase et le texte se rangent dans la grille de l'étape, l'attribut des textes officiels
+   restant sur leur bloc */
 .officiel {
-  display: grid;
+  display: contents;
 }
-/* le grand numéro, en chiffres alignés, dans la police des titres */
-.numero {
-  font-family: var(--font-display);
-  font-style: normal;
-  font-weight: var(--font-weight-title);
-  font-size: var(--text-step-4);
-  line-height: var(--lh-step-4);
-  font-variant-numeric: lining-nums tabular-nums;
-  color: var(--fg);
+/* la ligne et le point : le point au milieu de la ligne du nom, la ligne jusqu'au point suivant */
+.repere {
+  position: relative;
+  grid-column: 1;
+  grid-row: 1 / -1;
+}
+.repere::before,
+.repere::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  background: var(--fg);
+}
+.repere::before {
+  z-index: 1;
+  top: calc(var(--lh-step-1) / 2);
+  width: var(--size-repere);
+  height: var(--size-repere);
+  border-radius: var(--radius-full);
+  translate: -50% -50%;
+}
+.repere::after {
+  top: calc(var(--lh-step-1) / 2);
+  bottom: calc(-1 * (var(--pas) + var(--lh-step-1) / 2));
+  width: var(--border-width-hair);
+  translate: -50% 0;
+}
+.etape:last-child .repere::after {
+  display: none;
 }
 .nom {
-  margin-top: var(--spacing-m);
+  grid-column: 2;
+  grid-row: 1;
+  font-family: var(--font-display);
+  font-style: var(--font-style-display);
+  font-weight: var(--font-weight-regular);
+  font-size: var(--text-step-1);
+  line-height: var(--lh-step-1);
+  letter-spacing: var(--tracking-display);
   color: var(--fg);
 }
-.texte :global(.t-h2) {
-  margin-top: var(--spacing-xs);
+.photo {
+  grid-column: 2;
+  grid-row: 2;
+  margin-top: var(--spacing-s);
 }
-.officiel :global(.t-body) {
-  margin-top: var(--space-title);
-  color: var(--fg-soft);
+.titre {
+  grid-column: 2;
+  grid-row: 3;
+  margin-top: var(--spacing-m);
+}
+.texte {
+  grid-column: 2;
+  grid-row: 4;
+  margin-top: var(--spacing-s);
+  max-width: var(--container-text);
 }
 
+/* ordinateur : la frise côte à côte ; chaque étape est une colonne, ses rangées (photo, ligne, nom,
+   phrase, texte) partagées avec les autres étapes */
 @media (min-width: 64rem) {
+  .frise {
+    --pas: var(--spacing-m); /* entre deux colonnes */
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-rows: repeat(5, auto);
+    column-gap: var(--pas);
+    row-gap: 0;
+  }
   .etape {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-    column-gap: calc(100% / 12);
-    align-items: center;
+    grid-row: span 5;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: subgrid;
   }
-  /* une étape sur deux, la photo à droite */
-  .etape:nth-child(even) {
-    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  .photo {
+    grid-column: 1;
+    grid-row: 1;
+    margin-top: 0;
   }
-  .etape:nth-child(even) .photo {
-    order: 2;
+  /* la ligne court sur toute la largeur de la frise, d'une colonne à l'autre ; le point au début
+     de chaque étape */
+  .repere {
+    grid-column: 1;
+    grid-row: 2;
+    height: var(--size-repere);
+    margin-top: var(--spacing-m);
   }
-  .numero {
-    font-size: var(--text-step-5);
-    line-height: var(--lh-step-5);
+  .repere::before {
+    top: 50%;
+    left: 0;
+    translate: 0 -50%;
+  }
+  .repere::after {
+    top: 50%;
+    bottom: auto;
+    left: 0;
+    right: calc(-1 * var(--pas));
+    width: auto;
+    height: var(--border-width-hair);
+    translate: 0 -50%;
+  }
+  .etape:last-child .repere::after {
+    display: block;
+    right: 0;
+  }
+  .nom {
+    grid-column: 1;
+    grid-row: 3;
+    margin-top: var(--spacing-s);
+  }
+  .titre {
+    grid-column: 1;
+    grid-row: 4;
+    margin-top: var(--spacing-xs);
+  }
+  .texte {
+    grid-column: 1;
+    grid-row: 5;
   }
 }

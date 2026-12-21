@@ -138,7 +138,7 @@
       transition: color var(--dur-vif) var(--ease);
     }
     .home-collection__list:has(.home-collection__item:hover) .home-collection__item:not(:hover) {
-      color: var(--fg-soft);
+      color: var(--fg-estompe);
     }
   }
 
@@ -524,8 +524,9 @@
     .gallery__track {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-    .gallery__slide:first-child,
-    .gallery__slide--loupe {
+    /* la première photo, la loupe et toute photo sans voisine : toute la largeur (ProductGallery,
+       `disposer`) ; les autres vont par deux, de la même taille */
+    .gallery__slide[data-large] {
       grid-column: 1 / -1;
     }
   }
@@ -826,7 +827,7 @@
       transition: color var(--dur-vif) var(--ease);
     }
     .journal-more:has(.journal-more__link:hover) .journal-more__link:not(:hover) {
-      color: var(--fg-soft);
+      color: var(--fg-estompe);
     }
   }
 
@@ -1077,7 +1078,7 @@
       color: var(--fg);
     }
     .legal__toc:has(a:hover) a:not(:hover) {
-      color: var(--fg-soft);
+      color: var(--fg-estompe);
     }
   }
   /* le texte occupe toute la place à droite du sommaire, jusqu'à --measure-large (14/12) */
@@ -1314,10 +1315,11 @@
     font-size: var(--text-step--2);
     letter-spacing: var(--tracking-label);
     text-transform: uppercase;
-    color: var(--fg-soft);
+    color: var(--fg-estompe);
     cursor: pointer;
   }
-  /* rubrique ouverte : à l'encre, les autres en gris taupe (plus de filet depuis le 14/12) */
+  /* rubrique ouverte : à l'encre, les autres estompées (21/12 : « je préfère le truc d'avant pour
+     savoir où l'on est », plutôt qu'un point ; plus de filet depuis le 14/12) */
   .tab[aria-selected="true"] {
     color: var(--fg);
   }

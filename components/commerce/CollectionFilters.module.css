@@ -90,8 +90,9 @@
 }
 
 /* une option : le texte seul, comme sur la maquette ; le choix passe à l'encre, les autres restent
-   en gris taupe (contraste de 3:1 entre les deux), sans filet depuis le 14/12 ; en contraste
-   forcé, où les couleurs sont imposées, le choix se souligne */
+   estompés (--fg-estompe, contraste de 3:1 entre les deux ; 21/12 : « je préfère le truc d'avant
+   pour savoir où l'on est », plutôt qu'un point), sans filet depuis le 14/12 ; en contraste forcé,
+   où les couleurs sont imposées, le choix se souligne */
 .option {
   position: relative;
   display: inline-flex;
@@ -106,7 +107,7 @@
   font-size: var(--text-step-0);
   line-height: var(--leading-label);
   letter-spacing: var(--tracking-snug);
-  color: var(--fg-soft);
+  color: var(--fg-estompe);
   transition: color var(--dur) var(--ease);
 }
 @media (hover: hover) {

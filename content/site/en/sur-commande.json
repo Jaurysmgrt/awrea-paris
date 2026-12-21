@@ -165,10 +165,7 @@
           "href": "/contact"
         }
       }
-    ],
-    "navigation": {
-      "aller": "Go to item {n}"
-    }
+    ]
   },
   "fin": {
     "label": "Choose your piece",

@@ -40,8 +40,10 @@ base, compilation et parcours Playwright doivent être verts.
   priment sur toute autre consigne de typographie, de textes, de produits et de mise en page (deux
   exceptions : la police des textes, Mulish depuis le 28/11 à la demande de la créatrice, et celle des
   titres, Cormorant Garamond depuis le 07/12 à la demande de la Maison).
-- Palette unique : noir `#0A0A0A`, blanc pur `#FFFFFF` (blanc cassé `#F7F6F3` jusqu'au 20/12), gris pierre `#E4E2DD`, gris taupe `#8C8780`
-  (textes secondaires ; `--color-taupe-deep` pour les petits textes sur fond clair). La dorure fait
+- Palette unique : noir `#0A0A0A`, blanc pur `#FFFFFF` (blanc cassé `#F7F6F3` jusqu'au 20/12), gris pierre `#E4E2DD`, gris taupe `#8C8780`.
+  Noir et blanc seulement sur le site public depuis le 21/12 (« je veux plus de gris sur tout le
+  site ») : textes secondaires à l'encre, sections et fonds des photos au blanc ; le gris (`--fg-estompe`)
+  ne reste qu'au survol et dans les indications d'un champ vide ; l'Atelier garde ses gris. La dorure fait
   partie de l'identité dans les mots, les photos et les bijoux, **jamais comme couleur de l'interface**.
 - Polices : Cormorant Garamond pour les titres (demande du 07/12 : Fraunces, jugée « un peu
   manuscrite », est retirée), en Cormorant Garamond Light droite (300) pour les grands titres de 28 px
@@ -49,7 +51,8 @@ base, compilation et parcours Playwright doivent être verts.
   (`size-adjust`) pour garder la hauteur des capitales de l'échelle ; Mulish Regular (400) pour les textes, la navigation, les menus, les
   boutons et les formulaires, sur tous les appareils, servie et préchargée par le site (choix de la
   créatrice du 28/11 : Mulish partout, Avenir Next demandant une licence web payante), les entrées
-  du menu du téléphone en Mulish Light (300, demande du 14/12) : texte courant
+  du menu du téléphone en Mulish Light (300, demande du 14/12), les liens d'une phrase en Mulish
+  SemiBold (600, demande du 21/12 : « pas de trait, change plutôt la graisse ») : texte courant
   18 px sur 32 px, chapeaux 20 px sur 32 px, jamais sous 16 px. Fraunces n'est plus chargée (ses
   fichiers restent dans `public/fonts` pour les e-mails déjà envoyés). Aucune autre police ; la police du logo (Croisan, licence
   personnelle) n'est jamais chargée : le logo vient des fichiers officiels (`content/brand/assets.ts`).
@@ -64,11 +67,10 @@ base, compilation et parcours Playwright doivent être verts.
   n'était pas assez blanc ») : le blanc cassé devient un blanc pur, les noirs et les gris pierre
   restent ; menu toujours blanc sur le film de l'accueil, sous-menus toujours sur le blanc (bande
   comprise, même au-dessus d'une section noire ; mode Nuit inchangé), en « vitrine » depuis le 20/12 (liens
-  à gauche, photos des pièces par prix ou des étapes, un seul fondu ; `DESIGN.md`). Demande du 14/12 (« je veux plus de traits du
-  tout ») : aucun filet ni soulignement sur le site public, hors champs à remplir ; la page en cours
-  et le survol se lisent par la couleur (l'entrée visée ou en cours à l'encre, les autres en gris
-  taupe), les liens d'une phrase en gris taupe (à l'encre dans un petit texte gris). L'Atelier garde
-  ses filets.
+  à gauche, photos des pièces par prix sous le nom de la collection ; Savoir-faire : ses deux liens seuls au milieu, 21/12 ; un seul fondu ; `DESIGN.md`). Demande du 14/12 (« je veux plus de traits du
+  tout ») : aucun filet ni soulignement sur le site public, hors champs à remplir ; la page en cours,
+  le choix en cours et le survol à l'encre, les autres entrées estompées (`--fg-estompe`, 21/12 : « je
+  préfère le truc d'avant pour savoir où l'on est ») ; les liens d'une phrase à l'encre en demi-gras, sans trait. L'Atelier garde ses filets.
 - Textes officiels de la créatrice (À propos, collection, teasing) repris mot pour mot, marqués
   `officiel` : le contrôle d'écriture ne s'y applique pas. Mentions légales (réécrites le 11/11) et
   CGV (corrigées le 12/11, version 2026-11) : textes de la Maison à la demande de la créatrice,

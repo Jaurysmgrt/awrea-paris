@@ -211,45 +211,71 @@ test.describe("Pages de la Maison", () => {
       return el.parentElement!.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
     });
     expect(texte!.width).toBeLessThanOrEqual(largeurPage + 1);
-    await expect(page.locator("main .eyebrow").first()).toHaveText(surCommande.etapes.surtitre);
+    // plus de petit sur-titre au-dessus des titres (21/12 : « qu'elle fasse moins IA »)
+    await expect(page.locator("main .eyebrow")).toHaveCount(0);
     await expect(page.getByRole("heading", { level: 2, name: "Le parcours d’une création singulière" })).toBeVisible();
     // la section s'ouvre au centre de la page, sur l'axe du titre et du chapeau (09/12 : « centre bien
-    // le texte », la moitié droite restait vide) : le surtitre, le titre et l'introduction centrés
+    // le texte », la moitié droite restait vide) : le titre et l'introduction centrés
     for (const id of ["#etapes"]) {
       const tete = page.locator(`${id} header`).first();
       for (const el of [tete.locator("h2"), tete.locator("p.t-body")]) await expect(el).toHaveCSS("text-align", "center");
       const [boite, cadre] = await Promise.all([tete.boundingBox(), page.locator(`${id} .container`).first().boundingBox()]);
       expect(Math.abs(boite!.x + boite!.width / 2 - (cadre!.x + cadre!.width / 2)), `${id} au centre`).toBeLessThan(2);
+      // l'introduction sur toute la largeur de la page (21/12 : « le texte en haut ne fait pas toute la
+      // page ») : toute la largeur intérieure du cadre, ses marges mises à part
+      const interieur = await page.locator(`${id} .container`).first().evaluate((el) => {
+        const cs = getComputedStyle(el);
+        return el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      });
+      expect(boite!.width, `${id} sur toute la largeur`).toBeGreaterThanOrEqual(interieur - 1);
     }
-    await expect(page.locator("#etapes header .eyebrow")).toHaveCSS("text-align", "center");
     // une introduction humaine en tête de section (cahier du 23/11), sous l'ancre des fiches
     const section = page.locator("#etapes");
     await expect(section.getByText(surCommande.parcours.intro)).toBeVisible();
-    // les cinq étapes (brief du 09/11, cahier du 23/11) : numérotées de 01 à 05, chacune avec sa
-    // photographie de l'atelier, son nom, sa phrase et son texte mot pour mot
+    // les cinq étapes (brief du 09/11, cahier du 23/11), en frise chronologique (21/12) : chacune avec
+    // sa photographie de l'atelier, son nom, sa phrase et son texte mot pour mot ; plus de grand numéro
     const etapes = page.locator("#frise-etapes > li");
     await expect(etapes).toHaveCount(5);
     await expect(etapes.locator("h3")).toHaveText(surCommande.etapes.frise.map((e) => e.titre));
-    await expect(etapes.locator("[data-officiel] .t-label")).toHaveText(surCommande.etapes.frise.map((e) => e.nom));
     for (const [i, e] of surCommande.etapes.frise.entries()) {
+      await expect(etapes.nth(i).locator("[data-officiel] > p").first()).toHaveText(e.nom);
       await expect(etapes.nth(i).locator("[data-officiel] p.t-body")).toHaveText(e.texte);
-      await expect(etapes.nth(i)).toContainText(e.numero);
+      await expect(etapes.nth(i)).not.toContainText(e.numero);
       await expect(etapes.nth(i).locator("img")).toHaveCount(1);
       await expect(etapes.nth(i).locator("img")).toHaveAttribute("alt", e.image.alt);
     }
+    // sur ordinateur, les cinq étapes côte à côte, dans l'ordre (21/12 : « refait une frise
+    // chronologique ») : les photos en une rangée, à la même hauteur, puis la ligne et un point par
+    // étape, et les noms, les phrases et les textes chacun sur la même ligne que ceux des autres
+    const boites = async (sel: string) => etapes.locator(sel).evaluateAll((els) => els.map((el) => { const r = el.getBoundingClientRect(); return { x: Math.round(r.left), y: Math.round(r.top), h: Math.round(r.height) }; }));
+    for (const sel of ["img", "[data-officiel] > p:first-child", "h3"]) {
+      const b = await boites(sel);
+      expect(b).toHaveLength(5);
+      expect(new Set(b.map((r) => r.y)).size, `${sel} sur une même ligne`).toBe(1);
+      expect(b.map((r) => r.x), `${sel} dans l'ordre`).toEqual([...b.map((r) => r.x)].sort((a, c) => a - c));
+    }
+    const [photos, titres] = await Promise.all([boites("img"), boites("h3")]);
+    expect(new Set(photos.map((r) => r.h)).size, "photos à la même hauteur").toBe(1);
+    expect(titres[0].y).toBeGreaterThan(photos[0].y + photos[0].h);
+    await expect(etapes.locator('[aria-hidden="true"]').first()).toBeAttached();
     // des photographies pour que la page ne fasse pas « trop texte » (07/12), et plus d'icônes : l'un
     // ou l'autre, pas les deux
     await expect(section.locator("svg")).toHaveCount(0);
     // la page se termine sur les pièces (visite du 07/12)
     await expect(page.locator("main").getByRole("link", { name: surCommande.fin.label })).toHaveAttribute("href", surCommande.fin.href);
-    // les durées rangées dans les étapes (14/12 : « Le temps de la création » faisait doublon avec
-    // la frise) : plus de section à part, chaque durée sous le texte officiel de son étape, jamais dedans
+    // les durées (14/12 : « Le temps de la création » faisait doublon avec la frise) : plus de section
+    // à part ; juste sous la frise chronologique, côte à côte (21/12), jamais dans un texte officiel
     await expect(page.locator("#delais")).toHaveCount(0);
     await expect(page.getByRole("heading", { level: 2, name: "Le temps de la création" })).toHaveCount(0);
     await expect(page.locator("[data-officiel] [data-duree]")).toHaveCount(0);
-    const indexDe = (icon: string) => surCommande.etapes.frise.findIndex((e) => e.icon === icon);
+    await expect(page.locator("#frise-etapes [data-duree]")).toHaveCount(0);
+    const blocs = section.locator("[data-duree]");
+    await expect(blocs).toHaveCount(2);
+    const [b1, b2, fin] = await Promise.all([blocs.nth(0).boundingBox(), blocs.nth(1).boundingBox(), page.locator("#frise-etapes").boundingBox()]);
+    expect(b1!.y).toBeGreaterThan(fin!.y + fin!.height - 1);
+    expect(Math.abs(b1!.y - b2!.y), "côte à côte").toBeLessThan(2);
     // 1. la confection : deux familles, leur délai lu dans le catalogue, jamais pris pour le total
-    const confection = etapes.nth(indexDe("ciseaux")).locator('[data-duree="confection"]');
+    const confection = section.locator('[data-duree="confection"]');
     await expect(confection.locator(".t-label")).toHaveText(surCommande.delais.confection.titre);
     await expect(confection.getByText(/pas le délai total/)).toBeVisible();
     const delais = confection.locator("dl dd");
@@ -258,7 +284,7 @@ test.describe("Pages de la Maison", () => {
     await expect(confection.locator("dt")).toHaveText(Object.values(surCommande.delais.groupes));
     // 2. l'expédition : ce qui est sûr, sans durée inventée, puis chaque mode des CGV et son délai,
     // lus dans les réglages de la boutique, et l'enveloppe des conditions générales de vente
-    const expedition = etapes.nth(indexDe("colis")).locator('[data-duree="expedition"]');
+    const expedition = section.locator('[data-duree="expedition"]');
     await expect(expedition.getByText(surCommande.delais.expedition.texte)).toBeVisible();
     await expect(expedition.locator(".t-label")).toHaveText(surCommande.delais.livraison.titre);
     const modes = expedition.locator("[data-livraison] > div");
@@ -269,10 +295,14 @@ test.describe("Pages de la Maison", () => {
       await expect(modes.nth(i).locator("dd")).toHaveText(r.delay.replace(/ après expédition$/, ""));
     }
     await expect(expedition.locator(`a[href="${surCommande.delais.fin.lien.href}"]`)).toHaveText(surCommande.delais.fin.lien.label);
-    // les autres étapes restent sans durée
-    await expect(page.locator("#frise-etapes [data-duree]")).toHaveCount(2);
-    // l'engagement, le suivi et le conseil : leurs destinations de toujours
-    for (const e of surCommande.espaces.liste) await expect(page.locator(`main a[href="${e.lien.href}"]`, { hasText: e.lien.label })).toBeVisible();
+    // l'engagement, le suivi et le conseil, sous leur titre, côte à côte sur le blanc (21/12) : leurs
+    // destinations de toujours, ni numéro ni flèche
+    await expect(page.getByRole("heading", { level: 2, name: surCommande.espaces.titre })).toBeVisible();
+    for (const e of surCommande.espaces.liste) {
+      await expect(page.locator(`main a[href="${e.lien.href}"]`, { hasText: e.lien.label })).toBeVisible();
+      await expect(page.locator("main li", { hasText: e.titre })).not.toContainText(e.numero);
+    }
+    await expect(page.locator("main section").last().locator("svg")).toHaveCount(0);
   });
 
   test("guide des tailles : le tableau des réglages et le chemin vers « Trouver ma taille »", async ({ page }) => {
@@ -333,29 +363,30 @@ test.describe("Pages de la Maison", () => {
 
 test.describe("les cinq étapes de confection", () => {
   for (const largeur of [1280, 1440]) {
-    test(`ordinateur (${largeur} px) : les étapes l'une sous l'autre, la photo et le texte côte à côte, la photo d'un côté puis de l'autre`, async ({ page, isMobile }) => {
+    test(`ordinateur (${largeur} px) : la frise de gauche à droite, chaque photo au-dessus de son étape, le texte au bord de son titre`, async ({ page, isMobile }) => {
       test.skip(isMobile, "mise en page de l'ordinateur");
       await page.setViewportSize({ width: largeur, height: 900 });
       await open(page, "/sur-commande");
       const etapes = page.locator("#frise-etapes > li");
       await etapes.first().scrollIntoViewIfNeeded();
+      // les cinq étapes côte à côte, dans l'ordre, à la même hauteur (frise chronologique du 21/12)
       const boites = await etapes.evaluateAll((els) => els.map((el) => el.getBoundingClientRect().toJSON() as DOMRect));
-      for (let i = 1; i < boites.length; i++) expect(boites[i].top).toBeGreaterThanOrEqual(boites[i - 1].bottom);
+      for (let i = 1; i < boites.length; i++) {
+        expect(Math.abs(boites[i].top - boites[0].top)).toBeLessThan(2);
+        expect(boites[i].left).toBeGreaterThanOrEqual(boites[i - 1].right - 1);
+      }
       for (let i = 0; i < boites.length; i++) {
         const etape = etapes.nth(i);
         // le cadre de la photo, que le léger recul de l'image à son apparition ne déplace pas
         const photo = (await etape.locator(".media").first().boundingBox())!;
         const titre = (await etape.locator("h3").boundingBox())!;
         const texte = (await etape.locator("p.t-body").boundingBox())!;
-        // côte à côte : la photo d'un côté, le texte de l'autre, sur la même hauteur
-        if (i % 2 === 0) expect(titre.x).toBeGreaterThanOrEqual(photo.x + photo.width);
-        else expect(photo.x).toBeGreaterThanOrEqual(texte.x + texte.width);
-        expect(titre.y).toBeGreaterThanOrEqual(photo.y - 1);
-        expect(texte.y + texte.height).toBeLessThanOrEqual(photo.y + photo.height + 1);
-        // la phrase puis le texte, au même bord, sur une vraie mesure de lecture
+        // toujours la photo au-dessus, jamais d'alternance gauche, droite
+        expect(titre.y).toBeGreaterThanOrEqual(photo.y + photo.height);
+        expect(Math.abs(photo.x - titre.x)).toBeLessThanOrEqual(2);
+        // la phrase puis le texte, au même bord que le titre
         expect(Math.abs(texte.x - titre.x)).toBeLessThanOrEqual(2);
         expect(texte.y).toBeGreaterThanOrEqual(titre.y + titre.height - 1);
-        expect(texte.width).toBeGreaterThan(400);
       }
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(largeur);
     });
@@ -399,7 +430,7 @@ test.describe("les cinq étapes de confection", () => {
 });
 
 test.describe("l'engagement, le suivi et le conseil", () => {
-  test("ordinateur : trois colonnes côte à côte, séparées de filets ; aucun point de carrousel", async ({ page, isMobile }) => {
+  test("ordinateur : trois colonnes côte à côte sur le blanc, sans filet, sans carte ni point de carrousel", async ({ page, isMobile }) => {
     test.skip(isMobile, "mise en page de l'ordinateur");
     await page.setViewportSize({ width: 1440, height: 900 });
     await open(page, "/sur-commande");
@@ -410,23 +441,25 @@ test.describe("l'engagement, le suivi et le conseil", () => {
       expect(Math.abs(boites[i].top - boites[0].top)).toBeLessThan(2);
       expect(boites[i].left).toBeGreaterThanOrEqual(boites[i - 1].right - 1);
     }
-    await expect(espaces.nth(1)).toHaveCSS("border-left-style", "solid");
-    await expect(page.getByRole("button", { name: /Aller à l’espace/ }).first()).toBeHidden();
+    // plus de traits (14/12) ni de cartes grises (21/12)
+    for (let i = 0; i < 3; i++) {
+      await expect(espaces.nth(i)).toHaveCSS("border-left-width", "0px");
+      await expect(espaces.nth(i)).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+    }
+    await expect(page.getByRole("button", { name: /Aller à l’espace/ })).toHaveCount(0);
   });
 
-  test("téléphone : un carrousel horizontal, trois points discrets, sans débordement de la page", async ({ page }) => {
+  test("téléphone : l'un sous l'autre, sans carrousel ni débordement de la page", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await open(page, "/sur-commande");
-    await waitForHydration(page);
     const espaces = page.getByRole("list", { name: surCommande.espaces.titre }).locator(":scope > li");
-    const [premier, second] = await Promise.all([espaces.nth(0).boundingBox(), espaces.nth(1).boundingBox()]);
-    expect(second!.x).toBeGreaterThan(premier!.x + premier!.width - 1);
-    expect(Math.abs(second!.y - premier!.y)).toBeLessThan(2);
-    const points = page.getByRole("button", { name: /Aller à l’espace/ });
-    await expect(points).toHaveCount(3);
-    await expect(points.first()).toHaveAttribute("aria-current", "true");
-    await points.nth(2).click();
-    await expect(points.nth(2)).toHaveAttribute("aria-current", "true");
+    await expect(espaces).toHaveCount(3);
+    const boites = await espaces.evaluateAll((els) => els.map((el) => el.getBoundingClientRect().toJSON() as DOMRect));
+    for (let i = 1; i < 3; i++) {
+      expect(boites[i].top).toBeGreaterThanOrEqual(boites[i - 1].bottom - 1);
+      expect(Math.abs(boites[i].left - boites[0].left)).toBeLessThan(2);
+    }
+    await expect(page.getByRole("button", { name: /Aller à l’espace/ })).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
   });
 });

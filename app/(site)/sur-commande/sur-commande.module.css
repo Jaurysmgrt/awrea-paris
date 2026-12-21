@@ -2,11 +2,11 @@
  * Les étapes de confection (refonte du 07/12). Les étapes en images sont dans frise.module.css ; les
  * trois espaces dans espaces.module.css. Tokens seulement.
  * Chaque section s'ouvre au centre de la page, sur l'axe du titre et du chapeau (demande du 09/12 :
- * « centre bien le texte », la moitié droite restait vide) : le surtitre, le titre, puis
- * l'introduction sur sa mesure de lecture, en lignes équilibrées (.t-center).
+ * « centre bien le texte », la moitié droite restait vide) : le titre, puis l'introduction sur toute
+ * la largeur de la page, en lignes équilibrées (.t-center, --measure-centre ; 21/12 : « le texte en
+ * haut ne fait pas toute la page ») ; plus de petit sur-titre (21/12).
  */
 .tete {
-  max-width: var(--container-text);
   margin-inline: auto;
 }
 /* le titre aussi (.t-h2 le met au fer à gauche partout ailleurs) */
@@ -21,13 +21,25 @@
 .ancre {
   scroll-margin-top: var(--spacing-l);
 }
-/* les durées sous le texte officiel d'une étape (Delais.tsx, demande du 14/12) : un petit titre,
-   les valeurs, puis la note, sans filet au-dessus (14/12, « plus de traits du tout ») */
+/* les délais, juste sous la frise des étapes (Delais.tsx ; 21/12, la frise chronologique) : l'un
+   sous l'autre, côte à côte sur ordinateur ; chacun un petit titre, les valeurs, puis les notes,
+   sans filet (14/12, « plus de traits du tout ») */
+.delais {
+  display: grid;
+  gap: var(--space-block);
+  margin-top: var(--space-block);
+}
+@media (min-width: 64rem) {
+  .delais {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--spacing-l);
+  }
+}
 .duree {
   display: grid;
+  align-content: start;
   gap: var(--spacing-s);
-  margin-top: var(--space-block);
-  padding-top: var(--spacing-m);
+  max-width: var(--container-text);
 }
 .duree > :global(.t-label) {
   color: var(--fg);
@@ -35,9 +47,6 @@
 /* un petit titre après une note : un peu plus d'air au-dessus qu'en dessous */
 .duree > * + :global(.t-label) {
   margin-top: var(--spacing-xs);
-}
-.duree > :global(.t-note) {
-  color: var(--fg-soft);
 }
 /* une durée : son nom, puis sa valeur, côte à côte quand la place le permet */
 .valeurs {
@@ -52,9 +61,6 @@
   justify-content: space-between;
   column-gap: var(--spacing-m);
 }
-.valeur dt {
-  color: var(--fg-soft);
-}
 /* la valeur prend la place qui reste et se range à droite, sur la ligne du nom ou seule en dessous,
    sans marge automatique (hors de la grille de 8 px) */
 .valeur dd {
@@ -63,8 +69,8 @@
   text-align: right;
   color: var(--fg);
 }
-/* « Choisir ma pièce », au bout de la page, centré sous les trois espaces */
+/* « Choisir ma pièce », au bout de la page, centré sous l'engagement, le suivi et le conseil */
 .fin {
-  margin-top: var(--space-block);
+  margin-top: var(--space-section);
   text-align: center;
 }

@@ -105,7 +105,7 @@ test.describe("En-tête de la maquette : logo centré, navigation centrée desso
     await page.keyboard.press(" ");
     await expect(collections).toHaveAttribute("aria-expanded", "true");
     const sousCollections = nav.locator(`[id="${await collections.getAttribute("aria-controls")}"]`);
-    await expect(sousCollections.getByRole("link", { name: "Hypnotic Lace" })).toHaveAttribute("href", "/collections/hypnotic-lace");
+    await expect(sousCollections.getByRole("link", { name: "Hypnotic Lace", exact: true })).toHaveAttribute("href", "/collections/hypnotic-lace");
     await expect(sousCollections.getByRole("link", { name: "Toutes les collections" })).toHaveAttribute("href", "/collections");
     // Tab parcourt les liens, puis les photos des pièces (la vitrine), puis sort du menu
     const contact = nav.getByRole("link", { name: "Contact" });
@@ -146,7 +146,7 @@ test.describe("En-tête de la maquette : logo centré, navigation centrée desso
     await expect.poll(() => feuille.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe(blanc);
     await expect.poll(() => page.locator(".site-header__band").evaluate((el) => getComputedStyle(el).backgroundColor)).toBe(blanc);
     await expect.poll(() => page.locator(".site-header__top").evaluate((el) => getComputedStyle(el).backgroundColor)).toBe(blanc);
-    const lien = sous.getByRole("link", { name: "Hypnotic Lace" });
+    const lien = sous.getByRole("link", { name: "Hypnotic Lace", exact: true });
     await expect.poll(() => lien.evaluate((el) => getComputedStyle(el).color)).not.toBe(blanc);
     await expect.poll(() => collections.evaluate((el) => getComputedStyle(el).color)).not.toBe(blanc);
     // refermé, tout redevient blanc sur le film
@@ -183,6 +183,9 @@ test.describe("En-tête de la maquette : logo centré, navigation centrée desso
     await expect(cartes.first()).toHaveAttribute("href", /^\/boutique\//);
     // aucun titre répété : le mot de la navigation sert de titre
     await expect(panneau.getByText("Collections", { exact: true })).toHaveCount(0);
+    // le nom de la collection au-dessus de ses pièces, lien vers sa page (21/12)
+    await expect(panneau.locator(".site-nav__titre")).toHaveText("Collection Hypnotic Lace");
+    await expect(panneau.locator(".site-nav__titre")).toHaveAttribute("href", "/collections/hypnotic-lace");
     // au survol d'une photo, elle s'approche, son nom passe à l'encre et les autres pâlissent (20/12)
     await cartes.nth(1).hover();
     await expect.poll(() => cartes.nth(0).locator(".site-nav__photo").evaluate((el) => getComputedStyle(el).opacity)).toBe("0.4");
@@ -190,19 +193,25 @@ test.describe("En-tête de la maquette : logo centré, navigation centrée desso
     await expect.poll(() => cartes.nth(1).locator(".site-nav__photo img").evaluate((el) => getComputedStyle(el).scale)).toBe("1.05");
     await expect(collections).toHaveAttribute("aria-expanded", "true");
 
-    // vers « Savoir-faire » : la feuille reste ouverte, seul son contenu change ; les étapes de confection
+    // vers « Savoir-faire » : la feuille reste ouverte, seul son contenu change ; ses deux liens seuls,
+    // au milieu (21/12 : « juste les titres qui sont à gauche, en plein milieu »)
     await savoir.hover();
     await expect(savoir).toHaveAttribute("aria-expanded", "true");
     await expect(collections).toHaveAttribute("aria-expanded", "false");
     await expect(header).toHaveAttribute("data-passage", "true");
     const etapes = nav.locator(`[id="${await savoir.getAttribute("aria-controls")}"]`);
-    await expect(etapes.getByRole("link", { name: "La sélection" })).toHaveAttribute("href", "/sur-commande");
-    // les cinq étapes en mots, sans photo (20/12) : le nom de chaque étape et sa courte phrase
-    await expect(etapes.locator(".site-nav__etape")).toHaveCount(5);
-    await expect(etapes.locator(".site-nav__etape-phrase")).toHaveCount(5);
-    await expect(etapes.locator(".site-nav__etape-phrase").first()).not.toBeEmpty();
+    const confection = etapes.getByRole("link", { name: "Étapes de confection" });
+    await expect(confection).toBeVisible();
+    await expect(etapes.getByRole("link", { name: "Le détail du savoir-faire" })).toBeVisible();
+    await expect(etapes.locator(".site-nav__etape")).toHaveCount(0);
+    await expect(etapes.getByText("La sélection", { exact: true })).toHaveCount(0);
     await expect(etapes.locator("img")).toHaveCount(0);
     await expect(etapes.locator(".site-nav__prix")).toHaveCount(0);
+    // côte à côte (« je les aurais mis l'un à côté de l'autre »), ensemble au milieu de la feuille
+    const [lien, detail, feuille] = await Promise.all([confection.boundingBox(), etapes.getByRole("link", { name: "Le détail du savoir-faire" }).boundingBox(), etapes.boundingBox()]);
+    expect(Math.abs(lien!.y - detail!.y)).toBeLessThan(2);
+    expect(detail!.x).toBeGreaterThan(lien!.x + lien!.width);
+    expect(Math.abs((lien!.x + detail!.x + detail!.width) / 2 - (feuille!.x + feuille!.width / 2))).toBeLessThan(2);
 
     // la souris quitte la navigation vers la page : tout s'efface ensemble
     await page.mouse.move(720, 880, { steps: 6 });
@@ -251,7 +260,7 @@ test.describe("En-tête de la maquette : logo centré, navigation centrée desso
     // les entrées et les sous-entrées se lisent sur le blanc comme sur une page blanche (encre et gris
     // taupe), plus en blanc sur noir
     await expect.poll(() => collections.evaluate((el) => getComputedStyle(el).color)).not.toBe(blanc);
-    await expect.poll(() => sous.getByRole("link", { name: "Hypnotic Lace" }).evaluate((el) => getComputedStyle(el).color)).not.toBe(blanc);
+    await expect.poll(() => sous.getByRole("link", { name: "Hypnotic Lace", exact: true }).evaluate((el) => getComputedStyle(el).color)).not.toBe(blanc);
     // refermé, la bande retrouve le noir de la section
     await cliquer();
     await expect(collections).toHaveAttribute("aria-expanded", "false");

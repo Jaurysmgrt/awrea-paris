@@ -6,8 +6,7 @@
       "sousMenu": [
         { "label": "Étapes de confection", "href": "/sur-commande" },
         { "label": "Le détail du savoir-faire", "href": "/atelier" }
-      ],
-      "vitrine": { "type": "etapes", "href": "/sur-commande" }
+      ]
     },
     {
       "label": "Collections",
