@@ -419,6 +419,15 @@ son lien de désinscription et l'en-tête « List-Unsubscribe » : Gmail et Appl
 la désinscription en un clic, comme ils l'exigent des expéditeurs de lettres.
 **Interrupteur** : `EMAIL_PROVIDER` (`mock` = boîte d'envoi simulée, lisible dans l'Atelier).
 
+**Sans nom de domaine : mode essai.** Tant que la Maison n'a pas de domaine vérifié, Resend n'envoie
+que depuis `onboarding@resend.dev` et seulement à l'adresse du compte Resend. Créer le compte Resend
+avec l'adresse qui entre dans l'Atelier, créer la clé (étape 3), puis mettre `RESEND_API_KEY` et
+`EMAIL_FROM` = `Awrea Paris <onboarding@resend.dev>`. Le site passe alors en mode essai
+(`lib/email/mode-essai.ts`) : seuls les essais de l'Atelier partent (« M'envoyer un essai » de
+l'éditeur, de la lettre et des parcours) ; tout le reste, e-mails aux clientes et alertes, est gardé
+dans E-mails › Envoyés, comme sans service d'envoi. Réglages › Connexions affiche « En mode essai ».
+Le jour du domaine : refaire les étapes 1 et 2, puis remettre `EMAIL_FROM` à l'adresse de la Maison.
+
 ## Étape 7 · Brevo (lettre d'information et e-mails automatiques)
 
 Brevo est une société française, données hébergées dans l'Union européenne. Klaviyo est possible à

@@ -49,6 +49,8 @@ export interface EtatConnexions {
   motDePassePersonnel: boolean;
   /** modèle de l'assistante (détail technique) */
   modele?: string;
+  /** e-mails en mode essai : Resend sans nom de domaine, seuls les essais de l'Atelier partent (lib/email/mode-essai.ts) */
+  emailEssai?: boolean;
 }
 
 /** Une ligne par service, sans doublon (le paiement en ligne n'apparaît qu'une fois). */
@@ -81,6 +83,17 @@ export function connexionsAtelier(e: EtatConnexions): Connexion[] {
             ? "Tant qu’il n’est pas branché, la boutique ne prend aucune commande payée."
             : "En attendant, la démonstration utilise un paiement d’essai, sans argent réel.",
         technique: `${technique}${p.raison ? ` · ${p.raison}` : ""} · webhook vers /api/webhooks/stripe`,
+      };
+    }
+    if (id === "email" && e.emailEssai) {
+      return {
+        id,
+        nom: simple.nom,
+        branche: false,
+        etat: "En mode essai",
+        apporte: simple.apporte,
+        precision: "Seuls vos e-mails d’essai partent, à l’adresse de votre compte Resend. Les e-mails aux clientes sont gardés dans E-mails › Envoyés jusqu’au nom de domaine.",
+        technique: `${technique} · EMAIL_FROM en @resend.dev`,
       };
     }
     const branche = s.provider !== "mock";

@@ -60,7 +60,7 @@ const prenomDe = (i: Pick<Inscrite, "prenom">) => i.prenom?.trim().split(/\s+/)[
 
 /** Un essai, à l'adresse de la créatrice connectée (même lettre, même lien de désinscription). */
 export async function essaiLettre(to: string) {
-  await sendDocEmail(LETTRE_DOC, to, { vars: { prenom: "" }, tag: "lettre-essai" });
+  return sendDocEmail(LETTRE_DOC, to, { vars: { prenom: "" }, tag: "lettre-essai" });
 }
 
 /**

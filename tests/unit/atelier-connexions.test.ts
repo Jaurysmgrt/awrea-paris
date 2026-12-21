@@ -54,3 +54,11 @@ test("lien vers le guide d’activation seulement quand l’adresse du dépôt e
   assert.equal(lienGuideActivation({ EDITION_GITHUB_REPO: "maison/site", EDITION_GITHUB_BRANCH: "prod" }), "https://github.com/maison/site/blob/prod/ACTIVATION.md");
   assert.equal(lienGuideActivation({ EDITION_GITHUB_REPO: "maison/site\"><script>" }), null);
 });
+
+test("e-mails en mode essai : ni « Branché » ni « Pas encore branché », mais ce qui part vraiment", () => {
+  const email = connexionsAtelier(etat({ RESEND_API_KEY: "re_factice" }, { emailEssai: true })).find((l) => l.id === "email");
+  assert.equal(email?.etat, "En mode essai");
+  assert.equal(email?.branche, false);
+  assert.match(email?.precision ?? "", /essai/);
+  assert.deepEqual(checkText(email?.precision ?? "", { lang: "fr" }).filter((x) => x.severity === "erreur"), []);
+});

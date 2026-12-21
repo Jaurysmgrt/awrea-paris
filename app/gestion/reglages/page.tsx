@@ -28,6 +28,7 @@ import { isSupabaseConfigured } from "@/lib/db/supabase";
 import { ActionButton } from "@/components/admin/ActionButton";
 import { When } from "@/components/admin/Status";
 import { pushConfig } from "@/lib/admin/push";
+import { envoiBranche, modeEssai } from "@/lib/email/send";
 
 const EVENT_LABELS: Record<SecurityEventType, string> = {
   admin_password_ok: "Mot de passe accepté",
@@ -109,7 +110,7 @@ export default async function ReglagesPage() {
     { name: `Politique de sécurité du contenu (${cspMode === "strict" ? "stricte, nonce par page" : "statique"})`, ok: process.env.NODE_ENV === "production", hint: "CSP_MODE" },
     { name: "Base clientes avec sécurité par ligne (Supabase)", ok: isSupabaseConfigured, hint: "NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY" },
     { name: "Clé de signature des sessions", ok: Boolean(process.env.SESSION_SECRET), hint: "SESSION_SECRET (64 caractères aléatoires)" },
-    { name: "Alertes de sécurité par e-mail", ok: providers.email.provider !== "mock", hint: "RESEND_API_KEY, SECURITY_ALERT_EMAIL" },
+    { name: "Alertes de sécurité par e-mail", ok: envoiBranche(), hint: "RESEND_API_KEY, SECURITY_ALERT_EMAIL et un nom de domaine vérifié chez Resend" },
   ];
   // un interrupteur par service (lib/config/providers.ts), dit en mots simples (lib/admin/connexions.ts)
   const services = connexionsAtelier({
@@ -119,6 +120,7 @@ export default async function ReglagesPage() {
     tachesPlanifiees: Boolean(process.env.CRON_SECRET),
     motDePassePersonnel: !usingDemoPassword(),
     modele: MODEL,
+    emailEssai: modeEssai(),
   });
   const branches = services.filter((x) => x.branche).length;
   const guide = lienGuideActivation();

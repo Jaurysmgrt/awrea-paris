@@ -19,8 +19,8 @@ export async function POST(req: Request) {
   if (!parsed.success) return NextResponse.json({ error: "Données invalides." }, { status: 400 });
   try {
     if (parsed.data.action === "essai") {
-      await essaiLettre(me);
-      return NextResponse.json({ ok: true, message: envoiBranche() ? `Essai envoyé à ${me}.` : `Essai préparé pour ${me}. ${EMAIL_GARDE}` });
+      const { delivered } = await essaiLettre(me);
+      return NextResponse.json({ ok: true, message: delivered ? `Essai envoyé à ${me}.` : `Essai préparé pour ${me}. ${EMAIL_GARDE}` });
     }
     const envoi = await envoyerLettre(parsed.data.nombre, me);
     await logAction({ agent: "systeme", kind: "send_newsletter_all", status: "done", summary: `Lettre « ${envoi.sujet} » ${envoiBranche() ? "envoyée à" : "gardée, pas encore partie, pour"} ${envoi.nombre} inscrites` });

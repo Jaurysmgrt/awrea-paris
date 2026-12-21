@@ -94,5 +94,5 @@ export async function envoyerEmailParcours(emailId: string, to: string, prenom: 
 export async function essaiEmail(emailId: string, moi: string) {
   const doc = await emailDoc(emailId, "fr", true);
   if (!convient(doc, emailId)) throw new RefusParcours("Cet e-mail ne sert pas dans un parcours.");
-  await sendDocEmail(emailId, moi, { draft: true, vars: { prenom: doc!.variables.prenom?.exemple ?? "" }, tag: "parcours-essai" });
+  return sendDocEmail(emailId, moi, { draft: true, vars: { prenom: doc!.variables.prenom?.exemple ?? "" }, tag: "parcours-essai" });
 }

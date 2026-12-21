@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { currentAdmin } from "@/lib/auth/admin";
 import { logAction } from "@/lib/agents/log";
-import { EMAIL_GARDE, envoiBranche } from "@/lib/email/send";
+import { EMAIL_GARDE, ESSAI_REFUSE } from "@/lib/email/send";
 import { essaiEmail } from "@/lib/marketing/parcours/emails";
 import { changerStatut, enregistrer, retirer } from "@/lib/marketing/parcours/gestion";
 import { unParcours } from "@/lib/marketing/parcours/stockage";
@@ -20,6 +20,8 @@ const Corps = z.discriminatedUnion("action", [
 
 const refus = (e: unknown) => {
   if (e instanceof RefusParcours) return NextResponse.json({ error: e.message }, { status: 409 });
+  // mode essai : Resend n'envoie qu'à l'adresse de son compte, l'Atelier le dit en clair
+  if (e instanceof Error && e.message === ESSAI_REFUSE) return NextResponse.json({ error: ESSAI_REFUSE }, { status: 409 });
   console.error("[parcours]", e);
   return NextResponse.json({ error: "Le geste n’a pas abouti. Réessayez." }, { status: 500 });
 };
@@ -45,8 +47,8 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
     }
     if (!(await unParcours(id))) return NextResponse.json({ error: "Parcours inconnu." }, { status: 404 });
     // seulement un e-mail de la lettre (vérifié par essaiEmail), seulement à vous
-    await essaiEmail(body.email, me);
-    return NextResponse.json({ ok: true, message: envoiBranche() ? `Essai envoyé à ${me}.` : `Essai préparé pour ${me}. ${EMAIL_GARDE}` });
+    const { delivered } = await essaiEmail(body.email, me);
+    return NextResponse.json({ ok: true, message: delivered ? `Essai envoyé à ${me}.` : `Essai préparé pour ${me}. ${EMAIL_GARDE}` });
   } catch (e) {
     return refus(e);
   }
