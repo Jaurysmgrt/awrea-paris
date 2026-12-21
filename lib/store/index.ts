@@ -41,7 +41,14 @@ const restUrl = process.env.KV_REST_API_URL ?? process.env.UPSTASH_REDIS_REST_UR
 const restToken = process.env.KV_REST_API_TOKEN ?? process.env.UPSTASH_REDIS_REST_TOKEN;
 
 class UpstashKV implements KV {
-  constructor(private url: string, private token: string) {}
+  // champs écrits en clair (sans « private » dans le constructeur) pour que les tests unitaires
+  // puissent charger ce module avec Node seul (tests/unit/mode-essai.test.ts)
+  private url: string;
+  private token: string;
+  constructor(url: string, token: string) {
+    this.url = url;
+    this.token = token;
+  }
   private async cmd<T = unknown>(...args: (string | number)[]): Promise<T> {
     const res = await fetch(this.url, {
       method: "POST",
@@ -97,7 +104,10 @@ class FileKV implements KV {
   private cache: FileData | null = null;
   private loading: Promise<FileData> | null = null;
   private writing: Promise<void> = Promise.resolve();
-  constructor(private file: string) {}
+  private file: string;
+  constructor(file: string) {
+    this.file = file;
+  }
 
   /** Un seul chargement du fichier, partagé par les appels simultanés (aucune écriture perdue). */
   private load(): Promise<FileData> {

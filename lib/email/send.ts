@@ -1,12 +1,16 @@
 /**
  * Envoi des e-mails du site (commandes, comptes, rendez-vous, retours, lettres).
  * Pilote Resend (RESEND_API_KEY, interrupteur EMAIL_PROVIDER). Sans clé, les e-mails sont journalisés et conservés
- * dans la boîte « outbox » visible dans le tableau de bord Atelier.
+ * dans la boîte « outbox » visible dans le tableau de bord Atelier. Sans nom de domaine (EMAIL_FROM en
+ * …@resend.dev), mode essai : seuls les essais de l'Atelier partent (modeEssai).
  */
 import { kv } from "@/lib/store";
 import { identity } from "@/content/brand/identity";
 import { providerOf } from "@/lib/config/providers";
-import { masquerSecrets } from "./masque";
+import { masquerSecrets } from "@/lib/email/masque";
+import { ESSAI_REFUSE, modeEssai, partVraiment } from "@/lib/email/mode-essai";
+
+export { ESSAI_REFUSE, modeEssai } from "@/lib/email/mode-essai";
 
 export interface OutgoingEmail {
   to: string;
@@ -24,16 +28,19 @@ export interface OutgoingEmail {
 const base64 = (c: Uint8Array | string) => Buffer.from(c).toString("base64");
 
 /**
- * Vrai quand les e-mails partent vraiment (Resend branché). Faux : ils sont seulement gardés dans
- * Atelier › E-mails › Envoyés, et l'Atelier le dit au lieu d'annoncer un envoi (demande du 14/12).
+ * Vrai quand les e-mails partent vraiment (Resend branché, avec le domaine de la Maison). Faux : ils
+ * sont seulement gardés dans Atelier › E-mails › Envoyés, et l'Atelier le dit au lieu d'annoncer un
+ * envoi (demande du 14/12). Faux aussi en mode essai, où seuls les essais partent.
  */
-export const envoiBranche = () => providerOf("email") === "resend" && Boolean(process.env.RESEND_API_KEY);
+export const envoiBranche = () => providerOf("email") === "resend" && Boolean(process.env.RESEND_API_KEY) && !modeEssai();
 
 /** Ce que l'Atelier dit d'un e-mail gardé, pas encore parti. */
 export const EMAIL_GARDE = "L’e-mail est gardé dans E-mails › Envoyés, mais il n’est pas parti\u00a0: l’envoi des e-mails n’est pas encore branché.";
 
 export async function sendEmail(mail: OutgoingEmail): Promise<{ id: string; delivered: boolean }> {
-  const key = providerOf("email") === "resend" ? process.env.RESEND_API_KEY : undefined;
+  // en mode essai, seuls les essais partent : le reste est gardé, comme sans service d'envoi
+  const essai = modeEssai();
+  const key = providerOf("email") === "resend" && partVraiment(mail.tag) ? process.env.RESEND_API_KEY : undefined;
   const from = process.env.EMAIL_FROM ?? `${identity.name} <${identity.email}>`;
   // boîte d'envoi : le nom et la taille des pièces jointes, jamais leur contenu
   const { attachments, ...rest } = mail;
@@ -64,6 +71,6 @@ export async function sendEmail(mail: OutgoingEmail): Promise<{ id: string; deli
   const html = masquerSecrets(record.html, mail.tag);
   const text = masquerSecrets(record.text, mail.tag);
   await kv.push("email:outbox", { id: json.id ?? "", ...record, html, text, delivered: res.ok }, 300);
-  if (!res.ok) throw new Error(`Resend : ${res.status}`);
+  if (!res.ok) throw new Error(essai && res.status === 403 ? ESSAI_REFUSE : `Resend : ${res.status}`);
   return { id: json.id ?? "", delivered: true };
 }
