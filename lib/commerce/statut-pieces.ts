@@ -53,25 +53,25 @@ export const aCompleter = (texte: string) => /^\s*\[À COMPLÉTER/i.test(texte);
 export const FICHE_MAX = { details: 12, care: 10, materials: 8, fibres: 6, ligne: 200 } as const;
 
 type Part = { name: string; percent: number };
+/** une matière : son nom, l'ancienne part que l'on ne montre plus, et ses fibres */
+type Matiere = { name: string; percent?: number; fibres?: readonly Part[] };
 const pourcentEntier = (p: Part) => Number.isInteger(p.percent) && p.percent >= 1 && p.percent <= 100;
-const enDouble = (l: readonly Part[]) => new Set(l.map((x) => x.name.trim().toLocaleLowerCase("fr"))).size !== l.length;
+const enDouble = (l: readonly { name: string }[]) => new Set(l.map((x) => x.name.trim().toLocaleLowerCase("fr"))).size !== l.length;
 const totalDe = (l: readonly Part[]) => l.reduce((s, x) => s + x.percent, 0);
 
 /**
- * Composition d'une pièce : chaque matière une fois, un pourcentage entier de 1 à 100, 100 % au
- * total. Une matière peut être détaillée (demande du 20/12 : de la maille faite de 50 % polyester
- * et 50 % élasthanne) : son détail suit les mêmes règles. Renvoie la phrase à montrer à la
+ * Composition d'une pièce : chaque matière une fois, nommée, sans pourcentage depuis le 21/12
+ * (« enlève le pourcentage des matières mais pas des fibres »). Une matière peut être détaillée
+ * (demande du 20/12 : de la maille faite de 50 % polyester et 50 % élasthanne) : chaque fibre une
+ * fois, un pourcentage entier de 1 à 100, 100 % au total. Renvoie la phrase à montrer à la
  * créatrice, ou null quand la composition est juste. Une composition vide est admise : la fiche
  * dit alors qu'elle est à compléter.
  */
-export function erreurComposition(materials: readonly (Part & { fibres?: readonly Part[] })[]): string | null {
+export function erreurComposition(materials: readonly Matiere[]): string | null {
   if (!materials.length) return null;
   if (materials.length > FICHE_MAX.materials) return `${FICHE_MAX.materials} matières au plus.`;
   if (materials.some((m) => !m.name.trim())) return "Chaque ligne de la composition a besoin du nom de sa matière.";
-  if (!materials.every(pourcentEntier)) return "Chaque matière a un pourcentage entier, de 1 à 100.";
-  if (enDouble(materials)) return "Une même matière apparaît deux fois : réunissez ses pourcentages sur une seule ligne.";
-  const total = totalDe(materials);
-  if (total !== 100) return `La composition doit faire 100 % au total ; elle fait ${total} %.`;
+  if (enDouble(materials)) return "Une même matière apparaît deux fois : gardez-la sur une seule ligne.";
   for (const m of materials) {
     const fibres = m.fibres ?? [];
     if (!fibres.length) continue;
@@ -87,13 +87,15 @@ export function erreurComposition(materials: readonly (Part & { fibres?: readonl
 }
 
 /**
- * Une matière telle que la cliente la lit : 100 % maille (50 % polyester, 50 % élasthanne), le
- * détail entre parenthèses quand la Maison l'a donné. Même phrase sur la fiche, pour l'assistante,
- * les moteurs et le certificat (chacun choisit l'espace placée avant le signe pour cent).
+ * Une matière telle que la cliente la lit : son nom, puis ses fibres entre parenthèses quand la
+ * Maison les a données, « Maille (50 % polyester, 50 % élasthanne) ». Plus de pourcentage de la
+ * matière depuis le 21/12, même dans une fiche enregistrée avant. Même phrase sur la fiche, pour
+ * l'assistante, les moteurs et le certificat (chacun choisit l'espace placée avant le signe pour cent).
  */
-export function texteMatiere(m: Part & { fibres?: readonly Part[] }, espace = " "): string {
-  const part = (x: Part) => `${x.percent}${espace}% ${x.name.toLocaleLowerCase("fr")}`;
-  return m.fibres?.length ? `${part(m)} (${m.fibres.map(part).join(", ")})` : part(m);
+export function texteMatiere(m: Matiere, espace = " "): string {
+  const nom = m.name.trim();
+  const fibre = (x: Part) => `${x.percent}${espace}% ${x.name.trim().toLocaleLowerCase("fr")}`;
+  return m.fibres?.length ? `${nom} (${m.fibres.map(fibre).join(", ")})` : nom;
 }
 
 /**

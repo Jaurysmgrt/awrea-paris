@@ -651,7 +651,7 @@
     background: var(--media-bg);
   }
 
-  /* composition d'une pièce (PieceFiche) : la matière, son pourcentage, le geste pour la retirer */
+  /* composition d'une pièce (PieceFiche) : la matière ou la fibre, le pourcentage d'une fibre, le geste pour la retirer */
   .fiche-matieres {
     display: grid;
     gap: var(--spacing-s);
@@ -688,6 +688,10 @@
     .fiche-fibres {
       padding-left: var(--spacing-s);
     }
+  }
+  /* la ligne d'une matière : son nom seul, plus de pourcentage (21/12), puis ses gestes */
+  .fiche-matieres__ligne.fiche-matieres__ligne--matiere {
+    grid-template-columns: minmax(0, 1fr) auto;
   }
   .piece-infos {
     display: grid;

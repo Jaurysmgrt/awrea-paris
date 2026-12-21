@@ -46,7 +46,9 @@ export type FitKind = "lacee" | "satin" | "souple";
 export function fitKind(p: Pick<Product, "materials" | "details" | "tags" | "category">): FitKind {
   const text = `${p.details.join(" ")} ${p.tags.join(" ")}`.toLowerCase();
   if (/lac[ée]|laçage|corset/.test(text)) return "lacee";
-  const main = [...p.materials].sort((a, b) => b.percent - a.percent)[0]?.name.toLowerCase() ?? "";
+  // la matière principale : la première de la fiche (plus de pourcentage depuis le 21/12), ou la plus
+  // grande part d'une fiche enregistrée avant
+  const main = [...p.materials].sort((a, b) => (b.percent ?? 0) - (a.percent ?? 0))[0]?.name.toLowerCase() ?? "";
   return main.includes("satin") ? "satin" : "souple";
 }
 

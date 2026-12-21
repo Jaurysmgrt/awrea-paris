@@ -2,10 +2,11 @@
  * Les cinq étapes de confection en frise chronologique (Frise.tsx ; 21/12 : « refait une frise
  * chronologique »). Tokens seulement.
  * Téléphone et tablette : les étapes l'une sous l'autre ; à gauche, la ligne fine qui descend d'un
- * point à l'autre, chaque point sur la ligne du nom de l'étape ; à droite, le nom, la photographie, la
- * phrase et le texte. Ordinateur : les cinq étapes côte à côte ; les photographies en une rangée, à
+ * point à l'autre, chaque point sur la ligne du nom de l'étape ; à droite, le nom, la photographie et
+ * le texte (plus de grande phrase depuis le 21/12, version 2 retenue). Ordinateur : les cinq étapes
+ * côte à côte ; les photographies en une rangée, à
  * la même hauteur, puis la ligne qui court sur toute la largeur, un point au début de chaque étape, et
- * dessous les noms, les phrases et les textes, chacun sur la même ligne que ceux des autres étapes
+ * dessous les noms et les textes, chacun sur la même ligne que ceux des autres étapes
  * (sous-grille). Ligne et points à l'encre, comme le texte (blanc sur le noir du mode Nuit).
  */
 .frise {
@@ -20,12 +21,12 @@
 .etape {
   display: grid;
   grid-template-columns: var(--rail) minmax(0, 1fr);
-  /* quatre rangées déclarées (nom, photo, phrase, texte) : la ligne les traverse toutes */
-  grid-template-rows: repeat(4, auto);
+  /* trois rangées déclarées (nom, photo, texte) : la ligne les traverse toutes */
+  grid-template-rows: repeat(3, auto);
   column-gap: var(--spacing-s);
   align-content: start;
 }
-/* le nom, la phrase et le texte se rangent dans la grille de l'étape, l'attribut des textes officiels
+/* le nom et le texte se rangent dans la grille de l'étape, l'attribut des textes officiels
    restant sur leur bloc */
 .officiel {
   display: contents;
@@ -63,6 +64,7 @@
 .nom {
   grid-column: 2;
   grid-row: 1;
+  margin: 0;
   font-family: var(--font-display);
   font-style: var(--font-style-display);
   font-weight: var(--font-weight-regular);
@@ -76,30 +78,25 @@
   grid-row: 2;
   margin-top: var(--spacing-s);
 }
-.titre {
+.texte {
   grid-column: 2;
   grid-row: 3;
   margin-top: var(--spacing-m);
-}
-.texte {
-  grid-column: 2;
-  grid-row: 4;
-  margin-top: var(--spacing-s);
   max-width: var(--container-text);
 }
 
 /* ordinateur : la frise côte à côte ; chaque étape est une colonne, ses rangées (photo, ligne, nom,
-   phrase, texte) partagées avec les autres étapes */
+   texte) partagées avec les autres étapes */
 @media (min-width: 64rem) {
   .frise {
     --pas: var(--spacing-m); /* entre deux colonnes */
     grid-template-columns: repeat(5, minmax(0, 1fr));
-    grid-template-rows: repeat(5, auto);
+    grid-template-rows: repeat(4, auto);
     column-gap: var(--pas);
     row-gap: 0;
   }
   .etape {
-    grid-row: span 5;
+    grid-row: span 4;
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: subgrid;
   }
@@ -139,13 +136,9 @@
     grid-row: 3;
     margin-top: var(--spacing-s);
   }
-  .titre {
-    grid-column: 1;
-    grid-row: 4;
-    margin-top: var(--spacing-xs);
-  }
   .texte {
     grid-column: 1;
-    grid-row: 5;
+    grid-row: 4;
+    margin-top: var(--spacing-s);
   }
 }
