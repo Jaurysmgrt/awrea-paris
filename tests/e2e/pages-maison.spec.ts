@@ -147,8 +147,9 @@ test.describe("Pages de la Maison", () => {
     const vue = page.locator('main .media[data-apparition="vue"]').first();
     await expect(vue).toHaveCount(1);
     await expect.poll(() => vue.locator("img, video").first().evaluate((el) => getComputedStyle(el).opacity)).toBe("1");
-    // elle est tombée jusqu'en bas (21/12) : le cadre entier est découvert
-    await expect.poll(() => vue.evaluate((el) => getComputedStyle(el).clipPath)).toBe("inset(0px)");
+    // fondu léger (21/12) : l'image s'est posée à sa taille, et le cadre n'est jamais découpé
+    await expect.poll(() => vue.locator("img, video").first().evaluate((el) => getComputedStyle(el).scale)).toBe("none");
+    expect(await vue.evaluate((el) => getComputedStyle(el).clipPath)).toBe("none");
     // le pied de page en bas : chaque page finit le soir
     await page.locator("footer.site-footer").evaluate((el) => el.scrollIntoView({ block: "end" }));
     await expect(html).toHaveAttribute("data-ambiance", "sombre");
