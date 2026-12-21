@@ -12,7 +12,10 @@ import styles from "./atelier.module.css";
  * L'Atelier : le texte officiel TEASING MARQUE décliné en quatre chapitres (création sur demande,
  * artisans français, conditions de travail, environnement). Chaque chapitre cite la phrase
  * officielle de la créatrice (data-officiel), puis la prolonge dans sa voix, sans aucun fait
- * inventé : ni lieu, ni nombre d'artisans, ni chiffre. Textes : content/site/fr/atelier.json.
+ * inventé : ni lieu, ni nombre d'artisans, ni chiffre. Depuis le 21/12 (« qu'elles fassent moins
+ * IA »), dans le carnet de la page des étapes : sur ordinateur, le titre du chapitre dans la marge,
+ * la phrase de la créatrice et le texte au milieu, la photo à droite, toujours du même côté (plus
+ * d'alternance gauche, droite). Textes : content/site/fr/atelier.json.
  */
 type Atelier = typeof import("@/content/site/fr/atelier.json");
 
@@ -32,18 +35,18 @@ export default async function AtelierPage() {
       <Section theme="ivory" className="section section--flush-top" aria-label={t.titre}>
         <ol className={`container ${styles.chapitres}`}>
           {t.chapitres.map((c, i) => (
-            <li key={c.titre} className={`${ed.split} ${i % 2 ? ed.flip : ""}`}>
-              <Visuel image={c.image} ratio="look" sizes="(min-width: 64rem) 45vw, (min-width: 48rem) 31rem, 100vw" />
-              <div className={ed.texte}>
-                <div className={ed.tete}>
-                  <h2 id={`atelier-chapitre-${i}`} className="t-h2">
-                    {c.titre}
-                  </h2>
-                </div>
+            <li key={c.titre} className={styles.chapitre}>
+              <h2 id={`atelier-chapitre-${i}`} className={`t-h3 ${styles.titre}`}>
+                {c.titre}
+              </h2>
+              <div className={styles.texte}>
                 <blockquote className={ed.citation} data-officiel>
                   <p className="t-lead">{c.citation.texte}</p>
                 </blockquote>
                 <p className="t-body">{c.texte}</p>
+              </div>
+              <div className={styles.photo}>
+                <Visuel image={c.image} ratio="look" sizes="(min-width: 80rem) 30vw, (min-width: 64rem) 40vw, 100vw" />
               </div>
             </li>
           ))}

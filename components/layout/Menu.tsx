@@ -73,15 +73,22 @@ export interface NavEntry extends NavLink {
   vitrine?: NavVitrine;
 }
 
-/** Une entrée de la vitrine : une pièce (sa photo, son nom et son prix) ou une étape (son nom et sa phrase). */
+/** Une entrée de la vitrine : une pièce (sa photo, son nom et son prix) ou une étape (son nom seul, 21/12). */
 export interface VitrineCarte {
   href: string;
   nom: string;
   prix?: number;
-  /** la phrase de l'étape (« L’art du geste. »), tirée du document « sur-commande » (20/12) */
-  phrase?: string;
   /** photo de la pièce ; les étapes n'en ont plus (20/12) */
   image?: Image;
+}
+
+/**
+ * Le titre posé sur la rangée des pièces : le nom de leur collection (« Collection Hypnotic Lace »,
+ * 21/12 : « on voit pas quelle est la collection »), lien vers sa page.
+ */
+export interface VitrineTitre {
+  label: string;
+  href: string;
 }
 
 /** content/site/fr/navigation.json */
@@ -211,27 +218,26 @@ const FERMETURE_MS = 600;
 const VITRINE = { sizes: "(min-width: 90rem) 12vw, 20vw" } as const;
 
 /**
- * La rangée d'un menu déroulant : les photos des pièces, ou les étapes de confection en mots (nom et
- * courte phrase, sans photo depuis le 20/12). Elle n'est dans la page que pendant que son menu est
- * ouvert (et le temps de son fondu de sortie) ; les photos sont préchargées une fois la page prête,
- * pour apparaître avec la feuille.
+ * La rangée d'un menu déroulant : les photos des pièces sous le nom de leur collection, ou les
+ * étapes de confection par leur seul nom (21/12 : « juste les gros titres »). Elle n'est dans la page
+ * que pendant que son menu est ouvert (et le temps de son fondu de sortie) ; les photos sont
+ * préchargées une fois la page prête, pour apparaître avec la feuille.
  */
-function Vitrine({ cartes, etapes, onDone }: { cartes: VitrineCarte[]; etapes: boolean; onDone: () => void }) {
+function Vitrine({ cartes, etapes, titre, onDone }: { cartes: VitrineCarte[]; etapes: boolean; titre?: VitrineTitre | null; onDone: () => void }) {
   if (etapes) {
     return (
       <ul className="site-nav__etapes">
         {cartes.map((c) => (
           <li key={c.href + c.nom}>
             <Link href={c.href} className="site-nav__etape" onClick={onDone}>
-              <span className="site-nav__etape-nom">{c.nom}</span>
-              {c.phrase ? <span className="site-nav__etape-phrase">{c.phrase}</span> : null}
+              {c.nom}
             </Link>
           </li>
         ))}
       </ul>
     );
   }
-  return (
+  const rangee = (
     <ul className="site-nav__vitrine">
       {cartes.map((c) => (
         <li key={c.href + c.nom}>
@@ -244,9 +250,18 @@ function Vitrine({ cartes, etapes, onDone }: { cartes: VitrineCarte[]; etapes: b
       ))}
     </ul>
   );
+  if (!titre) return rangee;
+  return (
+    <div className="site-nav__collection">
+      <Link href={titre.href} className="site-nav__titre" onClick={onDone}>
+        {titre.label}
+      </Link>
+      {rangee}
+    </div>
+  );
 }
 
-export function HeaderBar({ nav, vitrines = [] }: { nav: NavigationDoc; vitrines?: (VitrineCarte[] | null)[] }) {
+export function HeaderBar({ nav, vitrines = [], titres = [] }: { nav: NavigationDoc; vitrines?: (VitrineCarte[] | null)[]; titres?: (VitrineTitre | null)[] }) {
   const t = useTexts<SiteTexts>("site").entete;
   const pieces = usePieces();
   // chemin sans préfixe de langue : « /en/boutique » se repère comme « /boutique »
@@ -528,7 +543,7 @@ export function HeaderBar({ nav, vitrines = [] }: { nav: NavigationDoc; vitrines
                                 </li>
                               ))}
                             </ul>
-                            {vitrines[i]?.length && montes.includes(i) ? <Vitrine cartes={vitrines[i]} etapes={entry.vitrine?.type === "etapes"} onDone={fermer} /> : null}
+                            {vitrines[i]?.length && montes.includes(i) ? <Vitrine cartes={vitrines[i]} etapes={entry.vitrine?.type === "etapes"} titre={titres[i]} onDone={fermer} /> : null}
                           </div>
                         </>
                       ) : entry.href ? (

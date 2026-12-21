@@ -1,140 +1,63 @@
 /*
- * L'engagement, le suivi et le conseil (Espaces.tsx, brief du 09/11). Tokens seulement.
- * Téléphone et tablette : un carrousel horizontal, chaque espace occupe presque toute la largeur et
- * laisse deviner le suivant ; trois points discrets dessous. Ordinateur : trois colonnes égales,
- * séparées de filets verticaux fins. Aucune carte, aucun cadre : des filets et du blanc.
+ * L'engagement, le suivi et le conseil (Espaces.tsx), dans le carnet des étapes (21/12). Tokens
+ * seulement. L'un sous l'autre ; sur ordinateur, dès 1280 px, le nom dans la marge, aligné sur celui
+ * des étapes, la phrase, le texte et le lien dans la colonne du texte des étapes. Ni carte, ni
+ * numéro, ni flèche.
  */
 .espaces {
   display: grid;
-  gap: var(--spacing-m);
-}
-.piste {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: 85%;
-  gap: var(--spacing-m);
-  margin: 0;
+  gap: var(--space-block);
+  margin: var(--space-block) 0 0;
   padding: 0;
   list-style: none;
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-}
-.piste::-webkit-scrollbar {
-  display: none;
-}
-.piste:focus-visible {
-  outline: var(--border-width-hair) solid var(--fg);
-  outline-offset: var(--spacing-3xs);
 }
 .espace {
   display: grid;
-  align-content: start;
-  gap: var(--spacing-xs);
-  padding-left: var(--spacing-m);
-  scroll-snap-align: start;
+  align-items: start;
+  justify-items: start;
+}
+.officiel {
+  display: contents;
 }
 .nom {
+  font-family: var(--font-display);
+  font-style: var(--font-style-display);
+  font-weight: var(--font-weight-regular);
+  font-size: var(--text-step-1);
+  line-height: var(--lh-step-1);
+  letter-spacing: var(--tracking-display);
   color: var(--fg);
 }
-.numero {
-  margin-right: var(--spacing-2xs);
-  color: var(--fg-soft);
+.titre {
+  margin-top: var(--spacing-xs);
 }
-.espace :global(.t-note) {
-  color: var(--fg-soft);
+.texte {
+  margin-top: var(--space-title);
+  max-width: var(--container-text);
 }
-/* le lien : typographique, une petite flèche ; au survol, la couleur s'avive et la flèche avance à
-   peine (sans filet depuis le 14/12) */
 .lien {
-  justify-self: start;
-  display: inline-flex;
-  align-items: center;
-  gap: var(--spacing-2xs);
-  min-height: var(--spacing-touch);
   margin-top: var(--spacing-2xs);
-  color: var(--fg-soft);
-  text-decoration: none;
-  transition: color var(--dur) var(--ease);
-}
-.fleche {
-  width: var(--spacing-m);
-  height: var(--spacing-2xs);
-  transition: translate var(--dur) var(--ease);
-}
-.lien:hover,
-.lien:focus-visible {
-  color: var(--fg);
-}
-.lien:hover .fleche,
-.lien:focus-visible .fleche {
-  translate: var(--spacing-3xs) 0;
-}
-.lien:focus-visible {
-  outline: var(--border-width-hair) solid var(--fg);
-  outline-offset: var(--spacing-3xs);
 }
 
-/* les points du carrousel : une cible tactile confortable, un point fin au centre */
-.points {
-  display: flex;
-  justify-content: center;
-  gap: var(--spacing-3xs);
-}
-.point {
-  display: grid;
-  place-items: center;
-  width: var(--spacing-l);
-  height: var(--spacing-l);
-  padding: 0;
-  border: 0;
-  background: transparent;
-  cursor: pointer;
-}
-.point::before {
-  content: "";
-  width: var(--spacing-3xs);
-  height: var(--spacing-3xs);
-  border: var(--border-width-hair) solid var(--fg);
-  border-radius: var(--radius-pill);
-  transition: background-color var(--dur) var(--ease);
-}
-.point[aria-current="true"]::before {
-  background: var(--fg);
-}
-.point:focus-visible {
-  outline: var(--border-width-hair) solid var(--fg);
-  outline-offset: calc(-1 * var(--spacing-3xs));
-}
-
-@media (min-width: 64rem) {
-  .piste {
-    grid-auto-flow: row;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0;
-    overflow: visible;
-  }
+@media (min-width: 80rem) {
+  /* les mêmes colonnes que les étapes : la marge, puis le texte */
   .espace {
-    padding-inline: var(--spacing-l);
+    grid-template-columns: minmax(0, 2fr) minmax(0, 6fr) minmax(0, 4fr);
+    column-gap: var(--spacing-l);
   }
-  .espace:first-child {
-    padding-left: 0;
+  .nom {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: baseline;
   }
-  .points {
-    display: none;
+  .titre {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: baseline;
+    margin-top: 0;
   }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .lien,
-  .lien > span,
-  .fleche,
-  .point::before {
-    transition: none;
-  }
-  .lien:hover .fleche,
-  .lien:focus-visible .fleche {
-    translate: none;
+  .texte,
+  .lien {
+    grid-column: 2;
   }
 }

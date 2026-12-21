@@ -55,11 +55,9 @@
     --bg: var(--color-ink);
     --fg: var(--color-ivory);
     --fg-soft: var(--color-ivory-soft);
+    --fg-estompe: var(--color-ivory-estompe);
     --line: color-mix(in oklab, var(--color-ivory) 24%, transparent);
     --accent: var(--color-ivory);
-  }
-  html:has(:is(main > .scene, main > article > .scene):first-child[data-theme="pearl"]) body {
-    --bg: var(--color-pearl);
   }
   /* mode nuit : la page reste dans les noirs ; une section noire du mode Jour passe en ivoire
      (l'alternance s'inverse, choix de la créatrice du 01/11) */
@@ -70,6 +68,7 @@
     --bg: var(--color-night);
     --fg: var(--color-ivory);
     --fg-soft: var(--color-ivory-soft);
+    --fg-estompe: var(--color-ivory-estompe);
     --line: color-mix(in oklab, var(--color-ivory) 20%, transparent);
     --accent: var(--color-ivory);
   }
@@ -77,6 +76,7 @@
     --bg: var(--color-ivory);
     --fg: var(--color-ink);
     --fg-soft: var(--color-ink-soft);
+    --fg-estompe: var(--color-ink-estompe);
     --line: color-mix(in oklab, var(--color-ink) 22%, transparent);
     --accent: var(--color-ink);
   }

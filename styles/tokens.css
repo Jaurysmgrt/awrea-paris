@@ -47,17 +47,24 @@
   /* taupe des petits textes sur fond clair : 6:1 sur le blanc, 4,6:1 sur gris pierre
      (le taupe pur, 3,3:1, reste réservé aux grands textes et aux fonds noirs, où il atteint 5,6:1) */
   --color-taupe-deep: color-mix(in oklab, var(--color-taupe) 74%, var(--color-ink));
-  --color-ink-soft: var(--color-taupe-deep);
-  /* textes secondaires sur le verre de l'assistante : un cran plus marqués que le taupe, pour garder
-     le contraste AA quel que soit le dessous */
-  --color-ink-soft-verre: color-mix(in oklab, var(--color-taupe) 40%, var(--color-ink));
-  --color-ivory-soft-verre: color-mix(in oklab, var(--color-taupe) 50%, var(--color-ivory));
-  --color-ivory-soft: var(--color-taupe);
+  /* noir et blanc (21/12, « je veux plus de gris sur tout le site, je veux que ça soit noir et
+     blanc ») : les textes secondaires du site public prennent l'encre sur le blanc et le blanc sur le
+     noir. Le gris ne reste que le temps d'un survol (les autres liens s'estompent, le geste choisi
+     le 14/12 : --color-*-estompe) et dans l'Atelier, outil privé, qui garde ses gris
+     (styles/admin.css). */
+  --color-ink-soft: var(--color-ink);
+  --color-ink-soft-verre: var(--color-ink);
+  --color-ivory-soft-verre: var(--color-ivory);
+  --color-ivory-soft: var(--color-ivory);
+  /* l'estompe d'un survol, et les textes secondaires de l'Atelier : 6:1 sur le blanc (le taupe pur,
+     3,3:1, sur le noir seulement, où il atteint 5,6:1) */
+  --color-ink-estompe: var(--color-taupe-deep);
+  --color-ivory-estompe: var(--color-taupe);
   --color-pearl-deep: color-mix(in oklab, var(--color-pearl) 82%, var(--color-ink));
   /* mode nuit : le noir de la Maison lui-même (plus sombre, demande de la créatrice du 09/11) ;
-     les sections gris pierre du mode Jour prennent un noir à peine levé, pour garder l'alternance */
+     plus de noir à peine levé depuis le 21/12 (noir et blanc) */
   --color-night: var(--color-ink);
-  --color-night-soft: color-mix(in oklab, var(--color-ink) 95%, var(--color-pearl));
+  --color-night-soft: var(--color-night);
 
   /* ------------------------------------------------------------ TYPOGRAPHIE
      Deux piles (app/fonts.ts), aucune autre famille : ni la police du logo (jamais chargée), ni
@@ -121,12 +128,13 @@
   --tracking-label: 0.04em; /* capitales (étiquettes, surtitres) : ouverture légère */
   --tracking-wide: 0.08em; /* capitales plus ouvertes, rares (numéro d'un certificat) */
 
-  /* graisses fournies (Mulish 400, et 300 pour les entrées du menu depuis le 14/12) : jamais de faux
-     gras ni de faux italique */
+  /* graisses fournies (Mulish 400, 300 pour les entrées du menu depuis le 14/12, 600 pour les liens
+     d'une phrase depuis le 21/12) : jamais de faux gras ni de faux italique */
   --font-weight-*: initial;
   --font-weight-light: 300;
   --font-weight-regular: 400;
   --font-weight-medium: 400;
+  --font-weight-lien: 600;
   /* Atelier seulement : titres et étiquettes de l'interface, avec la police système */
   --font-weight-semibold: 600;
 
@@ -320,13 +328,15 @@
   --teinte-pierre: var(--color-pearl);
   --teinte-taupe: var(--color-taupe);
 
-  /* rôles de couleur de la scène courante (bascule noir / blanc) */
+  /* rôles de couleur de la scène courante (bascule noir / blanc) ; --fg-estompe : la couleur des
+     autres liens pendant un survol, seul gris du site public (21/12) ; le fond des photos, blanc */
   --bg: var(--color-ivory);
   --fg: var(--color-ink);
   --fg-soft: var(--color-ink-soft);
+  --fg-estompe: var(--color-ink-estompe);
   --line: color-mix(in oklab, var(--color-ink) 22%, transparent);
   --accent: var(--color-ink);
-  --media-bg: var(--color-pearl);
+  --media-bg: var(--color-ivory);
 
   --header-h: var(--spacing-header);
 
@@ -337,6 +347,9 @@
 
   /* icônes au fil (components/ui/Icon.tsx, cahier du 23/11) : discrètes, 20 px devant un texte,
      24 px en tête d'une étape ; le trait reste à 1 px quelle que soit la taille */
+  /* le point noir d'un choix en cours (filtres, onglets, réglages), comme celui des boutons ronds,
+     depuis que les autres choix ne passent plus au gris (21/12, noir et blanc) */
+  --size-point: 0.375rem;
   --size-icon: 1.25rem;
   --size-icon-l: 1.5rem;
   /* trait un peu plus appuyé, proche de l'épaisseur des lettres : icônes du bloc « Créée pour
@@ -425,6 +438,7 @@
   --bg: var(--color-ink);
   --fg: var(--color-ivory);
   --fg-soft: var(--color-ivory-soft);
+  --fg-estompe: var(--color-ivory-estompe);
   --line: color-mix(in oklab, var(--color-ivory) 24%, transparent);
   --accent: var(--color-ivory);
 }
@@ -434,14 +448,17 @@
   --bg: var(--color-ivory);
   --fg: var(--color-ink);
   --fg-soft: var(--color-ink-soft);
+  --fg-estompe: var(--color-ink-estompe);
   --line: color-mix(in oklab, var(--color-ink) 22%, transparent);
   --accent: var(--color-ink);
 }
 
+/* les sections gris pierre passent au blanc (21/12, noir et blanc) ; l'Atelier garde son gris */
 [data-theme="pearl"] {
-  --bg: var(--color-pearl);
+  --bg: var(--color-ivory);
   --fg: var(--color-ink);
   --fg-soft: var(--color-ink-soft);
+  --fg-estompe: var(--color-ink-estompe);
   --line: color-mix(in oklab, var(--color-ink) 26%, transparent);
   --accent: var(--color-ink);
 }
@@ -449,8 +466,8 @@
 /* ================================================================ MODE NUIT
    Version noire complète du site. Activée par le script de <head> (sans flash) selon
    le choix enregistré « Jour · Nuit · Auto », « Auto » suivant le réglage du téléphone.
-   Les sections claires deviennent noires (le gris pierre, un noir à peine levé) : l'alternance
-   demeure. */
+   Les sections claires deviennent noires, celles en gris pierre aussi depuis le 21/12 (noir et
+   blanc). */
 html[data-mode="dark"] {
   color-scheme: dark;
   --media-bg: var(--color-night-soft);
@@ -460,6 +477,7 @@ html[data-mode="dark"] [data-theme="paper"] {
   --bg: var(--color-night);
   --fg: var(--color-ivory);
   --fg-soft: var(--color-ivory-soft);
+  --fg-estompe: var(--color-ivory-estompe);
   --line: color-mix(in oklab, var(--color-ivory) 20%, transparent);
   --accent: var(--color-ivory);
 }
@@ -471,6 +489,7 @@ html[data-mode="dark"] :is(main > .scene, main > article > .scene)[data-theme="i
   --bg: var(--color-ivory);
   --fg: var(--color-ink);
   --fg-soft: var(--color-ink-soft);
+  --fg-estompe: var(--color-ink-estompe);
   --line: color-mix(in oklab, var(--color-ink) 22%, transparent);
   --accent: var(--color-ink);
 }
@@ -478,6 +497,7 @@ html[data-mode="dark"] [data-theme="pearl"] {
   --bg: var(--color-night-soft);
   --fg: var(--color-ivory);
   --fg-soft: var(--color-ivory-soft);
+  --fg-estompe: var(--color-ivory-estompe);
   --line: color-mix(in oklab, var(--color-ivory) 22%, transparent);
   --accent: var(--color-ivory);
 }

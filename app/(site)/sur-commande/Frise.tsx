@@ -4,14 +4,14 @@ import { Media } from "@/components/ui/Media";
 import s from "./frise.module.css";
 
 /**
- * Les cinq étapes de confection (cahier de la créatrice du 23/11, refonte du 07/12 : « revoit le design
- * de la page carrément », « rajoute des photos pour éviter que ça fasse trop texte ») : une chronologie
- * verticale en images, comme les pages d'un magazine. Chaque étape a sa photographie de l'atelier en
- * noir et blanc et, à côté, son numéro, son nom, sa phrase et son texte, mot pour mot (textes
- * officiels, data-officiel). Sur ordinateur, la photo passe d'un côté à l'autre d'une étape à la
- * suivante ; sur téléphone, la photo puis le texte. Les photos seules, sans les icônes (07/12 : l'un ou
- * l'autre, pas les deux). Rien ne bouge au défilement. Textes et photos :
- * content/site/<langue>/sur-commande.json (etapes.frise).
+ * Les cinq étapes de confection (cahier de la créatrice du 23/11, refonte du 07/12 : « rajoute des
+ * photos pour éviter que ça fasse trop texte » ; puis 21/12 : « revoit la page savoir-faire qu'elle
+ * fasse moins IA ») : comme les pages d'un carnet d'atelier. Sur ordinateur, chaque étape tient sur
+ * une ligne : son nom dans la marge, en petit titre, sa phrase et son texte au milieu, sa
+ * photographie de l'atelier à droite, toujours du même côté (plus d'alternance gauche, droite) ;
+ * plus de grand numéro (l'ordre est celui de la liste) ni de petit nom en capitales. Sur téléphone,
+ * la photo puis le nom, la phrase et le texte. Mots officiels, mot pour mot (data-officiel). Rien ne
+ * bouge au défilement. Textes et photos : content/site/<langue>/sur-commande.json (etapes.frise).
  * `apres` range sous le texte officiel d'une étape (repérée par son icône) ce qui la complète, hors du
  * texte officiel : les durées de la confection et de l'expédition (demande du 14/12, Delais.tsx).
  */
@@ -29,23 +29,17 @@ export function Frise({ etapes, officiel, apres, id = "frise-etapes", className 
     <ol id={id} className={`${s.frise} ${className ?? ""}`}>
       {etapes.map((e) => (
         <li key={e.numero} className={s.etape}>
+          <div className={s.officiel} data-officiel={officiel ? "" : undefined}>
+            <p className={s.nom}>{e.nom}</p>
+            <h3 className={`t-h2 ${s.titre}`}>{e.titre}</h3>
+            <p className={`t-body ${s.texte}`}>{e.texte}</p>
+          </div>
+          {e.icon && apres?.[e.icon] ? <div className={s.apres}>{apres[e.icon]}</div> : null}
           {e.image ? (
             <div className={s.photo}>
-              <Media image={e.image} ratio="portrait" sizes="(min-width: 64rem) 40vw, 100vw" />
+              <Media image={e.image} ratio="portrait" sizes="(min-width: 80rem) 30vw, (min-width: 64rem) 40vw, 100vw" />
             </div>
           ) : null}
-          <div className={s.texte}>
-            <div className={s.officiel} data-officiel={officiel ? "" : undefined}>
-              {/* l'ordre est déjà dit par la liste numérotée : le grand numéro est un repère visuel */}
-              <span className={s.numero} aria-hidden="true">
-                {e.numero}
-              </span>
-              <p className={`t-label ${s.nom}`}>{e.nom}</p>
-              <h3 className="t-h2">{e.titre}</h3>
-              <p className="t-body">{e.texte}</p>
-            </div>
-            {e.icon ? apres?.[e.icon] : null}
-          </div>
         </li>
       ))}
     </ol>

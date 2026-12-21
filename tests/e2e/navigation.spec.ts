@@ -105,7 +105,7 @@ test.describe("En-tête de la maquette : logo centré, navigation centrée desso
     await page.keyboard.press(" ");
     await expect(collections).toHaveAttribute("aria-expanded", "true");
     const sousCollections = nav.locator(`[id="${await collections.getAttribute("aria-controls")}"]`);
-    await expect(sousCollections.getByRole("link", { name: "Hypnotic Lace" })).toHaveAttribute("href", "/collections/hypnotic-lace");
+    await expect(sousCollections.getByRole("link", { name: "Hypnotic Lace", exact: true })).toHaveAttribute("href", "/collections/hypnotic-lace");
     await expect(sousCollections.getByRole("link", { name: "Toutes les collections" })).toHaveAttribute("href", "/collections");
     // Tab parcourt les liens, puis les photos des pièces (la vitrine), puis sort du menu
     const contact = nav.getByRole("link", { name: "Contact" });
@@ -146,7 +146,7 @@ test.describe("En-tête de la maquette : logo centré, navigation centrée desso
     await expect.poll(() => feuille.evaluate((el) => getComputedStyle(el).backgroundColor)).toBe(blanc);
     await expect.poll(() => page.locator(".site-header__band").evaluate((el) => getComputedStyle(el).backgroundColor)).toBe(blanc);
     await expect.poll(() => page.locator(".site-header__top").evaluate((el) => getComputedStyle(el).backgroundColor)).toBe(blanc);
-    const lien = sous.getByRole("link", { name: "Hypnotic Lace" });
+    const lien = sous.getByRole("link", { name: "Hypnotic Lace", exact: true });
     await expect.poll(() => lien.evaluate((el) => getComputedStyle(el).color)).not.toBe(blanc);
     await expect.poll(() => collections.evaluate((el) => getComputedStyle(el).color)).not.toBe(blanc);
     // refermé, tout redevient blanc sur le film
@@ -183,6 +183,9 @@ test.describe("En-tête de la maquette : logo centré, navigation centrée desso
     await expect(cartes.first()).toHaveAttribute("href", /^\/boutique\//);
     // aucun titre répété : le mot de la navigation sert de titre
     await expect(panneau.getByText("Collections", { exact: true })).toHaveCount(0);
+    // le nom de la collection au-dessus de ses pièces, lien vers sa page (21/12)
+    await expect(panneau.locator(".site-nav__titre")).toHaveText("Collection Hypnotic Lace");
+    await expect(panneau.locator(".site-nav__titre")).toHaveAttribute("href", "/collections/hypnotic-lace");
     // au survol d'une photo, elle s'approche, son nom passe à l'encre et les autres pâlissent (20/12)
     await cartes.nth(1).hover();
     await expect.poll(() => cartes.nth(0).locator(".site-nav__photo").evaluate((el) => getComputedStyle(el).opacity)).toBe("0.4");
@@ -197,10 +200,9 @@ test.describe("En-tête de la maquette : logo centré, navigation centrée desso
     await expect(header).toHaveAttribute("data-passage", "true");
     const etapes = nav.locator(`[id="${await savoir.getAttribute("aria-controls")}"]`);
     await expect(etapes.getByRole("link", { name: "La sélection" })).toHaveAttribute("href", "/sur-commande");
-    // les cinq étapes en mots, sans photo (20/12) : le nom de chaque étape et sa courte phrase
+    // les cinq étapes par leur seul nom, sans photo ni phrase (21/12 : « juste les gros titres »)
     await expect(etapes.locator(".site-nav__etape")).toHaveCount(5);
-    await expect(etapes.locator(".site-nav__etape-phrase")).toHaveCount(5);
-    await expect(etapes.locator(".site-nav__etape-phrase").first()).not.toBeEmpty();
+    await expect(etapes.getByText("L’art du geste.")).toHaveCount(0);
     await expect(etapes.locator("img")).toHaveCount(0);
     await expect(etapes.locator(".site-nav__prix")).toHaveCount(0);
 
@@ -251,7 +253,7 @@ test.describe("En-tête de la maquette : logo centré, navigation centrée desso
     // les entrées et les sous-entrées se lisent sur le blanc comme sur une page blanche (encre et gris
     // taupe), plus en blanc sur noir
     await expect.poll(() => collections.evaluate((el) => getComputedStyle(el).color)).not.toBe(blanc);
-    await expect.poll(() => sous.getByRole("link", { name: "Hypnotic Lace" }).evaluate((el) => getComputedStyle(el).color)).not.toBe(blanc);
+    await expect.poll(() => sous.getByRole("link", { name: "Hypnotic Lace", exact: true }).evaluate((el) => getComputedStyle(el).color)).not.toBe(blanc);
     // refermé, la bande retrouve le noir de la section
     await cliquer();
     await expect(collections).toHaveAttribute("aria-expanded", "false");

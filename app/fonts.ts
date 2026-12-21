@@ -56,6 +56,8 @@ export const mulish = localFont({
     { path: "../styles/fonts/mulish-latin-400.woff2", weight: "400", style: "normal" },
     // entrées du menu (14/12), même paquet, même sous-ensemble
     { path: "../styles/fonts/mulish-latin-300.woff2", weight: "300", style: "normal" },
+    // liens dans une phrase (21/12 : « je veux pas de trait, change plutôt la graisse »), même paquet
+    { path: "../styles/fonts/mulish-latin-600.woff2", weight: "600", style: "normal" },
   ],
   variable: "--font-mulish",
   display: "swap",

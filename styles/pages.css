@@ -138,7 +138,7 @@
       transition: color var(--dur-vif) var(--ease);
     }
     .home-collection__list:has(.home-collection__item:hover) .home-collection__item:not(:hover) {
-      color: var(--fg-soft);
+      color: var(--fg-estompe);
     }
   }
 
@@ -826,7 +826,7 @@
       transition: color var(--dur-vif) var(--ease);
     }
     .journal-more:has(.journal-more__link:hover) .journal-more__link:not(:hover) {
-      color: var(--fg-soft);
+      color: var(--fg-estompe);
     }
   }
 
@@ -1077,7 +1077,7 @@
       color: var(--fg);
     }
     .legal__toc:has(a:hover) a:not(:hover) {
-      color: var(--fg-soft);
+      color: var(--fg-estompe);
     }
   }
   /* le texte occupe toute la place à droite du sommaire, jusqu'à --measure-large (14/12) */
@@ -1314,12 +1314,30 @@
     font-size: var(--text-step--2);
     letter-spacing: var(--tracking-label);
     text-transform: uppercase;
-    color: var(--fg-soft);
+    position: relative;
+    color: var(--fg);
     cursor: pointer;
   }
-  /* rubrique ouverte : à l'encre, les autres en gris taupe (plus de filet depuis le 14/12) */
-  .tab[aria-selected="true"] {
-    color: var(--fg);
+  /* rubrique ouverte : toutes à l'encre depuis le 21/12 (noir et blanc), l'ouverte marquée d'un
+     petit point noir devant son nom, comme les filtres (plus de filet depuis le 14/12) */
+  .tab {
+    padding-inline-start: calc(var(--size-point) + var(--spacing-3xs));
+  }
+  .tab::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0;
+    top: 50%;
+    width: var(--size-point);
+    height: var(--size-point);
+    border-radius: var(--radius-full);
+    background: currentColor;
+    translate: 0 -50%;
+    opacity: 0;
+    transition: opacity var(--dur) var(--ease);
+  }
+  .tab[aria-selected="true"]::before {
+    opacity: 1;
   }
   .tab__count {
     font-size: var(--text-step--2);

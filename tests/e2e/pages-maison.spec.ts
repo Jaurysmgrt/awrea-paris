@@ -211,32 +211,36 @@ test.describe("Pages de la Maison", () => {
       return el.parentElement!.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
     });
     expect(texte!.width).toBeLessThanOrEqual(largeurPage + 1);
-    await expect(page.locator("main .eyebrow").first()).toHaveText(surCommande.etapes.surtitre);
+    // plus de petit sur-titre au-dessus des titres (21/12 : « qu'elle fasse moins IA »)
+    await expect(page.locator("main .eyebrow")).toHaveCount(0);
     await expect(page.getByRole("heading", { level: 2, name: "Le parcours d’une création singulière" })).toBeVisible();
     // la section s'ouvre au centre de la page, sur l'axe du titre et du chapeau (09/12 : « centre bien
-    // le texte », la moitié droite restait vide) : le surtitre, le titre et l'introduction centrés
+    // le texte », la moitié droite restait vide) : le titre et l'introduction centrés
     for (const id of ["#etapes"]) {
       const tete = page.locator(`${id} header`).first();
       for (const el of [tete.locator("h2"), tete.locator("p.t-body")]) await expect(el).toHaveCSS("text-align", "center");
       const [boite, cadre] = await Promise.all([tete.boundingBox(), page.locator(`${id} .container`).first().boundingBox()]);
       expect(Math.abs(boite!.x + boite!.width / 2 - (cadre!.x + cadre!.width / 2)), `${id} au centre`).toBeLessThan(2);
     }
-    await expect(page.locator("#etapes header .eyebrow")).toHaveCSS("text-align", "center");
     // une introduction humaine en tête de section (cahier du 23/11), sous l'ancre des fiches
     const section = page.locator("#etapes");
     await expect(section.getByText(surCommande.parcours.intro)).toBeVisible();
-    // les cinq étapes (brief du 09/11, cahier du 23/11) : numérotées de 01 à 05, chacune avec sa
-    // photographie de l'atelier, son nom, sa phrase et son texte mot pour mot
+    // les cinq étapes (brief du 09/11, cahier du 23/11), en carnet d'atelier (21/12) : chacune avec sa
+    // photographie de l'atelier, son nom, sa phrase et son texte mot pour mot ; plus de grand numéro
     const etapes = page.locator("#frise-etapes > li");
     await expect(etapes).toHaveCount(5);
     await expect(etapes.locator("h3")).toHaveText(surCommande.etapes.frise.map((e) => e.titre));
-    await expect(etapes.locator("[data-officiel] .t-label")).toHaveText(surCommande.etapes.frise.map((e) => e.nom));
     for (const [i, e] of surCommande.etapes.frise.entries()) {
+      await expect(etapes.nth(i).locator("[data-officiel] > p").first()).toHaveText(e.nom);
       await expect(etapes.nth(i).locator("[data-officiel] p.t-body")).toHaveText(e.texte);
-      await expect(etapes.nth(i)).toContainText(e.numero);
+      await expect(etapes.nth(i)).not.toContainText(e.numero);
       await expect(etapes.nth(i).locator("img")).toHaveCount(1);
       await expect(etapes.nth(i).locator("img")).toHaveAttribute("alt", e.image.alt);
     }
+    // les photos toujours du même côté, à droite (plus d'alternance gauche, droite)
+    const gauches = await etapes.locator("img").evaluateAll((imgs) => imgs.map((img) => Math.round(img.getBoundingClientRect().left)));
+    expect(new Set(gauches).size).toBe(1);
+    expect(gauches[0]).toBeGreaterThan(640);
     // des photographies pour que la page ne fasse pas « trop texte » (07/12), et plus d'icônes : l'un
     // ou l'autre, pas les deux
     await expect(section.locator("svg")).toHaveCount(0);
@@ -271,8 +275,14 @@ test.describe("Pages de la Maison", () => {
     await expect(expedition.locator(`a[href="${surCommande.delais.fin.lien.href}"]`)).toHaveText(surCommande.delais.fin.lien.label);
     // les autres étapes restent sans durée
     await expect(page.locator("#frise-etapes [data-duree]")).toHaveCount(2);
-    // l'engagement, le suivi et le conseil : leurs destinations de toujours
-    for (const e of surCommande.espaces.liste) await expect(page.locator(`main a[href="${e.lien.href}"]`, { hasText: e.lien.label })).toBeVisible();
+    // l'engagement, le suivi et le conseil, sous leur titre, dans le même carnet (21/12) : leurs
+    // destinations de toujours, ni numéro ni flèche
+    await expect(page.getByRole("heading", { level: 2, name: surCommande.espaces.titre })).toBeVisible();
+    for (const e of surCommande.espaces.liste) {
+      await expect(page.locator(`main a[href="${e.lien.href}"]`, { hasText: e.lien.label })).toBeVisible();
+      await expect(page.locator("main li", { hasText: e.titre })).not.toContainText(e.numero);
+    }
+    await expect(page.locator("main section").last().locator("svg")).toHaveCount(0);
   });
 
   test("guide des tailles : le tableau des réglages et le chemin vers « Trouver ma taille »", async ({ page }) => {

@@ -2,8 +2,8 @@
  * Les étapes de confection (refonte du 07/12). Les étapes en images sont dans frise.module.css ; les
  * trois espaces dans espaces.module.css. Tokens seulement.
  * Chaque section s'ouvre au centre de la page, sur l'axe du titre et du chapeau (demande du 09/12 :
- * « centre bien le texte », la moitié droite restait vide) : le surtitre, le titre, puis
- * l'introduction sur sa mesure de lecture, en lignes équilibrées (.t-center).
+ * « centre bien le texte », la moitié droite restait vide) : le titre, puis l'introduction sur sa
+ * mesure de lecture, en lignes équilibrées (.t-center) ; plus de petit sur-titre (21/12).
  */
 .tete {
   max-width: var(--container-text);
@@ -36,9 +36,6 @@
 .duree > * + :global(.t-label) {
   margin-top: var(--spacing-xs);
 }
-.duree > :global(.t-note) {
-  color: var(--fg-soft);
-}
 /* une durée : son nom, puis sa valeur, côte à côte quand la place le permet */
 .valeurs {
   display: grid;
@@ -52,9 +49,6 @@
   justify-content: space-between;
   column-gap: var(--spacing-m);
 }
-.valeur dt {
-  color: var(--fg-soft);
-}
 /* la valeur prend la place qui reste et se range à droite, sur la ligne du nom ou seule en dessous,
    sans marge automatique (hors de la grille de 8 px) */
 .valeur dd {
@@ -63,8 +57,8 @@
   text-align: right;
   color: var(--fg);
 }
-/* « Choisir ma pièce », au bout de la page, centré sous les trois espaces */
+/* « Choisir ma pièce », au bout de la page, centré sous l'engagement, le suivi et le conseil */
 .fin {
-  margin-top: var(--space-block);
+  margin-top: var(--space-section);
   text-align: center;
 }

@@ -308,25 +308,20 @@
   .prose ul.liste-sans-puce li::before {
     content: none;
   }
-  /* liens dans une phrase (14/12) : plus soulignés ; ils se distinguent du texte par le gris taupe
-     (3:1 au moins contre le texte, 4,5:1 contre le fond, en mode Jour comme en mode Nuit : WCAG
-     1.4.1 et 1.4.3) et reprennent l'encre au survol et au clavier */
+  /* liens dans une phrase : à l'encre comme le texte depuis le 21/12 (noir et blanc, le gris taupe
+     qui les distinguait est retiré), en Mulish demi-grasse, sans trait (« je veux pas de trait,
+     change plutôt la graisse ») : la graisse les signale (WCAG 1.4.1, jamais la seule couleur) ; au
+     survol et au clavier, ils s'estompent comme les autres liens. */
   .prose a,
-  .text-link {
-    color: var(--fg-soft);
+  .text-link,
+  :is(.t-note, .t-soft) a:not([class]) {
+    color: var(--fg);
+    font-weight: var(--font-weight-lien);
+    text-decoration-line: none;
     transition: color var(--dur-vif) var(--ease);
   }
-  .prose a:is(:hover, :focus-visible),
-  .text-link:is(:hover, :focus-visible) {
-    color: var(--fg);
-  }
-  /* dans un petit texte déjà gris (notes, mentions), le lien prend l'encre pour se détacher et
-     passe au gris au survol */
-  :is(.t-note, .t-soft) :is(.text-link, a:not([class])) {
-    color: var(--fg);
-  }
-  :is(.t-note, .t-soft) :is(.text-link, a:not([class])):is(:hover, :focus-visible) {
-    color: var(--fg-soft);
+  :is(.prose a, .text-link, :is(.t-note, .t-soft) a:not([class])):is(:hover, :focus-visible) {
+    color: var(--fg-estompe);
   }
   .prose strong {
     font-weight: var(--font-weight-regular);
@@ -416,7 +411,7 @@
     .btn--link:hover:not([disabled], [aria-disabled="true"]) {
       background-color: transparent;
       border-color: transparent;
-      color: var(--fg-soft);
+      color: var(--fg-estompe);
     }
   }
   .btn--link:focus-visible {
@@ -478,7 +473,7 @@
   }
   @media (hover: hover) {
     .fermer:hover {
-      color: var(--fg-soft);
+      color: var(--fg-estompe);
     }
   }
   .fermer:focus-visible {
@@ -521,7 +516,7 @@
       transition: color var(--dur-vif) var(--ease);
     }
     .link:hover {
-      color: var(--fg-soft);
+      color: var(--fg-estompe);
     }
   }
   /* lien ou bouton précédé d'une icône au fil (.icone, cahier du 23/11) : zone sensible élargie de
@@ -583,7 +578,7 @@
     appearance: none;
   }
   .field__input::placeholder {
-    color: var(--fg-soft);
+    color: var(--fg-estompe);
     opacity: 1;
   }
   .field__input:hover {
@@ -783,9 +778,10 @@
   }
 
   /* ============================================== CHOIX SEGMENTÉ (radios)
-     Libellés en bas de casse, le choix actif à l'encre, les autres en gris taupe (plus de filet
-     depuis le 14/12). Fonctionne avec des boutons
-     role="radio" (aria-checked) ou de vrais <input type="radio"> masqués. */
+     Libellés en bas de casse, tous à l'encre (noir et blanc depuis le 21/12) ; le choix actif se
+     marque d'un petit point noir, posé dans la marge à gauche du mot, comme le point des boutons
+     ronds (plus de filet depuis le 14/12). Fonctionne avec des boutons role="radio"
+     (aria-checked) ou de vrais <input type="radio"> masqués. */
   .segmented {
     display: inline-grid;
     grid-auto-flow: column;
@@ -802,22 +798,30 @@
     font-size: var(--text-step--1);
     line-height: var(--leading-label);
     letter-spacing: var(--tracking-snug);
-    color: var(--fg-soft);
-    cursor: pointer;
-    transition: color var(--dur) var(--ease);
-  }
-  .segmented__item[aria-checked="true"],
-  .segmented__item:has(input:checked) {
+    position: relative;
     color: var(--fg);
+    cursor: pointer;
+  }
+  .segmented__item::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: calc((var(--spacing-s) - var(--size-point)) / 2);
+    top: 50%;
+    width: var(--size-point);
+    height: var(--size-point);
+    border-radius: var(--radius-full);
+    background: currentColor;
+    translate: 0 -50%;
+    opacity: 0;
+    transition: opacity var(--dur) var(--ease);
+  }
+  .segmented__item[aria-checked="true"]::before,
+  .segmented__item:has(input:checked)::before {
+    opacity: 1;
   }
   .segmented__item:has(input:focus-visible) {
     outline: var(--border-width-hair) solid var(--fg);
     outline-offset: calc(-1 * var(--spacing-3xs));
-  }
-  @media (hover: hover) {
-    .segmented__item:hover {
-      color: var(--fg);
-    }
   }
 
   /* =============================================================== MÉDIAS */

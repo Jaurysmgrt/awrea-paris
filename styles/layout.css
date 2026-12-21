@@ -50,8 +50,8 @@
 
   /* =========================================================== EN-TÊTE
      Maquette EN-TÊTE DU SITE : le logo entier centré, la navigation centrée dessous, dans la police des textes
-     (la page en cours à l'encre, les autres entrées en gris taupe depuis le 14/12 ; chevrons fins des
-     menus déroulants).
+     (toutes les entrées à l'encre depuis le 21/12, noir et blanc ; chevrons fins des menus
+     déroulants).
      L'en-tête est collant : il défile jusqu'à ce que seule sa bande de navigation reste visible
      (top négatif de la hauteur de la partie haute), puis devient compact (data-compact, posé par
      components/layout/Menu.tsx) : le monogramme apparaît à gauche, la même navigation au centre,
@@ -64,6 +64,7 @@
        sur le film */
     --page-fg: var(--fg);
     --page-fg-soft: var(--fg-soft);
+    --page-fg-estompe: var(--fg-estompe);
     position: sticky;
     top: 0;
     z-index: var(--z-header);
@@ -129,6 +130,7 @@
   .site-header[data-accueil="true"]:not([data-compact="true"]) .site-header__band {
     --fg: var(--color-ivory);
     --fg-soft: var(--color-ivory);
+    --fg-estompe: var(--color-ivory);
   }
   /* accueil sur téléphone : le logo entier en grand au-dessus de la bande, comme sur ordinateur
      (retour du 01/11 : « quand on arrive, je veux voir le logo ») ; la bande garde Menu et Panier,
@@ -352,14 +354,9 @@
     display: flex;
     align-items: center;
   }
-  /* page en cours (14/12, « plus de traits du tout ») : plus de filet. Dans la navigation de
-     l'en-tête, du menu et du pied de page, l'entrée de la page en cours (ou celle qui contient la
-     sous-page en cours) garde l'encre et les autres passent au gris taupe : la même lecture que le
-     survol choisi le 14/12. Spécificité nulle pour le groupe, le survol reprend la main. */
-  :where(:is(.site-nav__list, .site-menu__list, .site-footer__cols):has([aria-current="page"], [data-current="true"]))
-    :is(.link, .site-menu__entry):not([aria-current="page"], [data-current="true"]) {
-    color: var(--fg-soft);
-  }
+  /* page en cours : plus de filet (14/12), et plus de gris pour les autres entrées depuis le 21/12
+     (noir et blanc) : toutes les entrées à l'encre ; la page en cours se dit aux lecteurs d'écran
+     (aria-current), et le survol garde son geste (les autres entrées s'estompent). */
   .chevron {
     flex: none;
     width: var(--spacing-xs);
@@ -438,6 +435,7 @@
   .site-nav__panneau {
     --fg: var(--page-fg);
     --fg-soft: var(--page-fg-soft);
+    --fg-estompe: var(--page-fg-estompe);
     display: grid;
     grid-template-columns: var(--container-card) minmax(0, 1fr);
     column-gap: var(--spacing-l);
@@ -476,6 +474,7 @@
     --bg: var(--color-ivory);
     --fg: var(--color-ink);
     --fg-soft: var(--color-ink-soft);
+    --fg-estompe: var(--color-ink-estompe);
   }
   html:not([data-mode="dark"]) .site-header::after {
     --bg: var(--color-ivory);
@@ -495,7 +494,7 @@
     color: var(--fg);
   }
   .site-header .site-nav__panneau[data-open]:has(.site-nav__sub .link:hover) .site-nav__sub > li > .link:not(:hover) {
-    color: var(--fg-soft);
+    color: var(--fg-estompe);
   }
   /* la rangée de photos des pièces : sept sur grand écran, moins sur un écran plus étroit, pour que
      chaque photo garde une taille lisible */
@@ -545,9 +544,8 @@
   .site-nav__prix {
     color: var(--fg-soft);
   }
-  /* les étapes de confection, en mots (20/12 : « les photos n'ont pas de sens pour le savoir-faire »,
-     les titres seuls faisaient trop minimaliste, le texte entier trop chargé) : le nom de chaque étape
-     en petit titre, sa courte phrase dessous, cinq colonnes sur grand écran, trois en dessous */
+  /* les étapes de confection par leur seul nom (21/12 : « juste les gros titres », la phrase sous
+     chaque nom faisait trop chargé), en petit titre, cinq colonnes sur grand écran, trois en dessous */
   .site-nav__etapes {
     --colonnes: 3;
     display: grid;
@@ -559,25 +557,21 @@
       --colonnes: 5;
     }
   }
-  .site-nav__etape {
-    display: block;
-    color: var(--fg);
+  /* le nom de la collection au-dessus de ses pièces (21/12), en petit titre comme les étapes */
+  .site-nav__collection {
+    display: grid;
+    gap: var(--spacing-s);
   }
-  .site-nav__etape-nom {
+  :is(.site-nav__etape, .site-nav__titre) {
     display: block;
+    justify-self: start;
+    color: var(--fg);
     font-family: var(--font-display);
     font-style: var(--font-style-display);
     font-weight: var(--font-weight-regular);
     font-size: var(--text-step-1);
     line-height: var(--lh-step-1);
     letter-spacing: var(--tracking-display);
-  }
-  .site-nav__etape-phrase {
-    display: block;
-    margin-top: var(--spacing-2xs);
-    font-size: var(--text-step--1);
-    line-height: var(--leading-label);
-    text-wrap: pretty;
   }
   /* survol de la vitrine (20/12, « qu'on voie vraiment qu'on passe dessus ») : sous la souris, la
      photo s'approche lentement, comme sur les cartes de la boutique, et son nom et son prix passent
@@ -592,7 +586,7 @@
     .site-nav__photo > img {
       transition: scale var(--dur) var(--ease);
     }
-    :is(.site-nav__nom, .site-nav__prix, .site-nav__etape-nom, .site-nav__etape-phrase) {
+    :is(.site-nav__nom, .site-nav__prix, .site-nav__etape) {
       transition: color var(--dur-vif) var(--ease);
     }
     .site-nav__carte:hover .site-nav__photo > img {
@@ -605,10 +599,10 @@
       opacity: 0.4;
     }
     .site-nav__vitrine:has(.site-nav__carte:hover) .site-nav__carte:not(:hover) .site-nav__nom,
-    .site-nav__etapes:has(.site-nav__etape:hover) .site-nav__etape:not(:hover) :is(.site-nav__etape-nom, .site-nav__etape-phrase) {
-      color: var(--fg-soft);
+    .site-nav__etapes:has(.site-nav__etape:hover) .site-nav__etape:not(:hover) {
+      color: var(--fg-estompe);
     }
-    .site-nav__panneau:has(.site-nav__sub .link:hover) .site-nav__photo {
+    .site-nav__panneau:has(:is(.site-nav__sub .link, .site-nav__titre):hover) .site-nav__photo {
       opacity: 0.6;
     }
     html[data-motion="reduce"] .site-nav__carte:hover .site-nav__photo > img {
@@ -623,6 +617,7 @@
     --bg: var(--color-ivory);
     --fg: var(--color-ink);
     --fg-soft: var(--color-ink-soft);
+    --fg-estompe: var(--color-ink-estompe);
     background-color: var(--bg);
   }
   html[data-mode="dark"] .site-header[data-ouvert] {
@@ -631,6 +626,7 @@
   html[data-mode="dark"] .site-header[data-ouvert] :is(.site-header__top, .site-header__band) {
     --fg: var(--page-fg);
     --fg-soft: var(--page-fg-soft);
+    --fg-estompe: var(--page-fg-estompe);
     background-color: var(--bg);
   }
   /* le haut de la page change de couleur exactement au rythme de la feuille : à l'ouverture
@@ -655,7 +651,7 @@
   }
   /* menu ouvert : son entrée reste à l'encre, comme un titre, les autres en gris taupe */
   .site-header[data-ouvert] .site-nav__list > .site-nav__item > .link:not([aria-expanded="true"], :hover) {
-    color: var(--fg-soft);
+    color: var(--fg-estompe);
   }
   .site-header[data-ouvert] .site-nav__list > .site-nav__item > .link[aria-expanded="true"] {
     color: var(--fg);
@@ -883,7 +879,7 @@
     appearance: none;
   }
   .search__input::placeholder {
-    color: var(--fg-soft);
+    color: var(--fg-estompe);
   }
   .search__input::-webkit-search-cancel-button {
     appearance: none;
@@ -962,7 +958,7 @@
       transition: color var(--dur-vif) var(--ease);
     }
     .search__list:has(.search__row:hover) .search__row:not(:hover) {
-      color: var(--fg-soft);
+      color: var(--fg-estompe);
     }
   }
 
@@ -1132,7 +1128,7 @@
       color: var(--fg);
     }
     :is(.site-header, .site-menu, .site-footer):has(:is(.link, .site-menu__entry):hover) :is(.link, .site-menu__entry):not(:hover) {
-      color: var(--fg-soft);
+      color: var(--fg-estompe);
     }
   }
   .site-footer__social-icon {
@@ -1230,6 +1226,7 @@
     --bg: var(--color-ivory);
     --fg: var(--color-ink);
     --fg-soft: var(--color-ink-soft);
+    --fg-estompe: var(--color-ink-estompe);
     --line: color-mix(in oklab, var(--color-ink) 22%, transparent);
     --accent: var(--color-ink);
     position: fixed;
@@ -1248,6 +1245,7 @@
     --bg: var(--color-night);
     --fg: var(--color-ivory);
     --fg-soft: var(--color-ivory-soft);
+    --fg-estompe: var(--color-ivory-estompe);
     --line: color-mix(in oklab, var(--color-ivory) 20%, transparent);
     --accent: var(--color-ivory);
   }

@@ -13,16 +13,17 @@ import { Espaces } from "./Espaces";
 
 /**
  * Les étapes de confection (« Savoir-faire » dans le menu ; briefs de la créatrice du 02/11 et du
- * 09/11, cahier du 23/11 « Made to Order », refonte du 07/12 : « revoit le design de la page
- * carrément ») : le titre et le chapeau ; puis, sous l'ancre #etapes (lien « Voir comment votre pièce
- * est faite » des fiches), « Le parcours d'une création singulière » centré (09/12) et les cinq étapes
- * en images (Frise.tsx : grand numéro, nom, phrase et texte, mots officiels) ; les durées rangées dans
- * les étapes qu'elles concernent, sous leur texte officiel (Delais.tsx : la confection à l'étape de la
+ * 09/11, cahier du 23/11 « Made to Order », refonte du 07/12, puis carnet d'atelier du 21/12 :
+ * « qu'elle fasse moins IA ») : le titre et le chapeau ; puis, sous l'ancre #etapes (lien « Voir
+ * comment votre pièce est faite » des fiches), « Le parcours d'une création singulière » centré
+ * (09/12), sans petit sur-titre, et les cinq étapes en images (Frise.tsx : le nom dans la marge, la
+ * phrase, le texte et la photo, mots officiels, ni numéro ni alternance) ; les durées rangées dans les
+ * étapes qu'elles concernent, sous leur texte officiel (Delais.tsx : la confection à l'étape de la
  * confection, l'expédition et la livraison à celle de l'expédition ; demande du 14/12, « Le temps de
- * la création » faisait doublon) ; puis l'engagement, le suivi et le conseil (Espaces.tsx), et pour finir
- * « Choisir ma pièce ». Rien ne bouge au défilement. Les sections suivent le mode Jour ou Nuit, comme
- * tout le site. Cohérente avec les conditions générales de vente. Textes :
- * content/site/<langue>/sur-commande.json.
+ * la création » faisait doublon) ; puis l'engagement, le suivi et le conseil, sous leur titre, dans le
+ * même carnet (Espaces.tsx), et pour finir « Choisir ma pièce ». Rien ne bouge au défilement. Les
+ * sections suivent le mode Jour ou Nuit, comme tout le site. Cohérente avec les conditions générales
+ * de vente. Textes : content/site/<langue>/sur-commande.json.
  */
 type SurCommande = typeof import("@/content/site/fr/sur-commande.json");
 
@@ -42,7 +43,6 @@ export default async function SurCommandePage() {
       <Section id="etapes" theme="ivory" className={`section section--flush-top ${styles.ancre}`} labelledBy="commande-etapes">
         <div className="container">
           <header className={`${styles.tete} t-center`}>
-            <p className="eyebrow">{t.etapes.surtitre}</p>
             <h2 id="commande-etapes" className="t-h2">
               {t.etapes.titre}
             </h2>
@@ -57,12 +57,14 @@ export default async function SurCommandePage() {
       </Section>
 
       {/* ------------------------------------------------ L'ENGAGEMENT, LE SUIVI, LE CONSEIL */}
-      <Section theme="pearl" className="section--tall" labelledBy="commande-espaces">
+      <Section theme="ivory" className="section" labelledBy="commande-espaces">
         <div className="container">
-          <h2 id="commande-espaces" className="sr-only">
-            {t.espaces.titre}
-          </h2>
-          <Espaces liste={t.espaces.liste} titre={t.espaces.titre} navigation={t.espaces.navigation} officiel={t.espaces.officiel} />
+          <header className={`${styles.tete} t-center`} data-officiel={t.espaces.officiel ? "" : undefined}>
+            <h2 id="commande-espaces" className="t-h2">
+              {t.espaces.titre}
+            </h2>
+          </header>
+          <Espaces liste={t.espaces.liste} officiel={t.espaces.officiel} />
           {/* la page se termine sur les pièces (visite du 07/12 : aucun bouton n'y menait) */}
           <div className={styles.fin}>
             <Link href={t.fin.href} className="btn">

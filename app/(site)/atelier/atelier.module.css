@@ -1,10 +1,66 @@
 /*
- * L’Atelier : les quatre chapitres, photo et texte en alternance, séparés par le blanc d’une
- * section. Tokens seulement.
+ * L’Atelier : les quatre chapitres, en carnet d’atelier comme la page des étapes (21/12 : « qu’elles
+ * fassent moins IA »). Tokens seulement.
+ * Téléphone et tablette : la photo, puis le titre, la phrase de la créatrice et le texte. Ordinateur :
+ * la photo à droite, toujours du même côté ; dès 1280 px, le titre dans la marge, sur la ligne de la
+ * phrase.
  */
 .chapitres {
   display: grid;
   gap: var(--space-section);
   padding-block: 0;
   list-style: none;
+}
+.chapitre {
+  display: grid;
+  align-items: start;
+}
+.photo {
+  order: -1;
+  margin-bottom: var(--space-block);
+}
+.texte {
+  max-width: var(--container-text);
+  margin-top: var(--space-title);
+}
+.texte > * + * {
+  margin-top: var(--space-paragraph);
+}
+
+@media (min-width: 64rem) {
+  .chapitre {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    grid-template-rows: auto auto 1fr;
+    column-gap: calc(100% / 12);
+  }
+  .titre,
+  .texte {
+    grid-column: 1;
+  }
+  .photo {
+    order: 0;
+    grid-column: 2;
+    grid-row: 1 / -1;
+    margin-bottom: 0;
+  }
+}
+
+@media (min-width: 80rem) {
+  .chapitre {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 5fr) minmax(0, 4fr);
+    grid-template-rows: auto 1fr;
+    column-gap: var(--spacing-l);
+  }
+  .titre {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .texte {
+    grid-column: 2;
+    grid-row: 1;
+    margin-top: 0;
+  }
+  .photo {
+    grid-column: 3;
+  }
 }

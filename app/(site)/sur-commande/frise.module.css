@@ -1,8 +1,10 @@
 /*
- * Les cinq étapes de confection (Frise.tsx, refonte du 07/12). Tokens seulement.
- * Téléphone et tablette : pour chaque étape, la photographie, puis le numéro, le nom, la phrase et le
- * texte, au bord de la photo. Ordinateur : la photo et le texte côte à côte, la photo passant d'un
- * côté à l'autre d'une étape à la suivante, le texte centré sur la hauteur de la photo.
+ * Les cinq étapes de confection (Frise.tsx), en carnet d'atelier (21/12 : « qu'elle fasse moins IA »).
+ * Tokens seulement.
+ * Téléphone et tablette : pour chaque étape, la photographie, puis le nom en petit titre, la phrase et
+ * le texte, au bord de la photo. Ordinateur : la photo à droite, toujours du même côté, le nom, la
+ * phrase et le texte à sa gauche ; dès 1280 px, le nom passe dans la marge, sur la ligne de la
+ * phrase. Ni grand numéro, ni petit nom en capitales, ni alternance.
  */
 .frise {
   display: grid;
@@ -13,58 +15,85 @@
 }
 .etape {
   display: grid;
-  gap: var(--space-block);
+  align-items: start;
+}
+/* le nom, la phrase et le texte se rangent dans la grille de l'étape, l'attribut des textes officiels
+   restant sur leur bloc */
+.officiel {
+  display: contents;
 }
 .photo {
-  display: grid;
-  gap: var(--spacing-2xs);
+  order: -1;
+  margin-bottom: var(--space-block);
 }
-.texte {
-  display: grid;
-  align-content: center;
-  max-width: var(--container-text);
-}
-/* le texte officiel de l'étape : numéro, nom, phrase et texte, l'un sous l'autre */
-.officiel {
-  display: grid;
-}
-/* le grand numéro, en chiffres alignés, dans la police des titres */
-.numero {
-  font-family: var(--font-display);
-  font-style: normal;
-  font-weight: var(--font-weight-title);
-  font-size: var(--text-step-4);
-  line-height: var(--lh-step-4);
-  font-variant-numeric: lining-nums tabular-nums;
-  color: var(--fg);
-}
+/* le nom de l'étape : un petit titre, en italique */
 .nom {
-  margin-top: var(--spacing-m);
+  font-family: var(--font-display);
+  font-style: var(--font-style-display);
+  font-weight: var(--font-weight-regular);
+  font-size: var(--text-step-1);
+  line-height: var(--lh-step-1);
+  letter-spacing: var(--tracking-display);
   color: var(--fg);
 }
-.texte :global(.t-h2) {
+.titre {
   margin-top: var(--spacing-xs);
 }
-.officiel :global(.t-body) {
+.texte {
   margin-top: var(--space-title);
-  color: var(--fg-soft);
+  max-width: var(--container-text);
+}
+.apres {
+  max-width: var(--container-text);
 }
 
 @media (min-width: 64rem) {
   .etape {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    grid-template-rows: auto auto auto auto 1fr;
     column-gap: calc(100% / 12);
-    align-items: center;
   }
-  /* une étape sur deux, la photo à droite */
-  .etape:nth-child(even) {
-    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  .nom,
+  .titre,
+  .texte,
+  .apres {
+    grid-column: 1;
   }
-  .etape:nth-child(even) .photo {
-    order: 2;
+  .photo {
+    order: 0;
+    grid-column: 2;
+    grid-row: 1 / -1;
+    margin-bottom: 0;
   }
-  .numero {
-    font-size: var(--text-step-5);
-    line-height: var(--lh-step-5);
+}
+
+@media (min-width: 80rem) {
+  .etape {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 6fr) minmax(0, 4fr);
+    grid-template-rows: auto auto auto 1fr;
+    column-gap: var(--spacing-l);
+  }
+  /* le nom dans la marge, sur la ligne de la phrase */
+  .nom {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: baseline;
+  }
+  .titre {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: baseline;
+    margin-top: 0;
+  }
+  .texte {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  .apres {
+    grid-column: 2;
+    grid-row: 3;
+  }
+  .photo {
+    grid-column: 3;
   }
 }

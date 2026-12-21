@@ -5,6 +5,22 @@
     white-space: pre-line;
   }
 
+  /* l'Atelier garde ses gris (21/12) : le noir et blanc vise le site public ; dans l'outil de la
+     créatrice, les dates, compteurs et indications restent en gris taupe, les fonds des photos et
+     les encadrés en gris pierre, plus faciles à parcourir */
+  :is(.admin, .admin-login-shell) {
+    --color-ink-soft: var(--color-ink-estompe);
+    --color-ivory-soft: var(--color-ivory-estompe);
+    --color-night-soft: color-mix(in oklab, var(--color-ink) 95%, var(--color-pearl));
+    --media-bg: var(--color-pearl);
+  }
+  html[data-mode="dark"] :is(.admin, .admin-login-shell) {
+    --media-bg: var(--color-night-soft);
+  }
+  :is(.admin, .admin-login-shell) [data-theme="pearl"] {
+    --bg: var(--color-pearl);
+  }
+
   /* l'Atelier garde ses filets (14/12) : la demande « plus de traits du tout » vise le site public ;
      l'outil de la créatrice garde ses liens soulignés et ses tableaux à filets, plus faciles à
      parcourir d'un coup d'œil */
@@ -15,6 +31,7 @@
   }
   :is(.admin, .admin-login-shell) .text-link {
     color: inherit;
+    font-weight: inherit; /* la demi-grasse des liens du site (21/12) ne vaut pas pour l'Atelier */
   }
   .admin .table :is(th, td) {
     border-bottom: var(--border-width-hair) solid var(--line);
