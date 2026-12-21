@@ -65,7 +65,9 @@ export interface Fibre {
 
 export interface Material {
   name: string;
-  percent: number;
+  /** ancienne part de la matière : plus saisie ni montrée depuis le 21/12 (« enlève le pourcentage des
+   *  matières mais pas des fibres »), gardée dans les fiches enregistrées avant */
+  percent?: number;
   /** détail de la matière, 100 % au total ; absent quand la Maison ne le donne pas (demande du 20/12) */
   fibres?: Fibre[];
 }

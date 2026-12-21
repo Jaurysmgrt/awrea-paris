@@ -196,26 +196,15 @@ test.describe("Pages de la Maison", () => {
     await expect(page.locator("main").getByText(/numéro d’édition|fait main à Paris|atelier parisien/i)).toHaveCount(0);
   });
 
-  test("étapes de confection : le chapeau centré, l'introduction, les cinq étapes, leurs photographies, le temps de la création et les trois espaces", async ({ page }) => {
+  test("étapes de confection : le titre seul en tête, l'introduction, les cinq étapes, leurs photographies, le temps de la création et les trois espaces", async ({ page }) => {
     await open(page, "/sur-commande");
     await expect(page.getByRole("heading", { level: 1 })).toHaveAccessibleName(surCommande.titre);
-    // le chapeau, centré sur l'axe du titre, jamais au fer à gauche (dossier du 02/11) ; depuis le 06/12
-    // (« que le texte remplisse la largeur de la page »), il occupe toute la largeur de la page, en
-    // lignes équilibrées, au lieu des 650 px du 02/11 : aucune limite plus étroite que la page
-    const chapeau = page.locator(".page-head__lead");
-    await expect(chapeau).toHaveCSS("text-align", "center");
-    await expect(chapeau).toHaveCSS("max-width", "100%");
-    const [titre, texte] = await Promise.all([page.getByRole("heading", { level: 1 }).boundingBox(), chapeau.boundingBox()]);
-    expect(Math.abs(titre!.x + titre!.width / 2 - (texte!.x + texte!.width / 2))).toBeLessThan(2);
-    const largeurPage = await chapeau.evaluate((el) => {
-      const cs = getComputedStyle(el.parentElement!);
-      return el.parentElement!.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-    });
-    expect(texte!.width).toBeLessThanOrEqual(largeurPage + 1);
+    // plus de chapeau sous le titre (21/12 : « retire cette phrase Comment votre pièce est faite… »)
+    await expect(page.locator(".page-head__lead")).toHaveCount(0);
     // plus de petit sur-titre au-dessus des titres (21/12 : « qu'elle fasse moins IA »)
     await expect(page.locator("main .eyebrow")).toHaveCount(0);
     await expect(page.getByRole("heading", { level: 2, name: "Le parcours d’une création singulière" })).toBeVisible();
-    // la section s'ouvre au centre de la page, sur l'axe du titre et du chapeau (09/12 : « centre bien
+    // la section s'ouvre au centre de la page, sur l'axe du titre (09/12 : « centre bien
     // le texte », la moitié droite restait vide) : le titre et l'introduction centrés
     for (const id of ["#etapes"]) {
       const tete = page.locator(`${id} header`).first();

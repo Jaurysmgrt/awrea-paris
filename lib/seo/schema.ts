@@ -7,6 +7,7 @@
 import { identity } from "@/content/brand/identity";
 import { leadTimeText, type LeadTimeTemplates } from "@/lib/commerce/availability";
 import type { Product } from "@/lib/commerce/types";
+import { texteMatiere } from "@/lib/commerce/statut-pieces";
 import type { FaqItem } from "@/content/fr/faq";
 import { absolute, siteDefaults, siteUrl } from "@/lib/seo/metadata";
 import { imageAt } from "@/lib/media";
@@ -88,7 +89,7 @@ export function breadcrumbSchema(items: { name: string; path: string }[], locale
  */
 export function productSchema(p: Product, delai?: LeadTimeTemplates, locale: Locale = "fr") {
   const url = pageUrl(`/boutique/${p.handle}`, locale);
-  const material = p.materials.map((m) => `${m.name} ${m.percent} %${m.fibres?.length ? ` (${m.fibres.map((f) => `${f.name} ${f.percent} %`).join(", ")})` : ""}`).join(", ");
+  const material = p.materials.map((m) => texteMatiere(m)).join(", ");
   // visuels provisoires (images générées en attendant les prises de vue) : jamais transmis aux
   // moteurs, qui ne montrent pas la mention « visuel provisoire » (même règle que lib/feeds.ts)
   const photos = [...p.images, ...(p.detailImage ? [p.detailImage] : [])].filter((i) => !i.provisoire).map((i) => img(i.src));

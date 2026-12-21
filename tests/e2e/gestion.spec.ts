@@ -112,16 +112,13 @@ test.describe("Tableau de bord Atelier et agents (mode démonstration)", () => {
     await expect(fiche.getByLabel("Entretien", { exact: true })).toHaveValue("");
     await expect(enregistrer).toBeDisabled();
     try {
-      // une composition qui ne fait pas 100 % est refusée, la phrase dit le total
-      await fiche.getByLabel("Matière 1", { exact: true }).fill("dentelle");
-      await fiche.getByLabel("Pourcentage de la matière 1", { exact: true }).fill("80");
-      await enregistrer.click();
-      await expect(fiche.getByRole("alert")).toContainText("elle fait 80 %");
+      // une matière n'a plus que son nom (21/12 : « enlève le pourcentage des matières mais pas des fibres »)
+      await fiche.getByLabel("Matière 1", { exact: true }).fill("Dentelle");
+      await expect(fiche.getByLabel(/^Pourcentage de la matière/)).toHaveCount(0);
       await fiche.getByRole("button", { name: "Ajouter une matière" }).click();
-      await fiche.getByLabel("Matière 2", { exact: true }).fill("élasthanne");
-      await fiche.getByLabel("Pourcentage de la matière 2", { exact: true }).fill("20");
-      // une matière se détaille en fibres, 100 % au total elles aussi (20/12)
-      await fiche.getByRole("button", { name: "Détailler dentelle" }).click();
+      await fiche.getByLabel("Matière 2", { exact: true }).fill("Maille satinée");
+      // une matière se détaille en fibres, 100 % au total (20/12)
+      await fiche.getByRole("button", { name: "Détailler Dentelle" }).click();
       await fiche.getByLabel("Fibre 1 de la matière 1", { exact: true }).fill("polyamide");
       await fiche.getByLabel("Pourcentage de la fibre 1 de la matière 1", { exact: true }).fill("90");
       await enregistrer.click();
@@ -139,8 +136,8 @@ test.describe("Tableau de bord Atelier et agents (mode démonstration)", () => {
       const matieres = page.locator("details", { has: page.locator("summary", { hasText: "Composition & entretien" }) });
       await matieres.locator("summary").click();
       await expect(matieres.getByRole("heading", { name: "Composition", exact: true })).toBeVisible();
-      await expect(matieres.getByRole("listitem").filter({ hasText: "80 % dentelle (90 % polyamide, 10 % élasthanne)" })).toBeVisible();
-      await expect(matieres.getByRole("listitem").filter({ hasText: "20 % élasthanne" })).toBeVisible();
+      await expect(matieres.getByRole("listitem").filter({ hasText: /^Dentelle \(90 % polyamide, 10 % élasthanne\)$/ })).toBeVisible();
+      await expect(matieres.getByRole("listitem").filter({ hasText: /^Maille satinée$/ })).toBeVisible();
       await expect(matieres.getByRole("listitem").filter({ hasText: /^Lavage à la main, à l’eau froide$/ })).toBeVisible();
       await expect(matieres.getByText(/À COMPLÉTER/)).toHaveCount(0);
       // la version anglaise reprend le texte français tant que sa traduction était « à compléter »

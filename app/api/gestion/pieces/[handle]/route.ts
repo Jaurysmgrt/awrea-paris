@@ -29,7 +29,8 @@ const Body = z
         z
           .object({
             name: z.string().trim().min(1).max(60),
-            percent: z.number().int().min(1).max(100),
+            // plus de pourcentage de la matière depuis le 21/12 ; admis s'il arrive encore, puis oublié
+            percent: z.number().int().min(1).max(100).optional(),
             // le détail d'une matière (20/12) : 50 % polyester, 50 % élasthanne pour une maille
             fibres: z
               .array(z.object({ name: z.string().trim().min(1).max(60), percent: z.number().int().min(1).max(100) }).strict())

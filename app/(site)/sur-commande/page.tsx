@@ -14,7 +14,7 @@ import { Espaces } from "./Espaces";
 /**
  * Les étapes de confection (« Savoir-faire » dans le menu ; briefs de la créatrice du 02/11 et du
  * 09/11, cahier du 23/11 « Made to Order », refonte du 07/12, puis carnet d'atelier du 21/12 :
- * « qu'elle fasse moins IA ») : le titre et le chapeau ; puis, sous l'ancre #etapes (lien « Voir
+ * « qu'elle fasse moins IA ») : le titre seul (le chapeau retiré le 21/12 : « retire cette phrase ») ; puis, sous l'ancre #etapes (lien « Voir
  * comment votre pièce est faite » des fiches), « Le parcours d'une création singulière » centré
  * (09/12), sans petit sur-titre, et les cinq étapes en frise chronologique (Frise.tsx, 21/12 :
  * « refait une frise chronologique » ; les photos, puis la ligne et un point par étape, le nom, la

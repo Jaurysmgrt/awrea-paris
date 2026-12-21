@@ -75,7 +75,9 @@ function item(p: Product, v: Variant, target: FeedTarget, collectionTitle: strin
   const images = feedImages(p);
   const category = categories[p.category] ?? p.category;
   const size = v.size === "TU" ? "Taille unique" : v.size;
-  const material = [...p.materials].sort((a, b) => b.percent - a.percent)[0]?.name;
+  // la matière principale : la première de la fiche (plus de pourcentage depuis le 21/12), ou la plus
+  // grande part d'une fiche enregistrée avant
+  const material = [...p.materials].sort((a, b) => (b.percent ?? 0) - (a.percent ?? 0))[0]?.name;
   return [
     "<item>",
     tag("id", v.sku),

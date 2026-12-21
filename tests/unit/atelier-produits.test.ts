@@ -43,33 +43,34 @@ test("fiche : une entrée par ligne, sans le tiret ni la puce tapés en tête", 
   assert.deepEqual(lignes("  \n \n"), []);
 });
 
-test("fiche : la composition fait 100 %, chaque matière une fois", () => {
+test("fiche : chaque matière une fois, nommée, sans pourcentage (21/12)", () => {
   assert.equal(erreurComposition([]), null);
-  assert.equal(erreurComposition([{ name: "Dentelle", percent: 80 }, { name: "Élasthanne", percent: 20 }]), null);
-  assert.match(erreurComposition([{ name: "Dentelle", percent: 80 }]) ?? "", /fait 80 %/);
-  assert.match(erreurComposition([{ name: "Soie", percent: 50 }, { name: "soie", percent: 50 }]) ?? "", /deux fois/);
-  assert.match(erreurComposition([{ name: "", percent: 100 }]) ?? "", /nom de sa matière/);
-  assert.match(erreurComposition([{ name: "Soie", percent: 99.5 }, { name: "Lin", percent: 0.5 }]) ?? "", /entier/);
-  assert.match(erreurComposition([{ name: "Soie", percent: Number.NaN }]) ?? "", /entier/);
+  assert.equal(erreurComposition([{ name: "Dentelle guipure" }, { name: "Maille stretch satinée" }]), null);
+  assert.match(erreurComposition([{ name: "Soie" }, { name: "soie" }]) ?? "", /deux fois/);
+  assert.match(erreurComposition([{ name: "" }]) ?? "", /nom de sa matière/);
+  assert.match(erreurComposition(Array.from({ length: 9 }, (_, n) => ({ name: `m${n}` }))) ?? "", /8 matières au plus/);
+  // une fiche enregistrée avant le 21/12 garde ses anciennes parts : elles ne comptent plus
+  assert.equal(erreurComposition([{ name: "Dentelle", percent: 80 }]), null);
 });
 
-test("fiche : une matière détaillée en fibres fait aussi 100 % (20/12)", () => {
-  const maille = (fibres: { name: string; percent: number }[]) => [{ name: "Maille", percent: 100, fibres }];
+test("fiche : une matière détaillée en fibres fait 100 % (20/12)", () => {
+  const maille = (fibres: { name: string; percent: number }[]) => [{ name: "Maille", fibres }];
   assert.equal(erreurComposition(maille([{ name: "Polyester", percent: 50 }, { name: "Élasthanne", percent: 50 }])), null);
   assert.equal(erreurComposition(maille([])), null);
   assert.match(erreurComposition(maille([{ name: "Polyester", percent: 50 }])) ?? "", /maille.*il fait 50 %/);
   assert.match(erreurComposition(maille([{ name: "", percent: 100 }])) ?? "", /nom de sa fibre/);
   assert.match(erreurComposition(maille([{ name: "Polyester", percent: 50 }, { name: "polyester", percent: 50 }])) ?? "", /deux fois/);
   assert.match(erreurComposition(maille([{ name: "Polyester", percent: 49.5 }, { name: "Lin", percent: 50.5 }])) ?? "", /entier/);
+  assert.match(erreurComposition(maille([{ name: "Polyester", percent: Number.NaN }])) ?? "", /entier/);
   assert.match(erreurComposition(maille(Array.from({ length: 7 }, (_, n) => ({ name: `f${n}`, percent: n ? 14 : 16 })))) ?? "", /6 fibres au plus/);
-  // la composition elle-même reste vérifiée d'abord
-  assert.match(erreurComposition([{ name: "Maille", percent: 90, fibres: [{ name: "Polyester", percent: 100 }] }]) ?? "", /elle fait 90 %/);
 });
 
-test("fiche : une matière se lit avec son détail entre parenthèses", () => {
-  assert.equal(texteMatiere({ name: "Dentelle", percent: 80 }), "80 % dentelle");
-  assert.equal(texteMatiere({ name: "Maille", percent: 100, fibres: [{ name: "Polyester", percent: 50 }, { name: "Élasthanne", percent: 50 }] }), "100 % maille (50 % polyester, 50 % élasthanne)");
-  assert.equal(texteMatiere({ name: "Soie", percent: 100, fibres: [] }, "\u202f"), "100\u202f% soie");
+test("fiche : une matière se lit par son nom, ses fibres entre parenthèses, sans pourcentage de la matière", () => {
+  assert.equal(texteMatiere({ name: "Dentelle guipure" }), "Dentelle guipure");
+  assert.equal(texteMatiere({ name: "Maille", fibres: [{ name: "Polyester", percent: 50 }, { name: "Élasthanne", percent: 50 }] }), "Maille (50 % polyester, 50 % élasthanne)");
+  assert.equal(texteMatiere({ name: "Soie", fibres: [{ name: "Soie", percent: 100 }] }, "\u202f"), "Soie (100\u202f% soie)");
+  // une ancienne part enregistrée n'est plus montrée
+  assert.equal(texteMatiere({ name: "Dentelle", percent: 80 }), "Dentelle");
 });
 
 test("fiche : un texte « à compléter » est reconnu, un vrai texte non", () => {

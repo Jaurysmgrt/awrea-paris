@@ -2,10 +2,11 @@
 /**
  * Fiche d'une pièce, depuis l'Atelier (19/12, « on peut changer la description mais pas le reste,
  * composition, entretien ») : les rubriques que la cliente lit sur la fiche publique, rangées comme
- * elle les voit. La pièce (détails), les matières (composition en pourcentages, doublure,
- * entretien), la taille (coupe, taille portée par la mannequin). Un texte encore « à compléter »
- * est montré vide. Seules les rubriques changées sont envoyées. Depuis le 20/12, chaque matière
- * peut être détaillée en fibres (une maille de 50 % polyester et 50 % élasthanne), 100 % au total.
+ * elle les voit. La pièce (détails), les matières (composition, doublure, entretien), la taille
+ * (coupe, taille portée par la mannequin). Un texte encore « à compléter » est montré vide. Seules
+ * les rubriques changées sont envoyées. Depuis le 20/12, chaque matière peut être détaillée en
+ * fibres (une maille de 50 % polyester et 50 % élasthanne), 100 % au total ; depuis le 21/12
+ * (« enlève le pourcentage des matières mais pas des fibres »), une matière n'a plus que son nom.
  */
 import { useRouter } from "next/navigation";
 import { useId, useMemo, useState } from "react";
@@ -23,26 +24,27 @@ export interface FicheInitiale {
 }
 
 type Part = { name: string; percent: string };
-/** une matière, et son détail en fibres quand la créatrice l'ouvre */
-type Ligne = Part & { fibres?: Part[] };
+/** une matière (son nom seul), et son détail en fibres quand la créatrice l'ouvre */
+type Ligne = { name: string; fibres?: Part[] };
 
 const vide = (): Part => ({ name: "", percent: "" });
+const matiereVide = (): Ligne => ({ name: "" });
 const liste = (l: string[]) => (l.some(aCompleter) ? "" : l.join("\n"));
 const texte = (t: string) => (aCompleter(t) ? "" : t);
 const versLignes = (m: Material[]): Ligne[] =>
   m.length
-    ? m.map((x) => ({ name: x.name, percent: String(x.percent), ...(x.fibres?.length ? { fibres: x.fibres.map((f) => ({ name: f.name, percent: String(f.percent) })) } : {}) }))
-    : [vide()];
+    ? m.map((x) => ({ name: x.name, ...(x.fibres?.length ? { fibres: x.fibres.map((f) => ({ name: f.name, percent: String(f.percent) })) } : {}) }))
+    : [matiereVide()];
 const remplie = (x: Part) => Boolean(x.name.trim() || x.percent.trim());
 /** un pourcentage illisible devient NaN, refusé par la vérification */
 const nombre = (t: string) => (t.trim() ? Number(t.replace(",", ".")) : NaN);
 /** lignes remplies seulement, matières comme fibres */
 const composition = (l: Ligne[]): Material[] =>
   l
-    .filter((x) => remplie(x) || x.fibres?.some(remplie))
+    .filter((x) => x.name.trim() || x.fibres?.some(remplie))
     .map((x) => {
       const fibres = (x.fibres ?? []).filter(remplie).map((f) => ({ name: f.name.trim(), percent: nombre(f.percent) }));
-      return { name: x.name.trim(), percent: nombre(x.percent), ...(fibres.length ? { fibres } : {}) };
+      return { name: x.name.trim(), ...(fibres.length ? { fibres } : {}) };
     });
 const totalDe = (l: { percent: number }[]) => l.reduce((s, m) => s + (Number.isFinite(m.percent) ? m.percent : 0), 0);
 
@@ -61,19 +63,18 @@ export function PieceFiche({ handle, initial }: { handle: string; initial: Fiche
   const [message, setMessage] = useState("");
 
   const change = (k: keyof typeof depart) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => setF((x) => ({ ...x, [k]: e.target.value }));
-  const changeMatiere = (i: number, k: keyof Part) => (e: React.ChangeEvent<HTMLInputElement>) => setMatieres((l) => l.map((x, j) => (j === i ? { ...x, [k]: e.target.value } : x)));
+  const changeMatiere = (i: number) => (e: React.ChangeEvent<HTMLInputElement>) => setMatieres((l) => l.map((x, j) => (j === i ? { ...x, name: e.target.value } : x)));
   /** le détail d'une matière : l'ouvrir, changer une fibre, en ajouter, en retirer (la dernière referme le détail) */
   const fibresDe = (i: number, maj: (f: Part[]) => Part[]) =>
     setMatieres((l) =>
       l.map((x, j) => {
         if (j !== i) return x;
         const fibres = maj(x.fibres ?? []);
-        return fibres.length ? { ...x, fibres } : { name: x.name, percent: x.percent };
+        return fibres.length ? { ...x, fibres } : { name: x.name };
       }),
     );
   const changeFibre = (i: number, n: number, k: keyof Part) => (e: React.ChangeEvent<HTMLInputElement>) => fibresDe(i, (f) => f.map((x, j) => (j === n ? { ...x, [k]: e.target.value } : x)));
   const compo = composition(matieres);
-  const total = totalDe(compo);
   const compoChangee = JSON.stringify(compo) !== matieresDepart;
   const dirty = compoChangee || (Object.keys(depart) as (keyof typeof depart)[]).some((k) => f[k] !== depart[k]);
 
@@ -130,7 +131,7 @@ export function PieceFiche({ handle, initial }: { handle: string; initial: Fiche
         <fieldset className="stack-s" aria-describedby={`${id}-compo-aide`}>
           <legend className="field__label">Composition</legend>
           <p className="t-note" id={`${id}-compo-aide`}>
-            Une matière par ligne avec son pourcentage, 100 % au total. Total actuel : {total} %. Le bouton Détailler donne les fibres d’une matière, par exemple une maille de 50 % polyester et 50 % élasthanne.
+            Une matière par ligne, sans pourcentage. Le bouton Détailler donne ses fibres avec leurs pourcentages, 100 % au total, par exemple une maille de 50 % polyester et 50 % élasthanne.
           </p>
           <ul className="fiche-matieres">
             {matieres.map((m, i) => {
@@ -139,18 +140,12 @@ export function PieceFiche({ handle, initial }: { handle: string; initial: Fiche
               const totalFibres = fibres ? totalDe(fibres.filter(remplie).map((f) => ({ percent: nombre(f.percent) }))) : 0;
               return (
                 <li key={i} className="fiche-matieres__matiere">
-                  <div className="fiche-matieres__ligne">
+                  <div className="fiche-matieres__ligne fiche-matieres__ligne--matiere">
                     <div className="field">
                       <label className="field__label" htmlFor={`${id}-matiere-${i}`}>
                         Matière {i + 1}
                       </label>
-                      <input id={`${id}-matiere-${i}`} className="field__input" maxLength={60} value={m.name} onChange={changeMatiere(i, "name")} placeholder="dentelle" />
-                    </div>
-                    <div className="field">
-                      <label className="field__label" htmlFor={`${id}-pourcent-${i}`}>
-                        Pourcentage<span className="sr-only"> de la matière {i + 1}</span>
-                      </label>
-                      <input id={`${id}-pourcent-${i}`} className="field__input" inputMode="numeric" maxLength={3} value={m.percent} onChange={changeMatiere(i, "percent")} />
+                      <input id={`${id}-matiere-${i}`} className="field__input" maxLength={60} value={m.name} onChange={changeMatiere(i)} placeholder="dentelle" />
                     </div>
                     <div className="fiche-matieres__gestes">
                       {fibres ? null : (
@@ -161,7 +156,7 @@ export function PieceFiche({ handle, initial }: { handle: string; initial: Fiche
                       <button
                         type="button"
                         className="btn btn--link"
-                        onClick={() => setMatieres((l) => (l.length > 1 ? l.filter((_, j) => j !== i) : [vide()]))}
+                        onClick={() => setMatieres((l) => (l.length > 1 ? l.filter((_, j) => j !== i) : [matiereVide()]))}
                         aria-label={nom ? `Retirer ${nom}` : `Retirer la matière ${i + 1}`}
                       >
                         Retirer
@@ -220,7 +215,7 @@ export function PieceFiche({ handle, initial }: { handle: string; initial: Fiche
           </ul>
           {matieres.length < FICHE_MAX.materials ? (
             <div>
-              <button type="button" className="btn btn--outline" onClick={() => setMatieres((l) => [...l, vide()])}>
+              <button type="button" className="btn btn--outline" onClick={() => setMatieres((l) => [...l, matiereVide()])}>
                 Ajouter une matière
               </button>
             </div>
