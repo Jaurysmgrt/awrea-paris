@@ -68,7 +68,7 @@ base, compilation et parcours Playwright doivent être verts.
   restent ; menu toujours blanc sur le film de l'accueil, sous-menus toujours sur le blanc (bande
   comprise, même au-dessus d'une section noire ; mode Nuit inchangé), en « vitrine » depuis le 20/12 (liens
   à gauche, photos des pièces par prix sous le nom de la collection ; Savoir-faire : ses deux liens seuls au milieu, 21/12 ; un seul fondu ; `DESIGN.md`). Demande du 14/12 (« je veux plus de traits du
-  tout ») : aucun filet ni soulignement sur le site public, hors champs à remplir ; la page en cours,
+  tout ») : aucun filet ni soulignement sur le site public, hors champs à remplir et tableau des délais du Savoir-faire (21/12, « le A ») ; la page en cours,
   le choix en cours et le survol à l'encre, les autres entrées estompées (`--fg-estompe`, 21/12 : « je
   préfère le truc d'avant pour savoir où l'on est ») ; les liens d'une phrase à l'encre en demi-gras, sans trait. L'Atelier garde ses filets.
 - Textes officiels de la créatrice (À propos, collection, teasing) repris mot pour mot, marqués

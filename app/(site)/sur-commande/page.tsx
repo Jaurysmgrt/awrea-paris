@@ -8,7 +8,7 @@ import Link from "@/components/ui/Link";
 import { Section } from "@/components/ui/Section";
 import styles from "./sur-commande.module.css";
 import { Frise } from "./Frise";
-import { DureeConfection, DureeExpedition } from "./Delais";
+import { Delais } from "./Delais";
 import { Espaces } from "./Espaces";
 
 /**
@@ -17,8 +17,8 @@ import { Espaces } from "./Espaces";
  * « qu'elle fasse moins IA ») : le titre seul (le chapeau retiré le 21/12 : « retire cette phrase ») ; puis, sous l'ancre #etapes (lien « Voir
  * comment votre pièce est faite » des fiches), « Le parcours d'une création singulière » centré
  * (09/12), sans petit sur-titre, et les cinq étapes en frise chronologique (Frise.tsx, 21/12 :
- * « refait une frise chronologique » ; les photos, puis la ligne et un point par étape, le nom, la
- * phrase et le texte, mots officiels, ni numéro ni icône) ; juste dessous, les délais côte à côte
+ * « refait une frise chronologique » ; les photos, puis la ligne et un point par étape, le nom et
+ * le texte, mots officiels, la grande phrase retirée le 21/12, ni numéro ni icône) ; juste dessous, les délais en tableau
  * (Delais.tsx : le temps de confection, puis la livraison après l'expédition ; plus de section à part
  * depuis le 14/12, « Le temps de la création » faisait doublon) ; puis l'engagement, le suivi et le
  * conseil, sous leur titre, côte à côte (Espaces.tsx), et pour finir « Choisir ma pièce ». Rien ne bouge au défilement. Les
@@ -49,11 +49,8 @@ export default async function SurCommandePage() {
             <p className="t-body t-center">{t.parcours.intro}</p>
           </header>
           <Frise etapes={t.etapes.frise} officiel={t.etapes.officiel} />
-          {/* les délais, juste sous la frise, côte à côte (21/12) */}
-          <div className={styles.delais}>
-            <DureeConfection t={t.delais} catalogue={catalogue} pieces={pieces} />
-            <DureeExpedition t={t.delais} />
-          </div>
+          {/* les délais, juste sous la frise, en tableau (21/12, version A) */}
+          <Delais t={t.delais} catalogue={catalogue} pieces={pieces} />
         </div>
       </Section>
 

@@ -105,9 +105,6 @@
       "robes": "Les robes"
     },
     "valeur": "{delai}",
-    "expedition": {
-      "texte": "Une commande de plusieurs pièces part en une seule fois, quand la dernière est prête. Dès l’expédition, un e-mail vous donne le lien de suivi du transporteur."
-    },
     "livraison": {
       "titre": "La livraison, après l’expédition",
       "modes": {

@@ -105,9 +105,6 @@
       "robes": "Dresses"
     },
     "valeur": "{delai}",
-    "expedition": {
-      "texte": "An order of several pieces ships all at once, when the last piece is ready. The moment it ships, an e-mail gives you the carrier’s tracking link."
-    },
     "livraison": {
       "titre": "Delivery, after dispatch",
       "modes": {

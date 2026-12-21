@@ -223,12 +223,15 @@ test.describe("Pages de la Maison", () => {
     const section = page.locator("#etapes");
     await expect(section.getByText(surCommande.parcours.intro)).toBeVisible();
     // les cinq étapes (brief du 09/11, cahier du 23/11), en frise chronologique (21/12) : chacune avec
-    // sa photographie de l'atelier, son nom, sa phrase et son texte mot pour mot ; plus de grand numéro
+    // sa photographie de l'atelier, son nom en petit titre et son texte mot pour mot ; plus de grand
+    // numéro ni, depuis le 21/12, de grande phrase (« trop chargé », version 2 retenue)
     const etapes = page.locator("#frise-etapes > li");
     await expect(etapes).toHaveCount(5);
-    await expect(etapes.locator("h3")).toHaveText(surCommande.etapes.frise.map((e) => e.titre));
+    await expect(etapes.locator("h3")).toHaveText(surCommande.etapes.frise.map((e) => e.nom));
     for (const [i, e] of surCommande.etapes.frise.entries()) {
-      await expect(etapes.nth(i).locator("[data-officiel] > p").first()).toHaveText(e.nom);
+      await expect(etapes.nth(i).locator("h3")).toHaveCount(1);
+      await expect(etapes.nth(i).locator("[data-officiel] > h3")).toHaveText(e.nom);
+      await expect(etapes.nth(i).getByText(e.titre, { exact: true })).toHaveCount(0);
       await expect(etapes.nth(i).locator("[data-officiel] p.t-body")).toHaveText(e.texte);
       await expect(etapes.nth(i)).not.toContainText(e.numero);
       await expect(etapes.nth(i).locator("img")).toHaveCount(1);
@@ -236,9 +239,9 @@ test.describe("Pages de la Maison", () => {
     }
     // sur ordinateur, les cinq étapes côte à côte, dans l'ordre (21/12 : « refait une frise
     // chronologique ») : les photos en une rangée, à la même hauteur, puis la ligne et un point par
-    // étape, et les noms, les phrases et les textes chacun sur la même ligne que ceux des autres
+    // étape, et les noms et les textes chacun sur la même ligne que ceux des autres
     const boites = async (sel: string) => etapes.locator(sel).evaluateAll((els) => els.map((el) => { const r = el.getBoundingClientRect(); return { x: Math.round(r.left), y: Math.round(r.top), h: Math.round(r.height) }; }));
-    for (const sel of ["img", "[data-officiel] > p:first-child", "h3"]) {
+    for (const sel of ["img", "h3", "p.t-body"]) {
       const b = await boites(sel);
       expect(b).toHaveLength(5);
       expect(new Set(b.map((r) => r.y)).size, `${sel} sur une même ligne`).toBe(1);
@@ -266,7 +269,7 @@ test.describe("Pages de la Maison", () => {
     expect(Math.abs(b1!.y - b2!.y), "côte à côte").toBeLessThan(2);
     // 1. la confection : deux familles, leur délai lu dans le catalogue, jamais pris pour le total
     const confection = section.locator('[data-duree="confection"]');
-    await expect(confection.locator(".t-label")).toHaveText(surCommande.delais.confection.titre);
+    await expect(confection.locator("h3")).toHaveText(surCommande.delais.confection.titre);
     await expect(confection.getByText(/pas le délai total/)).toBeVisible();
     const delais = confection.locator("dl dd");
     await expect(delais).toHaveCount(2);
@@ -275,8 +278,9 @@ test.describe("Pages de la Maison", () => {
     // 2. l'expédition : ce qui est sûr, sans durée inventée, puis chaque mode des CGV et son délai,
     // lus dans les réglages de la boutique, et l'enveloppe des conditions générales de vente
     const expedition = section.locator('[data-duree="expedition"]');
-    await expect(expedition.getByText(surCommande.delais.expedition.texte)).toBeVisible();
-    await expect(expedition.locator(".t-label")).toHaveText(surCommande.delais.livraison.titre);
+    // une seule note sous la livraison depuis le 21/12 (version 2) : l'enveloppe des CGV
+    await expect(expedition.locator("p.t-note")).toHaveCount(1);
+    await expect(expedition.locator("h3")).toHaveText(surCommande.delais.livraison.titre);
     const modes = expedition.locator("[data-livraison] > div");
     const rates = shop.shippingRates.filter((r) => r.zone === "FR" && !r.pickup);
     await expect(modes).toHaveCount(rates.length);
@@ -285,6 +289,15 @@ test.describe("Pages de la Maison", () => {
       await expect(modes.nth(i).locator("dd")).toHaveText(r.delay.replace(/ après expédition$/, ""));
     }
     await expect(expedition.locator(`a[href="${surCommande.delais.fin.lien.href}"]`)).toHaveText(surCommande.delais.fin.lien.label);
+    // en tableau (21/12 : « structure le texte avec pourquoi pas un tableau », version A) : un trait
+    // fin entre les lignes, et des deux côtés les titres, puis les notes, à la même hauteur
+    await expect(confection.locator("dl > div").first()).toHaveCSS("border-top-style", "solid");
+    await expect(confection.locator("dl")).toHaveCSS("border-bottom-style", "solid");
+    const hauteur = (sel: string) => section.locator(`[data-duree] ${sel}`).evaluateAll((els) => els.map((el) => Math.round(el.getBoundingClientRect().top)));
+    for (const sel of ["h3", "p.t-note"]) {
+      const [g, d] = await hauteur(sel);
+      expect(Math.abs(g - d), `${sel} à la même hauteur des deux côtés`).toBeLessThan(2);
+    }
     // l'engagement, le suivi et le conseil, sous leur titre, côte à côte sur le blanc (21/12) : leurs
     // destinations de toujours, ni numéro ni flèche
     await expect(page.getByRole("heading", { level: 2, name: surCommande.espaces.titre })).toBeVisible();
@@ -392,9 +405,13 @@ test.describe("les cinq étapes de confection", () => {
       // le cadre de la photo, et non l'image : à son apparition, l'image recule légèrement dans son
       // cadre (styles/signature.css), une mesure prise pendant ce recul la décalait de 2 px
       const photo = (await etapes.nth(i).locator(".media").first().boundingBox())!;
-      const titre = (await etapes.nth(i).locator("h3").boundingBox())!;
-      expect(titre.y).toBeGreaterThanOrEqual(photo.y + photo.height);
-      expect(Math.abs(titre.x - photo.x)).toBeLessThanOrEqual(2);
+      // le nom au-dessus de la photo, le texte dessous, tous au même bord
+      const nom = (await etapes.nth(i).locator("h3").boundingBox())!;
+      const texte = (await etapes.nth(i).locator("p.t-body").boundingBox())!;
+      expect(photo.y).toBeGreaterThanOrEqual(nom.y + nom.height - 1);
+      expect(texte.y).toBeGreaterThanOrEqual(photo.y + photo.height);
+      expect(Math.abs(texte.x - photo.x)).toBeLessThanOrEqual(2);
+      expect(Math.abs(nom.x - photo.x)).toBeLessThanOrEqual(2);
     }
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
   });
