@@ -16,12 +16,12 @@ import { Espaces } from "./Espaces";
  * 09/11, cahier du 23/11 « Made to Order », refonte du 07/12, puis carnet d'atelier du 21/12 :
  * « qu'elle fasse moins IA ») : le titre et le chapeau ; puis, sous l'ancre #etapes (lien « Voir
  * comment votre pièce est faite » des fiches), « Le parcours d'une création singulière » centré
- * (09/12), sans petit sur-titre, et les cinq étapes en images (Frise.tsx : le nom dans la marge, la
- * phrase, le texte et la photo, mots officiels, ni numéro ni alternance) ; les durées rangées dans les
- * étapes qu'elles concernent, sous leur texte officiel (Delais.tsx : la confection à l'étape de la
- * confection, l'expédition et la livraison à celle de l'expédition ; demande du 14/12, « Le temps de
- * la création » faisait doublon) ; puis l'engagement, le suivi et le conseil, sous leur titre, dans le
- * même carnet (Espaces.tsx), et pour finir « Choisir ma pièce ». Rien ne bouge au défilement. Les
+ * (09/12), sans petit sur-titre, et les cinq étapes en frise chronologique (Frise.tsx, 21/12 :
+ * « refait une frise chronologique » ; les photos, puis la ligne et un point par étape, le nom, la
+ * phrase et le texte, mots officiels, ni numéro ni icône) ; juste dessous, les délais côte à côte
+ * (Delais.tsx : le temps de confection, puis la livraison après l'expédition ; plus de section à part
+ * depuis le 14/12, « Le temps de la création » faisait doublon) ; puis l'engagement, le suivi et le
+ * conseil, sous leur titre, côte à côte (Espaces.tsx), et pour finir « Choisir ma pièce ». Rien ne bouge au défilement. Les
  * sections suivent le mode Jour ou Nuit, comme tout le site. Cohérente avec les conditions générales
  * de vente. Textes : content/site/<langue>/sur-commande.json.
  */
@@ -48,11 +48,12 @@ export default async function SurCommandePage() {
             </h2>
             <p className="t-body t-center">{t.parcours.intro}</p>
           </header>
-          <Frise
-            etapes={t.etapes.frise}
-            officiel={t.etapes.officiel}
-            apres={{ ciseaux: <DureeConfection t={t.delais} catalogue={catalogue} pieces={pieces} />, colis: <DureeExpedition t={t.delais} /> }}
-          />
+          <Frise etapes={t.etapes.frise} officiel={t.etapes.officiel} />
+          {/* les délais, juste sous la frise, côte à côte (21/12) */}
+          <div className={styles.delais}>
+            <DureeConfection t={t.delais} catalogue={catalogue} pieces={pieces} />
+            <DureeExpedition t={t.delais} />
+          </div>
         </div>
       </Section>
 
@@ -64,7 +65,7 @@ export default async function SurCommandePage() {
               {t.espaces.titre}
             </h2>
           </header>
-          <Espaces liste={t.espaces.liste} officiel={t.espaces.officiel} />
+          <Espaces liste={t.espaces.liste} officiel={t.espaces.officiel} titre={t.espaces.titre} />
           {/* la page se termine sur les pièces (visite du 07/12 : aucun bouton n'y menait) */}
           <div className={styles.fin}>
             <Link href={t.fin.href} className="btn">

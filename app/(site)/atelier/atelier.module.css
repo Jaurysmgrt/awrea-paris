@@ -2,8 +2,9 @@
  * L’Atelier : les quatre chapitres, en carnet d’atelier comme la page des étapes (21/12 : « qu’elles
  * fassent moins IA »). Tokens seulement.
  * Téléphone et tablette : la photo, puis le titre, la phrase de la créatrice et le texte. Ordinateur :
- * la photo à droite, toujours du même côté ; dès 1280 px, le titre dans la marge, sur la ligne de la
- * phrase.
+ * la photo à droite, toujours du même côté, le titre et le texte au milieu de sa hauteur (21/12 : « il
+ * y a des endroits vides »), le texte toujours aligné sur le bord de son titre (le titre dans la
+ * marge, essayé le même jour, s'en écartait).
  */
 .chapitres {
   display: grid;
@@ -28,39 +29,26 @@
 }
 
 @media (min-width: 64rem) {
+  /* deux rangées souples, au-dessus et au-dessous du texte, le centrent sur la hauteur de la photo */
   .chapitre {
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    grid-template-rows: auto auto 1fr;
+    grid-template-rows: 1fr auto auto 1fr;
     column-gap: calc(100% / 12);
   }
-  .titre,
+  .titre {
+    grid-column: 1;
+    grid-row: 2;
+  }
   .texte {
     grid-column: 1;
+    grid-row: 3;
   }
   .photo {
     order: 0;
     grid-column: 2;
     grid-row: 1 / -1;
+    align-self: center;
     margin-bottom: 0;
   }
 }
 
-@media (min-width: 80rem) {
-  .chapitre {
-    grid-template-columns: minmax(0, 3fr) minmax(0, 5fr) minmax(0, 4fr);
-    grid-template-rows: auto 1fr;
-    column-gap: var(--spacing-l);
-  }
-  .titre {
-    grid-column: 1;
-    grid-row: 1;
-  }
-  .texte {
-    grid-column: 2;
-    grid-row: 1;
-    margin-top: 0;
-  }
-  .photo {
-    grid-column: 3;
-  }
-}

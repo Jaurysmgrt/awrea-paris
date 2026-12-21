@@ -354,9 +354,15 @@
     display: flex;
     align-items: center;
   }
-  /* page en cours : plus de filet (14/12), et plus de gris pour les autres entrées depuis le 21/12
-     (noir et blanc) : toutes les entrées à l'encre ; la page en cours se dit aux lecteurs d'écran
-     (aria-current), et le survol garde son geste (les autres entrées s'estompent). */
+  /* page en cours (14/12, « plus de traits du tout ») : plus de filet. Dans la navigation de
+     l'en-tête, du menu et du pied de page, l'entrée de la page en cours (ou celle qui contient la
+     sous-page en cours) garde l'encre et les autres s'estompent (--fg-estompe ; 21/12 : « je préfère
+     le truc d'avant pour savoir où l'on est ») : la même lecture que le survol choisi le 14/12.
+     Spécificité nulle pour le groupe, le survol reprend la main. */
+  :where(:is(.site-nav__list, .site-menu__list, .site-footer__cols):has([aria-current="page"], [data-current="true"]))
+    :is(.link, .site-menu__entry):not([aria-current="page"], [data-current="true"]) {
+    color: var(--fg-estompe);
+  }
   .chevron {
     flex: none;
     width: var(--spacing-xs);
@@ -486,6 +492,21 @@
     align-items: flex-start;
     /* le premier lien s'aligne sur le haut des photos */
     margin-top: calc(-1 * var(--spacing-2xs));
+  }
+  /* un menu sans vitrine (Savoir-faire, 21/12 : « juste les titres qui sont à gauche, en plein
+     milieu », puis « je les aurais mis l'un à côté de l'autre ») : ses liens seuls, côte à côte, au
+     milieu de la feuille */
+  .site-nav__panneau[data-seul] {
+    display: flex;
+    justify-content: center;
+  }
+  .site-nav__panneau[data-seul] .site-nav__sub {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: baseline;
+    column-gap: var(--spacing-l);
+    margin-top: 0;
   }
   /* à l'encre, même quand la souris est sur une entrée de la navigation (la règle du survol
      estompe les autres liens de l'en-tête) ; au survol d'un de ces liens, seuls les autres liens du

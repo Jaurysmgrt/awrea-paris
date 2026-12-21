@@ -347,11 +347,11 @@
 
   /* icônes au fil (components/ui/Icon.tsx, cahier du 23/11) : discrètes, 20 px devant un texte,
      24 px en tête d'une étape ; le trait reste à 1 px quelle que soit la taille */
-  /* le point noir d'un choix en cours (filtres, onglets, réglages), comme celui des boutons ronds,
-     depuis que les autres choix ne passent plus au gris (21/12, noir et blanc) */
-  --size-point: 0.375rem;
   --size-icon: 1.25rem;
   --size-icon-l: 1.5rem;
+  /* le point d'une étape sur la frise des étapes de confection (21/12, « refait une frise
+     chronologique ») */
+  --size-repere: 0.5rem;
   /* trait un peu plus appuyé, proche de l'épaisseur des lettres : icônes du bloc « Créée pour
      vous » de la fiche (choix de la créatrice du 20/12) */
   --icone-trait-appuye: 1.5;

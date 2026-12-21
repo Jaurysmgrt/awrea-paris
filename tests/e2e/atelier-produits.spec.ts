@@ -146,6 +146,25 @@ test("photos d'une pièce : ajouter, choisir la principale, décrire, retirer", 
     await accepterConfirmation(page);
     await expect(photos).toHaveCount(avant);
     await expect(photos.first().locator("img")).not.toHaveAttribute("src", /\/api\/media\//);
+    // un packshot en 3:4 sur fond blanc (21/12) : il arrive au portrait 2:3 sans rien couper, prolongé
+    // de son fond, en grande taille, avec une copie légère de 960 px pour les téléphones
+    await page.locator(".piece-photos-liste ~ .dropzone input[type=file]").setInputFiles(path.join(__dirname, "fixture-packshot.jpg"));
+    await expect(page.getByRole("status").filter({ hasText: "1 photo ajoutée" })).toBeVisible();
+    await expect(photos).toHaveCount(avant + 1);
+    const adresse = (await photos.last().locator("img").getAttribute("src"))!;
+    const tailles = await page.evaluate(async (src) => {
+      const lire = (u: string) =>
+        new Promise<[number, number]>((ok) => {
+          const im = new Image();
+          im.onload = () => ok([im.naturalWidth, im.naturalHeight]);
+          im.src = u;
+        });
+      return { grande: await lire(src), legere: await lire(`${src}?l=960`), type: (await fetch(src)).headers.get("content-type") };
+    }, adresse);
+    expect(tailles).toEqual({ grande: [1200, 1800], legere: [960, 1440], type: "image/webp" });
+    await photos.last().getByRole("button", { name: "Retirer" }).click();
+    await accepterConfirmation(page);
+    await expect(photos).toHaveCount(avant);
     // une photo inconnue ou un texte trop court sont refusés
     const inconnue = await page.request.post(`${ATELIER}/api/pieces/${handle}/photos`, { data: { action: "texte", cle: "inconnue", alt: "Une photo qui n’existe pas" } });
     expect(inconnue.status()).toBe(400);

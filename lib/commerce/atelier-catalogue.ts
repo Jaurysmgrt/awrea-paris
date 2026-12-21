@@ -365,9 +365,14 @@ export async function changerPhotos(handle: string, c: ChangementPhotos): Promis
           : c.action === "principale"
             ? [images[i], ...images.filter((_, k) => k !== i)]
             : images.map((im, k) => (k === i ? { ...im, alt: c.alt } : im));
-    // la photo de détail (volet loupe de la fiche) ne montre jamais une photo retirée
+    // la photo de détail (la loupe de la fiche) : une photo de détail à part reste en place ; celle qui
+    // était une photo de la galerie et vient d'être retirée laisse la loupe à la dernière photo (la
+    // galerie pose alors la loupe sur cette photo, sans la montrer deux fois). Avant le 21/12, chaque
+    // ajout remplaçait la photo de détail par la dernière photo, qui apparaissait en double.
     const source = (await demoProducts({ tous: true })).find((x) => x.handle === handle);
-    const detail = source?.detailImage && !suivantes.some((im) => im.src === source.detailImage!.src) ? { detailImage: suivantes[suivantes.length - 1] } : {};
+    const ancienne = source?.detailImage;
+    const retiree = ancienne && images.some((im) => im.src === ancienne.src) && !suivantes.some((im) => im.src === ancienne.src);
+    const detail = retiree ? { detailImage: suivantes[suivantes.length - 1] } : {};
     const patches = (await kv.get<Record<string, Partial<Product>>>(DEMO_KEYS.patches)) ?? {};
     await kv.set(DEMO_KEYS.patches, { ...patches, [handle]: { ...(patches[handle] ?? {}), images: suivantes, ...detail } });
   }

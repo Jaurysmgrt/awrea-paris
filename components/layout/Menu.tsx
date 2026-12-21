@@ -535,7 +535,7 @@ export function HeaderBar({ nav, vitrines = [], titres = [] }: { nav: Navigation
                             {panier ? <Compteur n={count} /> : null}
                             <Chevron />
                           </button>
-                          <div id={subId(i)} className="site-nav__panneau" data-open={open}>
+                          <div id={subId(i)} className="site-nav__panneau" data-open={open} data-seul={entry.vitrine ? undefined : ""}>
                             <ul className="site-nav__sub">
                               {entry.sousMenu.map((s, j) => (
                                 <li key={j}>

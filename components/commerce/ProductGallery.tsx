@@ -8,6 +8,7 @@ import { useTexts } from "@/components/content/Texts";
 import { fill, type CatalogueTexts } from "@/lib/commerce/texts";
 import { imagesCouleur } from "@/lib/commerce/couleurs";
 import { useCouleur } from "./Couleur";
+import { disposer } from "@/lib/commerce/galerie";
 
 /**
  * Galerie : empilée sur grand écran, carrousel à défilement magnétique sur mobile. La loupe
@@ -17,6 +18,11 @@ import { useCouleur } from "./Couleur";
  * Une seule légende par photo, sur une ligne avec « Voir le détail en grand » pour la loupe ; dans le
  * carrousel, seule la photo affichée montre la sienne (celle de la photo suivante, à demi visible au
  * bord de l'écran, était coupée : « Voir l… », « Visuel p… »).
+ *
+ * Photos ajoutées dans l'Atelier (21/12 : « c'est pas la même dimension… ça fait en doublons avec la
+ * loupe ») : la photo de détail qui est déjà dans la galerie y reçoit la loupe à sa place, sans être
+ * montrée une seconde fois ; sur grand écran, une photo qui resterait seule sur sa ligne prend toute
+ * la largeur, comme la première : jamais une petite photo à côté d'un vide.
  */
 export function ProductGallery({ product }: { product: Product }) {
   // la couleur choisie sur la fiche : ses photos d'abord ; la galerie repart de la première photo,
@@ -29,12 +35,7 @@ function Galerie({ product, images, fondu }: { product: Product; images: Product
   const t = useTexts<CatalogueTexts>("catalogue");
   const track = useRef<HTMLUListElement>(null);
   const [index, setIndex] = useState(0);
-  const detail = product.detailImage;
-  const slides = [
-    ...images.map((img, i) => ({ kind: "image" as const, key: img.src + i, img })),
-    ...(product.video ? [{ kind: "video" as const, key: "video" }] : []),
-    ...(detail ? [{ kind: "loupe" as const, key: "loupe", img: detail }] : []),
-  ];
+  const slides = disposer(images, product);
 
   useEffect(() => {
     const el = track.current;
@@ -57,11 +58,17 @@ function Galerie({ product, images, fondu }: { product: Product; images: Product
     <div className="gallery" data-fondu={fondu || undefined}>
       <ul ref={track} className="gallery__track" aria-label={fill(t.galerie.photos, { piece: product.title })}>
         {slides.map((s, i) => (
-          <li key={s.key} data-index={i} data-active={i === index || undefined} className={`gallery__slide gallery__slide--${s.kind}`}>
-            {s.kind === "image" ? (
-              <>
-                <Media image={s.img} priority={i === 0} eager sizes="(min-width: 64rem) 50vw, 88vw" />
-              </>
+          <li
+            key={s.key}
+            data-index={i}
+            data-active={i === index || undefined}
+            data-large={s.large || undefined}
+            className={`gallery__slide gallery__slide--${s.kind}${s.loupe ? " gallery__slide--loupe" : ""}`}
+          >
+            {s.kind === "image" && s.loupe ? (
+              <LaceLoupe image={s.img} hint={false} eager priority={i === 0} />
+            ) : s.kind === "image" ? (
+              <Media image={s.img} priority={i === 0} eager sizes="(min-width: 64rem) 50vw, 88vw" />
             ) : s.kind === "video" && product.video ? (
               <VideoLazy src={product.video.src} poster={product.video.poster} label={product.video.alt} className="media media--portrait" />
             ) : s.kind === "loupe" ? (
@@ -76,3 +83,4 @@ function Galerie({ product, images, fondu }: { product: Product; images: Product
     </div>
   );
 }
+

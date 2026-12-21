@@ -193,18 +193,25 @@ test.describe("En-tête de la maquette : logo centré, navigation centrée desso
     await expect.poll(() => cartes.nth(1).locator(".site-nav__photo img").evaluate((el) => getComputedStyle(el).scale)).toBe("1.05");
     await expect(collections).toHaveAttribute("aria-expanded", "true");
 
-    // vers « Savoir-faire » : la feuille reste ouverte, seul son contenu change ; les étapes de confection
+    // vers « Savoir-faire » : la feuille reste ouverte, seul son contenu change ; ses deux liens seuls,
+    // au milieu (21/12 : « juste les titres qui sont à gauche, en plein milieu »)
     await savoir.hover();
     await expect(savoir).toHaveAttribute("aria-expanded", "true");
     await expect(collections).toHaveAttribute("aria-expanded", "false");
     await expect(header).toHaveAttribute("data-passage", "true");
     const etapes = nav.locator(`[id="${await savoir.getAttribute("aria-controls")}"]`);
-    await expect(etapes.getByRole("link", { name: "La sélection" })).toHaveAttribute("href", "/sur-commande");
-    // les cinq étapes par leur seul nom, sans photo ni phrase (21/12 : « juste les gros titres »)
-    await expect(etapes.locator(".site-nav__etape")).toHaveCount(5);
-    await expect(etapes.getByText("L’art du geste.")).toHaveCount(0);
+    const confection = etapes.getByRole("link", { name: "Étapes de confection" });
+    await expect(confection).toBeVisible();
+    await expect(etapes.getByRole("link", { name: "Le détail du savoir-faire" })).toBeVisible();
+    await expect(etapes.locator(".site-nav__etape")).toHaveCount(0);
+    await expect(etapes.getByText("La sélection", { exact: true })).toHaveCount(0);
     await expect(etapes.locator("img")).toHaveCount(0);
     await expect(etapes.locator(".site-nav__prix")).toHaveCount(0);
+    // côte à côte (« je les aurais mis l'un à côté de l'autre »), ensemble au milieu de la feuille
+    const [lien, detail, feuille] = await Promise.all([confection.boundingBox(), etapes.getByRole("link", { name: "Le détail du savoir-faire" }).boundingBox(), etapes.boundingBox()]);
+    expect(Math.abs(lien!.y - detail!.y)).toBeLessThan(2);
+    expect(detail!.x).toBeGreaterThan(lien!.x + lien!.width);
+    expect(Math.abs((lien!.x + detail!.x + detail!.width) / 2 - (feuille!.x + feuille!.width / 2))).toBeLessThan(2);
 
     // la souris quitte la navigation vers la page : tout s'efface ensemble
     await page.mouse.move(720, 880, { steps: 6 });

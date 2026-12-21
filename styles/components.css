@@ -778,10 +778,10 @@
   }
 
   /* ============================================== CHOIX SEGMENTÉ (radios)
-     Libellés en bas de casse, tous à l'encre (noir et blanc depuis le 21/12) ; le choix actif se
-     marque d'un petit point noir, posé dans la marge à gauche du mot, comme le point des boutons
-     ronds (plus de filet depuis le 14/12). Fonctionne avec des boutons role="radio"
-     (aria-checked) ou de vrais <input type="radio"> masqués. */
+     Libellés en bas de casse, le choix actif à l'encre, les autres estompés (--fg-estompe ; 21/12 :
+     « je préfère le truc d'avant pour savoir où l'on est », plutôt qu'un point ; plus de filet
+     depuis le 14/12). Fonctionne avec des boutons
+     role="radio" (aria-checked) ou de vrais <input type="radio"> masqués. */
   .segmented {
     display: inline-grid;
     grid-auto-flow: column;
@@ -798,30 +798,22 @@
     font-size: var(--text-step--1);
     line-height: var(--leading-label);
     letter-spacing: var(--tracking-snug);
-    position: relative;
-    color: var(--fg);
+    color: var(--fg-estompe);
     cursor: pointer;
+    transition: color var(--dur) var(--ease);
   }
-  .segmented__item::before {
-    content: "";
-    position: absolute;
-    inset-inline-start: calc((var(--spacing-s) - var(--size-point)) / 2);
-    top: 50%;
-    width: var(--size-point);
-    height: var(--size-point);
-    border-radius: var(--radius-full);
-    background: currentColor;
-    translate: 0 -50%;
-    opacity: 0;
-    transition: opacity var(--dur) var(--ease);
-  }
-  .segmented__item[aria-checked="true"]::before,
-  .segmented__item:has(input:checked)::before {
-    opacity: 1;
+  .segmented__item[aria-checked="true"],
+  .segmented__item:has(input:checked) {
+    color: var(--fg);
   }
   .segmented__item:has(input:focus-visible) {
     outline: var(--border-width-hair) solid var(--fg);
     outline-offset: calc(-1 * var(--spacing-3xs));
+  }
+  @media (hover: hover) {
+    .segmented__item:hover {
+      color: var(--fg);
+    }
   }
 
   /* =============================================================== MÉDIAS */

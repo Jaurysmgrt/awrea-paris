@@ -13,8 +13,8 @@ import styles from "./atelier.module.css";
  * artisans français, conditions de travail, environnement). Chaque chapitre cite la phrase
  * officielle de la créatrice (data-officiel), puis la prolonge dans sa voix, sans aucun fait
  * inventé : ni lieu, ni nombre d'artisans, ni chiffre. Depuis le 21/12 (« qu'elles fassent moins
- * IA »), dans le carnet de la page des étapes : sur ordinateur, le titre du chapitre dans la marge,
- * la phrase de la créatrice et le texte au milieu, la photo à droite, toujours du même côté (plus
+ * IA ») : sur ordinateur, le titre du chapitre, la phrase de la créatrice et le texte au milieu de la
+ * hauteur de la photo, alignés sur un même bord, la photo à droite, toujours du même côté (plus
  * d'alternance gauche, droite). Textes : content/site/fr/atelier.json.
  */
 type Atelier = typeof import("@/content/site/fr/atelier.json");

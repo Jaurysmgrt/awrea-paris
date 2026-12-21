@@ -1,5 +1,5 @@
 import type { Image } from "@/lib/commerce/types";
-import { imageAt, isSized } from "@/lib/media";
+import { imageAt, isAtelierMedia, isSized } from "@/lib/media";
 
 /**
  * Image responsive. Les visuels locaux existent en 480, 960 et pleine largeur (WebP) ; une image
@@ -8,6 +8,9 @@ import { imageAt, isSized } from "@/lib/media";
  * qu'à l'Atelier et à l'Édition, pour savoir quelles photos remplacer après les prises de vue.
  */
 export function srcSet(src: string, width?: number): { src: string; srcSet: string } {
+  // photo déposée dans l'Atelier : sa copie légère de 960 px pour les téléphones et les listes, la
+  // grande photo (jusqu'à 2 400 px) dès qu'il faut plus de netteté
+  if (isAtelierMedia(src) && width && width > 960) return { src, srcSet: `${src}?l=960 960w, ${src} ${width}w` };
   if (!isSized(src)) return { src, srcSet: "" };
   // le fichier « pleine largeur » garde la largeur de l'original (1536 px pour plusieurs pièces) :
   // annoncée telle quelle, le navigateur le prend dès qu'il en a besoin (écrans denses)

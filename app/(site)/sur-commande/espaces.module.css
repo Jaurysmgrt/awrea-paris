@@ -1,8 +1,9 @@
 /*
  * L'engagement, le suivi et le conseil (Espaces.tsx), dans le carnet des étapes (21/12). Tokens
- * seulement. L'un sous l'autre ; sur ordinateur, dès 1280 px, le nom dans la marge, aligné sur celui
- * des étapes, la phrase, le texte et le lien dans la colonne du texte des étapes. Ni carte, ni
- * numéro, ni flèche.
+ * seulement. L'un sous l'autre sur téléphone ; sur tablette et ordinateur, côte à côte sur toute la
+ * largeur (21/12 : « il y a des endroits vides », la moitié droite restait blanche), chacun son nom
+ * en petit titre, sa phrase, son texte et son lien au même bord. Sur le blanc : ni carte, ni fond
+ * gris, ni numéro, ni flèche.
  */
 .espaces {
   display: grid;
@@ -13,6 +14,9 @@
 }
 .espace {
   display: grid;
+  /* une colonne plus courte que ses voisines ne s'étire pas : ses titres restent sur la ligne des
+     autres */
+  align-content: start;
   align-items: start;
   justify-items: start;
 }
@@ -39,25 +43,9 @@
   margin-top: var(--spacing-2xs);
 }
 
-@media (min-width: 80rem) {
-  /* les mêmes colonnes que les étapes : la marge, puis le texte */
-  .espace {
-    grid-template-columns: minmax(0, 2fr) minmax(0, 6fr) minmax(0, 4fr);
+@media (min-width: 64rem) {
+  .espaces {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     column-gap: var(--spacing-l);
-  }
-  .nom {
-    grid-column: 1;
-    grid-row: 1;
-    align-self: baseline;
-  }
-  .titre {
-    grid-column: 2;
-    grid-row: 1;
-    align-self: baseline;
-    margin-top: 0;
-  }
-  .texte,
-  .lien {
-    grid-column: 2;
   }
 }

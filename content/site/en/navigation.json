@@ -6,8 +6,7 @@
       "sousMenu": [
         { "label": "The making, step by step", "href": "/sur-commande" },
         { "label": "The craftsmanship in detail", "href": "/atelier" }
-      ],
-      "vitrine": { "type": "etapes", "href": "/sur-commande" }
+      ]
     },
     {
       "label": "Collections",

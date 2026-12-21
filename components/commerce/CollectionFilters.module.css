@@ -89,16 +89,15 @@
   border: 0;
 }
 
-/* une option : le texte seul, comme sur la maquette, à l'encre (noir et blanc depuis le 21/12) ;
-   le choix se marque d'un petit point noir devant le mot, comme le point des boutons ronds, sans
-   filet (14/12) : les options gardent sa place, en léger retrait sous le nom du filtre (le panneau
-   qui glisse rognerait un point posé dans la marge) ; en contraste forcé, le choix se souligne aussi */
+/* une option : le texte seul, comme sur la maquette ; le choix passe à l'encre, les autres restent
+   estompés (--fg-estompe, contraste de 3:1 entre les deux ; 21/12 : « je préfère le truc d'avant
+   pour savoir où l'on est », plutôt qu'un point), sans filet depuis le 14/12 ; en contraste forcé,
+   où les couleurs sont imposées, le choix se souligne */
 .option {
   position: relative;
   display: inline-flex;
   align-items: center;
   padding-block: var(--spacing-3xs);
-  padding-inline-start: calc(var(--size-point) + var(--spacing-3xs));
   cursor: pointer;
 }
 .optionLabel {
@@ -108,23 +107,16 @@
   font-size: var(--text-step-0);
   line-height: var(--leading-label);
   letter-spacing: var(--tracking-snug);
+  color: var(--fg-estompe);
+  transition: color var(--dur) var(--ease);
+}
+@media (hover: hover) {
+  .option:hover .optionLabel {
+    color: var(--fg);
+  }
+}
+.option:has(input:checked) .optionLabel {
   color: var(--fg);
-}
-.option::before {
-  content: "";
-  position: absolute;
-  inset-inline-start: 0;
-  top: 50%;
-  width: var(--size-point);
-  height: var(--size-point);
-  border-radius: var(--radius-full);
-  background: var(--fg);
-  translate: 0 -50%;
-  opacity: 0;
-  transition: opacity var(--dur) var(--ease);
-}
-.option:has(input:checked)::before {
-  opacity: 1;
 }
 .option:has(input:focus-visible) {
   outline: var(--border-width-focus) solid var(--fg);
