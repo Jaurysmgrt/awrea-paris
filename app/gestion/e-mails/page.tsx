@@ -21,7 +21,8 @@ export default async function LettrePage() {
     etatLettre(),
     inscrites(),
     envoisLettre(),
-    renderEmailDoc(LETTRE_DOC, { vars: { prenom: "Camille" } }),
+    // logo, photos et polices servis par l'Atelier lui-même, comme dans l'éditeur
+    renderEmailDoc(LETTRE_DOC, { vars: { prenom: "Camille" }, assets: "" }),
     kv.list<Idee>("content:drafts", 200).then((l) => l.filter((d) => d.kind === "newsletter" && d.status !== "archived")),
   ]);
   return (
