@@ -87,3 +87,16 @@ export function tailleEtCouleur(taille: string, teinte: Teinte | null | undefine
 
 /** Même chose pour l'Atelier et ses alertes, en français. */
 export const tailleEtCouleurFr = (taille: string, teinte?: Teinte | null) => (teinte ? `${taille} · ${NOM_TEINTE[teinte]}` : taille);
+
+/** Dans une phrase en français : « le top Evina en taille M, en noir ». */
+export const enTaille = (titre: string, taille: string, teinte?: Teinte | null) => `${titre} en taille ${taille}${teinte ? `, en ${NOM_TEINTE[teinte].toLowerCase()}` : ""}`;
+
+/**
+ * Taille d'un certificat, enregistrée en français avec sa couleur (« M · Noir »), dans la langue de
+ * la page (« M · Black ») ; une taille sans couleur, ou une couleur inconnue, reste telle quelle.
+ */
+export function tailleDuCertificat(enregistree: string, t: CouleursTexts | null | undefined): string {
+  const [taille, nom, ...reste] = enregistree.split(" · ");
+  const teinte = nom && !reste.length ? TEINTES.find((x) => NOM_TEINTE[x] === nom) : undefined;
+  return teinte && t?.noms?.[teinte] ? tailleEtCouleur(taille, teinte, t) : enregistree;
+}

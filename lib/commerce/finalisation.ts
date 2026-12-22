@@ -36,6 +36,7 @@ import { commandeEnLangue, langueDe } from "@/lib/commerce/langue";
 import { onOrderCreated } from "@/lib/agents/events";
 import { signaler } from "@/lib/admin/push";
 import { runCommandesConfectionAgent } from "@/lib/agents/team/commandes-confection";
+import { imagesCouleur, tailleEtCouleur } from "@/lib/commerce/couleurs";
 import type { Order } from "@/lib/commerce/types";
 
 const VINGT_ANS = 60 * 60 * 24 * 365 * 20;
@@ -149,9 +150,9 @@ async function etapes(commande: Order): Promise<string[]> {
       const p = products.find((x) => x.handle === l.handle);
       return {
         title: l.title,
-        meta: [fill(tCommerce.confirmation.taille, { taille: l.size }), l.quantity > 1 ? fill(tCommerce.commande.pieces, { n: l.quantity }) : null, p ? fill(tCatalogue.fabrication.delaiTexte, { delai: delaiText(tCatalogue, p.leadTime) }) : null].filter(Boolean).join(" · "),
+        meta: [fill(tCommerce.confirmation.taille, { taille: tailleEtCouleur(l.size, l.color, tCatalogue.couleurs) }), l.quantity > 1 ? fill(tCommerce.commande.pieces, { n: l.quantity }) : null, p ? fill(tCatalogue.fabrication.delaiTexte, { delai: delaiText(tCatalogue, p.leadTime) }) : null].filter(Boolean).join(" · "),
         price: prix(l.unitPrice * l.quantity),
-        image: p?.images[0]?.src,
+        image: p ? imagesCouleur(p, l.color)[0]?.src : undefined,
       };
     }),
     totals: [

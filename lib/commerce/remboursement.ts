@@ -49,6 +49,26 @@ export function partsPayees(order: Pick<Order, "lines" | "discount" | "gift" | "
 /** Une pièce rendue est-elle l'unité qui porte le privilège (même pièce, même taille) ? */
 export const porteLePrivilege = (order: Pick<Order, "privilege">, p: { handle?: string; size?: string }): boolean => Boolean(order.privilege && p.handle === order.privilege.handle && p.size === order.privilege.size);
 
+/**
+ * Pièces d'une commande encore à rendre, hors sur-mesure : une entrée par exemplaire (quantité 1),
+ * chaque taille et chaque couleur comptée à part (un top Evina blanc rendu laisse le noir à rendre).
+ * Un retour enregistré avant le 22/12, sans couleur, compte pour chaque couleur de la même taille :
+ * une pièce ne se rembourse jamais deux fois.
+ */
+export function piecesARendre(lines: Order["lines"], dejaRendues: { handle: string; size: string; color?: string }[]): Order["lines"] {
+  const reste: Order["lines"] = [];
+  const vues = new Set<string>();
+  for (const l of lines.filter((x) => !x.handle.startsWith("sur-mesure"))) {
+    const cle = `${l.handle}|${l.size}|${l.color ?? ""}`;
+    if (vues.has(cle)) continue;
+    vues.add(cle);
+    const achetees = lines.filter((x) => x.handle === l.handle && x.size === l.size && x.color === l.color).reduce((s, x) => s + x.quantity, 0);
+    const rendues = dejaRendues.filter((d) => d.handle === l.handle && d.size === l.size && (d.color ?? l.color) === l.color).length;
+    for (let i = rendues; i < achetees; i++) reste.push({ ...l, quantity: 1 });
+  }
+  return reste;
+}
+
 interface RetourVu {
   id: string;
   status: string;

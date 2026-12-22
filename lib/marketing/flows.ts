@@ -37,6 +37,7 @@ import { fill } from "@/lib/edition/fill";
 import { readDoc } from "@/lib/edition/store";
 import { accessLinkToken, accessSeconds, dropPhase, dropVars, listDrops, recordDropLetters, type Drop } from "@/lib/drops";
 import type { AvantPremieresTexts } from "@/components/drops/regles";
+import { tailleEtCouleurFr, type Teinte } from "@/lib/commerce/couleurs";
 import type { Order } from "@/lib/commerce/types";
 import type { CustomerProfile } from "@/lib/customers/types";
 import { destinatairesMarketing, peutRecevoirMarketing } from "@/lib/crm";
@@ -246,7 +247,7 @@ export async function runDailyFlows(now = new Date()): Promise<DailyReport> {
       .lt("updated_at", since)
       .is("reminded_at", null)
       .limit(200);
-    for (const c of (carts ?? []) as unknown as { customer_id: string; lines: { title: string; size: string; unitPrice: number; handle: string }[]; customers: { email: string; first_name: string | null; marketing_email: boolean; personalization: boolean } }[]) {
+    for (const c of (carts ?? []) as unknown as { customer_id: string; lines: { title: string; size: string; color?: Teinte; unitPrice: number; handle: string }[]; customers: { email: string; first_name: string | null; marketing_email: boolean; personalization: boolean } }[]) {
       if (!c.customers.marketing_email || !c.customers.personalization || !c.lines.length) continue;
       // une désinscription vaut partout (lien de la lettre, compte, atelier) : aucune relance
       if (!(await peutRecevoirMarketing(c.customers.email))) continue;
@@ -259,7 +260,7 @@ export async function runDailyFlows(now = new Date()): Promise<DailyReport> {
           "Vous avez laissé quelques pièces dans votre panier. Elles vous attendent, sans aucune obligation.",
           "Chaque pièce est créée sur demande par des artisans français, une fois votre commande passée : rien ne presse. Pour une question de taille ou de tombé, la Maison vous répond volontiers.",
         ],
-        items: c.lines.map((l) => ({ title: l.title, meta: `Taille ${l.size}`, price: l.unitPrice })),
+        items: c.lines.map((l) => ({ title: l.title, meta: `Taille ${tailleEtCouleurFr(l.size, l.color)}`, price: l.unitPrice })),
         cta: single ? { label: "Revoir la pièce", href: absolute(`/boutique/${c.lines[0].handle}`) } : { label: "Revoir les pièces", href: absolute("/boutique") },
         signature: SIGNATURE,
         footnote: unsubscribeNote(c.customers.email),

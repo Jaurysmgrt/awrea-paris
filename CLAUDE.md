@@ -56,7 +56,7 @@ base, compilation et parcours Playwright doivent être verts.
   18 px sur 32 px, chapeaux 20 px sur 32 px, jamais sous 16 px. Fraunces n'est plus chargée (ses
   fichiers restent dans `public/fonts` pour les e-mails déjà envoyés). Aucune autre police ; la police du logo (Croisan, licence
   personnelle) n'est jamais chargée : le logo vient des fichiers officiels (`content/brand/assets.ts`).
-  Ni faux italique ni faux gras. Seule exception : l'Atelier, outil privé, en police système
+  Ni faux italique ni faux gras. Chiffres droits partout, titres, PDF et e-mails compris (22/12, `DESIGN.md`). Seule exception : l'Atelier, outil privé, en police système
   lisible (choix de la créatrice du 09/11, `DESIGN.md` › Atelier).
 - Langage des maquettes (`ressources-awrea/DA PRÉSENTATION`, référence) étendu à tout le site : champs
   sans cadre soulignés d'un filet, boutons noirs en pilule (`.btn`), pastille

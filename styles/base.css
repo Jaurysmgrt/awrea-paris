@@ -43,6 +43,9 @@
     letter-spacing: var(--tracking-text);
     word-spacing: 0;
     font-kerning: normal;
+    /* chiffres droits, tous à la hauteur des capitales, titres compris : ceux d'origine de Cormorant
+       Garamond montent et descendent, le 1 s'y lit comme un I (la créatrice, 22/12) */
+    font-variant-numeric: lining-nums;
     overflow-x: clip;
     transition: background-color var(--dur) var(--ease);
   }

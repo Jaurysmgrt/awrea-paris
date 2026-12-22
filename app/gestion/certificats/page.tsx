@@ -35,7 +35,6 @@ export default async function CertificatsPage({ searchParams }: { searchParams: 
                 <tr>
                   <th scope="col">Code</th>
                   <th scope="col">Pièce</th>
-                  <th scope="col">Création</th>
                   <th scope="col">Commande</th>
                   <th scope="col">Confectionnée le</th>
                   <th scope="col">Compte</th>
@@ -45,12 +44,15 @@ export default async function CertificatsPage({ searchParams }: { searchParams: 
               <tbody>
                 {certificates.map((c) => (
                   <tr key={c.serial}>
-                    <th scope="row">{c.serial}</th>
+                    <th scope="row" className="table__date">
+                      {c.serial}
+                      <br />
+                      <span className="t-note">{c.creationNumber ? `création n° ${creationText(c.creationNumber)}` : "sans numéro"}</span>
+                    </th>
                     <td>
                       {c.productTitle}
                       {c.size ? ` (${c.size})` : ""}
                     </td>
-                    <td>{c.creationNumber ? `n° ${creationText(c.creationNumber)}` : "Aucun numéro"}</td>
                     <td>{c.orderNumber ?? "Aucune"}</td>
                     <td>{formatDate(c.madeOn)}</td>
                     <td>{c.customerId || c.claimedAt ? "Rattaché" : c.ownerEmailHash ? "Acheteuse" : "Aucun"}</td>

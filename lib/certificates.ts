@@ -23,6 +23,7 @@ import { palette } from "@/styles/tokens";
 import { identity } from "@/content/brand/identity";
 import { seal, unseal } from "@/lib/security/seal";
 import { texteMatiere } from "@/lib/commerce/statut-pieces";
+import { imagesCouleur, tailleEtCouleurFr } from "@/lib/commerce/couleurs";
 import type { Order, Product } from "@/lib/commerce/types";
 import type { CustomerSession } from "@/lib/customers/types";
 
@@ -30,6 +31,7 @@ export interface Certificate {
   serial: string;
   productHandle: string;
   productTitle: string;
+  /** taille, suivie de la couleur quand la pièce en propose plusieurs (« M · Noir ») */
   size?: string;
   image?: string;
   /** numéro de création unique de la Maison (null : certificat émis avant le modèle sur demande) */
@@ -211,8 +213,8 @@ async function issue(order: Order): Promise<{ certificate: Certificate; claimCod
         serial: `AW-${productCode(p)}-${creationText(creation)}-${random(4)}`,
         productHandle: p.handle,
         productTitle: p.title,
-        size: line.size,
-        image: p.images[0]?.src,
+        size: tailleEtCouleurFr(line.size, line.color),
+        image: imagesCouleur(p, line.color)[0]?.src,
         creationNumber: creation,
         collection: collections.find((c) => c.handle === p.collection)?.title,
         madeOn: order.createdAt.slice(0, 10),
@@ -241,10 +243,10 @@ export async function certificatesOfOrder(order: Pick<Order, "id">): Promise<Pub
  * Certificats d'une commande avec leur numéro de création, leur lien et leur code de rattachement en
  * clair, pour l'e-mail « Commande reçue » (le code n'est jamais montré sur la page publique).
  */
-export async function certificateCodesOfOrder(order: Pick<Order, "id">): Promise<{ productHandle: string; productTitle: string; creation: string | null; url: string; code: string | null }[]> {
+export async function certificateCodesOfOrder(order: Pick<Order, "id">): Promise<{ productHandle: string; productTitle: string; size?: string; creation: string | null; url: string; code: string | null }[]> {
   const serials = (await kv.get<string[]>(orderKey(order.id))) ?? [];
   const list = await Promise.all(serials.map((s) => getCertificate(s)));
-  return list.filter((c): c is Certificate => Boolean(c)).map((c) => ({ productHandle: c.productHandle, productTitle: c.productTitle, creation: creationText(c.creationNumber), url: certificateUrl(c.serial), code: claimCodeOf(c) }));
+  return list.filter((c): c is Certificate => Boolean(c)).map((c) => ({ productHandle: c.productHandle, productTitle: c.productTitle, size: c.size, creation: creationText(c.creationNumber), url: certificateUrl(c.serial), code: claimCodeOf(c) }));
 }
 
 /** Rattache un certificat au compte de la cliente connectée, avec le code du certificat papier. */

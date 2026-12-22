@@ -21,6 +21,7 @@ import { providerOf } from "@/lib/config/providers";
 import { identity } from "@/content/brand/identity";
 import { brandAssets } from "@/content/brand/assets";
 import { palette } from "@/styles/tokens";
+import { POLICE_PDF } from "@/lib/pdf-polices";
 import { shop } from "@/content/settings";
 import type { Order } from "@/lib/commerce/types";
 import type { ReturnLabel, ReturnRequest } from "./returns";
@@ -114,8 +115,8 @@ export async function demoLabelPdf(r: ReturnRequest, order: Order): Promise<Uint
   doc.registerFontkit(fontkit);
   const dir = path.join(process.cwd(), "assets", "pdf");
   const [display, regular] = await Promise.all([fs.readFile(path.join(dir, "CormorantGaramond-Italic.ttf")), fs.readFile(path.join(dir, "CormorantGaramond-Regular.ttf"))]);
-  const serif = await doc.embedFont(display, { subset: true });
-  const textFont = await doc.embedFont(regular, { subset: true });
+  const serif = await doc.embedFont(display, POLICE_PDF);
+  const textFont = await doc.embedFont(regular, POLICE_PDF);
   // logo officiel (PNG noir à fond transparent) ; s'il manque, l'étiquette reste complète sans lui
   const logoSrc = brandAssets.logo.src;
   const logo = logoSrc?.endsWith(".png")

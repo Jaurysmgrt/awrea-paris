@@ -189,6 +189,7 @@
     color: var(--color-ink);
   }
   .certificate__signature {
+    margin-bottom: var(--spacing-xs);
     font-size: var(--text-step-3);
     color: var(--accent);
     text-align: right;

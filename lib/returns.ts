@@ -15,6 +15,8 @@
 import "server-only";
 import { kv } from "@/lib/store";
 import { shop } from "@/content/settings";
+import { piecesARendre } from "@/lib/commerce/remboursement";
+import type { Teinte } from "@/lib/commerce/couleurs";
 import type { Order, Size } from "@/lib/commerce/types";
 
 export type ReturnReason = "trop-petite" | "trop-grande" | "tombe" | "matiere" | "autre";
@@ -40,6 +42,8 @@ export interface ReturnItem {
   handle: string;
   title: string;
   size: Size;
+  /** couleur commandée, quand la pièce en propose plusieurs */
+  color?: Teinte;
   unitPrice: number;
   reason: ReturnReason;
   wish: "remboursement" | "echange";
@@ -136,16 +140,7 @@ export async function returnable(order: Order): Promise<{ eligible: boolean; rea
   if (!["shipped", "delivered", "returned"].includes(order.status)) return { eligible: false, raison: "avant-expedition", reason: "Le retour s’ouvre dès l’expédition de la commande.", lines: [] };
   if (returnDeadline(order) < new Date()) return { eligible: false, raison: "delai", reason: `Le délai de retour de ${shop.returnDays} jours après la livraison est dépassé. Écrivez-nous : l’atelier trouvera une solution.`, lines: [] };
   const done = (await returnsOf(order.number)).filter((r) => r.status !== "refuse").flatMap((r) => r.items);
-  const left: Order["lines"] = [];
-  const seen = new Set<string>();
-  for (const l of order.lines.filter((x) => !x.handle.startsWith("sur-mesure"))) {
-    const key = `${l.handle}|${l.size}`;
-    if (seen.has(key)) continue;
-    seen.add(key);
-    const bought = order.lines.filter((x) => x.handle === l.handle && x.size === l.size).reduce((s, x) => s + x.quantity, 0);
-    const already = done.filter((d) => d.handle === l.handle && d.size === l.size).length;
-    for (let i = already; i < bought; i++) left.push({ ...l, quantity: 1 });
-  }
+  const left = piecesARendre(order.lines, done);
   return left.length ? { eligible: true, lines: left } : { eligible: false, raison: "tous", reason: "Toutes les pièces de cette commande font déjà l’objet d’un retour.", lines: [] };
 }
 

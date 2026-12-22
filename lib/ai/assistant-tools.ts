@@ -14,6 +14,7 @@ import * as z from "zod/v4";
 import { getAllProducts, getProduct } from "@/lib/commerce";
 import { leadTimeText } from "@/lib/commerce/availability";
 import { getOrder, statusLabel, trackingUrl } from "@/lib/commerce/orders";
+import { tailleEtCouleurFr } from "@/lib/commerce/couleurs";
 import { texteMatiere } from "@/lib/commerce/statut-pieces";
 import type { LeadTime, Order, Product } from "@/lib/commerce/types";
 import { ORDER_STAGES, orderTimeline } from "@/lib/customers/order-timeline";
@@ -78,7 +79,7 @@ export function orderFacts(o: Order, now: Date = new Date()) {
     date: dateFr(o.createdAt),
     etape: statusLabel[o.status],
     etapes: ORDER_STAGES.map((s, i) => ({ etape: statusLabel[s], etat: state[t.steps[i].state], date: t.steps[i].at ? dateFr(t.steps[i].at!) : null })),
-    pieces: o.lines.map((l) => `${l.title} (${l.size})`),
+    pieces: o.lines.map((l) => `${l.title} (${tailleEtCouleurFr(l.size, l.color)})`),
     delai_fabrication: t.leadTime ? leadTimeText(t.leadTime) : null,
     fin_de_confection_estimee: t.estimate ? `entre le ${dateFr(t.estimate.from)} et le ${dateFr(t.estimate.to)}` : null,
     confection_en_retard: t.late ? "La date annoncée est passée : excusez la Maison et proposez de transmettre à la créatrice, qui donnera une date." : null,

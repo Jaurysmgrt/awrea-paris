@@ -93,6 +93,8 @@ test("typographie du site : grands titres droits et fins, petits titres en itali
     const m = html.match(/<h1[^>]*style="[^"]*font-style:(\w+);font-weight:(\d+);font-size:(\d+)px/);
     assert.ok(m, taille);
     assert.deepEqual([m[1], m[2]], ["normal", "300"], taille);
+    // chiffres droits, comme sur le site (22/12)
+    assert.match(m[0], /font-variant-numeric:lining-nums/, taille);
     assert.ok(Number(m[3]) >= 28, taille);
   }
   // signature, nom d'une pièce, devise du pied : petits titres, Cormorant Garamond italique 400
@@ -104,7 +106,7 @@ test("typographie du site : grands titres droits et fins, petits titres en itali
     ]),
     { ...ctx, products: { "body-aura": { title: "Le body Aura", href: "/produits/body-aura" } } },
   ).html;
-  assert.match(petits, /<p class="e-ink e-serif" style="margin:0;font-family:'Cormorant Garamond', Georgia, serif;font-style:italic;font-weight:400;font-size:24px/);
+  assert.match(petits, /<p class="e-ink e-serif" style="margin:0;font-family:'Cormorant Garamond', Georgia, serif;font-variant-numeric:lining-nums;font-style:italic;font-weight:400;font-size:24px/);
   assert.match(petits, /font-style:italic;font-weight:400;font-size:24px;line-height:32px;[^"]*">Le body Aura</);
   assert.match(petits, /font-style:italic;font-weight:400;font-size:24px;line-height:32px;[^"]*">Consommer plus juste</);
   // les deux faces de Cormorant Garamond sont déclarées, avec leur style et leur graisse
@@ -127,18 +129,18 @@ test("repli sans police du site : Georgia et Arial, jamais Times New Roman dans 
   assert.match(envoi, /<\/style><!--<!\[endif\]-->/);
   assert.match(envoi, /<!--\[if mso\]><style>h1,p,div,td,a,span\{font-family:Arial,sans-serif!important\}\.e-serif\{font-family:Georgia,serif!important\}<\/style><!\[endif\]-->/);
   // chaque texte garde son repli dans la pile de polices ; le titre en Cormorant Garamond porte la classe e-serif
-  assert.match(envoi, /<h1 class="e-ink e-title e-serif" style="margin:0;font-family:'Cormorant Garamond', Georgia, serif;font-style:normal;font-weight:300/);
+  assert.match(envoi, /<h1 class="e-ink e-title e-serif" style="margin:0;font-family:'Cormorant Garamond', Georgia, serif;font-variant-numeric:lining-nums;font-style:normal;font-weight:300/);
   // un titre mis dans la police des textes n'est plus composé en Georgia par Outlook
   assert.match(renderEmail(mis([{ id: "b-test0123", type: "titre", titre: "Bonjour", police: "texte" }]), ctx).html, /<h1 class="e-ink e-title" style="margin:0;font-family:'Mulish'/);
   // aperçus Gmail et Outlook : Georgia directement, la graisse et le style du titre gardés ; Arial pour le texte
   const outlook = renderEmail(mis([{ id: "b-test0122", type: "titre", titre: "Bonjour" }, { id: "b-test0124", type: "texte", texte: "Bonjour." }]), { ...ctx, client: "outlook" }).html;
-  assert.match(outlook, /font-family:Georgia, serif;font-style:normal;font-weight:300/);
+  assert.match(outlook, /font-family:Georgia, serif;font-variant-numeric:lining-nums;font-style:normal;font-weight:300/);
   assert.match(outlook, /font-family:Arial, sans-serif;font-style:normal;font-weight:400;font-size:18px/);
 });
 
 test("gabarit des e-mails du site (retours, alertes, suivi) : la même typographie", () => {
   const m = brandEmail({ preheader: "Aperçu", title: "Votre retour est enregistré", paragraphs: ["Bonjour."], signature: "La Maison" });
-  assert.match(m.html, /<h1 class="e-serif" style="margin:0 0 32px;font-family:'Cormorant Garamond', Georgia, serif;font-style:normal;font-weight:300;font-size:40px/);
+  assert.match(m.html, /<h1 class="e-serif" style="margin:0 0 32px;font-family:'Cormorant Garamond', Georgia, serif;font-variant-numeric:lining-nums;font-style:normal;font-weight:300;font-size:40px/);
   assert.match(m.html, /font-style:italic;font-weight:400;font-size:24px;line-height:32px;[^"]*white-space:pre-line;">La Maison</);
   assert.match(m.html, /cormorant-garamond-latin-300\.woff2/);
   assert.match(m.html, /<!--\[if mso\]><style>h1,p,div,td,a,span\{font-family:Arial,sans-serif!important\}\.e-serif\{font-family:Georgia,serif!important\}<\/style><!\[endif\]-->/);
@@ -199,4 +201,20 @@ test("validation des réglages : valeurs prévues seulement", () => {
   assert.ok(!ok({ largeur: 20 }));
   assert.ok(!ok({ couleur: "#ff0000" }));
   for (const type of ["photo-texte", "deux-photos", "espace"]) assert.ok(EmailDocSchema.safeParse(mis([createEmailBlock(type)!])).success, type);
+});
+
+// 22/12 : « Livraison » se serrait dans la colonne des photos et le total ne tombait plus sous les prix
+test("commande : les totaux dans leur propre tableau, une pièce sans photo sur toute la largeur", () => {
+  const commande = { ...doc, blocs: [{ id: "b-test0010", type: "commande" }] } as EmailDoc;
+  const html = renderEmail(commande, {
+    ...ctx,
+    items: [
+      { title: "Le top Evina", meta: "Taille M · Noir", price: "65 €", image: "/media/img/evina-noir-480.webp" },
+      { title: "Emballage cadeau", price: "0 €" },
+    ],
+    totals: [{ label: "Livraison · Colissimo suivi en France", value: "9 €" }],
+  } as EmailContext).html;
+  assert.match(html, /colspan="2"[^>]*><div[^>]*>Emballage cadeau/);
+  const entre = html.slice(html.indexOf("Emballage cadeau"), html.indexOf("Livraison ·"));
+  assert.match(entre, /<\/table>[\s\S]*<table/);
 });

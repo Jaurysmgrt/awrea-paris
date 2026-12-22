@@ -33,7 +33,9 @@ export async function GET(req: Request) {
   for (const p of await getAllProducts().catch(() => [])) {
     add("Fiches des pièces", p.title, scanTexts({ title: p.title, tagline: p.tagline, description: p.description, care: p.care, fit: p.fit, details: p.details, seo: p.seo, alts: p.images.map((i) => i.alt) }));
   }
-  for (const d of (await kv.get<{ title: string; body: string; subject?: string; preheader?: string }[]>("content:drafts")) ?? []) {
+  // brouillons rangés en liste (kv.push, lib/agents/actions.ts) : les lire avec kv.get faisait échouer
+  // la vraie base chaque nuit (« KV GET : 400 »), alors que le fichier local acceptait les deux
+  for (const d of await kv.list<{ title: string; body: string; subject?: string; preheader?: string }>("content:drafts", 200)) {
     add("Brouillons de contenus (agent Contenu)", d.title, scanTexts({ title: d.title, body: d.body, subject: d.subject, preheader: d.preheader }));
   }
   const reports = await listWritingReports(new Date(Date.now() - 24 * 3600 * 1000));

@@ -65,7 +65,7 @@ export default async function CommandeSuivie({ params, searchParams }: { params:
       const p = await getProduct(l.handle);
       // pièces créées sur demande : toutes les autres tailles se commandent
       const sizes = (p?.variants ?? []).filter((v) => v.size !== l.size).map((v) => v.size);
-      return { index, title: nom(l.handle, l.title), size: l.size, price: formatPrice(l.unitPrice, locale), sizes };
+      return { index, title: nom(l.handle, l.title), size: tailleEtCouleur(l.size, l.color, catalogue.couleurs), price: formatPrice(l.unitPrice, locale), sizes };
     }),
   );
   // mode de livraison (et point relais), puis le retrait à l'atelier et la date de remise souhaitée
@@ -154,7 +154,7 @@ export default async function CommandeSuivie({ params, searchParams }: { params:
                   <li key={r.id} className="stack-s">
                     <p className="t-body">
                       <span className="t-label">{r.id}</span> · {suivi.statutsRetour[r.status]} ·{" "}
-                      {r.items.map((i) => `${nom(i.handle, i.title)} (${i.wish === "echange" ? fill(t.echange, { taille: i.exchangeSize ?? "" }) : t.remboursement})`).join(", ")}
+                      {r.items.map((i) => `${nom(i.handle, i.title)}, ${tailleEtCouleur(i.size, i.color, catalogue.couleurs)} (${i.wish === "echange" ? fill(t.echange, { taille: i.exchangeSize ?? "" }) : t.remboursement})`).join(", ")}
                     </p>
                     {r.labelPending ? (
                       <p className="t-note">{t.etiquetteAVenir}</p>

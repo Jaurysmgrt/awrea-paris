@@ -58,6 +58,9 @@ test("polices téléchargées : Cormorant Garamond et Mulish préchargées ; jam
     const pile = await page.evaluate(() => getComputedStyle(document.body).fontFamily);
     expect(pile, path).toMatch(/^mulish, /);
     expect(pile, path).not.toMatch(/avenir/i);
+    // chiffres droits jusque dans les titres (22/12, sur « AW-1041 » : « pas lisible et pas belle »)
+    const chiffres = await page.locator("h1, h2, h3, h4").evaluateAll((ts) => ts.filter((t) => !getComputedStyle(t).fontVariantNumeric.includes("lining-nums")).map((t) => t.textContent));
+    expect(chiffres, `${path} : titres sans chiffres droits`).toEqual([]);
   }
   expect(fichiers.filter((u) => /fraunces|avenir/i.test(u)), "Fraunces ou Avenir téléchargée").toEqual([]);
   expect(fichiers.filter((u) => /mulish/i.test(u)).length, "Mulish téléchargée").toBeGreaterThan(0);

@@ -24,11 +24,15 @@ CONTACT, NEWSLETTER), étendu à toutes les pages.
 
 - Titres en Cormorant Garamond depuis le 07/12/2026 (demande : Fraunces « un peu manuscrite ça fait
   bizarre ») : deux faces statiques tirées de la police variable de Google Fonts (graisse 300 droite,
-  graisse 400 italique), réduites aux alphabets latins, chiffres alignés compris (`lnum`, posé sur le
-  « 10 % » de la fenêtre privilège : les chiffres elzéviriens par défaut font lire « IO »).
+  graisse 400 italique), réduites aux alphabets latins, chiffres droits compris (`lnum`).
   Cormorant a des capitales plus petites que Fraunces (0,625 em contre 0,7) : `size-adjust: 112%`
   (`app/fonts.ts`) garde l'échelle des titres sans toucher aux tokens ; ses accents hauts sont
   dessinés ainsi. Approche `--tracking-display` à 0 (Cormorant est déjà serrée).
+- **Chiffres droits partout** (demande du 22/12/2026, sur « AW-1041 » : « pas lisible et pas belle ») :
+  tous à la hauteur des capitales, dans la même police. Ceux d'origine de Cormorant montent et
+  descendent, le 1 s'y lit comme un I. Réglage unique du site dans `styles/base.css`
+  (`font-variant-numeric: lining-nums` sur `body`), des PDF dans `lib/pdf-polices.ts`, des titres des
+  e-mails dans `lib/email/render.ts` et `templates.ts`.
 - Cormorant Garamond et Mulish chargées par `next/font/local` (`app/fonts.ts`) : les familles
   s'appellent `cormorant` et `mulish` dans le CSS ; aucun appel extérieur ; licences OFL jointes. Toutes deux
   préchargées : chaque page les emploie, sur tous les appareils. Mulish garde son sous-ensemble latin

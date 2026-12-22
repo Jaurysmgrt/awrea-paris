@@ -77,9 +77,11 @@ function Galerie({ product, images, fondu }: { product: Product; images: Product
           </li>
         ))}
       </ul>
-      <p className="gallery__count t-label" aria-hidden="true">
-        {index + 1} / {slides.length}
-      </p>
+      {slides.length > 1 ? (
+        <p className="gallery__count t-label" aria-hidden="true">
+          {index + 1} / {slides.length}
+        </p>
+      ) : null}
     </div>
   );
 }

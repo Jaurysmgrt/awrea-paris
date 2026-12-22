@@ -12,6 +12,7 @@
  *   franchise : rien n'est retiré du prix, puisqu'il ne contient aucune TVA.
  */
 import { shop } from "@/content/settings";
+import { NOM_TEINTE } from "@/lib/commerce/couleurs";
 import { MENTION_FRANCHISE, vatFranchise } from "@/lib/commerce/tva";
 import type { Address, Order } from "@/lib/commerce/types";
 
@@ -58,7 +59,7 @@ export function totalsOf(lines: InvoiceLine[], rate: number): Invoice["totals"] 
 export function linesOf(order: Order, giftWrapPrice: number = shop.giftWrapPrice): InvoiceLine[] {
   const lines: InvoiceLine[] = order.lines.map((l) => ({
     title: l.title,
-    detail: `${l.size === "TU" ? "Taille unique" : `Taille ${l.size}`} · création sur demande`,
+    detail: `${l.size === "TU" ? "Taille unique" : `Taille ${l.size}`}${l.color ? ` · ${NOM_TEINTE[l.color]}` : ""} · création sur demande`,
     quantity: l.quantity,
     unitTtc: l.unitPrice,
   }));

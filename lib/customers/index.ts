@@ -14,6 +14,7 @@ import { getOrders } from "@/lib/commerce/orders";
 import { isSale } from "@/lib/admin/dashboard";
 import { withStages } from "@/lib/store/order-stages";
 import type { LeadTime, Order, OrderStageDates, OrderStatus, Size } from "@/lib/commerce/types";
+import type { Teinte } from "@/lib/commerce/couleurs";
 import { segmentOf } from "./segments";
 import type { Address, BrowsingEvent, CustomerProfile, CustomerSession, CustomerStats, ProfilePatch, Sizes } from "./types";
 import type { CompteSource } from "@/lib/crm/regles";
@@ -408,7 +409,7 @@ export async function clearBrowsing(s: CustomerSession) {
 }
 
 /** Panier en cours d'une cliente connectée (relance de panier abandonné, avec consentement). */
-export async function saveCartSnapshot(s: CustomerSession, lines: { handle: string; title: string; size: Size; quantity: number; unitPrice: number }[], subtotal: number) {
+export async function saveCartSnapshot(s: CustomerSession, lines: { handle: string; title: string; size: Size; color?: Teinte; quantity: number; unitPrice: number }[], subtotal: number) {
   const p = await getProfile(s);
   if (!p?.personalization) return;
   if (isSupabaseConfigured) {

@@ -142,9 +142,10 @@ const serif = (police: Police) => (police === "texte" ? "" : " e-serif");
 /**
  * Petits titres (nom d'une pièce, devise du pied, 24 px) : l'italique de la police officielle
  * (Cormorant Garamond Italic), repris par l'italique de Georgia en repli. Les grands titres sont droits.
+ * Chiffres droits, comme sur le site (22/12).
  */
 // ecriture-ok : style CSS en ligne, jamais d'espace avant « : » ni « ; »
-const italic = "font-style:italic;font-weight:400;";
+const italic = "font-variant-numeric:lining-nums;font-style:italic;font-weight:400;";
 
 /**
  * Outlook pour Windows (moteur de Word) ignore les polices en ligne : s'il voit leur déclaration, il
@@ -201,7 +202,7 @@ function typo(ctx: EmailContext, police: Police, size: [number, number], color: 
   const f = fonts(ctx);
   const family = police === "texte" ? f.text : f.display;
   // ecriture-ok : style CSS en ligne, jamais d'espace avant « : » ni « ; »
-  const face = police === "italique" ? "font-style:italic;font-weight:400;" : police === "droite" ? "font-style:normal;font-weight:300;" : "font-style:normal;font-weight:400;";
+  const face = police === "italique" ? italic : police === "droite" ? "font-variant-numeric:lining-nums;font-style:normal;font-weight:300;" : "font-style:normal;font-weight:400;";
   // ecriture-ok : style CSS en ligne, jamais d'espace avant « : » ni « ; »
   return `font-family:${family};${face}font-size:${size[0]}px;line-height:${size[1]}px;color:${color};`;
 }
@@ -359,10 +360,12 @@ ${p.price ? `<div class="e-soft" style="${body}color:${c.soft};padding-top:8px;"
     }
     case "commande": {
       if (ctx.syntax) return row(orderLoop(ctx, caps, body), pad);
+      // une ligne sans photo, quand d'autres en ont une, prend aussi la colonne de la photo
+      const photos = (ctx.items ?? []).some((it) => it.image);
       const items = (ctx.items ?? [])
         .map(
           (it) => `<tr>${it.image ? `<td width="88" style="padding:16px 16px 16px 0;vertical-align:top;"><img src="${esc(imageUrl(it.image, ctx, 480))}" width="72" alt="" style="width:72px;"></td>` : ""}
-<td class="e-line" style="padding:16px 0;vertical-align:top;border-bottom:1px solid ${c.line};"><div class="e-ink" style="${body}">${esc(it.title)}</div>${it.meta ? `<div class="e-soft" style="${caps}color:${c.soft};padding-top:8px;">${esc(it.meta)}</div>` : ""}</td>
+<td${photos && !it.image ? ' colspan="2"' : ""} class="e-line" style="padding:16px 0;vertical-align:top;border-bottom:1px solid ${c.line};"><div class="e-ink" style="${body}">${esc(it.title)}</div>${it.meta ? `<div class="e-soft" style="${caps}color:${c.soft};padding-top:8px;">${esc(it.meta)}</div>` : ""}</td>
 <td align="right" class="e-line e-ink" style="padding:16px 0;vertical-align:top;border-bottom:1px solid ${c.line};${body}white-space:nowrap;font-variant-numeric:lining-nums;">${esc(it.price ?? "")}</td></tr>`,
         )
         .join("");
@@ -370,11 +373,14 @@ ${p.price ? `<div class="e-soft" style="${body}color:${c.soft};padding-top:8px;"
         .map((t, i, all) => {
           // ecriture-ok : style CSS en ligne, jamais d'espace avant « : » ni « ; »
           const last = i === all.length - 1 ? `border-top:1px solid ${c.ink};padding-top:16px;` : "";
-          return `<tr><td class="e-ink" style="padding:8px 0;${caps}color:${c.ink};${last}">${esc(t.label)}</td><td align="right" class="e-ink" style="padding:8px 0;${body}${last}">${esc(t.value)}</td></tr>`;
+          return `<tr><td class="e-ink" style="padding:8px 0;${caps}color:${c.ink};${last}">${esc(t.label)}</td><td align="right" class="e-ink" style="padding:8px 0;${body}white-space:nowrap;font-variant-numeric:lining-nums;${last}">${esc(t.value)}</td></tr>`;
         })
         .join("");
       if (!items && !totals) return "";
-      return row(`<table role="presentation" width="100%" cellpadding="0" cellspacing="0">${items}${totals}</table>`, pad);
+      // les totaux dans leur propre tableau : dans celui des pièces, « Livraison » se serrait dans la
+      // colonne des photos et les montants ne tombaient plus sous les prix (22/12)
+      const tableau = (lignes: string) => (lignes ? `<table role="presentation" width="100%" cellpadding="0" cellspacing="0">${lignes}</table>` : "");
+      return row(`${tableau(items)}${items && totals ? `<div style="height:16px;line-height:16px;font-size:0;">&nbsp;</div>` : ""}${tableau(totals)}`, pad);
     }
     case "separateur":
       return row(`<div class="e-line" style="border-top:1px solid ${c.line};font-size:0;line-height:0;">&nbsp;</div>`, pad);

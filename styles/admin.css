@@ -119,6 +119,13 @@
     grid-template-columns: minmax(0, 1fr);
     background: var(--color-ivory);
   }
+  /* téléphone et tablette : l'en-tête garde sa hauteur ; sur une page courte (Rapports, Instagram), il
+     s'étirait pour remplir l'écran (22/12) */
+  @media (max-width: 63.99rem) {
+    .admin {
+      grid-template-rows: auto 1fr;
+    }
+  }
   @media (min-width: 64rem) {
     .admin {
       grid-template-columns: minmax(var(--container-sidebar-min), var(--container-sidebar)) minmax(0, 1fr);

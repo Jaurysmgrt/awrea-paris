@@ -15,6 +15,7 @@ import { OrderStages, type SuiviTexts } from "@/components/commerce/OrderStages"
 import { accountCopy as t } from "@/content/fr/account";
 import { shop } from "@/content/settings";
 import { delaiText, fill, type CatalogueTexts } from "@/lib/commerce/texts";
+import { tailleDuCertificat, tailleEtCouleur } from "@/lib/commerce/couleurs";
 import type { Order } from "@/lib/commerce/types";
 import type { OrderTimeline } from "@/lib/customers/order-timeline";
 import type { Address, CustomerProfile, Sizes } from "@/lib/customers/types";
@@ -79,7 +80,7 @@ export function OrdersPanel({ orders }: { orders: AccountOrder[] }) {
                   <Link href={`/boutique/${l.handle}`} className="link-plain">
                     {l.title}
                   </Link>{" "}
-                  · {t.orders.size(l.size)}
+                  · {t.orders.size(tailleEtCouleur(l.size, l.color, catalogue.couleurs))}
                 </li>
               ))}
             </ul>
@@ -110,6 +111,7 @@ export function OrdersPanel({ orders }: { orders: AccountOrder[] }) {
 // ------------------------------------------------------------------ certificats
 export function CertificatesPanel({ certificates }: { certificates: PublicCertificate[] }) {
   const tc = useTexts<CertificatTexts>("certificat");
+  const catalogue = useTexts<CatalogueTexts>("catalogue");
   const locale = useLocale();
   return (
     <div className="stack-l">
@@ -121,7 +123,7 @@ export function CertificatesPanel({ certificates }: { certificates: PublicCertif
               <div className="stack-s">
                 <h3 className="t-h4">{c.productTitle}</h3>
                 <p className="t-label t-soft">
-                  {[c.creation ? fill(tc.creation, { numero: c.creation }) : null, c.size ? t.orders.size(c.size) : null, formatDate(c.madeOn, locale)].filter(Boolean).join(" · ")}
+                  {[c.creation ? fill(tc.creation, { numero: c.creation }) : null, c.size ? t.orders.size(tailleDuCertificat(c.size, catalogue.couleurs)) : null, formatDate(c.madeOn, locale)].filter(Boolean).join(" · ")}
                 </p>
               </div>
               <p className="t-label certificates__serial">{c.serial}</p>

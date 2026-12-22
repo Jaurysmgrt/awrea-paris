@@ -508,6 +508,11 @@
     .gallery__slide {
       scroll-snap-align: start;
     }
+    /* une seule photo (une couleur du top Evina) : rien à faire glisser ; elle prend toute la largeur
+       du téléphone et se centre sur tablette, sans vide à sa droite ni « 1 / 1 » (22/12) */
+    .gallery__track:has(> .gallery__slide:only-child) {
+      justify-content: center;
+    }
     .gallery__count {
       display: block;
       margin: var(--spacing-xs) var(--spacing-gutter) 0;
@@ -518,6 +523,11 @@
        réapparaît dès qu'on y arrive au clavier. */
     .gallery[data-pret="true"] .gallery__slide:not([data-active="true"]) .loupe__caption:not(:focus-within) {
       opacity: 0;
+    }
+  }
+  @media (max-width: 47.99rem) {
+    .gallery__track:has(> .gallery__slide:only-child) {
+      grid-auto-columns: 100%;
     }
   }
   @media (min-width: 64rem) {

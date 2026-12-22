@@ -31,7 +31,7 @@ import { pieceTitle } from "@/lib/commerce/translations";
 import { commandeEnLangue, langueDe } from "@/lib/commerce/langue";
 import { localizePath, type Locale } from "@/lib/i18n/routing";
 import type { Order, OrderStage } from "@/lib/commerce/types";
-import { tailleEtCouleur } from "@/lib/commerce/couleurs";
+import { tailleDuCertificat, tailleEtCouleur } from "@/lib/commerce/couleurs";
 
 /** Étapes qui envoient un e-mail de suivi, et le document de chacune. */
 export const STAGE_EMAILS = {
@@ -54,7 +54,7 @@ const firstName = (o: Pick<Order, "name">) => o.name.trim().split(/\s+/)[0] ?? "
 export async function stageEmailVars(order: Order, stage: MailedStage): Promise<Record<string, string>> {
   const full = await withStage(order);
   const langue = langueDe(full);
-  const catalogue = (await readDoc("catalogue", langue).catch(() => null)) as Pick<CatalogueTexts, "delai"> | null;
+  const catalogue = (await readDoc("catalogue", langue).catch(() => null)) as Pick<CatalogueTexts, "delai" | "couleurs"> | null;
   // franchise en base de TVA (réglage de la Maison) : mention légale en note sous le détail de la
   // commande (document « commerce », commande.mentionTva) ; vide au régime de TVA à 20 %
   const commerce = vatFranchise() ? ((await readDoc("commerce", langue).catch(() => null)) as Pick<CommerceTexts, "commande"> | null) : null;
@@ -65,7 +65,9 @@ export async function stageEmailVars(order: Order, stage: MailedStage): Promise<
   // « Commande reçue » : le lien de chaque certificat, et son code de rattachement si la pièce est offerte
   const certificates = stage === "paid" ? await certificateCodesOfOrder(full).catch(() => []) : [];
   const traductions = certificates.length && langue !== "fr" ? await catalogueTranslations(langue) : null;
-  const nom = (c: (typeof certificates)[number]) => pieceTitle(traductions, c.productHandle, c.productTitle);
+  // la même pièce commandée deux fois : sa taille et sa couleur disent quel code va avec laquelle
+  const plusieurs = (c: (typeof certificates)[number]) => certificates.filter((x) => x.productHandle === c.productHandle).length > 1;
+  const nom = (c: (typeof certificates)[number]) => `${pieceTitle(traductions, c.productHandle, c.productTitle)}${c.size && plusieurs(c) ? ` (${tailleDuCertificat(c.size, catalogue?.couleurs)})` : ""}`;
   // le numéro de création de chaque pièce, le sien seul (« création n° 0042 », document « certificat »)
   const tc = certificates.length ? ((await readDoc("certificat", langue).catch(() => null)) as { creation?: string } | null) : null;
   const numero = (c: (typeof certificates)[number]) => (c.creation && tc?.creation ? `, ${fill(tc.creation, { numero: c.creation }).toLowerCase()}` : "");
