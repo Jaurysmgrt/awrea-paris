@@ -17,7 +17,7 @@ export const accountCopy = {
     or: "ou",
     google: "Continuer avec Google",
     apple: "Continuer avec Apple",
-    oauthNeedsTerms: "Cochez d’abord l’acceptation des conditions pour créer votre compte.",
+    ouverture: { google: "Ouverture de Google…", apple: "Ouverture d’Apple…" },
     codeSent: (email: string) => `Un code à six chiffres vient d’être envoyé à ${email}. Il est valable dix minutes.`,
     code: "Code reçu par e-mail",
     verify: "Valider",

@@ -483,7 +483,7 @@ test.describe("Pied de page de la maquette et lettre de la Maison", () => {
     await expect(paiement.getByText("Paiement sécurisé par Stripe")).toBeVisible();
     // les moyens en logos d'une seule couleur, nommés pour les lecteurs d'écran (14/12)
     const logos = paiement.getByRole("list", { name: "Moyens de paiement acceptés" }).getByRole("img");
-    expect(await logos.evaluateAll((els) => els.map((e) => e.getAttribute("aria-label")))).toEqual(["Visa", "Mastercard", "Apple Pay", "Google Pay", "PayPal", "Klarna"]);
+    expect(await logos.evaluateAll((els) => els.map((e) => e.getAttribute("aria-label")))).toEqual(["Visa", "Mastercard", "Apple Pay", "Google Pay", "PayPal"]);
     expect(new Set(await logos.evaluateAll((els) => els.map((e) => getComputedStyle(e).fill))).size).toBe(1);
     const [c, p, r] = await Promise.all([copy.boundingBox(), paiement.boundingBox(), footer.locator(".site-footer__bas").boundingBox()]);
     expect(Math.abs(c!.x - r!.x)).toBeLessThan(2);

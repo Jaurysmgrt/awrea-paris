@@ -1,10 +1,11 @@
 "use client";
 /**
  * Connexion et création de compte : code à usage unique par e-mail (sans mot de passe),
- * ou Google / Apple quand ils sont activés (lib/auth/fournisseurs.ts). La création exige l'acceptation des CGU (case à cocher). Un champ oublié est
+ * ou Google / Apple quand ils sont activés (lib/auth/fournisseurs.ts). La création exige l'acceptation des CGU (case à cocher ;
+ * avec Google ou Apple, au retour si elle ne l'est pas). Un champ oublié est
  * dit sous lui, jamais par la bulle du navigateur (useChampsManquants).
  */
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { TermsCheckbox } from "./TermsCheckbox";
 import { useChampsManquants } from "@/components/ui/useChampsManquants";
 import { Turnstile } from "@/components/security/Turnstile";
@@ -24,6 +25,8 @@ export function LoginPanel({ onSignedIn, fournisseurs, notice }: { onSignedIn: (
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(notice ?? null);
   const [token, setToken] = useState<string | null>(null);
+  /** Google ou Apple en train de s'ouvrir : le bouton le dit, à l'encre (jamais grisé), le temps du départ */
+  const [depart, setDepart] = useState<Fournisseur | null>(null);
   const { manquants, verifier, effacer } = useChampsManquants<"email" | "terms" | "code">();
 
   async function requestCode(e?: React.FormEvent<HTMLFormElement>) {
@@ -59,11 +62,25 @@ export function LoginPanel({ onSignedIn, fournisseurs, notice }: { onSignedIn: (
     onSignedIn();
   }
 
+  // page retrouvée telle quelle par « Précédent » depuis Google : le bouton reprend son nom
+  useEffect(() => {
+    const retour = (e: PageTransitionEvent) => e.persisted && setDepart(null);
+    window.addEventListener("pageshow", retour);
+    return () => window.removeEventListener("pageshow", retour);
+  }, []);
+
+  /**
+   * Le bouton part toujours, case cochée ou non (22/12, « quand je clique sur créer un compte avec
+   * Google rien ne se passe ») : sans les conditions acceptées ici, l'espace cliente les demande au
+   * retour, avant de s'ouvrir (AccountApp, needsTerms).
+   */
   const oauth = (provider: Fournisseur) => {
-    if (mode === "signup" && !terms) return setError(t.login.oauthNeedsTerms);
+    if (depart) return;
+    setDepart(provider);
+    setError(null);
     // navigation complète voulue : la route API redirige vers Google ou Apple
     // eslint-disable-next-line @next/next/no-location-assign-relative-destination
-    window.location.assign(`/api/account/oauth/${provider}?next=/compte${mode === "signup" ? "&cgu=1" : ""}`);
+    window.location.assign(`/api/account/oauth/${provider}?next=/compte${mode === "signup" && terms ? "&cgu=1" : ""}`);
   };
 
   if (step === "code") {
@@ -210,8 +227,8 @@ export function LoginPanel({ onSignedIn, fournisseurs, notice }: { onSignedIn: (
           </p>
           <div className="account-login__oauth">
             {fournisseurs.map((f) => (
-              <button key={f} type="button" className="btn btn--outline" onClick={() => oauth(f)}>
-                {t.login[f]}
+              <button key={f} type="button" className="btn btn--outline" onClick={() => oauth(f)} aria-busy={depart === f || undefined}>
+                {depart === f ? t.login.ouverture[f] : t.login[f]}
               </button>
             ))}
           </div>

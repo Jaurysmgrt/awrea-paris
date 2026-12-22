@@ -43,10 +43,6 @@
         {
           "logo": "paypal",
           "nom": "PayPal"
-        },
-        {
-          "logo": "klarna",
-          "nom": "Klarna"
         }
       ]
     },

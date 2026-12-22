@@ -194,7 +194,7 @@ test.describe("Compte client", () => {
     await expect(page).toHaveURL(/\/compte\?connexion=google-indisponible$/);
     await expect(page.locator(".account-login").getByRole("alert")).toHaveText(/pas disponible pour le moment/);
 
-    // Google activé : un seul bouton, à la largeur de celui du code ; les conditions d'abord pour créer
+    // Google activé : un seul bouton, à la largeur de celui du code
     await page.route("**/api/account", (r) => r.fulfill({ json: { user: null, mode: "supabase", fournisseurs: ["google"] } }));
     let parti = "";
     await page.route("**/api/account/oauth/**", (r) => {
@@ -207,13 +207,46 @@ test.describe("Compte client", () => {
     await expect(page.getByRole("button", { name: "Continuer avec Apple" })).toHaveCount(0);
     const largeur = async (l: ReturnType<Page["getByRole"]>) => Math.round((await l.boundingBox())!.width);
     expect(await largeur(google)).toBe(await largeur(page.getByRole("button", { name: "Recevoir mon code" })));
+    // création (22/12, « rien ne se passe ») : il part toujours ; la case cochée voyage avec lui
     await page.getByRole("radio", { name: "Créer un compte" }).click();
     await google.click();
-    await expect(page.getByText("Cochez d’abord l’acceptation des conditions pour créer votre compte.")).toBeVisible();
-    expect(parti).toBe("");
+    await expect.poll(() => parti).toBe("/api/account/oauth/google?next=/compte");
+    await page.goto("/compte");
+    await page.getByRole("radio", { name: "Créer un compte" }).click();
     await page.locator('input[name="terms"]').check();
     await google.click();
     await expect.poll(() => parti).toBe("/api/account/oauth/google?next=/compte&cgu=1");
+  });
+
+  test("Google : le bouton dit qu’il s’ouvre, et les conditions se demandent au retour", async ({ page }) => {
+    await acceptCookies(page);
+    let compte: object = { user: null, mode: "supabase", fournisseurs: ["google"] };
+    await page.route("**/api/account", (r) => r.fulfill({ json: compte }));
+    // réponse vide (204) : le navigateur garde la page, comme pendant l'attente de Google
+    await page.route("**/api/account/oauth/**", (r) => r.fulfill({ status: 204 }));
+    await page.goto("/compte");
+    await page.getByRole("radio", { name: "Créer un compte" }).click();
+    await page.getByRole("button", { name: "Continuer avec Google" }).click();
+    const ouverture = page.getByRole("button", { name: "Ouverture de Google…" });
+    await expect(ouverture).toHaveAttribute("aria-busy", "true");
+    expect(await ouverture.evaluate((b) => getComputedStyle(b).opacity)).toBe("1");
+    // page retrouvée par « Précédent » : le bouton reprend son nom
+    await page.evaluate(() => window.dispatchEvent(new PageTransitionEvent("pageshow", { persisted: true })));
+    await expect(page.getByRole("button", { name: "Continuer avec Google" })).toBeVisible();
+    // retour de Google sans les conditions acceptées : l'espace les demande avant de s'ouvrir
+    compte = { user: { id: "1", email: "cliente@exemple.fr" }, mode: "supabase", needsTerms: true };
+    await page.goto("/compte");
+    await expect(page.getByRole("heading", { name: "Avant de continuer" })).toBeVisible();
+    // au centre, sous le titre, comme la connexion
+    const cadre = (await page.locator("form.account-login").boundingBox())!;
+    expect(Math.abs(cadre.x + cadre.width / 2 - (await page.evaluate(() => document.documentElement.clientWidth / 2)))).toBeLessThan(2);
+    const accepter = page.waitForRequest((r) => r.url().endsWith("/api/account/profile") && r.method() === "PATCH");
+    await page.route("**/api/account/profile", (r) => r.fulfill({ json: { ok: true } }));
+    await page.getByRole("button", { name: "Accepter et continuer" }).click();
+    await expect(page.getByText("Cochez cette case pour accepter les conditions générales d’utilisation.")).toBeVisible();
+    await page.locator('input[name="terms"]').check();
+    await page.getByRole("button", { name: "Accepter et continuer" }).click();
+    expect((await accepter).postDataJSON()).toEqual({ acceptTerms: true });
   });
 
   test("création refusée sans acceptation des CGU ; connexion refusée pour une adresse inconnue", async ({ request }) => {
