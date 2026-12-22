@@ -135,6 +135,6 @@ test("photos provisoires : les visuels d’attente du dépôt portent le marqueu
     if (PROVISOIRES.includes(name)) assert.ok(i.provisoire, `${i.doc} › ${i.path} (${i.src}) : visuel d’attente sans « provisoire: true »`);
     if (name.startsWith("creatrice-portrait") || name.startsWith("maison-")) assert.ok(!i.provisoire, `${i.doc} › ${i.path} : le portrait de la créatrice est une photo officielle`);
   }
-  assert.ok(found.some((i) => i.src === "/media/img/contact-sacs" && i.provisoire), "le visuel des sacs de la page Contact est provisoire");
+  assert.ok(found.some((i) => i.src === "/media/img/contact-etiquettes" && !i.provisoire), "les étiquettes de la page Contact sont une photo officielle (22/12)");
   assert.ok(found.some((i) => i.src === "/media/img/creatrice-portrait-2" && !i.provisoire), "le portrait de la créatrice paraît sur la page À propos");
 });

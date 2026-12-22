@@ -5,11 +5,10 @@
   },
   "titre": "Contact",
   "image": {
-    "src": "/media/img/contact-sacs",
-    "alt": "Sacs en papier blanc de la Maison, anses en ruban blanc, logo Awrea Paris en noir",
-    "width": 1404,
-    "height": 952,
-    "provisoire": true
+    "src": "/media/img/contact-etiquettes",
+    "alt": "Étiquettes en papier blanc de la Maison, logo Awrea Paris en noir. Sur celle du dessus, un mot de remerciement pour la cliente",
+    "width": 1200,
+    "height": 1600
   },
   "coordonnees": {
     "titre": "Écrire ou appeler la Maison",

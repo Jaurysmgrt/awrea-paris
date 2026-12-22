@@ -18,7 +18,8 @@ type Contact = typeof import("@/content/site/fr/contact.json");
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getDoc<Contact>("contact", { plain: true });
   // visuel provisoire jamais envoyé aux réseaux (mention « visuel provisoire » absente des aperçus)
-  return pageMetadata({ title: t.seo.title, description: t.seo.description, path: "/contact", image: t.image.provisoire ? undefined : t.image.src });
+  const image = t.image as { src: string; provisoire?: boolean };
+  return pageMetadata({ title: t.seo.title, description: t.seo.description, path: "/contact", image: image.provisoire ? undefined : image.src });
 }
 
 export default async function ContactPage() {

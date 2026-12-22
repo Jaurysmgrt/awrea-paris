@@ -1424,3 +1424,11 @@ couverts par des tests (`tests/unit/rapprochement.test.ts`, règles du rapproche
   fiches donnent la composition et l'entretien), délais et paiement plus courts. La question sur « Consommer plus juste »
   est retirée : elle ne répond pas à un besoin de cliente, et la phrase vit ailleurs sur le site.
 - La recherche mène droit à la question ouverte (`/faq#livraison-frais`).
+
+## Contact : les étiquettes de la Maison à la place des sacs (22/12, demande de la créatrice)
+
+- « Mets-le en noir et blanc et mets-la à la place de la photo dans la partie contact » : les étiquettes en papier blanc,
+  au logo et au mot de remerciement (`contact-etiquettes`), au même noir et blanc que les autres photos. Cadrage en
+  largeur, comme l'ancienne photo : tout le mot et le logo se lisent, et la page garde son équilibre.
+- La page n'a donc plus de visuel provisoire. Les sacs (`contact-sacs`) restent dans le dépôt. Le test de l'éditeur sur
+  les photos provisoires se fait maintenant sur « Le détail du savoir-faire », qui en garde quatre.

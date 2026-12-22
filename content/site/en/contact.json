@@ -5,11 +5,10 @@
   },
   "titre": "Contact",
   "image": {
-    "src": "/media/img/contact-sacs",
-    "alt": "The Maison’s white paper bags, with white ribbon handles and the Awrea Paris logo in black",
-    "width": 1404,
-    "height": 952,
-    "provisoire": true
+    "src": "/media/img/contact-etiquettes",
+    "alt": "The Maison’s white paper swing tags, with the Awrea Paris logo in black. The one on top carries a thank-you note to the client",
+    "width": 1200,
+    "height": 1600
   },
   "coordonnees": {
     "titre": "Write to or call the Maison",
