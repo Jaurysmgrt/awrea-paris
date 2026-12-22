@@ -1,7 +1,7 @@
 /**
  * Textes d'une fiche, remis au propre à la lecture : espaces en double, apostrophes, espaces
  * insécables, et les fautes relevées dans les fiches le 22/12 (corrigées avec l'accord de la
- * créatrice). Rien n'est réécrit dans la base : le texte tapé dans l'Atelier y reste tel quel, et sa
+ * créatrice : « Oui », puis « Oui corrige le titre de Kira et les petites choses »). Rien n'est réécrit dans la base : le texte tapé dans l'Atelier y reste tel quel, et sa
  * forme corrigée s'affiche partout (fiche, Atelier, recherche, flux, llms.txt, certificats).
  *
  * Les fautes sont des bouts de phrase exacts : aucune autre formulation n'est touchée. Une faute
@@ -19,6 +19,23 @@ const FAUTES: [RegExp, string][] = [
   [/trois-quart(?!\p{L})/gu, "trois-quarts"],
   [/Fente milieu dos fermé(?!\p{L})/gu, "Fente milieu dos fermée"],
   [/Maille stretching(?!\p{L})/gu, "Maille stretch"],
+  // les petites choses : ponctuation, majuscules, pluriels, points oubliés à la fin d'un texte
+  [/stretch alliant fluidité et sophistication(?!\p{L})/gu, "stretch à la fois fluide et sophistiquée"],
+  [/boutons pressions(?!\p{L})/gu, "boutons-pression"],
+  [/bouton doré, Fermeture(?!\p{L})/gu, "bouton doré, fermeture"],
+  [/Découpes dentelles(?!\p{L})/gu, "Découpes de dentelle"],
+  [/sans manches, Pour choisir/gu, "sans manches. Pour choisir"],
+  [/au milieu devant épouse/gu, "au milieu devant, épouse"],
+  [/% Elasthanne(?!\p{L})/gu, "% élasthanne"],
+  [/(?<=\. )Finitions fines et détaillées$/gu, "Finitions fines et détaillées."],
+  [/(?<=tenue de soirée )chic et intemporelle$/gu, "chic et intemporelle."],
+  // textes pour Google : titres et descriptions
+  [/KIRA – Top de soirée élégant haut de gamme ?\|/gu, "KIRA, top de soirée élégant |"],
+  [/maille stretch – Élégance haut de gamme/gu, "maille stretch, élégance haut de gamme"],
+  [/la simplicité l’élégance haut de gamme ?\|/gu, "la simplicité, l’élégance haut de gamme |"],
+  [/manches trois quart(?!\p{L})/gu, "manches trois-quarts"],
+  [/taille froncée, Créé sur demande/gu, "taille froncée. Créé sur demande"],
+  [/Créé sur demande par des ateliers et artisans français$/gu, "Créé sur demande par des ateliers et artisans français."],
 ];
 
 /** Un texte de la fiche, au propre. */

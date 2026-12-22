@@ -13,16 +13,50 @@ const N = "\u00a0";
 test("fiches : les fautes relevées en ligne sont corrigées, le reste de la phrase intact", () => {
   assert.equal(textePropre("Un pièce élégante avec un bijou délicatement placé"), "Une pièce élégante avec un bijou délicatement placé");
   assert.equal(textePropre("manches trois-quart froncées a la base de la poitrine devant et dos."), "manches trois-quarts froncées à la base de la poitrine devant et dos.");
-  assert.equal(textePropre("parfaite pour une tenue de soirée chic et intemporel"), "parfaite pour une tenue de soirée chic et intemporelle");
+  assert.equal(textePropre("parfaite pour une tenue de soirée chic et intemporel"), "parfaite pour une tenue de soirée chic et intemporelle.");
   assert.equal(textePropre("Top étole à manches trois-quart, taille froncée."), "Top étole à manches trois-quarts, taille froncée.");
   assert.equal(textePropre("Fente milieu dos fermé par un bouton doré"), "Fente milieu dos fermée par un bouton doré");
   assert.equal(textePropre("Maille stretching satinée"), "Maille stretch satinée");
 });
 
+test("fiches : ponctuation, majuscules et points oubliés, sans toucher au reste", () => {
+  const t = [
+    ["Top étole en maille stretch alliant fluidité et sophistication, ses fronces", "Top étole en maille stretch à la fois fluide et sophistiquée, ses fronces"],
+    ["Fente milieu dos fermé par un bouton doré, Fermeture à l'entrejambe par des boutons pressions, finitions fines et détaillées.", "Fente milieu dos fermée par un bouton doré, fermeture à l’entrejambe par des boutons-pression, finitions fines et détaillées."],
+    ["Découpes dentelles asymétriques", "Découpes de dentelle asymétriques"],
+    ["Robe longue moulante sans manches, Pour choisir votre taille", "Robe longue moulante sans manches. Pour choisir votre taille"],
+    ["sublimée par des fronces au milieu devant épouse les courbes du corps", "sublimée par des fronces au milieu devant, épouse les courbes du corps"],
+    ["par boutons pressions. Finitions fines et détaillées", "par boutons-pression. Finitions fines et détaillées."],
+    ["parfaite pour une tenue de soirée chic et intemporel", "parfaite pour une tenue de soirée chic et intemporelle."],
+    // un détail de la liste n'a pas de point
+    ["Finitions fines et détaillées", "Finitions fines et détaillées"],
+  ];
+  for (const [avant, apres] of t) {
+    assert.equal(textePropre(avant), apres);
+    assert.equal(textePropre(apres), apres);
+  }
+});
+
+test("fiches : les textes pour Google, sans tiret et avec leurs espaces", () => {
+  const t = [
+    ["KIRA – Top de soirée élégant haut de gamme| Awrea Paris", "KIRA, top de soirée élégant | Awrea Paris"],
+    ["ARIA, en dentelle guipure et maille stretch – Élégance haut de gamme | Awrea Paris", "ARIA, en dentelle guipure et maille stretch, élégance haut de gamme | Awrea Paris"],
+    ["EVINA, la simplicité l'élégance haut de gamme| Awrea Paris", "EVINA, la simplicité, l’élégance haut de gamme | Awrea Paris"],
+    ["Top étole à col en V et manches trois quart, taille en dentelle", "Top étole à col en V et manches trois-quarts, taille en dentelle"],
+    ["manches amples et taille froncée, Créé sur demande par des artisans", "manches amples et taille froncée. Créé sur demande par des artisans"],
+    ["Créé sur demande par des ateliers et artisans français", "Créé sur demande par des ateliers et artisans français."],
+  ];
+  for (const [avant, apres] of t) {
+    assert.equal(textePropre(avant), apres);
+    assert.equal(textePropre(apres), apres);
+    assert.deepEqual(errorsOf(checkText(apres, { lang: "fr" })), []);
+  }
+});
+
 test("fiches : espaces en double et apostrophes droites", () => {
-  assert.equal(textePropre("Drapé asymétrique à la poitrine,  fermeture à l'entrejambe par boutons pressions."), "Drapé asymétrique à la poitrine, fermeture à l’entrejambe par boutons pressions.");
+  assert.equal(textePropre("Drapé asymétrique à la poitrine,  fermeture à l'entrejambe par boutons pressions."), "Drapé asymétrique à la poitrine, fermeture à l’entrejambe par boutons-pression.");
   assert.equal(textePropre("fente milieu  dos"), "fente milieu dos");
-  assert.equal(textePropre("Maille stretch satinée 85% polyamide / 15 % Elasthanne"), `Maille stretch satinée 85${N}% polyamide / 15${N}% Elasthanne`);
+  assert.equal(textePropre("Maille stretch satinée 85% polyamide / 15 % Elasthanne"), `Maille stretch satinée 85${N}% polyamide / 15${N}% élasthanne`);
 });
 
 test("fiches : un texte juste ne change pas, et corriger deux fois ne change rien de plus", () => {

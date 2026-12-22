@@ -1333,3 +1333,10 @@ couverts par des tests (`tests/unit/rapprochement.test.ts`, règles du rapproche
 - « Dans la partie À propos la typo est trop grosse » : devise de 96 à 56 px au plus, texte d'ouverture et titres des moments de 56 à 32 px au plus (téléphone : 40 à 32 px et 32 à 28 px).
 - « Ajoute cette photo dans la bonne fiche (Sienna) » : la robe entière sur fond blanc devient la deuxième photo de la fiche (et celle qui apparaît au survol dans la collection).
 - « Rajoute aussi elle au bon endroit » : le top seul sur fond blanc, reconnu comme Kira (col en V, manches amples, taille en dentelle), devient de même la deuxième photo de la fiche Kira.
+
+## Titre de Kira pour Google et petites choses des fiches (22/12, demande de la créatrice : « Oui corrige le titre de Kira et les petites choses »)
+
+- Titre Google de Kira : « KIRA, top de soirée élégant | Awrea Paris ».
+- Fiches : « alliant fluidité et sophistication » devient « à la fois fluide et sophistiquée » (Evina, ce qui éteint l'alerte de la nuit), « boutons-pression » (Aura, Gaïa), « Découpes de dentelle » et « fermeture » sans majuscule (Gaïa), virgule, point et « élasthanne » (Aria), points oubliés à la fin des textes (Aura, Sienna, Evina).
+- Même genre de fautes trouvées en relisant les textes pour Google, à valider avec elle : titres d'Aria (tiret) et d'Evina (virgule et espace), descriptions d'Evina, de Kira et de Gaïa.
+- Toujours à la lecture (`lib/commerce/textes-propres.ts`) : la base n'est pas réécrite. Publication après son accord.
