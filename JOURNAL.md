@@ -1379,3 +1379,9 @@ couverts par des tests (`tests/unit/rapprochement.test.ts`, règles du rapproche
 - L'ancien film reste dans `public/media/video` (`hero-desktop`, `hero-mobile`) pour pouvoir y revenir.
 - Trois photos (bobines, rouleaux, patrons) passées en noir et blanc, rangées dans `ressources-awrea/`, pas encore placées.
 - À confirmer avec la créatrice : l'origine de la vidéo et des photos (le nom du fichier est celui d'une banque de vidéos).
+
+## À propos : les patrons à la place de la créatrice devant le portant (22/12, demande de la créatrice)
+
+- « Cette photo, place-la dans À propos à la place de cette photo du portant » : les patrons en papier, en noir et
+  blanc (`maison-patrons`), prennent la place de `maison-choix` dans la dernière partie de la page. L'ancienne photo
+  reste dans le dépôt. Le texte officiel ne change pas.
