@@ -222,8 +222,27 @@
     background: var(--accent);
     transform: rotate(45deg);
   }
+  /* au survol, l'encre monte dans la pastille et la lettre passe au clair (22/12, « des petites
+     animations quand on survole les tailles ») ; elle redescend quand on s'en va, et reste pour la
+     taille choisie. Au clavier et au doigt, le choix se remplit de la même façon ; animations
+     apaisées : la pastille se remplit aussitôt (--dur-vif suit --dur) */
   .size-picker .chip {
     position: relative;
+    background: linear-gradient(var(--fg), var(--fg)) no-repeat 50% 100% / 100% 0% border-box;
+    transition:
+      background-size var(--dur-vif) var(--ease),
+      color var(--dur-vif) var(--ease);
+  }
+  /* règle à part : réunie à la précédente, la compilation lui donnerait le pas sur le survol */
+  .size-picker .chip:has(input:checked) {
+    background: linear-gradient(var(--fg), var(--fg)) no-repeat 50% 100% / 100% 100% border-box;
+    color: var(--bg);
+  }
+  @media (hover: hover) {
+    .size-picker .chip:hover {
+      background-size: 100% 100%;
+      color: var(--bg);
+    }
   }
   .size-picker .chip:has(input:focus-visible) {
     outline: var(--border-width-hair) solid var(--fg);
@@ -266,7 +285,7 @@
     border-radius: var(--radius-pill);
     background: var(--pastille);
     box-shadow:
-      0 0 0 var(--border-width-hair) var(--line),
+      0 0 0 var(--border-width-hair) var(--fg-estompe),
       0 0 0 var(--spacing-3xs) transparent;
     transition: box-shadow var(--dur-vif) var(--ease);
   }
@@ -277,13 +296,13 @@
   .pastille__teinte--taupe { --pastille: var(--teinte-taupe); }
   .pastille:hover .pastille__teinte {
     box-shadow:
-      0 0 0 var(--border-width-hair) var(--line),
+      0 0 0 var(--border-width-hair) var(--fg-estompe),
       0 0 0 calc(var(--spacing-3xs) * 0.5) var(--bg),
       0 0 0 calc(var(--spacing-3xs) * 0.5 + var(--border-width-hair)) var(--fg-soft);
   }
   .pastille:has(input:checked) .pastille__teinte {
     box-shadow:
-      0 0 0 var(--border-width-hair) var(--line),
+      0 0 0 var(--border-width-hair) var(--fg-estompe),
       0 0 0 calc(var(--spacing-3xs) * 0.5) var(--bg),
       0 0 0 calc(var(--spacing-3xs) * 0.5 + var(--border-width-hair)) var(--fg);
   }

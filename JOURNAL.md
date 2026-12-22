@@ -1325,3 +1325,11 @@ couverts par des tests (`tests/unit/rapprochement.test.ts`, règles du rapproche
 
 - Textes tapés dans l'Atelier : « Un pièce », « a la base », « chic et intemporel », « trois-quart », « Fente milieu dos fermé » et « Maille stretching » corrigés, avec les espaces en double, les apostrophes droites et l'espace avant « % ». La correction se fait à la lecture (`lib/commerce/textes-propres.ts`) : la base n'est pas réécrite, et la forme juste s'affiche partout, Atelier compris. Les prochaines fiches auront aussi leurs espaces et leurs apostrophes au propre.
 - Reste signalé par le contrôle de la nuit : « alliant » dans la description d'Evina, mot de la créatrice, à voir avec elle.
+
+## Fiche, À propos, photos de Sienna et de Kira (22/12, à valider par la créatrice)
+
+- « Des petites animations quand on survole les tailles » : l'encre monte dans la pastille, la lettre passe au clair.
+- « Alterne le noir et blanc en fond quand on défile la page » : sur les fiches, blanc pour la pièce, noir à partir de « Créée pour vous », blanc pour « Pour l'accompagner », noir pour le pied de page. Rien n'est déplacé ni ajouté dans la page.
+- « Dans la partie À propos la typo est trop grosse » : devise de 96 à 56 px au plus, texte d'ouverture et titres des moments de 56 à 32 px au plus (téléphone : 40 à 32 px et 32 à 28 px).
+- « Ajoute cette photo dans la bonne fiche (Sienna) » : la robe entière sur fond blanc devient la deuxième photo de la fiche (et celle qui apparaît au survol dans la collection).
+- « Rajoute aussi elle au bon endroit » : le top seul sur fond blanc, reconnu comme Kira (col en V, manches amples, taille en dentelle), devient de même la deuxième photo de la fiche Kira.

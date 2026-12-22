@@ -109,10 +109,15 @@
   }
   /* au moment de la bascule, les couleurs changent sans transition ; les mouvements (apparitions,
      menus, fenêtres) continuent */
-  html.scene-flip *:not(body, .site-header__band),
-  html.scene-flip *::before,
-  html.scene-flip *::after {
+  html[data-ambiance-glisse] *:not(body, .site-header__band),
+  html[data-ambiance-glisse] *::before,
+  html[data-ambiance-glisse] *::after {
     transition-property: opacity, transform, translate, rotate, scale, clip-path, visibility, overlay, display, background-size !important;
+  }
+
+  /* la bande du menu, posée sur le fond, glisse avec lui ; un sous-menu ouvert garde son fondu */
+  html[data-ambiance-glisse] .site-header[data-compact="true"]:not([data-ouvert], [data-fermeture]) .site-header__band {
+    transition: none !important;
   }
 
   ::selection {

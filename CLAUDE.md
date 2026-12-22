@@ -62,8 +62,8 @@ base, compilation et parcours Playwright doivent être verts.
   sans cadre soulignés d'un filet, boutons noirs en pilule (`.btn`), pastille
   « Nouveau » (`.badge`) sur la fiche seulement ; détail dans `DESIGN.md`. Choix de la créatrice du
   06/12 (`docs/DIRECTION-ARTISTIQUE-LUXE.md`) : photos aux angles droits, cartes réduites au nom et au
-  prix, pied de page noir, fond qui glisse du blanc au noir au moment du soir et photos qui se
-  posent une fois (jamais en animations apaisées). Demande du 19/12, précisée le 20/12 (« le blanc
+  prix, pied de page noir, fond qui glisse du blanc au noir au moment du soir (fiches des pièces comprises depuis le 22/12, à partir
+  de « Créée pour vous ») et photos qui se posent une fois (jamais en animations apaisées). Demande du 19/12, précisée le 20/12 (« le blanc
   n'était pas assez blanc ») : le blanc cassé devient un blanc pur, les noirs et les gris pierre
   restent ; menu toujours blanc sur le film de l'accueil, sous-menus toujours sur le blanc (bande
   comprise, même au-dessus d'une section noire ; mode Nuit inchangé), en « vitrine » depuis le 20/12 (liens
