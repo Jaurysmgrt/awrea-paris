@@ -1320,3 +1320,8 @@ couverts par des tests (`tests/unit/rapprochement.test.ts`, règles du rapproche
   précisent que les photos de la page À propos sont de vraies photographies.
 - Atelier : sur un ordinateur dont la police système est large, le tableau des certificats dépassait de 4 px (contrôle du 22/12) et la
   liste des clientes cachait la colonne « Lettre » ; le numéro de commande passe sous la pièce, l'adresse e-mail se coupe avant le @.
+
+## Fautes des fiches corrigées (22/12, accord de la créatrice : « Oui »)
+
+- Textes tapés dans l'Atelier : « Un pièce », « a la base », « chic et intemporel », « trois-quart », « Fente milieu dos fermé » et « Maille stretching » corrigés, avec les espaces en double, les apostrophes droites et l'espace avant « % ». La correction se fait à la lecture (`lib/commerce/textes-propres.ts`) : la base n'est pas réécrite, et la forme juste s'affiche partout, Atelier compris. Les prochaines fiches auront aussi leurs espaces et leurs apostrophes au propre.
+- Reste signalé par le contrôle de la nuit : « alliant » dans la description d'Evina, mot de la créatrice, à voir avec elle.
