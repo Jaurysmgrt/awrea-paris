@@ -37,7 +37,8 @@
       "liens": [
         { "label": "Size guide", "href": "/guide-des-tailles" },
         { "label": "Delivery & returns", "href": "/livraison-retours" },
-        { "label": "Track my order", "href": "/suivi" }
+        { "label": "Track my order", "href": "/suivi" },
+        { "label": "FAQ", "href": "/faq" }
       ]
     },
     {

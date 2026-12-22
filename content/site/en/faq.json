@@ -4,53 +4,48 @@
     "description": "Making times, sizes, the steps of your order, delivery, returns and withdrawal: the Maison’s answers about its pieces, made to order by French artisans."
   },
   "titre": "Frequently asked questions",
-  "chapeau": "The questions we are asked most often, from the making of your piece to its delivery. For any other question, the assistant answers at any hour, and the designer within 48 working hours.",
+  "chapeau": "From the making of your piece to its delivery, the answers to the questions we are asked most often.",
   "themes": "Topics",
   "groupes": [
     {
-      "id": "maison",
-      "titre": "The Maison",
+      "id": "tailles",
+      "titre": "Sizes and fabrics",
       "questions": [
         {
-          "id": "qui",
-          "q": "Who is behind Awrea Paris?",
-          "r": "A young designer, who founded her house of women’s ready-to-wear around a fascination with contrasts. Lace and draping shape her silhouettes, and gilding lights up some of the pieces. The current collection is called Hypnotic Lace. The story of the house is told on the page [The Maison](/la-maison)."
+          "id": "choisir",
+          "q": "How do I choose my size?",
+          "r": "The [size guide](/guide-des-tailles) starts from body measurements: bust, waist and hips. The page of each piece links to it, with advice on the cut of the piece. Between two sizes, the assistant or the designer will advise you before you order."
         },
         {
-          "id": "fabrication",
-          "q": "Where, and by whom, are the pieces made?",
-          "r": "Each piece is made after you order, in your size, by French artisans. The Maison pays particular attention to their working conditions and to the value of their craft."
+          "id": "disponibles",
+          "q": "Are all sizes available?",
+          "r": "Yes. Every size offered can always be ordered: your piece is made in the one you choose. No piece is ever sold out."
         },
         {
-          "id": "sans-stock",
-          "q": "Why is there no stock?",
-          "r": "Because the Maison only makes the pieces that are ordered, with no stock at all. This choice respects the environment, and it gives the artisans time to do things well. The details are on the page [Made to order](/sur-commande)."
+          "id": "conseil",
+          "q": "Can I talk about my piece with the designer?",
+          "r": "Yes. Write to her from the [Contact](/contact) page. The designer will answer you herself about the piece, its cut and the size that will suit you."
         },
         {
-          "id": "manifeste",
-          "q": "What does “Consume more fairly” mean?",
-          "r": "It is the Maison’s manifesto. An exclusive creation need not be kept for ultra luxury: a piece made for you, at the moment you choose it, at a fair price."
+          "id": "matieres",
+          "q": "What materials are the pieces made of?",
+          "r": "Satin-finish stretch knit and, for most of them, guipure lace. The composition of each piece is given on its page, under “Composition & care”."
         },
         {
-          "id": "certificat",
-          "q": "Does my piece come with a certificate?",
-          "r": "Yes. Each piece made receives a unique creation number, for example “Creation no. 0001”, written on its certificate of authenticity. A code allows this certificate to be verified online."
+          "id": "entretien",
+          "q": "How should I care for my piece?",
+          "r": "Gently. Lace is washed by hand in cold water, or entrusted to a professional cleaner. The advice for each piece is given on its page, under “Composition & care”."
         }
       ]
     },
     {
       "id": "commande",
-      "titre": "Your order",
+      "titre": "Orders",
       "questions": [
         {
           "id": "delais",
-          "q": "How long does it take to receive my piece?",
-          "r": "Your piece is made after you order. Allow {hauts} of making for a bodysuit or a top, {robes} for a dress: the exact time appears on the page of each piece, in the bag and at checkout. Once ready, it is delivered to you in metropolitan France; our terms and conditions of sale allow 5 to 10 working days for delivery."
-        },
-        {
-          "id": "tailles-disponibles",
-          "q": "Are all sizes available?",
-          "r": "Yes. Every size offered can always be ordered: your piece is made in the one you choose. No piece is ever sold out."
+          "q": "When will I receive my piece?",
+          "r": "Your piece is made after you order. Allow {hauts} of making for a bodysuit or a top, {robes} for a dress, then 5 to 10 working days for delivery. The exact time appears on the page of each piece, in the bag and at checkout."
         },
         {
           "id": "etapes",
@@ -59,8 +54,8 @@
         },
         {
           "id": "paiement",
-          "q": "When am I charged, and how can I pay?",
-          "r": "On the day of the order, in full, as our terms and conditions of sale provide; the making begins once payment is confirmed. You can pay by card, PayPal, Google Pay or Apple Pay. The Maison never sees your card details."
+          "q": "How can I pay, and when am I charged?",
+          "r": "By card, PayPal, Google Pay or Apple Pay. The full amount is charged on the day of the order, and the making begins once payment is confirmed. The Maison never sees your card details."
         },
         {
           "id": "annulation",
@@ -75,33 +70,7 @@
         {
           "id": "cadeau",
           "q": "Can I give a piece as a gift?",
-          "r": "Yes. From the bag, add gift wrapping and a message of your own, or pay with a gift card."
-        }
-      ]
-    },
-    {
-      "id": "tailles",
-      "titre": "Sizes and advice",
-      "questions": [
-        {
-          "id": "choisir",
-          "q": "How do I choose my size?",
-          "r": "The [size guide](/guide-des-tailles) starts from body measurements: bust, waist and hips. The page of each piece links to it, with advice on the cut of the piece. Between two sizes, the assistant or the designer will advise you before you order."
-        },
-        {
-          "id": "rendez-vous",
-          "q": "Can I talk about my piece with the designer?",
-          "r": "Yes. Write to her from the [Contact](/contact) page. The designer will answer you herself about the piece, its cut and the size that will suit you."
-        },
-        {
-          "id": "matieres",
-          "q": "What materials are the pieces made of?",
-          "r": "Lace, jersey and satin, with a touch of gilding on some pieces. The exact composition of each piece will be given on its page. [À COMPLÉTER : compositions des pièces] Until then, write to us: the Maison will answer you."
-        },
-        {
-          "id": "entretien",
-          "q": "How should I care for my piece?",
-          "r": "The page of each piece will give the care advice specific to it. [À COMPLÉTER : conseils d’entretien de la dentelle, du jersey et du satin] Until then, write to us before the first wash: the Maison will answer you."
+          "r": "Yes. From the bag, add gift wrapping and your message."
         }
       ]
     },
@@ -138,7 +107,7 @@
     },
     {
       "id": "retours",
-      "titre": "Returns and withdrawal",
+      "titre": "Returns",
       "questions": [
         {
           "id": "retractation",
@@ -161,10 +130,50 @@
           "r": "Yes. As each piece is made to order, the new size is made for you, with its own making time."
         }
       ]
+    },
+    {
+      "id": "maison",
+      "titre": "The Maison",
+      "questions": [
+        {
+          "id": "qui",
+          "q": "Who is behind Awrea Paris?",
+          "r": "A young designer, who founded her house of women’s ready-to-wear around a fascination with contrasts. Lace and draping shape her silhouettes, and gilding lights up some of the pieces. The current collection is called Hypnotic Lace. The story of the house is told on the page [About](/la-maison)."
+        },
+        {
+          "id": "fabrication",
+          "q": "Where, and by whom, are the pieces made?",
+          "r": "Each piece is made after you order, in your size, by French artisans. The Maison pays particular attention to their working conditions and to the value of their craft."
+        },
+        {
+          "id": "sans-stock",
+          "q": "Why is there no stock?",
+          "r": "Because the Maison only makes the pieces that are ordered, with no stock at all. This choice respects the environment, and it gives the artisans time to do things well. The details are on the page [The making, step by step](/sur-commande)."
+        },
+        {
+          "id": "certificat",
+          "q": "Does my piece come with a certificate?",
+          "r": "Yes. Each piece made receives a unique creation number, for example “Creation no. 0001”, written on its certificate of authenticity. A code allows this certificate to be verified online."
+        }
+      ]
     }
   ],
   "fin": {
-    "texte": "Can’t find your answer?",
-    "lien": "Write to us"
+    "image": {
+      "src": "/media/img/atelier-dentelle-noire",
+      "alt": "Black lace held up against the light, its mesh and flowers in black and white",
+      "width": 1333,
+      "height": 2000,
+      "focal": {
+        "x": 50,
+        "y": 22
+      }
+    },
+    "titre": "Another question?",
+    "texte": "Write to us. The designer will reply within 48 working hours.",
+    "cta": {
+      "label": "Write to the Maison",
+      "href": "/contact"
+    }
   }
 }

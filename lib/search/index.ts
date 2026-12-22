@@ -118,11 +118,11 @@ export async function buildSearchIndex(locale: Locale = "fr"): Promise<SearchEnt
     entries.push({ kind: "maison", href: page.href, title: page.title, note: clip(page.note), key: normalize(page.title), terms: normalize(`${page.note} ${page.extra}`) });
   }
 
-  faq.forEach((group, i) => {
+  for (const group of faq) {
     for (const item of group.items) {
-      entries.push({ kind: "maison", href: `/faq#theme-${i}`, title: item.q, note: clip(item.a), key: normalize(item.q), terms: normalize(`${group.title} ${item.a}`) });
+      entries.push({ kind: "maison", href: `/faq#${group.id}-${item.id}`, title: item.q, note: clip(item.a), key: normalize(item.q), terms: normalize(`${group.title} ${item.a}`) });
     }
-  });
+  }
 
   return entries;
 }

@@ -930,30 +930,6 @@
     }
   }
 
-  /* ======================================================================= FAQ */
-  .faq {
-    row-gap: var(--spacing-xl);
-  }
-  .faq__nav,
-  .faq__groups {
-    grid-column: 1 / -1;
-  }
-  @media (min-width: 64rem) {
-    .faq__nav {
-      grid-column: 1 / span 3;
-    }
-    .faq__nav ul {
-      position: sticky;
-      top: calc(var(--header-h) + var(--spacing-l));
-    }
-    .faq__groups {
-      grid-column: 5 / span 8;
-    }
-  }
-  .faq__title {
-    padding-bottom: var(--spacing-xs);
-  }
-
   /* ===================================================================== 404 */
   .not-found {
     min-height: 100svh;

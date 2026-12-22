@@ -1410,3 +1410,25 @@ couverts par des tests (`tests/unit/rapprochement.test.ts`, règles du rapproche
 - « Et pour expédition, celle-ci, que tu passes en noir et blanc » : des mains emballent une pièce (`atelier-expedition`),
   à la place des sacs au logo (`contact-sacs`), qui restent sur la page Contact.
 - Les anciennes photos restent dans le dépôt. Les textes des étapes ne changent pas.
+
+## Questions fréquentes : une page refaite, et son lien dans « Service client » (22/12, demande de la créatrice)
+
+- « Je veux faire une FAQ […] en bas du site dans le service client […] haut de gamme, épuré et élégant avec des
+  animations légères […] sous forme de déroulant » : la page existait, mais aucun lien n'y menait.
+- Un thème à la fois (`app/(site)/faq/ThemesFaq.tsx`) : les cinq thèmes en grandes lettres à gauche, les questions du
+  thème choisi à droite, en volets. Ordre de l'achat : tailles et matières, commande, livraison, retours, la Maison.
+- Animations du site seulement : fondu d'un thème à l'autre, voisines estompées au survol, volet qui glisse, photo en
+  fondu léger. La page garde sa hauteur quand on change de thème.
+- En bas, la dentelle noire en noir et blanc et « Une autre question ? », avec un bouton vers Contact.
+- Réponses relues : plus de carte cadeau (elle n'existe pas sur la vraie boutique), plus de « à compléter » (les sept
+  fiches donnent la composition et l'entretien), délais et paiement plus courts. La question sur « Consommer plus juste »
+  est retirée : elle ne répond pas à un besoin de cliente, et la phrase vit ailleurs sur le site.
+- La recherche mène droit à la question ouverte (`/faq#livraison-frais`).
+
+## Contact : les étiquettes de la Maison à la place des sacs (22/12, demande de la créatrice)
+
+- « Mets-le en noir et blanc et mets-la à la place de la photo dans la partie contact » : les étiquettes en papier blanc,
+  au logo et au mot de remerciement (`contact-etiquettes`), au même noir et blanc que les autres photos. Cadrage en
+  largeur, comme l'ancienne photo : tout le mot et le logo se lisent, et la page garde son équilibre.
+- La page n'a donc plus de visuel provisoire. Les sacs (`contact-sacs`) restent dans le dépôt. Le test de l'éditeur sur
+  les photos provisoires se fait maintenant sur « Le détail du savoir-faire », qui en garde quatre.
