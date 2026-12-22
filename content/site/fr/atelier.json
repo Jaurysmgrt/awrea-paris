@@ -1,75 +1,109 @@
 {
   "seo": {
-    "title": "L’Atelier, des pièces créées sur demande | Awrea Paris",
+    "title": "Savoir-faire, dentelle, drapé et dorure | Awrea Paris",
     "description": "Les pièces Awrea Paris naissent sur demande, entre les mains d’artisans français, avec attention pour leurs conditions de travail et pour l’environnement. Il n’y a pas de stock."
   },
-  "titre": "L’Atelier",
+  "titre": "Le détail du savoir-faire",
   "chapeau": "Une pièce Awrea commence le jour où vous la commandez. Elle prend forme dans votre taille, entre les mains d’artisans français.",
-  "chapitres": [
+  "gestes": [
     {
-      "titre": "Rien n’est fabriqué d’avance",
-      "citation": {
-        "officiel": true,
-        "texte": "Chaque pièce est créée sur demande, loin des logiques de production de masse."
-      },
-      "texte": "Votre commande met l’atelier au travail. La pièce est coupée et assemblée dans votre taille, puis elle vous est envoyée.",
-      "image": {
-        "src": "/media/img/aura-detail",
-        "alt": "Le body Aura de près, dentelle noire pailletée d’or et drapé noir noué sur le buste",
-        "width": 990,
-        "height": 1486,
-        "provisoire": true
-      }
+      "titre": "La dentelle",
+      "texte": "Florale à la taille de la robe Odessa, posée en biais sur le body Gaïa. Elle se place là où le regard s’arrête.",
+      "images": [
+        {
+          "src": "/media/img/odessa-detail",
+          "alt": "La robe Odessa de près, bustier noir à bretelles et taille en dentelle noire",
+          "width": 990,
+          "height": 1486,
+          "focal": {
+            "x": 50,
+            "y": 62
+          },
+          "provisoire": true
+        },
+        {
+          "src": "/media/img/atelier-5",
+          "alt": "Une dentelle ivoire et une paire de ciseaux posées sur la table de l’atelier",
+          "width": 1200,
+          "height": 1500,
+          "focal": {
+            "x": 90,
+            "y": 45
+          }
+        }
+      ]
     },
     {
-      "titre": "Des mains françaises",
-      "citation": {
+      "titre": "Le drapé",
+      "texte": "L’étoffe se noue sur le buste du body Aura. Sur la robe Aria, elle se fronce autour d’un anneau doré.",
+      "images": [
+        {
+          "src": "/media/img/aura-detail",
+          "alt": "Le body Aura de près, dentelle noire pailletée d’or et drapé noir noué sur le buste",
+          "width": 990,
+          "height": 1486,
+          "focal": {
+            "x": 50,
+            "y": 42
+          },
+          "provisoire": true
+        }
+      ]
+    },
+    {
+      "titre": "La dorure",
+      "texte": "Une dentelle noire et or sur le buste de la robe Sienna, des paillettes dans celle du body Aura. L’or arrive par touches et accroche la lumière.",
+      "images": [
+        {
+          "src": "/media/img/sienna-detail",
+          "alt": "La robe Sienna de près, dentelle noire et or au col montant, taille froncée en pointe",
+          "width": 990,
+          "height": 1487,
+          "focal": {
+            "x": 50,
+            "y": 45
+          },
+          "provisoire": true
+        },
+        {
+          "src": "/media/img/aria-detail",
+          "alt": "La robe Aria de près, drapé froncé tenu par un anneau doré sur la dentelle noire",
+          "width": 950,
+          "height": 1425,
+          "focal": {
+            "x": 50,
+            "y": 60
+          },
+          "provisoire": true
+        }
+      ]
+    }
+  ],
+  "mains": {
+    "titre": "Des mains françaises",
+    "citations": [
+      {
         "officiel": true,
         "texte": "Nos modèles prennent vie entre les mains d’artisans français, gardiens d’un savoir-faire précieux."
       },
-      "texte": "La dentelle, les drapés et l’éclat de la dorure demandent des gestes sûrs : ceux des artisans qui confectionnent chaque pièce.",
-      "image": {
-        "src": "/media/img/sienna-detail",
-        "alt": "La robe Sienna de près, dentelle noire et or au col montant, taille froncée en pointe",
-        "width": 990,
-        "height": 1487,
-        "provisoire": true
-      }
-    },
-    {
-      "titre": "Le temps de bien faire",
-      "citation": {
+      {
         "officiel": true,
         "texte": "Nous accordons une attention essentielle aux conditions de travail et à la valorisation de ces métiers, convaincus que la beauté d’une pièce naît aussi de l’éthique qui l’accompagne."
-      },
-      "texte": "Les semaines qui séparent votre commande de l’expédition sont celles de la confection. Elles laissent aux artisans le temps de bien faire.",
-      "image": {
-        "src": "/media/img/odessa-detail",
-        "alt": "La robe Odessa de près, bustier noir à bretelles et taille en dentelle noire",
-        "width": 990,
-        "height": 1486,
-        "provisoire": true
       }
-    },
-    {
-      "titre": "Ce qui est désiré, seulement",
-      "citation": {
-        "officiel": true,
-        "texte": "Ce choix est au cœur de notre vision : produire uniquement ce qui est désiré, avec conscience et respect de l’environnement. Il n’y a pas de stock, seulement des créations pensées pour la personne qui les porte."
-      },
-      "texte": "La Maison ne confectionne que les pièces commandées : rien n’est produit en trop.",
-      "image": {
-        "src": "/media/img/gaia-detail",
-        "alt": "Le body Gaïa de près, jersey noir et bandes de dentelle noire posées en biais",
-        "width": 1030,
-        "height": 1544,
-        "provisoire": true
-      }
+    ],
+    "image": {
+      "src": "/media/img/atelier-1",
+      "alt": "Deux mains épinglent une étoffe noire le long d’un mètre de couturière",
+      "width": 1200,
+      "height": 800
     }
-  ],
-  "fin": {
-    "titre": "Votre pièce, étape par étape",
-    "texte": "De la commande à la livraison, chaque étape de la confection se suit dans votre compte.",
+  },
+  "vision": {
+    "titre": "Ce qui est désiré, seulement",
+    "citation": {
+      "officiel": true,
+      "texte": "Ce choix est au cœur de notre vision : produire uniquement ce qui est désiré, avec conscience et respect de l’environnement. Il n’y a pas de stock, seulement des créations pensées pour la personne qui les porte."
+    },
     "cta": {
       "label": "Voir les étapes",
       "href": "/sur-commande"

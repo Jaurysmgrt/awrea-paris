@@ -1298,3 +1298,9 @@ couverts par des tests (`tests/unit/rapprochement.test.ts`, règles du rapproche
   page Journal : deux articles côte à côte, sans vide.
 - Faits remis à jour : mention « visuel provisoire » retirée de la page Propriété intellectuelle (elle n'existe plus depuis
   le 19/12), base clientes hébergée à Paris (région relevée dans Supabase), top Evina plus annoncé « tout en blanc ».
+
+## Le détail du savoir-faire, autour des trois gestes (22/12, avis demandé par la créatrice, proposition)
+- La page /atelier répétait quatre fois la même idée avec la même mise en page et sans montrer un seul geste. Elle suit
+  désormais la dentelle, le drapé et la dorure : de grandes photos de près, un titre, deux phrases. Puis les artisans
+  français et la vision de la Maison, avec les phrases officielles, et le bouton vers les étapes.
+- Elle porte le nom du menu, « Le détail du savoir-faire », au lieu de « L’Atelier ».

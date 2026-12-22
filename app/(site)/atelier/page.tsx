@@ -9,20 +9,23 @@ import ed from "@/components/home/editorial.module.css";
 import styles from "./atelier.module.css";
 
 /**
- * L'Atelier : le texte officiel TEASING MARQUE décliné en quatre chapitres (création sur demande,
- * artisans français, conditions de travail, environnement). Chaque chapitre cite la phrase
- * officielle de la créatrice (data-officiel), puis la prolonge dans sa voix, sans aucun fait
- * inventé : ni lieu, ni nombre d'artisans, ni chiffre. Depuis le 21/12 (« qu'elles fassent moins
- * IA ») : sur ordinateur, le titre du chapitre, la phrase de la créatrice et le texte au milieu de la
- * hauteur de la photo, alignés sur un même bord, la photo à droite, toujours du même côté (plus
- * d'alternance gauche, droite). Textes : content/site/fr/atelier.json.
+ * Le détail du savoir-faire (22/12, avis demandé par la créatrice) : les trois gestes de la collection,
+ * dentelle, drapé et dorure, chacun avec ses photos de près et un texte court qui ne dit que ce que
+ * montrent les pièces ; puis les artisans et la vision de la Maison, avec les phrases officielles du
+ * TEASING MARQUE (data-officiel), et le renvoi vers les étapes. Remplace les quatre chapitres du
+ * 21/12, qui répétaient la même idée avec la même mise en page. Aucun fait inventé : ni lieu, ni
+ * nombre d'artisans, ni technique. Textes : content/site/<langue>/atelier.json.
  */
 type Atelier = typeof import("@/content/site/fr/atelier.json");
+
+/** largeur des photos à l'écran : seule sur sa ligne, ou à deux */
+const PLEINE = { sizes: "100vw" } as const;
+const MOITIE = { sizes: "(min-width: 64rem) 55vw, 100vw" } as const;
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getDoc<Atelier>("atelier", { plain: true });
   // visuel provisoire jamais envoyé aux réseaux (mention « visuel provisoire » absente des aperçus)
-  const image = t.chapitres[0]?.image;
+  const image = t.mains.image as { src: string; provisoire?: boolean };
   return pageMetadata({ title: t.seo.title, description: t.seo.description, path: "/atelier", image: image && !image.provisoire ? image.src : undefined });
 }
 
@@ -30,40 +33,53 @@ export default async function AtelierPage() {
   const t = await getDoc<Atelier>("atelier");
   return (
     <>
-      <PageHeader giant title={t.titre} lead={t.chapeau} crumbs={[{ name: t.titre, path: "/atelier" }]} />
+      <PageHeader title={t.titre} lead={t.chapeau} crumbs={[{ name: t.titre, path: "/atelier" }]} />
 
       <Section theme="ivory" className="section section--flush-top" aria-label={t.titre}>
-        <ol className={`container ${styles.chapitres}`}>
-          {t.chapitres.map((c, i) => (
-            <li key={c.titre} className={styles.chapitre}>
-              <h2 id={`atelier-chapitre-${i}`} className={`t-h3 ${styles.titre}`}>
-                {c.titre}
-              </h2>
-              <div className={styles.texte}>
-                <blockquote className={ed.citation} data-officiel>
-                  <p className="t-lead">{c.citation.texte}</p>
-                </blockquote>
-                <p className="t-body">{c.texte}</p>
+        <ul className={`container ${styles.gestes}`}>
+          {t.gestes.map((g, i) => (
+            <li key={i}>
+              <div className={`${styles.photos} ${g.images.length < 2 ? "" : i ? styles.pair : styles.duo}`}>
+                {g.images.map((im, k) => (
+                  <Visuel key={im.src} image={im} ratio={g.images.length < 2 ? "wide" : "tall"} priority={!i && !k} {...(g.images.length < 2 ? PLEINE : MOITIE)} />
+                ))}
               </div>
-              <div className={styles.photo}>
-                <Visuel image={c.image} ratio="look" sizes="(min-width: 80rem) 30vw, (min-width: 64rem) 40vw, 100vw" />
+              <div className={`${styles.legende} ${ed.centre}`}>
+                <h2 className="t-h2">{g.titre}</h2>
+                <p className="t-lead t-center">{g.texte}</p>
               </div>
             </li>
           ))}
-        </ol>
+        </ul>
       </Section>
 
-      <Section theme="ink" className="section--tall" labelledBy="atelier-fin">
-        <div className={`container ${ed.centre}`}>
-          <div className={ed.tete}>
-            <h2 id="atelier-fin" className="t-h2">
-              {t.fin.titre}
+      <Section theme="ivory" className="section" labelledBy="savoir-faire-mains">
+        <div className={`container ${styles.mains}`}>
+          <Visuel image={t.mains.image} ratio="landscape" sizes="(min-width: 64rem) 58vw, 100vw" />
+          <div>
+            <h2 id="savoir-faire-mains" className="t-h2">
+              {t.mains.titre}
             </h2>
-            <p className="t-body t-center">{t.fin.texte}</p>
+            {t.mains.citations.map((c, i) => (
+              <blockquote key={i} data-officiel>
+                <p className={i ? "t-body" : "t-lead"}>{c.texte}</p>
+              </blockquote>
+            ))}
           </div>
+        </div>
+      </Section>
+
+      <Section theme="ivory" className="section--tall" labelledBy="savoir-faire-vision">
+        <div className={`container ${ed.centre}`}>
+          <h2 id="savoir-faire-vision" className="t-h2">
+            {t.vision.titre}
+          </h2>
+          <blockquote className={styles.vision} data-officiel>
+            <p className="t-lead t-center">{t.vision.citation.texte}</p>
+          </blockquote>
           <div className={ed.action}>
-            <Link href={t.fin.cta.href} className="btn">
-              {t.fin.cta.label}
+            <Link href={t.vision.cta.href} className="btn">
+              {t.vision.cta.label}
             </Link>
           </div>
         </div>

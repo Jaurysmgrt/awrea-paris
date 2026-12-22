@@ -188,11 +188,21 @@ test.describe("Pages de la Maison", () => {
     await expect(page.locator("main figcaption")).not.toContainText("À COMPLÉTER");
   });
 
-  test("L'Atelier : les phrases officielles du teasing, sans fait inventé", async ({ page }) => {
+  test("Le détail du savoir-faire : les trois gestes en photos, les phrases officielles, sans fait inventé", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
     await open(page, "/atelier");
+    // le titre de la page est celui du menu (22/12)
+    await expect(page.getByRole("heading", { level: 1 })).toHaveAccessibleName(atelier.titre);
     const official = await officialText(page);
-    for (const chapitre of atelier.chapitres) expect(official).toContain(plain(chapitre.citation.texte));
-    await expect(page.locator("main h2")).toHaveCount(atelier.chapitres.length + 1);
+    for (const c of [...atelier.mains.citations, atelier.vision.citation]) expect(official).toContain(plain(c.texte));
+    await expect(page.locator("main h2")).toHaveText([...atelier.gestes.map((g) => g.titre), atelier.mains.titre, atelier.vision.titre]);
+    // les photos d'un même geste ont la même hauteur et restent dans la page
+    for (const photos of await page.locator("main ul > li > div:first-child").all()) {
+      const boites = await photos.locator("img").evaluateAll((els) => els.map((el) => el.getBoundingClientRect()).map((r) => ({ h: Math.round(r.height), d: Math.round(r.right) })));
+      expect(new Set(boites.map((b) => b.h)).size).toBe(1);
+      for (const b of boites) expect(b.d).toBeLessThanOrEqual(1440);
+    }
+    await expect(page.locator("main").getByRole("link", { name: atelier.vision.cta.label })).toHaveAttribute("href", "/sur-commande");
     await expect(page.locator("main").getByText(/numéro d’édition|fait main à Paris|atelier parisien/i)).toHaveCount(0);
   });
 

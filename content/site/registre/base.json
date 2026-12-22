@@ -30,7 +30,7 @@
     "chemin": "/la-maison"
   },
   "atelier": {
-    "label": "L’Atelier",
+    "label": "Le détail du savoir-faire",
     "kind": "page",
     "chemin": "/atelier"
   },
