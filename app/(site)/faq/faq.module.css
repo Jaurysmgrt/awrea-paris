@@ -1,30 +1,34 @@
 /*
- * Questions fréquentes (22/12) : les thèmes en grandes lettres à gauche, les questions du thème choisi à
- * droite ; sur téléphone, les thèmes au-dessus, rangés sur deux colonnes. Aucun trait : le blanc
- * sépare les questions. Animations du site seulement : le fondu d'un thème à l'autre, les questions
- * voisines qui s'estompent au survol, le volet qui glisse (.disclosure). Tokens seulement.
+ * Questions fréquentes, une seule composition (22/12, demande de la créatrice : « change le menu de la
+ * FAQ, je le trouve un peu gros et pas assez design ») : à gauche une grande photo d'atelier, une par
+ * thème ; à droite les thèmes sur une ligne, à la taille du texte, un point sous le thème choisi (celui de
+ * la frise des étapes de confection), puis ses questions, et au pied de la photo l'invitation à écrire.
+ * Sur téléphone et tablette, les thèmes et les questions d'abord, la photo ensuite. Aucun trait.
+ * Animations du site seulement : le fondu des questions et de la photo d'un thème à l'autre, le point
+ * qui glisse sous le nouveau thème, le volet qui s'ouvre (.disclosure). Tokens seulement.
  */
 .grille {
   display: grid;
+  grid-template-areas: "themes" "questions" "photo" "fin";
   gap: var(--space-block) var(--spacing-gutter);
-  align-items: start;
 }
+
+/* les thèmes : une ligne, d'un bord à l'autre sur téléphone (16 px pour tenir en entier dès 360 px) */
 .themes {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: var(--spacing-gutter);
-}
-/* un nombre impair de thèmes : le premier, au nom le plus long, prend toute la ligne */
-.theme:first-child:nth-last-child(odd) {
-  grid-column: 1 / -1;
+  grid-area: themes;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 var(--spacing-s);
 }
 .theme {
+  position: relative;
   min-height: var(--spacing-touch);
-  font-family: var(--font-display);
-  font-style: var(--font-style-title);
-  font-weight: var(--font-weight-title);
-  font-size: var(--text-step-2);
-  line-height: var(--lh-step-2);
+  padding-bottom: var(--spacing-3xs);
+  font-family: var(--font-body);
+  font-size: var(--text-step--1);
+  line-height: var(--leading-label);
+  white-space: nowrap;
   text-align: left;
   color: var(--fg-estompe);
   cursor: pointer;
@@ -32,6 +36,21 @@
 }
 .theme[aria-selected="true"] {
   color: var(--fg);
+}
+/* le point du thème choisi : il arrive de l'ancien thème en glissant (ThemesFaq.tsx) */
+.theme::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: calc(50% - var(--size-repere) / 2);
+  width: var(--size-repere);
+  height: var(--size-repere);
+  border-radius: var(--radius-full);
+  background: var(--fg);
+  opacity: 0;
+}
+.theme[aria-selected="true"]::after {
+  opacity: 1;
 }
 @media (hover: hover) {
   .theme:hover {
@@ -41,6 +60,7 @@
 
 /* tous les thèmes dans la même case : la page garde sa hauteur de l'un à l'autre */
 .panneaux {
+  grid-area: questions;
   display: grid;
   min-width: 0;
 }
@@ -74,31 +94,79 @@
   }
 }
 
-/* dès la tablette, deux colonnes : la liste reste à l'écran pendant que l'on lit les réponses. Une ligne
-   par thème, à la hauteur d'une question (64 px) sur ordinateur : les deux colonnes avancent ensemble */
+/* une photo par thème, l'une sur l'autre : la nouvelle se pose en fondu sur l'ancienne, qui ne
+   disparaît qu'une fois recouverte (jamais de blanc entre les deux) */
+.photos {
+  grid-area: photo;
+  display: grid;
+}
+.photo {
+  z-index: 1;
+  grid-area: 1 / 1;
+  transition: opacity var(--dur) var(--ease);
+}
+.photo[data-actif="false"] {
+  z-index: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0s var(--dur),
+    visibility 0s var(--dur);
+}
+
+.fin {
+  grid-area: fin;
+}
+.fin > * + * {
+  margin-top: var(--spacing-s);
+}
+.fin > .action {
+  margin-top: var(--spacing-m);
+}
+
+/* tablette : les questions sur toute la largeur, puis la photo et l'invitation côte à côte */
 @media (min-width: 48rem) {
   .grille {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-areas: "themes themes" "questions questions" "photo fin";
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
   .themes {
-    grid-template-columns: minmax(0, 1fr);
-    row-gap: var(--spacing-2xs);
-    position: sticky;
-    top: calc(var(--header-h) + var(--spacing-l));
-  }
-}
-/* mêmes colonnes que la photo et le texte du bas de page (.split) : les questions s'alignent sur ce texte.
-   Un nom un peu long prend sur l'intervalle plutôt que de passer à la ligne */
-@media (min-width: 64rem) {
-  .grille {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-  }
-  .themes {
-    margin-inline-end: calc(-1 * var(--spacing-m));
+    justify-content: flex-start;
+    column-gap: var(--spacing-l);
   }
   .theme {
-    font-size: var(--text-step-3);
-    line-height: var(--lh-step-3);
+    font-size: var(--text-step-0);
+  }
+  .fin {
+    align-self: center;
+  }
+}
+/* ordinateur : la photo à gauche, l'invitation posée à son pied. La photo suit la lecture quand
+   plusieurs réponses sont ouvertes */
+@media (min-width: 64rem) {
+  .grille {
+    grid-template-areas: "photo themes" "photo questions" "photo fin";
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    grid-template-rows: auto auto 1fr;
+    row-gap: var(--spacing-l);
+  }
+  /* le nom du premier thème à la hauteur du bord de la photo */
+  .themes {
+    margin-top: calc(-1 * var(--spacing-3xs));
+  }
+  .photos {
+    position: sticky;
+    top: calc(var(--header-h) + var(--spacing-m));
+    align-self: start;
+  }
+  .fin {
+    align-self: end;
+  }
+}
+/* petits ordinateurs : la colonne est étroite et les réponses plus longues, la photo s'allonge */
+@media (min-width: 64rem) and (max-width: 79.9375rem) {
+  .photo > figure > div {
+    aspect-ratio: 2 / 3;
   }
 }
 

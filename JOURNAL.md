@@ -1439,3 +1439,17 @@ couverts par des tests (`tests/unit/rapprochement.test.ts`, règles du rapproche
   la créatrice, le texte dit maintenant que la cliente sélectionne sa pièce sur le site : « Vous parcourez la collection
   sur le site et sélectionnez la pièce qui vous ressemble. C’est votre commande qui lui donne naissance. » Même longueur,
   donc même place dans la frise. Version anglaise revue dans le même sens.
+
+## Questions fréquentes : un menu plus fin et neuf questions (22/12, demande de la créatrice)
+
+- « Change le menu de la FAQ de design, je le trouve un peu gros et pas assez design ; il y a aussi trop de questions,
+  réduis-les et ne mets que les plus pertinentes. »
+- Une seule composition : à gauche une grande photo d'atelier, une par thème ; à droite les thèmes sur une ligne, à la
+  taille du texte (ils étaient plus grands que les questions), un point sous le thème choisi, celui de la frise des
+  étapes de confection. Le point glisse d'un thème à l'autre, la photo et les questions changent en fondu.
+- Trois thèmes au lieu de cinq (Pièces, Commande, Livraison et retours) et neuf questions au lieu de vingt-quatre.
+  Matières et entretien, suivi de la commande et du colis, livraison et prix, annulation et retour sont réunis deux par
+  deux. Partent de la page : le compte, le cadeau, le retard, le colis abîmé, le certificat, la créatrice. Ces
+  réponses restent dans les pages concernées, les conditions générales de vente et les faits donnés à l'assistante.
+- Chaque thème s'ouvre sur sa première réponse. « Une autre question ? » est au pied de la photo : la page ne se termine
+  plus par une seconde photo.
