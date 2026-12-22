@@ -22,6 +22,7 @@ export function ThemesFaq({ label, themes }: { label: string; themes: ThemeFaq[]
   const precedent = useRef(0);
   const onglets = useRef<(HTMLButtonElement | null)[]>([]);
   const panneaux = useRef<(HTMLDivElement | null)[]>([]);
+  const liste = useRef<HTMLDivElement>(null);
 
   const montrer = useCallback((i: number) => {
     setActif(i);
@@ -62,6 +63,18 @@ export function ThemesFaq({ label, themes }: { label: string; themes: ThemeFaq[]
     };
   }, [montrer]);
 
+  // la bulle « Une question ? » s'efface tant que la liste passe dessous : elle couvrait les + (22/12)
+  useEffect(() => {
+    const [el, racine] = [liste.current, document.documentElement];
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => (racine.dataset.zoneQuestions = String(e.isIntersecting)), { rootMargin: "-80% 0px 0px 0px" });
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      delete racine.dataset.zoneQuestions;
+    };
+  }, []);
+
   const aller = (i: number) => {
     const n = (i + themes.length) % themes.length;
     onglets.current[n]?.focus();
@@ -69,7 +82,7 @@ export function ThemesFaq({ label, themes }: { label: string; themes: ThemeFaq[]
   };
 
   return (
-    <div>
+    <div ref={liste}>
       <div role="tablist" aria-label={label} className={styles.themes}>
         {themes.map((t, i) => (
           <button

@@ -42,7 +42,7 @@ export default async function SharedWishlistPage({ params }: { params: Promise<{
               </ul>
             </>
           ) : (
-            <p className="t-lead">{p.vide}</p>
+            <p className="t-lead t-center">{p.vide}</p>
           )}
           <div>
             <Link href={p.lien.href} className="btn">

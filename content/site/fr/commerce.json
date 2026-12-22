@@ -16,7 +16,7 @@
     "plus": "Ajouter une pièce",
     "retirer": "Retirer",
     "retiree": "{piece} n’est plus dans votre panier.",
-    "cadeau": "Emballage cadeau avec un mot écrit à la main, {prix}",
+    "cadeau": "Emballage cadeau avec un mot écrit à la main, {prix}",
     "message": "Votre message",
     "messageAide": "Nous le recopierons à la main sur une carte ivoire.",
     "caracteres": "{n} caractères restants",
@@ -38,7 +38,7 @@
     "totalHorsLivraison": "Total hors livraison",
     "surDemande": "Chaque pièce est créée sur demande. Votre commande part de l’atelier dès que la dernière pièce est prête, sous {delai} environ.",
     "commander": "Commander",
-    "moyens": "Sans compte · Carte · Apple Pay · Google Pay · PayPal",
+    "moyens": "Sans compte · Carte · Apple Pay · Google Pay · PayPal",
     "erreur": "Un contretemps est survenu. Merci de réessayer dans un instant.",
     "refus": {
       "quantite": "Pour plus de {n} pièces identiques, écrivez à la Maison : nous en parlerons ensemble.",

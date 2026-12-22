@@ -42,9 +42,11 @@ const assistanteMasquee = (pathname: string) => SANS_ASSISTANTE.test(stripLocale
  */
 function sousLaBulle(bulle: HTMLElement): { ton: "clair" | "sombre"; photo: boolean } {
   const r = bulle.getBoundingClientRect();
-  const sous =
-    document.elementsFromPoint(r.left + r.width / 2, r.top + r.height / 2).find((e) => !bulle.contains(e) && !e.closest(".assistant")) ??
-    document.body;
+  const trouve = document.elementsFromPoint(r.left + r.width / 2, r.top + r.height / 2).find((e) => !bulle.contains(e) && !e.closest(".assistant"));
+  // sous un pied de page plus court que l'écran, son fond noir continue (styles/layout.css) : même ton
+  const pied = document.querySelector(".site-footer");
+  const dessous = !trouve || trouve === document.body || trouve === document.documentElement;
+  const sous = (dessous ? pied && pied.getBoundingClientRect().bottom <= r.top + r.height / 2 && pied : trouve) || document.body;
   const photo = sous.matches("img, video, picture, canvas");
   const valeur = getComputedStyle(sous).getPropertyValue("--fg").trim();
   const ctx = document.createElement("canvas").getContext("2d");

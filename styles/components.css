@@ -1017,7 +1017,7 @@
       linear-gradient(currentColor, currentColor) center / var(--border-width-hair) 100% no-repeat;
     transition: background-size var(--dur) var(--ease);
   }
-  .disclosure[open] > summary::after {
+  .disclosure[open]:not([data-ferme]) > summary::after {
     background-size:
       100% var(--border-width-hair),
       var(--border-width-hair) 0;
@@ -1025,22 +1025,11 @@
   .disclosure__body {
     padding-bottom: var(--spacing-m);
   }
-  /* le volet s'ouvre en glissant et son contenu se pose en fondu, puis se referme de même
-     (revue des animations du 20/12 : il s'ouvrait d'un coup). La hauteur glisse là où le
-     navigateur sait animer une hauteur automatique ; ailleurs, le fondu seul. Animations
-     apaisées : --dur presque nul, le volet s'ouvre aussitôt. */
-  .disclosure::details-content {
-    interpolate-size: allow-keywords;
-    overflow: clip;
-    contain: layout;
-    transition:
-      block-size var(--dur-panneau) var(--ease),
-      opacity var(--dur-panneau) var(--ease),
-      content-visibility var(--dur-panneau) allow-discrete;
-  }
-  .disclosure:not([open])::details-content {
-    block-size: 0;
-    opacity: 0;
+  /* le volet s'ouvre en glissant et son contenu se pose en fondu, puis se referme de même : lib/deploi.ts,
+     dans tous les navigateurs (22/12 : en CSS seul, il s'ouvrait d'un coup dans Safari). Pendant le
+     glissement, le contenu est coupé au bas du volet. */
+  [data-glisse] {
+    overflow-y: clip;
   }
   /* un volet qui s'ouvre sur un titre (Composition, 20/12) : le titre suit le volet de près */
   .disclosure__body > :is(h2, h3):first-child {

@@ -23,7 +23,9 @@ export function Envelope({ greeting, note, signature, reference }: { greeting: s
             <path d="M0 200 L120 92 M300 200 L180 92" vectorEffect="non-scaling-stroke" />
           </svg>
         </div>
-        <div className="envelope__flap" />
+        <svg viewBox="0 0 300 92" preserveAspectRatio="none" className="envelope__flap">
+          <path d="M0 0 L150 92 L300 0" vectorEffect="non-scaling-stroke" />
+        </svg>
         <div className="envelope__seal">
           <Logo variant="monogram" className="envelope__seal-logo" />
         </div>

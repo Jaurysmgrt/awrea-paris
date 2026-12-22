@@ -7,6 +7,13 @@
 import { useId, useState } from "react";
 import { Turnstile } from "@/components/security/Turnstile";
 
+/** Champs obligatoires et leur message, écrit sous le champ comme dans les autres formulaires du site. */
+const MANQUANTS: Partial<Record<keyof Draft, string>> = {
+  name: "Indiquez votre nom et votre prénom.",
+  email: "Indiquez une adresse e-mail complète, par exemple prenom@exemple.fr.",
+  order: "Indiquez le numéro de votre commande.",
+};
+
 type Draft = { name: string; email: string; order: string; pieces: string; receivedAt: string };
 
 export function WithdrawalForm() {
@@ -17,6 +24,7 @@ export function WithdrawalForm() {
   const [busy, setBusy] = useState(false);
   const [ack, setAck] = useState<{ reference: string; at: string } | null>(null);
   const [token, setToken] = useState<string | null>(null);
+  const [manque, setManque] = useState<Partial<Record<keyof Draft, boolean>>>({});
 
   if (step === "done" && ack) {
     return (
@@ -100,15 +108,37 @@ export function WithdrawalForm() {
       <label className="field__label" htmlFor={`${id}-${k}`}>
         {label}
       </label>
-      <input id={`${id}-${k}`} className="field__input" value={draft[k]} onChange={(e) => setDraft((d) => ({ ...d, [k]: e.target.value }))} {...props} />
+      <input
+        id={`${id}-${k}`}
+        name={k}
+        className="field__input"
+        value={draft[k]}
+        aria-invalid={manque[k] || undefined}
+        aria-describedby={manque[k] ? `${id}-${k}-erreur` : undefined}
+        onChange={(e) => {
+          setDraft((d) => ({ ...d, [k]: e.target.value }));
+          if (manque[k]) setManque((m) => ({ ...m, [k]: false }));
+        }}
+        {...props}
+      />
+      {manque[k] ? (
+        <p id={`${id}-${k}-erreur`} className="field__error">
+          {MANQUANTS[k]}
+        </p>
+      ) : null}
     </div>
   );
 
   return (
     <form
       className="form stack-m withdrawal"
+      noValidate
       onSubmit={(e) => {
         e.preventDefault();
+        const champ = (k: string) => e.currentTarget.elements.namedItem(k) as HTMLInputElement | null;
+        const vides = (Object.keys(MANQUANTS) as (keyof Draft)[]).filter((k) => !draft[k].trim() || !champ(k)?.validity.valid);
+        setManque(Object.fromEntries(vides.map((k) => [k, true])));
+        if (vides.length) return champ(vides[0])?.focus();
         setStep("confirm");
       }}
     >

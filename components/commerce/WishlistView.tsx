@@ -45,7 +45,7 @@ export function WishlistView({ texts }: { texts: WishlistViewTexts }) {
   if (!products.length)
     return (
       <div className="stack-m t-center">
-        <p className="t-lead">{texts.vide}</p>
+        <p className="t-lead t-center">{texts.vide}</p>
         <div>
           <Link href={texts.videLien.href} className="btn">
             {texts.videLien.label}

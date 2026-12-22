@@ -360,7 +360,7 @@ test.describe("Fiche d'une pièce", () => {
     await open(page, "/en/boutique/body-aura");
     const titre = page.getByRole("heading", { level: 2, name: "Made for you" });
     await expect(titre).toBeVisible();
-    await expect(page.locator("main [data-delai]")).toHaveText(/^Making time: \d+ to \d+ weeks, before dispatch\.$/);
+    await expect(page.locator("main [data-delai]")).toHaveText(/^Making time: \d+\s+to\s+\d+\s+weeks, before dispatch\.$/);
     await expect(page.locator("main").getByRole("link", { name: "Discover the making" })).toHaveAttribute("href", "/en/sur-commande#etapes");
     await ctx.close();
   });

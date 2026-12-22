@@ -472,15 +472,22 @@
 
   /* ===================================================== 8. ENVELOPPE */
   .envelope {
-    width: min(100%, var(--container-panel));
-    margin: var(--space-block) auto var(--spacing-l);
+    --envelope-w: min(100%, var(--container-panel));
+    /* le rabat ouvert et la lettre montent au-dessus de l'enveloppe : leur place est gardée, sinon ils
+       passent sur le menu (22/12) ; 46 % de la hauteur de l'enveloppe, comme le rabat */
+    --envelope-ouverture: calc(var(--envelope-w) * 0.414);
+    width: var(--envelope-w);
+    margin: var(--envelope-ouverture) auto var(--spacing-l);
     perspective: calc(var(--container-panel) * 3);
   }
   .envelope__body {
     position: relative;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 10 / 9;
   }
   @media (min-width: 48rem) {
+    .envelope {
+      --envelope-ouverture: calc(var(--envelope-w) * 0.307);
+    }
     .envelope__body {
       aspect-ratio: 3 / 2;
     }
@@ -566,10 +573,13 @@
   }
   .envelope__flap {
     z-index: 3;
-    bottom: auto;
-    height: 56%;
-    background: var(--color-ivory);
-    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    width: 100%;
+    height: 46%;
+    overflow: visible;
+    fill: var(--color-ivory);
+    stroke: var(--color-ink);
+    stroke-width: 1;
+    stroke-linejoin: round;
     transform-origin: 50% 0;
     backface-visibility: visible;
   }
@@ -711,9 +721,10 @@
   }
   /* il ne recouvre jamais le contenu (parcours UX du 23/11) : il s'efface pendant la saisie d'un
      champ (clavier du téléphone, fin des lignes), et sur la fiche tant que la colonne de la pièce
-     (taille, ajout au panier, partage) ou la barre d'achat sont à l'écran ; ouvert, il reste */
+     (taille, ajout au panier, partage) ou la barre d'achat sont à l'écran, et sur la FAQ tant que la
+     liste passe dessous (22/12) ; ouvert, il reste */
   body:has(:is(input, select, textarea):not(.assistant *):focus) .assistant-launcher:not([data-open="true"]),
-  html[data-zone-achat="true"] .assistant-launcher:not([data-open="true"]) {
+  html:is([data-zone-achat="true"], [data-zone-questions="true"]) .assistant-launcher:not([data-open="true"]) {
     visibility: hidden;
     opacity: 0;
   }
