@@ -1432,3 +1432,10 @@ couverts par des tests (`tests/unit/rapprochement.test.ts`, règles du rapproche
   largeur, comme l'ancienne photo : tout le mot et le logo se lisent, et la page garde son équilibre.
 - La page n'a donc plus de visuel provisoire. Les sacs (`contact-sacs`) restent dans le dépôt. Le test de l'éditeur sur
   les photos provisoires se fait maintenant sur « Le détail du savoir-faire », qui en garde quatre.
+
+## Étapes de confection : le texte de « La sélection » (22/12, demande de la créatrice)
+
+- « Vous choisissez votre modèle et ses caractéristiques… » laissait croire à une pièce à personnaliser. À la demande de
+  la créatrice, le texte dit maintenant que la cliente sélectionne sa pièce sur le site : « Vous parcourez la collection
+  sur le site et sélectionnez la pièce qui vous ressemble. C’est votre commande qui lui donne naissance. » Même longueur,
+  donc même place dans la frise. Version anglaise revue dans le même sens.
