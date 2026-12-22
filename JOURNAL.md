@@ -1326,7 +1326,7 @@ couverts par des tests (`tests/unit/rapprochement.test.ts`, règles du rapproche
 - Textes tapés dans l'Atelier : « Un pièce », « a la base », « chic et intemporel », « trois-quart », « Fente milieu dos fermé » et « Maille stretching » corrigés, avec les espaces en double, les apostrophes droites et l'espace avant « % ». La correction se fait à la lecture (`lib/commerce/textes-propres.ts`) : la base n'est pas réécrite, et la forme juste s'affiche partout, Atelier compris. Les prochaines fiches auront aussi leurs espaces et leurs apostrophes au propre.
 - Reste signalé par le contrôle de la nuit : « alliant » dans la description d'Evina, mot de la créatrice, à voir avec elle.
 
-## Fiche, À propos, photos de Sienna et de Kira (22/12, à valider par la créatrice)
+## Fiche, À propos, photos de Sienna et de Kira (22/12, accord de la créatrice : « oui publie »)
 
 - « Des petites animations quand on survole les tailles » : l'encre monte dans la pastille, la lettre passe au clair.
 - « Alterne le noir et blanc en fond quand on défile la page » : sur les fiches, blanc pour la pièce, noir à partir de « Créée pour vous », blanc pour « Pour l'accompagner », noir pour le pied de page. Rien n'est déplacé ni ajouté dans la page.
