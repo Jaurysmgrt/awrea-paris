@@ -1395,3 +1395,5 @@ couverts par des tests (`tests/unit/rapprochement.test.ts`, règles du rapproche
   photo en alternance. « Des mains françaises » ne passe donc plus à côté de sa photo. Aucun texte ajouté ni changé.
 - La photo des mains tirait sur le crème : copie en gris neutre (`atelier-mains`) pour s'accorder aux bobines ;
   l'originale (`atelier-1`) reste dans le dépôt.
+- Cinq autres photos passées au même noir et blanc (même mélange des couleurs, mêmes bornes, courbe suivant la lumière
+  de chacune) et rangées dans `ressources-awrea/PHOTOS ATELIER NOIR ET BLANC` : la créatrice dira où les placer.
