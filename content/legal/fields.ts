@@ -153,8 +153,8 @@ export const legalFields = {
   },
   regionBase: {
     short: "région d’hébergement de la base",
-    label: "région d’hébergement du projet Supabase (base clientes), de préférence dans l’Union européenne (Francfort ou Paris)",
-    value: "",
+    label: "région d’hébergement du projet Supabase (base clientes), de préférence dans l’Union européenne (Francfort ou Paris) : projet créé à Paris (eu-west-3), relevé le 22/12/2026",
+    value: "Union européenne (Paris, France)",
     source: "Réglages du projet Supabase (Project Settings → General)",
     pages: ["confidentialite"],
   },

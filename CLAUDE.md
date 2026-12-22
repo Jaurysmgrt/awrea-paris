@@ -85,7 +85,7 @@ base, compilation et parcours Playwright doivent être verts.
   fer à gauche pour une colonne de moins de 50 caractères ou un espace de plus de 2 fois l'espace normal),
   60 à 70 caractères par ligne pour les textes de lecture, sauf ceux des pages `.prose` (pages
   pratiques et légales, journal), qui remplissent leur colonne sur tablette et ordinateur jusqu'à
-  `--measure-large`, environ 115 caractères (demande du 14/12) (les textes courts centrés, chapeaux,
+  `--measure-large`, environ 115 caractères (demande du 14/12), sauf les articles du journal et les pages légales, au fer à gauche sur 36 em, environ 80 caractères (`--measure-lecture`, 22/12 : « c'est pas lisible ») (les textes courts centrés, chapeaux,
   introductions et notes, prennent toute la largeur de la page en lignes équilibrées, demande du
   06/12 : `--measure-centre`), textes alignés sur le bord de leur titre (contrôlés par
   `tests/e2e/homogeneite.spec.ts`). Titres, chapeaux, notes, boutons, prix et navigation jamais

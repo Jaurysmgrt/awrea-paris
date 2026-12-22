@@ -318,6 +318,9 @@
      caractères ; au-delà, sur les très grands écrans, la ligne s'arrête pour que l'œil retrouve sans
      peine le début de la suivante (l'interlignage de 32 px garde ces lignes confortables) */
   --measure-large: 52em;
+  /* articles du journal et pages légales (22/12, « c'est pas lisible ») : 36 em, environ 80 caractères
+     par ligne, le plus long qu'un texte suivi se lise sans perdre sa ligne */
+  --measure-lecture: 36em;
 
   /* pastilles des couleurs d'une pièce (fiche, 20/12) : la couleur du tissu, jamais une couleur de
      l'interface ; tirées des quatre couleurs de la Maison, l'ivoire est un mélange du blanc et du

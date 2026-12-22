@@ -116,6 +116,10 @@ l'œil sur les captures de la page Livraison et retours, de la fiche et de l'acc
   au bord de leurs tableaux, jusqu'à `--measure-large: 52em` (environ 115 caractères, 912 px à
   côté du sommaire sur un écran de 1440 px) ; au-delà, la ligne s'arrête et la page se centre. Les
   textes posés à côté d'une photo gardent `--measure`.
+- Articles du journal et pages légales (22/12, « c'est pas lisible ») : colonne de 36 em (`--measure-lecture`,
+  environ 80 caractères), au fer à gauche ; articles en 20 px sur 32 ; titres de rubrique de 28 à 32 px, plus près
+  de leur texte que du précédent ; paragraphes de 520 caractères au plus dans les CGV, un petit titre par idée ;
+  tableaux à trois colonnes, noms en bas de casse, le détail sous le nom ; sommaire réduit aux rubriques sur téléphone.
 - Justification sans trou (`components/ui/Justification.tsx`, `lib/typo/cesure.ts`) : sur tablette
   et ordinateur, après l'affichage, les mots de 7 lettres et plus reçoivent leurs coupures possibles
   (motifs de césure du paquet `hyphen`, français ou anglais britannique, trois lettres au moins de

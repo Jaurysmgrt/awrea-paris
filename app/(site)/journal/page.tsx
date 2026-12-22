@@ -24,7 +24,9 @@ export default async function JournalPage() {
   // articles écrits en français (content/fr/journal.ts) : signalés comme tels sous /en
   const fr = locale !== "fr" ? "fr" : undefined;
   const [t, articles] = await Promise.all([getDoc<Journal>("journal"), getArticles()]);
-  const [first, ...rest] = articles;
+  // un article en tête seulement à partir de quatre : deux ou trois articles se tiennent côte à côte
+  const first = articles.length > 3 ? articles[0] : undefined;
+  const rest = first ? articles.slice(1) : articles;
   return (
     <>
       <PageHeader title={t.titre} lead={t.chapeau} crumbs={[{ name: t.titre, path: "/journal" }]} />
@@ -54,11 +56,10 @@ export default async function JournalPage() {
                 </Link>
               </div>
             </article>
-          ) : (
-            <p className="t-lead">{t.vide}</p>
-          )}
+          ) : null}
+          {articles.length ? null : <p className="t-lead">{t.vide}</p>}
           {rest.length ? (
-            <ul className="journal-list">
+            <ul className={first ? "journal-list" : "journal-list journal-list--seule"}>
               {rest.map((a) => (
                 <li key={a.slug}>
                   <article className="journal-card stack">

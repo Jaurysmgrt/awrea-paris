@@ -753,57 +753,66 @@
     .journal-list {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-    .journal-list > li:nth-child(even) {
-      margin-top: var(--space-block);
-    }
   }
   @media (min-width: 90rem) {
-    .journal-list {
+    .journal-list:has(> li:nth-child(3)) {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
-    .journal-list > li:nth-child(even) {
-      margin-top: 0;
-    }
-    .journal-list > li:nth-child(3n + 2) {
-      margin-top: var(--space-block);
-    }
+  }
+  /* deux ou trois articles : côte à côte, sans article en tête ni place vide à côté (22/12) */
+  .journal-list--seule {
+    padding-top: 0;
   }
   .article-head .container {
     padding-bottom: 0;
   }
-  /* article du journal : sur tablette et ordinateur, la colonne de lecture s'élargit jusqu'à
-     --measure-large ; le titre, le chapeau et le texte partent du même bord (14/12) */
-  @media (min-width: 48rem) {
-    .article-head .container-prose,
-    .article-body.container-prose {
-      max-width: calc(var(--measure-large) + 2 * var(--spacing-gutter));
-    }
-    .article-head .t-lead {
-      max-width: var(--measure-large);
-    }
+  /* article du journal (22/12, « c'est pas lisible ») : une colonne de 36 em au milieu de la page, un
+     texte de 20 px au fer à gauche, des intertitres près de leur texte */
+  .article-head .container-prose,
+  .article-body.container-prose,
+  .article-more.container-prose {
+    max-width: calc(var(--measure-lecture) + 2 * var(--spacing-gutter));
+  }
+  .article-body > p {
+    font-size: var(--text-lead);
+    line-height: var(--leading-text);
+    text-align: left;
   }
   .article-body > * + * {
     margin-top: var(--spacing-m);
+  }
+  .article-body > h2 {
+    font-size: var(--text-step-2);
+    line-height: var(--lh-step-2);
+    margin-top: var(--space-block);
+  }
+  .article-body > h2 + * {
+    margin-top: var(--spacing-s);
   }
   .article-body > .pull-quote:first-child {
     margin-top: 0;
   }
   .pull-quote {
     margin-block: var(--space-block);
-    padding-left: var(--spacing-m);
     font-style: normal;
   }
   .pull-quote p {
     text-align: left;
     font-size: var(--text-step-3);
+    line-height: var(--lh-step-3);
     hyphens: manual;
   }
   /* la signature se tient sous la citation, sans toucher les jambages de la dernière ligne */
   .pull-quote footer {
     margin-top: var(--spacing-s);
   }
+  /* une photo en hauteur se voit en entier sur un écran d'ordinateur */
   .article-figure {
-    margin-block: var(--spacing-xl);
+    max-width: var(--container-panel);
+    margin: var(--spacing-xl) auto;
+  }
+  .article-body > div:has(> .article-moodboard) {
+    margin-block: var(--spacing-l);
   }
   .article-moodboard {
     display: grid;
@@ -814,8 +823,15 @@
   .article-moodboard li::before {
     display: none;
   }
-  .article-moodboard li:nth-child(2) {
-    margin-top: var(--spacing-l);
+  .article-moodboard li + li {
+    margin-top: 0;
+  }
+  /* les trois photos débordent de la colonne du texte : assez grandes pour voir la matière */
+  @media (min-width: 64rem) {
+    .article-moodboard {
+      gap: var(--spacing-gutter);
+      margin-inline: calc(-1 * var(--spacing-2xl));
+    }
   }
   .journal-more {
     display: grid;
@@ -1007,7 +1023,7 @@
   @media (min-width: 64rem) {
     /* le sommaire à gauche, la date puis le texte à droite ; l'ensemble centré sous le titre */
     .legal__layout:has(> .legal__toc) {
-      grid-template-columns: minmax(0, var(--container-sidebar)) minmax(0, var(--measure-large));
+      grid-template-columns: minmax(0, var(--container-sidebar)) minmax(0, var(--measure-lecture));
       grid-template-areas:
         "toc date"
         "toc body";
@@ -1091,9 +1107,37 @@
       color: var(--fg-estompe);
     }
   }
-  /* le texte occupe toute la place à droite du sommaire, jusqu'à --measure-large (14/12) */
+  /* sur téléphone, le sommaire s'en tient aux rubriques : le texte commence plus vite (22/12) */
+  @media (max-width: 63.99rem) {
+    .legal__toc-list ol {
+      display: none;
+    }
+  }
+  /* pages légales (22/12, « c'est pas lisible ») : environ 80 caractères par ligne, au fer à gauche ;
+     des titres à la taille d'un texte de lecture, plus près de leur texte que du précédent */
   .legal__body {
-    max-width: var(--measure-large);
+    max-width: var(--measure-lecture);
+  }
+  .legal__body p {
+    text-align: left;
+  }
+  .legal__body h2 {
+    font-size: var(--text-step-2);
+    line-height: var(--lh-step-2);
+  }
+  .legal__body h3 {
+    font-family: var(--font-display);
+    font-style: var(--font-style-display);
+    font-weight: var(--font-weight-regular);
+    font-size: var(--text-step-1);
+    line-height: var(--lh-step-1);
+    margin-top: var(--spacing-l);
+  }
+  .legal__body :is(h2, h3) + * {
+    margin-top: var(--spacing-s);
+  }
+  .legal__body h2 + h3 {
+    margin-top: var(--spacing-m);
   }
   .legal__section {
     scroll-margin-top: calc(var(--header-h) + var(--spacing-s));
@@ -1158,9 +1202,25 @@
   .legal__table th {
     vertical-align: top;
   }
-  /* les noms techniques (awrea_privilege_appareil…) passent à la ligne plutôt que d'élargir le tableau */
+  /* nom de la ligne en bas de casse : en capitales, il prenait trois fois plus de place et coupait
+     les noms techniques (« AWREA_CONSEN T ») ; le détail qui le précise se range dessous */
+  .legal__table tbody th {
+    font-size: var(--text-step--1);
+    letter-spacing: var(--tracking-text);
+    text-transform: none;
+    text-wrap: pretty;
+  }
+  .legal__table .t-note {
+    display: block;
+    margin-top: var(--spacing-3xs);
+  }
   .legal__table code {
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
+  }
+  @media (min-width: 48rem) {
+    .legal__table th:first-child {
+      width: 38%; /* token-ok : part de la colonne des noms, le plus long nom technique tient sur une ligne */
+    }
   }
   .table th .todo {
     text-transform: none;
@@ -1181,8 +1241,9 @@
       overflow: hidden;
       clip-path: inset(50%);
     }
-    .legal__table tr {
+    .legal__table .table tbody tr {
       padding-block: var(--spacing-s);
+      background: none;
     }
     .legal__table th,
     .legal__table td {

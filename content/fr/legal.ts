@@ -140,7 +140,7 @@ export const legalPages = {
         id: "images",
         title: "Photographies, vidéos et textes",
         blocks: [
-          "Les photographies des pièces sont, pour l’instant, des visuels provisoires générés en attendant les prises de vue de la collection. Chacune porte la mention « visuel provisoire » et sera remplacée par une photographie de la pièce réelle.",
+          "Les photographies des pièces sont, pour l’instant, des visuels provisoires générés en attendant les prises de vue de la collection. Chacune sera remplacée par une photographie de la pièce réelle.",
           "Les photographies et vidéos réalisées pour la Maison sont utilisées avec l’accord de leurs autrices et auteurs. Crédits : {{creditsPhotos}}.",
           "Les textes, la mise en page, les animations et le code du site sont également protégés. Leur reproduction, même partielle, est interdite sans autorisation.",
         ],
@@ -285,6 +285,7 @@ export const legalPages = {
           {
             table: {
               caption: "Traitements de données personnelles",
+              sous: 2,
               head: ["Finalité", "Données", "Base légale", "Durée de conservation"],
               rows: [
                 ["Commandes, confection, livraison, service après-vente", "Noms, prénoms, adresse postale, téléphone, adresse e-mail, contenu de la commande, échanges", "Exécution du contrat ; obligations comptables", "5 ans pour les données de commande (article 9.5 des CGV) ; 10 ans pour les factures et pièces comptables (obligation légale)"],

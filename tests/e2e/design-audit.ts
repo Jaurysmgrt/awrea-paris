@@ -138,7 +138,8 @@ export function auditInPage(): DesignAudit {
     // (demande du 06/12) : la mesure ne vaut que pour les textes de lecture ; ceux des pages .prose
     // remplissent leur colonne jusqu'à --measure-large, environ 115 caractères, comme le chapeau
     // qui les annonce (demande du 14/12) ; les autres gardent 75 caractères au plus
-    const mesure = p.closest(".prose, .article-head") ? 120 : 75;
+    // ; articles et pages légales : 90 au plus (22/12, « c'est pas lisible »)
+    const mesure = p.closest(".legal__body, .article-head, .article-body") ? 90 : p.closest(".prose") ? 120 : 75;
     if (lines > 1 && chars > mesure && cs.textAlign !== "center") wide.push(`${describe(p)} ${chars} caractères`);
     if (cs.textAlign === "justify") {
       justified.push(describe(p));
