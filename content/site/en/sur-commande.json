@@ -22,13 +22,13 @@
         "titre": "Where your piece begins.",
         "texte": "You choose your design and its details. Every creation is born of your wishes and your sensibility.",
         "image": {
-          "src": "/media/img/editorial-2",
-          "alt": "A black lace dress seen from behind, its lacing in the light",
-          "width": 1200,
-          "height": 675,
+          "src": "/media/img/atelier-dentelle",
+          "alt": "A roll of embroidered lace with gleaming threads, unrolled over pale satin, in black and white",
+          "width": 1333,
+          "height": 2000,
           "focal": {
             "x": 50,
-            "y": 40
+            "y": 0
           }
         }
       },
@@ -39,13 +39,13 @@
         "titre": "Care for every detail.",
         "texte": "Materials, components and finishes are prepared with rigour, to bring to life a piece true to what you expect.",
         "image": {
-          "src": "/media/img/atelier-5",
-          "alt": "Ivory lace and a pair of scissors on the atelier table",
-          "width": 1200,
-          "height": 1500,
+          "src": "/media/img/atelier-table",
+          "alt": "Scissors, rolls of fabric and paper patterns on the cutting table, in black and white",
+          "width": 1333,
+          "height": 2000,
           "focal": {
-            "x": 55,
-            "y": 45
+            "x": 50,
+            "y": 0
           }
         }
       },
@@ -56,10 +56,14 @@
         "titre": "The art of the hand.",
         "texte": "In our atelier, each piece is made with precision. Artisanal savoir-faire gradually reveals its shape.",
         "image": {
-          "src": "/media/img/atelier-4",
-          "alt": "A seamstress’s hands working white fabric on the atelier table",
-          "width": 1200,
-          "height": 800
+          "src": "/media/img/atelier-machine",
+          "alt": "A sewing machine up close, the needle and its black thread above the presser foot, in black and white",
+          "width": 1333,
+          "height": 2000,
+          "focal": {
+            "x": 50,
+            "y": 90
+          }
         }
       },
       {

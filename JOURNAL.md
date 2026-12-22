@@ -1397,3 +1397,14 @@ couverts par des tests (`tests/unit/rapprochement.test.ts`, règles du rapproche
   l'originale (`atelier-1`) reste dans le dépôt.
 - Cinq autres photos passées au même noir et blanc (même mélange des couleurs, mêmes bornes, courbe suivant la lumière
   de chacune) et rangées dans `ressources-awrea/PHOTOS ATELIER NOIR ET BLANC` : la créatrice dira où les placer.
+
+## Étapes de confection : la dentelle, la table de coupe et la machine à coudre (22/12, demandes de la créatrice)
+
+- « Mets cette photo de machine à coudre dans confection » : `atelier-machine`, cadrée sur l'aiguille et son fil,
+  remplace les mains de la couturière (`atelier-4`).
+- « Cette photo dans la sélection » : le rouleau de dentelle rouge et or, en noir et blanc (`atelier-dentelle`), remplace
+  la robe vue de dos (`editorial-2`).
+- « Celle-ci dans préparation » : la table de coupe, ses ciseaux et ses rouleaux (`atelier-table`), remplace la dentelle
+  ivoire (`atelier-5`), qui reste dans « Le détail du savoir-faire » et n'est donc plus montrée deux fois.
+- « La finition, laisse l'image telle quelle » : « Les finitions » garde sa photo d'origine (`atelier-6`), sans retouche.
+- Les anciennes photos restent dans le dépôt. Les textes des étapes ne changent pas.
