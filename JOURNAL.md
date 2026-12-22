@@ -1481,3 +1481,13 @@ couverts par des tests (`tests/unit/rapprochement.test.ts`, règles du rapproche
   saute à la fin. « Lire la suite » se justifie dès la première image (`justifier`, `Justification.tsx`), et un
   paragraphe déjà réglé n'est plus repris à chaque changement de la page.
 - Essais ajoutés : `tests/e2e/affichage.spec.ts` et `tests/e2e/volets.spec.ts`.
+
+## Pied de page sans Klarna, bouton Google qui part toujours (22/12, demandes de la créatrice)
+
+- « Enlève Klarna » : le logo quitte le pied de page, en français et en anglais, parce que les conditions générales de
+  vente ne parlent pas de paiement en plusieurs fois. Restent Visa, Mastercard, Apple Pay, Google Pay et PayPal. La page
+  de paiement, elle, propose ce qui est activé dans le compte Stripe de la Maison : Klarna s'y coupe dans ses réglages.
+- « Quand je clique sur créer un compte avec Google, rien ne se passe » : le bouton attendait la case des conditions, et
+  le disait trois lignes plus haut, au-dessus de « Recevoir mon code ». Il part maintenant toujours et affiche
+  « Ouverture de Google… » pendant le départ. Sans la case cochée, l'espace cliente demande les conditions au retour,
+  avant de s'ouvrir : la preuve d'acceptation est gardée comme avant.

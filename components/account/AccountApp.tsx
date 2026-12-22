@@ -85,7 +85,7 @@ export function AccountApp() {
   if (data.needsTerms) {
     return (
       <form
-        className="stack-m"
+        className="account-login stack-m"
         noValidate
         onSubmit={async (e) => {
           e.preventDefault();
@@ -114,7 +114,7 @@ export function AccountApp() {
           ) : null}
         </div>
         <div>
-          <button type="submit" className="btn btn--solid">
+          <button type="submit" className="btn btn--solid btn--block">
             {t.terms.accept}
           </button>
         </div>
