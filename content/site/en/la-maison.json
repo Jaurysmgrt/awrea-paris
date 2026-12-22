@@ -27,10 +27,10 @@
         ],
         "images": [
           {
-            "src": "/media/img/maison-aura",
-            "alt": "The Aura bodysuit held up in front of a clothes rail, glittering lace and black draping knotted at the bust",
+            "src": "/media/img/maison-portant",
+            "alt": "The collection on its rail in front of a curtain of lights, the Aura bodysuit in glittering lace at the front",
             "width": 2400,
-            "height": 1599
+            "height": 1600
           }
         ]
       },
@@ -42,26 +42,20 @@
         ],
         "images": [
           {
-            "src": "/media/img/sienna-1",
-            "alt": "The Sienna dress worn, black and gold lace on the bust, a gold cuff at the wrist",
-            "width": 1536,
-            "height": 2304,
-            "focal": {
-              "x": 50,
-              "y": 18
-            },
-            "provisoire": true
+            "src": "/media/img/maison-or",
+            "alt": "The designer, in profile, chooses a piece from the rail; at the front, black and gold lace catches the light",
+            "width": 1352,
+            "height": 1803
           },
           {
-            "src": "/media/img/aria-1",
-            "alt": "The Aria dress worn, gathered draping held by a gold ring, gold hoop earrings",
-            "width": 1330,
-            "height": 1995,
+            "src": "/media/img/maison-aura",
+            "alt": "The Aura bodysuit held up in front of a clothes rail, glittering lace and black draping knotted at the bust",
+            "width": 2400,
+            "height": 1599,
             "focal": {
-              "x": 40,
-              "y": 30
-            },
-            "provisoire": true
+              "x": 78,
+              "y": 50
+            }
           }
         ]
       },

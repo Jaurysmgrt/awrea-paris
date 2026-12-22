@@ -117,10 +117,12 @@ remplace la règle « aucune image générée » jusqu'à leur remplacement.
 
 | Fichier | Contenu | Où |
 | --- | --- | --- |
-| `PHOTO À PROPOS.png` | Portrait en noir et blanc de la créatrice, en dentelle | Page La Maison (`creatrice-portrait`). Crédit du photographe : [À COMPLÉTER] |
-| `DSC06447.png` (envoyé le 22/12) | Portrait en noir et blanc de la créatrice, de face, en dentelle | Page À propos (`creatrice-portrait-2`), à la place du premier portrait, trop petit. Crédit du photographe : [À COMPLÉTER] |
+| `PHOTO À PROPOS.png` | Portrait en noir et blanc de la créatrice, en dentelle | Page La Maison (`creatrice-portrait`). Photographe non cité (choix de la créatrice, 22/12) |
+| `DSC06447.png` (envoyé le 22/12) | Portrait en noir et blanc de la créatrice, de face, en dentelle | Page À propos (`creatrice-portrait-2`), à la place du premier portrait, trop petit. Photographe non cité (choix de la créatrice, 22/12) |
 | `DSC06437.png` (envoyé le 22/12) | Le vrai body Aura tenu à la main devant le portant | Page À propos (`maison-aura`), recadré en 3:2 |
 | `DSC06334.png` (envoyé le 22/12) | La créatrice lève une robe devant le portant | Page À propos (`maison-choix`), recadré pour écarter le bras d'une autre personne et les cartons à code |
+| `DSC06428.png` (envoyé le 22/12) | Le portant de la collection, net, devant un rideau de lumières | Page À propos (`maison-portant`), recadré en 3:2 pour écarter une épaule et le carton du bas |
+| `DSC06358.jpeg` (envoyé le 22/12) | La créatrice de profil devant le portant, en couleur, dentelle noire et or | Page À propos (`maison-or`), recadré en 3:4 pour écarter la personne à l'arrière-plan |
 | `CONDITION GÉNÉRALES DE VENTE/` | CGV officielles en images, articles 1 à 11 (onze fichiers) | Transcrites mot pour mot dans la page `/cgv` ; incohérences avec le fonctionnement du site notées dans LEGAL-A-COMPLETER.md |
 | `MENTIONS LÉGALES/` | Mentions légales en trois images (éditrice, identité, hébergement, propriété intellectuelle, données personnelles) | Transcrites dans la page `/mentions-legales` ; informations reportées dans le registre légal (`content/legal/fields.ts`) |
 
@@ -132,7 +134,6 @@ remplace la règle « aucune image générée » jusqu'à leur remplacement.
 - Les vidéos des coulisses : la créatrice indique les avoir tournées (25/10/2026). Les fichiers en
   place (`public/media/video/atelier-1` à `atelier-4`) sont des montages faits au début du projet à
   partir de photos : à remplacer par ses propres vidéos si ce ne sont pas les siennes.
-- Le crédit du portrait de la créatrice.
 - Les prix définitifs des pièces dont le prix est provisoire (ACTIVATION.md) et les délais de
   fabrication de chaque pièce.
 - Les compositions des matières et les conseils d'entretien de chaque pièce.

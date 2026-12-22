@@ -27,10 +27,10 @@
         ],
         "images": [
           {
-            "src": "/media/img/maison-aura",
-            "alt": "Le body Aura tenu à la main devant un portant, dentelle pailletée et drapé noir noué sur le buste",
+            "src": "/media/img/maison-portant",
+            "alt": "Le portant de la collection devant un rideau de lumières, le body Aura en dentelle pailletée au premier plan",
             "width": 2400,
-            "height": 1599
+            "height": 1600
           }
         ]
       },
@@ -42,26 +42,20 @@
         ],
         "images": [
           {
-            "src": "/media/img/sienna-1",
-            "alt": "La robe Sienna portée, dentelle noire et or sur le buste, manchette dorée au poignet",
-            "width": 1536,
-            "height": 2304,
-            "focal": {
-              "x": 50,
-              "y": 18
-            },
-            "provisoire": true
+            "src": "/media/img/maison-or",
+            "alt": "La créatrice, de profil, choisit une pièce sur le portant ; au premier plan, la dentelle noire et or accroche la lumière",
+            "width": 1352,
+            "height": 1803
           },
           {
-            "src": "/media/img/aria-1",
-            "alt": "La robe Aria portée, drapé froncé tenu par un anneau doré, créoles dorées",
-            "width": 1330,
-            "height": 1995,
+            "src": "/media/img/maison-aura",
+            "alt": "Le body Aura tenu à la main devant un portant, dentelle pailletée et drapé noir noué sur le buste",
+            "width": 2400,
+            "height": 1599,
             "focal": {
-              "x": 40,
-              "y": 30
-            },
-            "provisoire": true
+              "x": 78,
+              "y": 50
+            }
           }
         ]
       },

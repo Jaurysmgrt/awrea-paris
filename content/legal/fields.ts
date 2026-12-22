@@ -144,13 +144,6 @@ export const legalFields = {
     source: "Informations communiquées par la créatrice le 12/11/2026 (dépôt à l’INPI, consultable sur data.inpi.fr)",
     pages: ["propriete-intellectuelle", "mentions-legales"],
   },
-  creditsPhotos: {
-    short: "crédits photos",
-    label: "crédits des photographes, vidéastes et mannequins (portrait de la créatrice, futures prises de vue) et étendue des droits cédés",
-    value: "",
-    source: "Contrats de cession de droits et autorisations de droit à l’image signés",
-    pages: ["propriete-intellectuelle", "mentions-legales"],
-  },
   regionBase: {
     short: "région d’hébergement de la base",
     label: "région d’hébergement du projet Supabase (base clientes), de préférence dans l’Union européenne (Francfort ou Paris) : projet créé à Paris (eu-west-3), relevé le 22/12/2026",

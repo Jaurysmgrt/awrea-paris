@@ -168,8 +168,9 @@ au-dessus d'une section noire (mode Nuit inchangé). Depuis le 20/12 (« La vitr
 pleine largeur : les liens en colonne à gauche (`--container-card`), puis une rangée de photos, les pièces
 de la boutique du plus petit prix au plus grand avec leur nom et leur prix (7 dès 1440 px, 5 dès 1024 px,
 3 en dessous), sous le nom de leur collection en petit titre (« Collection Hypnotic Lace », lien vers sa
-page, 21/12 : « on voit pas quelle est la collection »). Le menu Savoir-faire n'a plus de vitrine
-depuis le 21/12 (« j'aurais juste mis les titres qui sont à gauche, en plein milieu ») : ses deux liens
+page, 21/12 : « on voit pas quelle est la collection »). Le menu « La marque » (« Savoir-faire »
+jusqu'au 22/12, où il a gagné À propos) n'a plus de vitrine
+depuis le 21/12 (« j'aurais juste mis les titres qui sont à gauche, en plein milieu ») : ses trois liens
 seuls, côte à côte (« je les aurais mis l'un à côté de l'autre »), au milieu de la feuille (`data-seul`) ; les étapes de confection en mots
 (`etapes`, le nom de chaque étape en petit titre) restent possibles dans l'Édition. Le mot survolé de la navigation sert de
 titre, aucun titre répété. Ouverture après 120 ms de survol ; le haut de la page, la feuille et son contenu

@@ -12,7 +12,7 @@ test.describe("En-tête de la maquette : logo centré, navigation centrée desso
     const entries = nav.locator(".site-nav__list > li > :is(a, button)");
     const labels = (await entries.allInnerTexts()).map((t) => t.replace(/\s+/g, " ").trim());
     // « Mon Panier » a quitté la navigation pour une icône à droite (demande du 14/12)
-    expect(labels).toEqual(["Accueil", "Savoir-faire", "Collections", "Contact"]);
+    expect(labels).toEqual(["Accueil", "La marque", "Collections", "Contact"]);
     await expect(nav.getByRole("link", { name: "Accueil" })).toHaveAttribute("aria-current", "page");
     // deux menus déroulants, chacun avec son chevron dessiné (aucun signe des polices)
     await expect(nav.locator("button[aria-expanded] svg.chevron")).toHaveCount(2);
@@ -81,22 +81,24 @@ test.describe("En-tête de la maquette : logo centré, navigation centrée desso
     await page.goto("/contact");
     await waitForHydration(page);
     const nav = mainNav(page);
-    const surCommande = nav.getByRole("button", { name: "Savoir-faire" });
+    const marque = nav.getByRole("button", { name: "La marque" });
     await expect(nav.getByRole("link", { name: "Contact" })).toHaveAttribute("aria-current", "page");
 
-    await surCommande.focus();
+    await marque.focus();
     await page.keyboard.press("Enter");
-    await expect(surCommande).toHaveAttribute("aria-expanded", "true");
-    const sous = nav.locator(`[id="${await surCommande.getAttribute("aria-controls")}"]`);
+    await expect(marque).toHaveAttribute("aria-expanded", "true");
+    const sous = nav.locator(`[id="${await marque.getAttribute("aria-controls")}"]`);
+    // « La marque » réunit À propos et les deux pages du savoir-faire (22/12)
+    await expect(sous.getByRole("link", { name: "À propos" })).toHaveAttribute("href", "/la-maison");
     await expect(sous.getByRole("link", { name: "Étapes de confection" })).toHaveAttribute("href", "/sur-commande");
     await expect(sous.getByRole("link", { name: "Le détail du savoir-faire" })).toHaveAttribute("href", "/atelier");
     // plus de prise de rendez-vous (14/12)
     await expect(sous.getByRole("link", { name: "Prendre rendez-vous" })).toHaveCount(0);
     await page.keyboard.press("Tab");
-    await expect(sous.getByRole("link", { name: "Étapes de confection" })).toBeFocused();
+    await expect(sous.getByRole("link", { name: "À propos" })).toBeFocused();
     await page.keyboard.press("Escape");
-    await expect(surCommande).toHaveAttribute("aria-expanded", "false");
-    await expect(surCommande).toBeFocused();
+    await expect(marque).toHaveAttribute("aria-expanded", "false");
+    await expect(marque).toBeFocused();
     await expect(sous).toBeHidden();
 
     // Espace ouvre « Collections » ; quitter le menu au clavier le referme
@@ -164,7 +166,7 @@ test.describe("En-tête de la maquette : logo centré, navigation centrée desso
     const nav = mainNav(page);
     const header = page.locator(".site-header");
     const collections = nav.getByRole("button", { name: "Collections" });
-    const savoir = nav.getByRole("button", { name: "Savoir-faire" });
+    const laMarque = nav.getByRole("button", { name: "La marque" });
 
     // la souris qui ne fait que traverser n'ouvre rien ; posée un instant sur l'entrée, le menu s'ouvre
     await collections.hover();
@@ -193,13 +195,13 @@ test.describe("En-tête de la maquette : logo centré, navigation centrée desso
     await expect.poll(() => cartes.nth(1).locator(".site-nav__photo img").evaluate((el) => getComputedStyle(el).scale)).toBe("1.05");
     await expect(collections).toHaveAttribute("aria-expanded", "true");
 
-    // vers « Savoir-faire » : la feuille reste ouverte, seul son contenu change ; ses deux liens seuls,
+    // vers « La marque » : la feuille reste ouverte, seul son contenu change ; ses trois liens seuls,
     // au milieu (21/12 : « juste les titres qui sont à gauche, en plein milieu »)
-    await savoir.hover();
-    await expect(savoir).toHaveAttribute("aria-expanded", "true");
+    await laMarque.hover();
+    await expect(laMarque).toHaveAttribute("aria-expanded", "true");
     await expect(collections).toHaveAttribute("aria-expanded", "false");
     await expect(header).toHaveAttribute("data-passage", "true");
-    const etapes = nav.locator(`[id="${await savoir.getAttribute("aria-controls")}"]`);
+    const etapes = nav.locator(`[id="${await laMarque.getAttribute("aria-controls")}"]`);
     const confection = etapes.getByRole("link", { name: "Étapes de confection" });
     await expect(confection).toBeVisible();
     await expect(etapes.getByRole("link", { name: "Le détail du savoir-faire" })).toBeVisible();
@@ -208,14 +210,17 @@ test.describe("En-tête de la maquette : logo centré, navigation centrée desso
     await expect(etapes.locator("img")).toHaveCount(0);
     await expect(etapes.locator(".site-nav__prix")).toHaveCount(0);
     // côte à côte (« je les aurais mis l'un à côté de l'autre »), ensemble au milieu de la feuille
-    const [lien, detail, feuille] = await Promise.all([confection.boundingBox(), etapes.getByRole("link", { name: "Le détail du savoir-faire" }).boundingBox(), etapes.boundingBox()]);
-    expect(Math.abs(lien!.y - detail!.y)).toBeLessThan(2);
-    expect(detail!.x).toBeGreaterThan(lien!.x + lien!.width);
-    expect(Math.abs((lien!.x + detail!.x + detail!.width) / 2 - (feuille!.x + feuille!.width / 2))).toBeLessThan(2);
+    const boites = await Promise.all(["À propos", "Étapes de confection", "Le détail du savoir-faire"].map((name) => etapes.getByRole("link", { name }).boundingBox()));
+    const feuille = (await etapes.boundingBox())!;
+    const [propos, lien, detail] = boites.map((b) => b!);
+    for (const b of [lien, detail]) expect(Math.abs(b.y - propos.y)).toBeLessThan(2);
+    expect(lien.x).toBeGreaterThan(propos.x + propos.width);
+    expect(detail.x).toBeGreaterThan(lien.x + lien.width);
+    expect(Math.abs((propos.x + detail.x + detail.width) / 2 - (feuille.x + feuille.width / 2))).toBeLessThan(2);
 
     // la souris quitte la navigation vers la page : tout s'efface ensemble
     await page.mouse.move(720, 880, { steps: 6 });
-    await expect(savoir).toHaveAttribute("aria-expanded", "false");
+    await expect(laMarque).toHaveAttribute("aria-expanded", "false");
     await expect(header).not.toHaveAttribute("data-ouvert", /.*/);
     await expect(etapes).toBeHidden();
     await expect.poll(() => page.locator(".site-header__feuille").evaluate((el) => getComputedStyle(el).opacity)).toBe("0");
@@ -399,7 +404,7 @@ test.describe("Téléphone : Menu, logo au centre, compte, envies et panier ; me
     await expect(page.locator("#site-menu")).toBeFocused();
     await expect(menu).toHaveCSS("outline-style", "none");
     await expect(menu.getByRole("link", { name: "Accueil" })).toHaveCSS("font-family", /^mulish, /);
-    for (const name of ["Savoir-faire", "Collections"]) await expect(menu.getByRole("button", { name, exact: true })).toHaveAttribute("aria-expanded", "false");
+    for (const name of ["La marque", "Collections"]) await expect(menu.getByRole("button", { name, exact: true })).toHaveAttribute("aria-expanded", "false");
     await expect(menu.getByRole("button", { name: "Mon Panier", exact: true })).toHaveCount(0);
     await expect(menu.getByRole("link", { name: "Contact" })).toHaveAttribute("href", "/contact");
     const collections = menu.getByRole("button", { name: "Collections" });

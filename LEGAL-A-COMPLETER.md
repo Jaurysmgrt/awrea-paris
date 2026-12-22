@@ -5,7 +5,7 @@
 > Pour compléter : renseigner la valeur dans `content/legal/fields.ts`, puis relancer `npm run legal:todo`.
 > Les informations déjà renseignées viennent des informations communiquées par la Maison (cahier du 10/11/2026), de ses premières mentions légales et de ses CGV officielles (`ressources-awrea/`).
 
-**6 information(s) à fournir** sur 19.
+**5 information(s) à fournir** sur 18.
 
 ## Informations de l’entreprise
 
@@ -13,7 +13,6 @@
 |---|---|---|---|
 | `siege` | adresse postale de l’entreprise : domiciliation professionnelle pas encore choisie au 12/11/2026 ; l’ancienne adresse n’est plus affichée nulle part sur le site. Rappelée dans l’Atelier, liste « À faire en priorité », tant que le champ est vide. Une fois le contrat de domiciliation signé : déclarer le transfert de l’adresse sur le guichet unique (formalites.entreprises.gouv.fr), puis renseigner ici l’adresse exacte | Contrat de domiciliation, puis avis de situation au répertoire SIRENE (avis-situation-sirene.insee.fr) à la nouvelle adresse | Mentions légales (`/mentions-legales`), CGV (`/cgv`), CGU (`/cgu`), Confidentialité (`/confidentialite`), Rétractation (`/retractation`) |
 | `mediateur` | médiateur de la consommation : nom, adresse postale et site internet (adhésion obligatoire, articles L612-1 et suivants du Code de la consommation ; pas encore choisi au 12/11/2026 : adhérer à un médiateur référencé par la CECMC avant la mise en ligne publique, LEGAL-A-COMPLETER.md). Rappelé dans l’Atelier, liste « À faire en priorité », tant que le champ est vide | Convention signée avec un médiateur référencé par la CECMC (liste officielle sur economie.gouv.fr, lien dans l’Atelier) | Mentions légales (`/mentions-legales`), CGV (`/cgv`) |
-| `creditsPhotos` | crédits des photographes, vidéastes et mannequins (portrait de la créatrice, futures prises de vue) et étendue des droits cédés | Contrats de cession de droits et autorisations de droit à l’image signés | Propriété intellectuelle (`/propriete-intellectuelle`), Mentions légales (`/mentions-legales`) |
 | `regionsPrestataires` | régions d’hébergement retenues pour Upstash (stockage technique) et Sentry (suivi des erreurs), de préférence dans l’Union européenne | Réglages des comptes Upstash et Sentry | Confidentialité (`/confidentialite`) |
 | `outilEmails` | outil d’e-mails marketing retenu : Brevo (France) ou Klaviyo (États-Unis) | Choix de la maison | Confidentialité (`/confidentialite`) |
 | `delaiConservationDevis` | durée de conservation des demandes de rendez-vous et de sur-mesure sans suite (proposé : 3 ans après le dernier échange) | Décision de la maison (à valider) | Confidentialité (`/confidentialite`) |

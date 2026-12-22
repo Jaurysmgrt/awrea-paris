@@ -141,7 +141,7 @@ export const legalPages = {
         title: "Photographies, vidéos et textes",
         blocks: [
           "Les photographies des pièces sont, pour l’instant, des visuels provisoires générés en attendant les prises de vue de la collection. Chacune sera remplacée par une photographie de la pièce réelle.",
-          "Les photographies et vidéos réalisées pour la Maison sont utilisées avec l’accord de leurs autrices et auteurs. Crédits : {{creditsPhotos}}.",
+          "Les photographies et vidéos réalisées pour la Maison sont utilisées avec l’accord de leurs autrices et auteurs.",
           "Les textes, la mise en page, les animations et le code du site sont également protégés. Leur reproduction, même partielle, est interdite sans autorisation.",
         ],
       },

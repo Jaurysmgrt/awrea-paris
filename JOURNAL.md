@@ -1310,5 +1310,10 @@ couverts par des tests (`tests/unit/rapprochement.test.ts`, règles du rapproche
   et 52 em) sont retirées de tout le site public ; le contrôle automatique vérifie désormais que chaque texte remplit sa
   colonne. Les pages légales et les articles redeviennent justifiés sur tablette et ordinateur (choix du 27/10).
 - Page À propos : le texte officiel, mot pour mot, en trois moments (la dentelle et le drapé, la dorure, les femmes),
-  chacun avec ses photos ; la devise sur deux lignes, le portrait visible dès le premier écran ; trois vraies photos
-  envoyées par la créatrice, dont un nouveau portrait net ; son nom en légende ; même nom dans la page et dans le menu du bas.
+  chacun avec ses photos ; la devise sur deux lignes, le portrait visible dès le premier écran ; cinq vraies photos
+  envoyées par la créatrice, dont un nouveau portrait net (plus aucune photo provisoire sur cette page, photographe non cité à sa
+  demande) ; son nom en légende ; même nom dans la page et dans le menu du bas.
+- Menu : l'entrée « Savoir-faire » devient « La marque » (nom choisi par la créatrice) et réunit À propos, Étapes de
+  confection et Le détail du savoir-faire ; « The brand » en anglais.
+- Crédit photo : la créatrice ne souhaite pas citer le photographe ; le champ « à compléter » disparaît des mentions légales, qui
+  précisent que les photos de la page À propos sont de vraies photographies.

@@ -2,8 +2,9 @@
   "principal": [
     { "label": "Accueil", "href": "/" },
     {
-      "label": "Savoir-faire",
+      "label": "La marque",
       "sousMenu": [
+        { "label": "À propos", "href": "/la-maison" },
         { "label": "Étapes de confection", "href": "/sur-commande" },
         { "label": "Le détail du savoir-faire", "href": "/atelier" }
       ]

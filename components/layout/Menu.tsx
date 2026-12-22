@@ -3,8 +3,8 @@
  * Navigation du site, côté navigateur (maquette EN-TÊTE DU SITE).
  *
  * - HeaderBar : la barre de l'en-tête, rendue par Header.tsx qui lit le document « navigation ».
- *   Logo entier centré, puis les cinq entrées centrées dans la police des textes : Accueil, Savoir-faire ⌄,
- *   Collections ⌄, Contact, Mon Panier ⌄. Les menus déroulants sont des boutons de divulgation
+ *   Logo entier centré, puis les entrées centrées dans la police des textes : Accueil, La marque ⌄,
+ *   Collections ⌄, Contact. Les menus déroulants sont des boutons de divulgation
  *   (aria-expanded) : ouverture au clic, au clavier (Entrée, Espace), au survol en confort ;
  *   Échap, un clic ailleurs ou le focus qui s'en va les referment. Ils s'ouvrent en une feuille
  *   blanche pleine largeur sous la navigation (« La vitrine », choix de la créatrice du 20/12) : les

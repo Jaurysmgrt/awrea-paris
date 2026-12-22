@@ -202,7 +202,7 @@ test("registre légal : informations réelles reportées, rien d’inventé pour
   assert.equal(identity.foundingLocation, "");
   assert.doesNotMatch(JSON.stringify(legalFields), /Croissy|Déroulède/);
   // pas encore connus : à compléter, jamais devinés
-  for (const k of ["siege", "mediateur", "creditsPhotos"] as const) assert.equal(legalFields[k].value, "", k);
+  for (const k of ["siege", "mediateur"] as const) assert.equal(legalFields[k].value, "", k);
   // réponses de la créatrice du 12/11 : marque déposée à l'INPI, code APE et franchise confirmés
   assert.equal(legalFields.marque.value, "5225836");
   assert.match(legalFields.marque.label, /INPI/);
