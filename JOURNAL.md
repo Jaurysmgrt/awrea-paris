@@ -1340,3 +1340,15 @@ couverts par des tests (`tests/unit/rapprochement.test.ts`, règles du rapproche
 - Fiches : « alliant fluidité et sophistication » devient « à la fois fluide et sophistiquée » (Evina, ce qui éteint l'alerte de la nuit), « boutons-pression » (Aura, Gaïa), « Découpes de dentelle » et « fermeture » sans majuscule (Gaïa), virgule, point et « élasthanne » (Aria), points oubliés à la fin des textes (Aura, Sienna, Evina).
 - Même genre de fautes trouvées en relisant les textes pour Google, à valider avec elle : titres d'Aria (tiret) et d'Evina (virgule et espace), descriptions d'Evina, de Kira et de Gaïa.
 - Toujours à la lecture (`lib/commerce/textes-propres.ts`) : la base n'est pas réécrite. Publication après son accord.
+
+## Connexion avec Google : plus de bouton qui mène à une erreur (22/12, message de la créatrice : « j'arrive pas à créer un compte »)
+
+- Cause : Google n'est pas activé dans Supabase, mais le site montrait toujours les boutons Google et Apple ; la
+  cliente tombait sur la réponse brute « provider is not enabled ».
+- Les boutons ne paraissent que si la connexion est activée, d'après Supabase lui-même (`lib/auth/fournisseurs.ts`,
+  réponse gardée une minute) : Google s'affichera seul dès que la créatrice l'aura activé, sans nouvelle mise en ligne.
+- Un ancien lien revient à « Mon compte » avec un message, qui ne parle plus de Supabase ni de base clientes.
+- `ACTIVATION.md` : étapes de Google à jour, adresse du site provisoire (sans elle, retour vers `localhost`), et limite
+  des e-mails de Supabase sans service d'envoi (adresses de l'équipe seulement).
+- Contrôle automatique rendu fiable : le test du jeton chiffré de Google Agenda échouait au hasard une fois sur 256
+  (son altération pouvait ne rien changer) ; il change maintenant un bit à coup sûr.

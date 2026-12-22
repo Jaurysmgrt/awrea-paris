@@ -1336,7 +1336,9 @@
   }
   @media (min-width: 30rem) {
     .account-login__oauth {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      /* un seul bouton (Google) prend toute la largeur, deux se la partagent */
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(0, 1fr);
     }
   }
 

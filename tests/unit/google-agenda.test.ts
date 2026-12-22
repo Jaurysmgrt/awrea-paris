@@ -205,7 +205,10 @@ test("jeton de rafraîchissement chiffré : aller-retour, jamais en clair, illis
   assert.equal(dechiffrer(a, SECRET), "rafraichissement-essai");
   assert.equal(dechiffrer(a, `${SECRET}-autre`), null);
   const [v, iv, tag, enc] = a.split(".");
-  assert.equal(dechiffrer([v, iv, tag, `${enc.slice(0, -2)}AA`].join("."), SECRET), null);
+  // un bit changé à coup sûr : remplacer la fin par « AA » ne changeait rien une fois sur 256
+  const altere = Buffer.from(enc, "base64url");
+  altere[altere.length - 1] ^= 1;
+  assert.equal(dechiffrer([v, iv, tag, altere.toString("base64url")].join("."), SECRET), null);
   assert.equal(dechiffrer("", SECRET), null);
   assert.equal(dechiffrer(undefined, SECRET), null);
 });

@@ -8,13 +8,14 @@
 import "server-only";
 import { randomInt } from "node:crypto";
 import { cookies } from "next/headers";
-import { isSupabaseConfigured } from "@/lib/db/supabase";
+import { isSupabaseConfigured, supabaseAnonKey, supabaseUrl } from "@/lib/db/supabase";
 import { supabaseServer } from "@/lib/db/server";
 import { demoCustomerId, type CustomerSession } from "@/lib/customers";
 import { kv } from "@/lib/store";
 import { sendEmail } from "@/lib/email/send";
 import { brandEmail } from "@/lib/email/templates";
 import { siteUrl } from "@/lib/seo/metadata";
+import { lecteurFournisseurs, type Fournisseur } from "./fournisseurs";
 import { sign, verify } from "./session";
 
 export const DEMO_SESSION_COOKIE = "awrea_session";
@@ -111,9 +112,13 @@ export async function verifyEmailLogin(email: string, code: string): Promise<Ver
   return { ok: true, session: { id: demoCustomerId(email), email }, created: pending.create, termsVersion: pending.termsVersion, marketingEmail: pending.marketingEmail };
 }
 
-/** URL de connexion Google ou Apple (null en démonstration). */
-export async function oauthUrl(provider: "google" | "apple", next: string, termsVersion?: string): Promise<string | null> {
-  if (!isSupabaseConfigured) return null;
+/** Google et Apple, quand ils sont activés dans Supabase (aucun en démonstration). */
+const lireFournisseurs = lecteurFournisseurs({ url: supabaseUrl, cle: supabaseAnonKey });
+export const fournisseursActifs = async (): Promise<Fournisseur[]> => (isSupabaseConfigured ? lireFournisseurs() : []);
+
+/** URL de connexion Google ou Apple (null en démonstration, ou si la connexion n'est pas activée). */
+export async function oauthUrl(provider: Fournisseur, next: string, termsVersion?: string): Promise<string | null> {
+  if (!(await fournisseursActifs()).includes(provider)) return null;
   const db = await supabaseServer();
   const params = new URLSearchParams({ next });
   if (termsVersion) params.set("cgu", termsVersion);

@@ -1,7 +1,7 @@
 "use client";
 /**
  * Connexion et création de compte : code à usage unique par e-mail (sans mot de passe),
- * ou Google / Apple. La création exige l'acceptation des CGU (case à cocher). Un champ oublié est
+ * ou Google / Apple quand ils sont activés (lib/auth/fournisseurs.ts). La création exige l'acceptation des CGU (case à cocher). Un champ oublié est
  * dit sous lui, jamais par la bulle du navigateur (useChampsManquants).
  */
 import { useState } from "react";
@@ -9,10 +9,11 @@ import { TermsCheckbox } from "./TermsCheckbox";
 import { useChampsManquants } from "@/components/ui/useChampsManquants";
 import { Turnstile } from "@/components/security/Turnstile";
 import { accountCopy as t } from "@/content/fr/account";
+import type { Fournisseur } from "@/lib/auth/fournisseurs";
 
 type Mode = "login" | "signup";
 
-export function LoginPanel({ onSignedIn, demo, notice }: { onSignedIn: () => void; demo: boolean; notice?: string | null }) {
+export function LoginPanel({ onSignedIn, fournisseurs, notice }: { onSignedIn: () => void; fournisseurs: Fournisseur[]; notice?: string | null }) {
   const [mode, setMode] = useState<Mode>("login");
   const [email, setEmail] = useState("");
   const [terms, setTerms] = useState(false);
@@ -58,12 +59,11 @@ export function LoginPanel({ onSignedIn, demo, notice }: { onSignedIn: () => voi
     onSignedIn();
   }
 
-  const oauth = (provider: "google" | "apple") => {
-    if (demo) return setError(t.login.oauthUnavailable);
+  const oauth = (provider: Fournisseur) => {
     if (mode === "signup" && !terms) return setError(t.login.oauthNeedsTerms);
     // navigation complète voulue : la route API redirige vers Google ou Apple
     // eslint-disable-next-line @next/next/no-location-assign-relative-destination
-    window.location.href = `/api/account/oauth/${provider}?next=/compte${mode === "signup" ? "&cgu=1" : ""}`;
+    window.location.assign(`/api/account/oauth/${provider}?next=/compte${mode === "signup" ? "&cgu=1" : ""}`);
   };
 
   if (step === "code") {
@@ -203,17 +203,20 @@ export function LoginPanel({ onSignedIn, demo, notice }: { onSignedIn: () => voi
           </button>
         </div>
       </form>
-      <p className="account-login__or t-label" aria-hidden="true">
-        {t.login.or}
-      </p>
-      <div className="account-login__oauth">
-        <button type="button" className="btn btn--outline" onClick={() => oauth("google")}>
-          {t.login.google}
-        </button>
-        <button type="button" className="btn btn--outline" onClick={() => oauth("apple")}>
-          {t.login.apple}
-        </button>
-      </div>
+      {fournisseurs.length ? (
+        <>
+          <p className="account-login__or t-label" aria-hidden="true">
+            {t.login.or}
+          </p>
+          <div className="account-login__oauth">
+            {fournisseurs.map((f) => (
+              <button key={f} type="button" className="btn btn--outline" onClick={() => oauth(f)}>
+                {t.login[f]}
+              </button>
+            ))}
+          </div>
+        </>
+      ) : null}
       <p className="t-note">{t.login.noAccount}</p>
     </div>
   );
