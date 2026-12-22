@@ -7,6 +7,7 @@ import { products as baseProducts } from "@/data/demo/products";
 import { collections as baseCollections, looks as baseLooks } from "@/data/demo/collections";
 import { kv } from "@/lib/store";
 import { DEFAULT_LEAD_TIME } from "./availability";
+import { fichePropre } from "./textes-propres";
 import type { Collection, Look, Product } from "./types";
 import type { StatutPiece } from "./statut-pieces";
 
@@ -47,13 +48,13 @@ export async function demoProducts(o: { tous?: boolean } = {}): Promise<(Product
     // pièce publiée avant le modèle « sur demande » (sans délai) : délai provisoire de sa
     // catégorie, signalé comme tel
     const known = Boolean(merged.leadTime);
-    return {
+    return fichePropre({
       ...merged,
       price: price?.[p.handle] ?? p.price,
       leadTime: known ? merged.leadTime : (DEFAULT_LEAD_TIME[p.category] ?? DEFAULT_LEAD_TIME.robe),
       leadTimeProvisional: merged.leadTimeProvisional ?? !known,
       ...(o.tous ? { statut: statutDe(p.handle) } : {}),
-    };
+    });
   });
 }
 
