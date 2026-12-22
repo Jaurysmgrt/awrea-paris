@@ -1407,4 +1407,6 @@ couverts par des tests (`tests/unit/rapprochement.test.ts`, règles du rapproche
 - « Celle-ci dans préparation » : la table de coupe, ses ciseaux et ses rouleaux (`atelier-table`), remplace la dentelle
   ivoire (`atelier-5`), qui reste dans « Le détail du savoir-faire » et n'est donc plus montrée deux fois.
 - « La finition, laisse l'image telle quelle » : « Les finitions » garde sa photo d'origine (`atelier-6`), sans retouche.
+- « Et pour expédition, celle-ci, que tu passes en noir et blanc » : des mains emballent une pièce (`atelier-expedition`),
+  à la place des sacs au logo (`contact-sacs`), qui restent sur la page Contact.
 - Les anciennes photos restent dans le dépôt. Les textes des étapes ne changent pas.

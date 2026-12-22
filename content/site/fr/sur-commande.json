@@ -90,11 +90,14 @@
         "titre": "Jusqu’à vous.",
         "texte": "Votre pièce est délicatement préparée dans son écrin AWREA PARIS, puis expédiée avec le plus grand soin jusqu’à vous.",
         "image": {
-          "src": "/media/img/contact-sacs",
-          "alt": "Des sacs blancs au logo Awrea Paris, prêts au départ",
-          "width": 1404,
-          "height": 952,
-          "provisoire": true
+          "src": "/media/img/atelier-expedition",
+          "alt": "Des mains qui emballent une pièce dans un papier blanc, avant son départ, en noir et blanc",
+          "width": 1333,
+          "height": 2000,
+          "focal": {
+            "x": 50,
+            "y": 70
+          }
         }
       }
     ]
