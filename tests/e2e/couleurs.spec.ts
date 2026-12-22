@@ -27,6 +27,8 @@ test("top Evina : pastilles blanche et noire, photos et panier de la couleur cho
   await expect(couleurs).toContainText("Couleur : Noir");
   await expect(page).toHaveURL(/\?couleur=noir$/);
   await expect(page.locator(".gallery__slide--image img").first()).toHaveAttribute("src", /evina-noir/);
+  // le top seul en blanc (22/12) reste avec le blanc
+  await expect(page.locator('.gallery__slide--image img[src*="evina-seul"]')).toHaveCount(0);
 
   await page.locator(".product-form .size-picker").first().getByText("M", { exact: true }).click();
   await page.locator(".product-form").first().getByRole("button", { name: /Ajouter au panier/ }).click();
