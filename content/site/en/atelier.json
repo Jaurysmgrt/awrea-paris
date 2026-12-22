@@ -92,10 +92,20 @@
       }
     ],
     "image": {
-      "src": "/media/img/atelier-1",
+      "src": "/media/img/atelier-mains",
       "alt": "Two hands pin a black fabric along a dressmaker’s tape measure",
       "width": 1200,
       "height": 800
+    },
+    "matiere": {
+      "src": "/media/img/atelier-bobines",
+      "alt": "Spools of thread side by side, light sliding over the crossed threads",
+      "width": 2000,
+      "height": 1500,
+      "focal": {
+        "x": 62,
+        "y": 40
+      }
     }
   },
   "vision": {
@@ -107,6 +117,16 @@
     "cta": {
       "label": "See the steps",
       "href": "/sur-commande"
+    },
+    "image": {
+      "src": "/media/img/atelier-rouleaux",
+      "alt": "Rolls of light and black fabric resting on the workshop table in low, raking light",
+      "width": 2000,
+      "height": 1333,
+      "focal": {
+        "x": 50,
+        "y": 62
+      }
     }
   }
 }

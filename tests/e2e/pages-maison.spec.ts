@@ -214,6 +214,17 @@ test.describe("Pages de la Maison", () => {
       expect(new Set(boites.map((b) => b.h)).size).toBe(1);
       for (const b of boites) expect(b.d).toBeLessThanOrEqual(1440);
     }
+    // les bobines à côté des mains, à la même hauteur, puis les rouleaux en grand, chacun au-dessus de son titre (22/12)
+    const [mains, bobines, rouleaux] = await Promise.all(
+      [atelier.mains.image, atelier.mains.matiere, atelier.vision.image].map((im) => page.locator("main").getByRole("img", { name: im.alt }).boundingBox()),
+    );
+    expect(Math.abs(mains!.y - bobines!.y)).toBeLessThan(1);
+    expect(Math.abs(mains!.height - bobines!.height)).toBeLessThan(1);
+    expect(rouleaux!.width).toBeGreaterThan(mains!.width + bobines!.width);
+    for (const [photo, titre] of [[bobines, atelier.mains.titre], [rouleaux, atelier.vision.titre]] as const) {
+      const boite = await page.locator("main").getByRole("heading", { level: 2, name: titre }).boundingBox();
+      expect(photo!.y + photo!.height).toBeLessThan(boite!.y);
+    }
     await expect(page.locator("main").getByRole("link", { name: atelier.vision.cta.label })).toHaveAttribute("href", "/sur-commande");
     await expect(page.locator("main").getByText(/numéro d’édition|fait main à Paris|atelier parisien/i)).toHaveCount(0);
   });

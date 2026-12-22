@@ -1379,3 +1379,34 @@ couverts par des tests (`tests/unit/rapprochement.test.ts`, règles du rapproche
 - L'ancien film reste dans `public/media/video` (`hero-desktop`, `hero-mobile`) pour pouvoir y revenir.
 - Trois photos (bobines, rouleaux, patrons) passées en noir et blanc, rangées dans `ressources-awrea/`, pas encore placées.
 - À confirmer avec la créatrice : l'origine de la vidéo et des photos (le nom du fichier est celui d'une banque de vidéos).
+
+## À propos : les patrons à la place de la créatrice devant le portant (22/12, demande de la créatrice)
+
+- « Cette photo, place-la dans À propos à la place de cette photo du portant » : les patrons en papier, en noir et
+  blanc (`maison-patrons`), prennent la place de `maison-choix` dans la dernière partie de la page. L'ancienne photo
+  reste dans le dépôt. Le texte officiel ne change pas.
+
+## Le détail du savoir-faire : les bobines et les rouleaux (22/12, demande de la créatrice)
+
+- « Place ces deux-là en fonction de la page du site, pour que cela fasse épuré, bien organisé et lisible, marque haut
+  de gamme » : les bobines de fil à côté des mains qui épinglent (« Des mains françaises »), les rouleaux de tissu en
+  grand au-dessus de « Ce qui est désiré, seulement ».
+- Toute la page suit maintenant le même rythme : les photos, le titre, le texte au centre, deux photos et une grande
+  photo en alternance. « Des mains françaises » ne passe donc plus à côté de sa photo. Aucun texte ajouté ni changé.
+- La photo des mains tirait sur le crème : copie en gris neutre (`atelier-mains`) pour s'accorder aux bobines ;
+  l'originale (`atelier-1`) reste dans le dépôt.
+- Cinq autres photos passées au même noir et blanc (même mélange des couleurs, mêmes bornes, courbe suivant la lumière
+  de chacune) et rangées dans `ressources-awrea/PHOTOS ATELIER NOIR ET BLANC` : la créatrice dira où les placer.
+
+## Étapes de confection : la dentelle, la table de coupe et la machine à coudre (22/12, demandes de la créatrice)
+
+- « Mets cette photo de machine à coudre dans confection » : `atelier-machine`, cadrée sur l'aiguille et son fil,
+  remplace les mains de la couturière (`atelier-4`).
+- « Cette photo dans la sélection » : le rouleau de dentelle rouge et or, en noir et blanc (`atelier-dentelle`), remplace
+  la robe vue de dos (`editorial-2`).
+- « Celle-ci dans préparation » : la table de coupe, ses ciseaux et ses rouleaux (`atelier-table`), remplace la dentelle
+  ivoire (`atelier-5`), qui reste dans « Le détail du savoir-faire » et n'est donc plus montrée deux fois.
+- « La finition, laisse l'image telle quelle » : « Les finitions » garde sa photo d'origine (`atelier-6`), sans retouche.
+- « Et pour expédition, celle-ci, que tu passes en noir et blanc » : des mains emballent une pièce (`atelier-expedition`),
+  à la place des sacs au logo (`contact-sacs`), qui restent sur la page Contact.
+- Les anciennes photos restent dans le dépôt. Les textes des étapes ne changent pas.

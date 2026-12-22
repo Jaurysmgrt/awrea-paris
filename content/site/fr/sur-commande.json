@@ -22,13 +22,13 @@
         "titre": "L’origine de votre pièce.",
         "texte": "Vous choisissez votre modèle et ses caractéristiques. Chaque création prend naissance dans vos envies et votre sensibilité.",
         "image": {
-          "src": "/media/img/editorial-2",
-          "alt": "Une robe de dentelle noire vue de dos, le laçage du dos en lumière",
-          "width": 1200,
-          "height": 675,
+          "src": "/media/img/atelier-dentelle",
+          "alt": "Un rouleau de dentelle brodée aux fils brillants, déroulé sur un satin clair, en noir et blanc",
+          "width": 1333,
+          "height": 2000,
           "focal": {
             "x": 50,
-            "y": 40
+            "y": 0
           }
         }
       },
@@ -39,13 +39,13 @@
         "titre": "Le soin du détail.",
         "texte": "Matières, éléments et finitions sont préparés avec exigence afin de donner vie à une pièce fidèle à vos attentes.",
         "image": {
-          "src": "/media/img/atelier-5",
-          "alt": "Une dentelle ivoire et une paire de ciseaux posées sur la table de l’atelier",
-          "width": 1200,
-          "height": 1500,
+          "src": "/media/img/atelier-table",
+          "alt": "Des ciseaux, des rouleaux de tissu et des patrons en papier sur la table de coupe, en noir et blanc",
+          "width": 1333,
+          "height": 2000,
           "focal": {
-            "x": 55,
-            "y": 45
+            "x": 50,
+            "y": 0
           }
         }
       },
@@ -56,10 +56,14 @@
         "titre": "L’art du geste.",
         "texte": "Au sein de notre atelier, chaque pièce est confectionnée avec précision. Le savoir-faire artisanal révèle progressivement sa forme.",
         "image": {
-          "src": "/media/img/atelier-4",
-          "alt": "Les mains d’une couturière qui travaillent une étoffe blanche, sur la table de l’atelier",
-          "width": 1200,
-          "height": 800
+          "src": "/media/img/atelier-machine",
+          "alt": "Une machine à coudre de près, l’aiguille et son fil noir au-dessus du pied-de-biche, en noir et blanc",
+          "width": 1333,
+          "height": 2000,
+          "focal": {
+            "x": 50,
+            "y": 90
+          }
         }
       },
       {
@@ -86,11 +90,14 @@
         "titre": "Jusqu’à vous.",
         "texte": "Votre pièce est délicatement préparée dans son écrin AWREA PARIS, puis expédiée avec le plus grand soin jusqu’à vous.",
         "image": {
-          "src": "/media/img/contact-sacs",
-          "alt": "Des sacs blancs au logo Awrea Paris, prêts au départ",
-          "width": 1404,
-          "height": 952,
-          "provisoire": true
+          "src": "/media/img/atelier-expedition",
+          "alt": "Des mains qui emballent une pièce dans un papier blanc, avant son départ, en noir et blanc",
+          "width": 1333,
+          "height": 2000,
+          "focal": {
+            "x": 50,
+            "y": 70
+          }
         }
       }
     ]
