@@ -1366,3 +1366,16 @@ couverts par des tests (`tests/unit/rapprochement.test.ts`, règles du rapproche
   des e-mails de Supabase sans service d'envoi (adresses de l'équipe seulement).
 - Contrôle automatique rendu fiable : le test du jeton chiffré de Google Agenda échouait au hasard une fois sur 256
   (son altération pouvait ne rien changer) ; il change maintenant un bit à coup sûr.
+
+## Nouveau film de l'accueil, en noir et blanc (22/12, demande de la créatrice)
+
+- « Mets ces photos et vidéo en noir et blanc et mets déjà la vidéo en remplacement de la vidéo actuelle de la page
+  d'accueil » : des mains prennent les mesures sur une dentelle blanche. Fond assombri pour faire ressortir la dentelle
+  et garder le menu blanc lisible, fin et début fondus (plus de saut à la reprise), cadrage à part pour le téléphone,
+  qui commence quand les doigts tiennent le mètre depuis le col.
+- Poids : 3,3 Mo sur ordinateur, 2,0 Mo sur téléphone (0,3 Mo avant, en plus petit et moins net). La première image
+  s'affiche tout de suite et la vidéo se charge une fois la page prête (`VideoLazy`) ; elle n'est plus téléchargée
+  en entier d'avance en « économie de données » ni en animations apaisées, où elle ne se lance que sur demande.
+- L'ancien film reste dans `public/media/video` (`hero-desktop`, `hero-mobile`) pour pouvoir y revenir.
+- Trois photos (bobines, rouleaux, patrons) passées en noir et blanc, rangées dans `ressources-awrea/`, pas encore placées.
+- À confirmer avec la créatrice : l'origine de la vidéo et des photos (le nom du fichier est celui d'une banque de vidéos).

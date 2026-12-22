@@ -1,10 +1,12 @@
 "use client";
 /**
  * Vidéo muette en boucle, chargée paresseusement :
- * - la source n'est attachée qu'à l'approche de l'écran (ou tout de suite si `priority`) ;
+ * - la source n'est attachée qu'à l'approche de l'écran ; en haut de page (`priority`), une fois la page
+ *   chargée : l'image de remplacement, première image du film, s'affiche d'abord (22/12) ;
  * - version allégée sur mobile ; une seule version téléchargée ;
  * - image de remplacement en fond CSS (une seule version selon l'écran), chargée à l'approche ;
- * - pause hors écran, pas de lecture automatique si « mouvement réduit » ou « économie de données » ;
+ * - pause hors écran ; ni lecture automatique ni téléchargement d'avance si « mouvement réduit » ou
+ *   « économie de données » ;
  * - bouton lecture / pause accessible (WCAG 2.2.2).
  */
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from "react";
@@ -44,22 +46,33 @@ export const VideoLazy = forwardRef<HTMLVideoElement | null, Props>(function Vid
       if (loaded) return;
       loaded = true;
       const mobile = window.matchMedia("(max-width: 47.99rem)").matches;
+      if (!allowAutoplay) v.preload = "metadata";
       v.src = mobile && mobileSrc ? mobileSrc : src;
       v.load();
     };
-    if (priority) load();
+    let visible = false;
+    const demarrer = () => {
+      if (!visible) return;
+      load();
+      if (allowAutoplay && !userPaused.current) v.play().catch(() => {});
+    };
+    const attendre = Boolean(priority) && document.readyState !== "complete";
+    if (attendre) window.addEventListener("load", demarrer, { once: true });
     const io = new IntersectionObserver(
       ([e]) => {
-        if (e.isIntersecting) {
+        visible = e.isIntersecting;
+        if (visible) {
           setNear(true);
-          load();
-          if (allowAutoplay && !userPaused.current) v.play().catch(() => {});
+          if (!attendre || document.readyState === "complete") demarrer();
         } else if (!v.paused) v.pause();
       },
       { rootMargin: "300px 0px" },
     );
     io.observe(b);
-    return () => io.disconnect();
+    return () => {
+      io.disconnect();
+      window.removeEventListener("load", demarrer);
+    };
   }, [src, mobileSrc, priority]);
 
   const toggle = () => {
