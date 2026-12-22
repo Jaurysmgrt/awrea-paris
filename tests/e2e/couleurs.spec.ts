@@ -137,10 +137,10 @@ test("la couleur suit la commande : e-mail, suivi, confection, retour et avoir",
   await expect(page.locator("li").filter({ hasText: number }).first()).toContainText("Le top Evina, taille M · Noir");
   await page.goto(`${ATELIER}/certificats?commande=${number}`);
   await expect(page.locator("tr").filter({ hasText: number }).filter({ hasText: "(M · Noir)" })).toHaveCount(1);
-  // ordinateur portable : les tableaux des certificats et des factures tiennent en entier (22/12, le
-  // total des factures sortait de l'écran)
+  // ordinateur portable : les tableaux des certificats, des factures et des clientes tiennent en entier
+  // (22/12, le total des factures sortait de l'écran), même avec la police système la plus large
   await page.setViewportSize({ width: 1280, height: 800 });
-  for (const rubrique of ["certificats", "factures"]) {
+  for (const rubrique of ["certificats", "factures", "clientes"]) {
     await page.goto(`${ATELIER}/${rubrique}`);
     const depasse = await page.locator(".table-scroll").evaluateAll((ts) => ts.map((t) => t.scrollWidth - t.clientWidth));
     expect(depasse.length, rubrique).toBeGreaterThan(0);

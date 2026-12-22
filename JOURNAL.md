@@ -1317,3 +1317,5 @@ couverts par des tests (`tests/unit/rapprochement.test.ts`, règles du rapproche
   confection et Le détail du savoir-faire ; « The brand » en anglais.
 - Crédit photo : la créatrice ne souhaite pas citer le photographe ; le champ « à compléter » disparaît des mentions légales, qui
   précisent que les photos de la page À propos sont de vraies photographies.
+- Atelier : sur un ordinateur dont la police système est large, le tableau des certificats dépassait de 4 px (contrôle du 22/12) et la
+  liste des clientes cachait la colonne « Lettre » ; le numéro de commande passe sous la pièce, l'adresse e-mail se coupe avant le @.

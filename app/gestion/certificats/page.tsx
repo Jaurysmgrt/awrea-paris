@@ -34,8 +34,7 @@ export default async function CertificatsPage({ searchParams }: { searchParams: 
               <thead>
                 <tr>
                   <th scope="col">Code</th>
-                  <th scope="col">Pièce</th>
-                  <th scope="col">Commande</th>
+                  <th scope="col">Pièce et commande</th>
                   <th scope="col">Confectionnée le</th>
                   <th scope="col">Compte</th>
                   <th scope="col">Impression</th>
@@ -52,8 +51,9 @@ export default async function CertificatsPage({ searchParams }: { searchParams: 
                     <td>
                       {c.productTitle}
                       {c.size ? ` (${c.size})` : ""}
+                      <br />
+                      <span className="t-note">{c.orderNumber ? `commande ${c.orderNumber}` : "sans commande"}</span>
                     </td>
-                    <td>{c.orderNumber ?? "Aucune"}</td>
                     <td>{formatDate(c.madeOn)}</td>
                     <td>{c.customerId || c.claimedAt ? "Rattaché" : c.ownerEmailHash ? "Acheteuse" : "Aucun"}</td>
                     <td>
