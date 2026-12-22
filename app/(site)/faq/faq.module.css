@@ -163,8 +163,8 @@
     align-self: end;
   }
 }
-/* petits ordinateurs : la colonne est étroite et les réponses plus longues, la photo s'allonge */
-@media (min-width: 64rem) and (max-width: 79.9375rem) {
+/* petits ordinateurs (la page y fait 1024 px de large) : colonne étroite, réponses plus longues, la photo s’allonge */
+@media (min-width: 64rem) and (max-width: 89.9375rem) {
   .photo > figure > div {
     aspect-ratio: 2 / 3;
   }
