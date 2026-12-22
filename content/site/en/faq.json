@@ -9,17 +9,7 @@
   "groupes": [
     {
       "id": "tailles",
-      "titre": "Pieces",
-      "image": {
-        "src": "/media/img/atelier-dentelle-noire",
-        "alt": "Black lace held up against the light, its mesh and flowers in black and white",
-        "width": 1333,
-        "height": 2000,
-        "focal": {
-          "x": 50,
-          "y": 22
-        }
-      },
+      "titre": "Your piece",
       "questions": [
         {
           "id": "choisir",
@@ -40,17 +30,7 @@
     },
     {
       "id": "commande",
-      "titre": "Orders",
-      "image": {
-        "src": "/media/img/atelier-surjeteuse",
-        "alt": "An overlocker, its threads stretched down to the needles, in black and white",
-        "width": 1335,
-        "height": 2000,
-        "focal": {
-          "x": 50,
-          "y": 40
-        }
-      },
+      "titre": "Your order",
       "questions": [
         {
           "id": "delais",
@@ -71,17 +51,7 @@
     },
     {
       "id": "livraison",
-      "titre": "Delivery and returns",
-      "image": {
-        "src": "/media/img/atelier-expedition",
-        "alt": "Hands wrapping a piece in white paper before it leaves, in black and white",
-        "width": 1333,
-        "height": 2000,
-        "focal": {
-          "x": 50,
-          "y": 40
-        }
-      },
+      "titre": "Delivery and returns",
       "questions": [
         {
           "id": "frais",

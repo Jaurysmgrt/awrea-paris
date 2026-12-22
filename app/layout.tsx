@@ -11,6 +11,7 @@ import { TextsRoot } from "@/components/content/TextsRoot";
 import { EditionRoot } from "@/components/edition/EditionRoot";
 import { ErrorReporter } from "@/components/analytics/ErrorReporter";
 import { HydrationMark } from "@/components/layout/HydrationMark";
+import { ReprisePhotos } from "@/components/ui/ReprisePhotos";
 import { LocaleProvider } from "@/components/providers/LocaleProvider";
 import { getLocale } from "@/lib/i18n/server";
 import { HTML_LANG, LOCALES, OG_LOCALE } from "@/lib/i18n/routing";
@@ -71,6 +72,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <TextsRoot ids={["site", "commerce", "catalogue"]}>{children}</TextsRoot>
           <ErrorReporter />
           <HydrationMark />
+          <ReprisePhotos />
           {/* éditeur visuel : rendu pour la créatrice connectée en mode Édition seulement */}
           <EditionRoot />
         </LocaleProvider>

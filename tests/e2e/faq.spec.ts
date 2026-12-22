@@ -4,8 +4,9 @@ import { acceptCookies, waitForHydration } from "./helpers";
 
 /**
  * Questions fréquentes (22/12, demande de la créatrice) : un lien dans « Service client » en bas du
- * site, un thème à la fois, les réponses en volets, un fondu léger d'un thème à l'autre. Menu affiné, une
- * photo par thème et neuf questions au lieu de vingt-quatre le même jour.
+ * site, un thème à la fois, les réponses en volets, un fondu léger d'un thème à l'autre. Neuf questions,
+ * puis le modèle qu'elle a envoyé : une ligne fine entre chaque question, le + et le − au bout, le menu
+ * en haut, aucune photo.
  */
 test.describe("Questions fréquentes", () => {
   test("depuis « Service client » en bas du site, un thème à la fois et les réponses en volets", async ({ page }) => {
@@ -40,11 +41,6 @@ test.describe("Questions fréquentes", () => {
     await expect(page.locator("main details[open]")).toHaveCount(faq.groupes.length);
     await expect.poll(hauteur).toBe(avant);
 
-    // la photo suit le thème : une seule à l'écran, celle du thème choisi
-    const photo = page.locator("main figure img").filter({ visible: true });
-    await expect(photo).toHaveCount(1);
-    await expect(photo).toHaveAttribute("alt", faq.groupes[2].image.alt);
-
     // au clavier : flèches, Début, Fin
     await onglets.nth(2).press("ArrowLeft");
     await expect(onglets.nth(1)).toBeFocused();
@@ -54,34 +50,36 @@ test.describe("Questions fréquentes", () => {
     await onglets.last().press("Home");
     await expect(onglets.first()).toHaveAttribute("aria-selected", "true");
 
-    // aucun trait, aucune information à compléter sous les yeux des clientes
-    await expect(page.locator("main hr, main mark.todo")).toHaveCount(0);
+    // aucune photo, aucune information à compléter sous les yeux des clientes
+    await expect(page.locator("main img, main mark.todo")).toHaveCount(0);
     await expect(page.locator("main").getByRole("link", { name: faq.fin.cta.label })).toHaveAttribute("href", "/contact");
   });
 
-  test("le menu : une seule ligne, plus petit que les questions, aligné sur elles, de 360 à 1920 px", async ({ page }) => {
+  test("la liste : le menu posé sur la première ligne, une ligne fine sous chaque question, de 360 à 1920 px", async ({ page }) => {
     await acceptCookies(page);
     for (const width of [360, 390, 768, 1024, 1440, 1920]) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto("/faq");
       const m = await page.evaluate(() => {
-        const onglets = [...document.querySelectorAll<HTMLElement>("main [role=tab]")];
-        const taille = (e: Element) => parseFloat(getComputedStyle(e).fontSize);
-        const question = document.querySelector("main summary")!;
-        const [menu, photo, bouton] = [onglets[0], document.querySelector("main figure")!, document.querySelector("main .btn")!].map((e) => e.getBoundingClientRect());
+        const cadre = (e: Element) => e.getBoundingClientRect();
+        const menu = document.querySelector("main [role=tablist]")!;
+        const onglets = [...menu.querySelectorAll("[role=tab]")];
+        const questions = [...document.querySelectorAll("main [role=tabpanel][data-actif=true] details")];
+        const trait = (e: Element) => parseFloat(getComputedStyle(e).borderBottomWidth);
         return {
-          lignes: new Set(onglets.map((o) => Math.round(o.getBoundingClientRect().top))).size,
-          plusPetit: taille(onglets[0]) < taille(question),
-          ecart: Math.abs(menu.left - question.getBoundingClientRect().left),
-          cote: photo.right < menu.left,
-          pied: Math.abs(photo.bottom - bouton.bottom),
+          rangee: new Set(onglets.map((o) => Math.round(cadre(o).bottom))).size,
+          colonnes: new Set(onglets.map((o) => Math.round(cadre(o).width))).size,
+          coupes: onglets.filter((o) => o.scrollWidth > o.clientWidth + 1).length,
+          traits: [menu, ...questions].map(trait),
+          bords: [...questions, menu].every((q) => Math.abs(cadre(q).left - cadre(menu).left) < 1 && Math.abs(cadre(q).right - cadre(menu).right) < 1),
+          colle: Math.abs(cadre(questions[0]).top - cadre(menu).bottom),
+          choisi: parseFloat(getComputedStyle(onglets[0], "::after").height),
           deborde: document.documentElement.scrollWidth - window.innerWidth,
         };
       });
-      expect(m, `${width} px`).toMatchObject({ lignes: 1, plusPetit: true, cote: width >= 1024, deborde: 0 });
-      expect(m.ecart, `${width} px`).toBeLessThan(1.5);
-      // grand écran : l'invitation à écrire est posée au pied de la photo
-      if (width === 1440) expect(m.pied).toBeLessThan(1.5);
+      expect(m, `${width} px`).toMatchObject({ rangee: 1, coupes: 0, traits: [1, 1, 1, 1], bords: true, choisi: 3, deborde: 0 });
+      expect(m.colonnes, `${width} px`).toBeLessThanOrEqual(2); // un tiers de la largeur, à un pixel près
+      expect(m.colle, `${width} px`).toBeLessThan(1);
     }
   });
 

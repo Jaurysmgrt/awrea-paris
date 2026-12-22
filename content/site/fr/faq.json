@@ -9,17 +9,7 @@
   "groupes": [
     {
       "id": "tailles",
-      "titre": "Pièces",
-      "image": {
-        "src": "/media/img/atelier-dentelle-noire",
-        "alt": "Une dentelle noire tendue à contre-jour, ses mailles et ses fleurs en noir et blanc",
-        "width": 1333,
-        "height": 2000,
-        "focal": {
-          "x": 50,
-          "y": 22
-        }
-      },
+      "titre": "Votre pièce",
       "questions": [
         {
           "id": "choisir",
@@ -40,17 +30,7 @@
     },
     {
       "id": "commande",
-      "titre": "Commande",
-      "image": {
-        "src": "/media/img/atelier-surjeteuse",
-        "alt": "Une surjeteuse et ses fils tendus vers les aiguilles, en noir et blanc",
-        "width": 1335,
-        "height": 2000,
-        "focal": {
-          "x": 50,
-          "y": 40
-        }
-      },
+      "titre": "Votre commande",
       "questions": [
         {
           "id": "delais",
@@ -71,17 +51,7 @@
     },
     {
       "id": "livraison",
-      "titre": "Livraison et retours",
-      "image": {
-        "src": "/media/img/atelier-expedition",
-        "alt": "Des mains qui emballent une pièce dans un papier blanc, avant son départ, en noir et blanc",
-        "width": 1333,
-        "height": 2000,
-        "focal": {
-          "x": 50,
-          "y": 40
-        }
-      },
+      "titre": "Livraison et retours",
       "questions": [
         {
           "id": "frais",

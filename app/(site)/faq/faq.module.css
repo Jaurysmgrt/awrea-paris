@@ -1,35 +1,33 @@
 /*
- * Questions fréquentes, une seule composition (22/12, demande de la créatrice : « change le menu de la
- * FAQ, je le trouve un peu gros et pas assez design ») : à gauche une grande photo d'atelier, une par
- * thème ; à droite les thèmes sur une ligne, à la taille du texte, un point sous le thème choisi (celui de
- * la frise des étapes de confection), puis ses questions, et au pied de la photo l'invitation à écrire.
- * Sur téléphone et tablette, les thèmes et les questions d'abord, la photo ensuite. Aucun trait.
- * Animations du site seulement : le fondu des questions et de la photo d'un thème à l'autre, le point
- * qui glisse sous le nouveau thème, le volet qui s'ouvre (.disclosure). Tokens seulement.
+ * Questions fréquentes, une liste (22/12, modèle envoyé par la créatrice : « des lignes fines entre chaque
+ * question, garder le + et le − au bout, le menu en haut mais plus compréhensible et esthétique, et pas
+ * de photos ») : les thèmes en onglets posés sur la première ligne, un trait plus épais sous le thème
+ * ouvert, puis les questions sur toute la largeur, une ligne fine sous chacune, et l'invitation à écrire
+ * au centre. Avec le tableau des délais, la seule page publique qui porte des lignes, à sa demande.
+ * Animations du site seulement : le trait qui glisse sous le nouveau thème, le fondu de ses questions,
+ * le volet qui s'ouvre (.disclosure). Tokens seulement.
  */
-.grille {
-  display: grid;
-  grid-template-areas: "themes" "questions" "photo" "fin";
-  gap: var(--space-block) var(--spacing-gutter);
-}
 
-/* les thèmes : une ligne, d'un bord à l'autre sur téléphone (16 px pour tenir en entier dès 360 px) */
+/* les thèmes : trois colonnes égales, posées sur la première ligne de la liste ; en titres fins sur
+   ordinateur, au texte courant sur tablette, sur deux lignes au téléphone (16 px, dès 360 px) */
 .themes {
-  grid-area: themes;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0 var(--spacing-s);
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  border-bottom: var(--border-width-hair) solid var(--fg);
 }
 .theme {
   position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
   min-height: var(--spacing-touch);
-  padding-bottom: var(--spacing-3xs);
+  padding-inline: 0;
+  padding-bottom: var(--spacing-s);
   font-family: var(--font-body);
   font-size: var(--text-step--1);
   line-height: var(--leading-label);
-  white-space: nowrap;
-  text-align: left;
+  text-align: center;
   color: var(--fg-estompe);
   cursor: pointer;
   transition: color var(--dur-vif) var(--ease);
@@ -37,16 +35,16 @@
 .theme[aria-selected="true"] {
   color: var(--fg);
 }
-/* le point du thème choisi : il arrive de l'ancien thème en glissant (ThemesFaq.tsx) */
+/* le trait du thème ouvert, sur la ligne : il arrive de l'ancien thème en glissant (ThemesFaq.tsx) */
 .theme::after {
   content: "";
   position: absolute;
-  bottom: 0;
-  left: calc(50% - var(--size-repere) / 2);
-  width: var(--size-repere);
-  height: var(--size-repere);
-  border-radius: var(--radius-full);
+  right: 0;
+  bottom: calc(-1 * var(--border-width-hair));
+  left: 0;
+  height: calc(3 * var(--border-width-hair));
   background: var(--fg);
+  transform-origin: left;
   opacity: 0;
 }
 .theme[aria-selected="true"]::after {
@@ -60,9 +58,7 @@
 
 /* tous les thèmes dans la même case : la page garde sa hauteur de l'un à l'autre */
 .panneaux {
-  grid-area: questions;
   display: grid;
-  min-width: 0;
 }
 .panneau {
   grid-area: 1 / 1;
@@ -74,7 +70,7 @@
   visibility: hidden;
   transition: none;
 }
-/* le nom du thème est déjà dans la liste : gardé pour les lecteurs d'écran */
+/* le nom du thème est déjà dans le menu : gardé pour les lecteurs d'écran */
 .titre {
   position: absolute;
   width: var(--border-width-hair);
@@ -84,38 +80,36 @@
   white-space: nowrap;
 }
 
+/* une question : une ligne fine dessous, le + ou le − au bout */
+.question {
+  border-bottom: var(--border-width-hair) solid var(--fg);
+}
+.question > summary {
+  padding-block: var(--spacing-m);
+  font-size: var(--text-lead);
+}
+/* ouverte, la réponse se rapproche de sa question, au rythme du volet */
+.question[open] > summary {
+  padding-bottom: var(--spacing-s);
+}
+
 /* survol d'une question : les questions fermées voisines s'estompent, comme dans le menu */
+.panneau summary {
+  transition:
+    color var(--dur-vif) var(--ease),
+    padding-bottom var(--dur-panneau) var(--ease);
+}
 @media (hover: hover) {
-  .panneau summary {
-    transition: color var(--dur-vif) var(--ease);
-  }
   .panneau:has(summary:hover) details:not([open]) > summary:not(:hover) {
     color: var(--fg-estompe);
   }
 }
 
-/* une photo par thème, l'une sur l'autre : la nouvelle se pose en fondu sur l'ancienne, qui ne
-   disparaît qu'une fois recouverte (jamais de blanc entre les deux) */
-.photos {
-  grid-area: photo;
-  display: grid;
-}
-.photo {
-  z-index: 1;
-  grid-area: 1 / 1;
-  transition: opacity var(--dur) var(--ease);
-}
-.photo[data-actif="false"] {
-  z-index: 0;
-  opacity: 0;
-  visibility: hidden;
-  transition:
-    opacity 0s var(--dur),
-    visibility 0s var(--dur);
-}
-
 .fin {
-  grid-area: fin;
+  margin-top: var(--space-section);
+}
+.fin > * {
+  text-align: center;
 }
 .fin > * + * {
   margin-top: var(--spacing-s);
@@ -124,49 +118,30 @@
   margin-top: var(--spacing-m);
 }
 
-/* tablette : les questions sur toute la largeur, puis la photo et l'invitation côte à côte */
+@media (max-width: 47.9375rem) {
+  .nom {
+    width: min-content;
+  }
+}
 @media (min-width: 48rem) {
-  .grille {
-    grid-template-areas: "themes themes" "questions questions" "photo fin";
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  }
-  .themes {
-    justify-content: flex-start;
-    column-gap: var(--spacing-l);
-  }
   .theme {
     font-size: var(--text-step-0);
   }
-  .fin {
-    align-self: center;
-  }
 }
-/* ordinateur : la photo à gauche, l'invitation posée à son pied. La photo suit la lecture quand
-   plusieurs réponses sont ouvertes */
 @media (min-width: 64rem) {
-  .grille {
-    grid-template-areas: "photo themes" "photo questions" "photo fin";
-    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-    grid-template-rows: auto auto 1fr;
-    row-gap: var(--spacing-l);
+  .theme {
+    padding-bottom: var(--spacing-m);
+    font-family: var(--font-display);
+    font-weight: var(--font-weight-title);
+    font-size: var(--text-step-2);
+    line-height: var(--lh-step-2);
+    letter-spacing: 0;
   }
-  /* le nom du premier thème à la hauteur du bord de la photo */
-  .themes {
-    margin-top: calc(-1 * var(--spacing-3xs));
+  .question > summary {
+    padding-block: var(--spacing-line);
   }
-  .photos {
-    position: sticky;
-    top: calc(var(--header-h) + var(--spacing-m));
-    align-self: start;
-  }
-  .fin {
-    align-self: end;
-  }
-}
-/* petits ordinateurs (la page y fait 1024 px de large) : colonne étroite, réponses plus longues, la photo s’allonge */
-@media (min-width: 64rem) and (max-width: 89.9375rem) {
-  .photo > figure > div {
-    aspect-ratio: 2 / 3;
+  .question > div {
+    padding-bottom: var(--spacing-line);
   }
 }
 

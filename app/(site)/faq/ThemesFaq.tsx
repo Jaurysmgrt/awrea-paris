@@ -1,9 +1,8 @@
 "use client";
 /**
- * Questions fréquentes, un thème à la fois (22/12) : les thèmes sur une ligne, à la taille du texte, les
- * questions du thème choisi en dessous et sa photo à côté. Le thème ouvert garde l'encre et les autres
- * s'estompent, comme dans le menu ; un point glisse sous lui, ses questions et sa photo arrivent en
- * fondu, sans bouger. Motif ARIA « tabs » : flèches, Début, Fin.
+ * Questions fréquentes, un thème à la fois (22/12) : les thèmes en onglets posés sur la première ligne de
+ * la liste, un trait plus épais sous le thème ouvert. Il glisse sous le thème choisi, dont les questions
+ * arrivent en fondu, sans bouger. Motif ARIA « tabs » : flèches, Début, Fin.
  *
  * Toutes les réponses sont dans la page (moteurs de recherche, assistantes, page sans JavaScript, qui
  * les montre l'une sous l'autre). Les panneaux partagent la même case : la page garde sa hauteur d'un
@@ -16,10 +15,9 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { cssVar, dur } from "@/lib/motion";
 import styles from "./faq.module.css";
 
-export type ThemeFaq = { id: string; titre: string; contenu: React.ReactNode; photo: React.ReactNode };
+export type ThemeFaq = { id: string; titre: string; contenu: React.ReactNode };
 
-/** `children` : l'invitation à écrire, au pied de la photo */
-export function ThemesFaq({ label, themes, children }: { label: string; themes: ThemeFaq[]; children?: React.ReactNode }) {
+export function ThemesFaq({ label, themes }: { label: string; themes: ThemeFaq[] }) {
   const [actif, setActif] = useState(0);
   const precedent = useRef(0);
   const onglets = useRef<(HTMLButtonElement | null)[]>([]);
@@ -33,14 +31,13 @@ export function ThemesFaq({ label, themes, children }: { label: string; themes: 
     });
   }, []);
 
-  // le point glisse de l'ancien thème au nouveau (animations apaisées : --dur presque nul, il y est aussitôt)
+  // le trait glisse de l'ancien thème au nouveau (animations apaisées : --dur presque nul, il y est aussitôt)
   useEffect(() => {
     const [avant, apres] = [onglets.current[precedent.current], onglets.current[actif]];
     precedent.current = actif;
     if (!avant || !apres || avant === apres) return;
     const [a, b] = [avant.getBoundingClientRect(), apres.getBoundingClientRect()];
-    const ecart = `${a.left + a.width / 2 - b.left - b.width / 2}px ${a.bottom - b.bottom}px`;
-    apres.animate([{ translate: ecart }, { translate: "0 0" }], { pseudoElement: "::after", duration: dur() * 600, easing: cssVar("--ease") || "ease" });
+    apres.animate([{ transform: `translateX(${a.left - b.left}px) scaleX(${a.width / b.width})` }, { transform: "none" }], { pseudoElement: "::after", duration: dur() * 600, easing: cssVar("--ease") || "ease" });
   }, [actif]);
 
   // adresse qui vise un thème ou une question, à l'arrivée et depuis la recherche ouverte sur la page
@@ -72,7 +69,7 @@ export function ThemesFaq({ label, themes, children }: { label: string; themes: 
   };
 
   return (
-    <div className={styles.grille}>
+    <div>
       <div role="tablist" aria-label={label} className={styles.themes}>
         {themes.map((t, i) => (
           <button
@@ -97,7 +94,7 @@ export function ThemesFaq({ label, themes, children }: { label: string; themes: 
               e.preventDefault();
             }}
           >
-            {t.titre}
+            <span className={styles.nom}>{t.titre}</span>
           </button>
         ))}
       </div>
@@ -119,14 +116,6 @@ export function ThemesFaq({ label, themes, children }: { label: string; themes: 
           </div>
         ))}
       </div>
-      <div className={styles.photos}>
-        {themes.map((t, i) => (
-          <div key={t.id} data-actif={i === actif} aria-hidden={i !== actif} className={styles.photo}>
-            {t.photo}
-          </div>
-        ))}
-      </div>
-      {children ? <div className={styles.fin}>{children}</div> : null}
     </div>
   );
 }
