@@ -1476,5 +1476,8 @@ couverts par des tests (`tests/unit/rapprochement.test.ts`, règles du rapproche
 - « Quand tu ouvres le menu déroulant dans une fiche produit, le texte arrive d'un coup, ça fait brusque » : l'ouverture
   reposait sur une propriété CSS que ni Safari ni Firefox ne connaissent. Elle est maintenant faite par le site
   (`lib/deploi.ts`) : la hauteur glisse, le texte se pose en fondu, et de même à la fermeture. Vaut pour tous les volets,
-  les sous-menus du téléphone, « Filtrer », le récapitulatif de la commande, « Lire la suite » et le cadeau du panier.
+  les sous-menus du téléphone, « Filtrer », le récapitulatif de la commande, « Lire la suite », le cadeau du panier, les
+  conditions du privilège et « Personnaliser » des cookies. Mesuré image par image : 56 ouvertures et fermetures, aucune ne
+  saute à la fin. « Lire la suite » se justifie dès la première image (`justifier`, `Justification.tsx`), et un
+  paragraphe déjà réglé n'est plus repris à chaque changement de la page.
 - Essais ajoutés : `tests/e2e/affichage.spec.ts` et `tests/e2e/volets.spec.ts`.

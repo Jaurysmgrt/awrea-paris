@@ -8,10 +8,11 @@
  * qui déposent réellement quelque chose sont proposées (content/fr/cookies.ts). Textes en français
  * et en anglais, selon la langue de la page (content/cookies-bandeau.ts).
  */
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "@/components/ui/Link";
 import { bandeauCookies, categoriesDuBandeau } from "@/content/cookies-bandeau";
 import { useLocale } from "@/components/providers/LocaleProvider";
+import { deplier } from "@/lib/deploi";
 import type { ConsentChoices } from "@/lib/consent";
 
 type Props = {
@@ -33,6 +34,11 @@ export function CookieBanner({ blocking, details, current, onDetails, onAcceptAl
     setDraft(current);
   }
   const listRef = useRef<HTMLUListElement>(null);
+  // « Personnaliser » : les catégories se déplient ; ouvertes d'emblée (« Gérer mes cookies »), elles viennent avec le bandeau
+  const demande = useRef(false);
+  const arriveeChoix = useCallback((e: HTMLElement | null) => {
+    if (demande.current) deplier(e);
+  }, []);
   const locale = useLocale();
   const t = bandeauCookies[locale];
   const categories = categoriesDuBandeau(locale);
@@ -65,7 +71,7 @@ export function CookieBanner({ blocking, details, current, onDetails, onAcceptAl
         </div>
 
         {details ? (
-          <fieldset className="consent__choices">
+          <fieldset ref={arriveeChoix} className="consent__choices">
             <legend className="sr-only">{t.legende}</legend>
             <ul ref={listRef} className="consent__list">
               {categories.map((c) => {
@@ -107,7 +113,15 @@ export function CookieBanner({ blocking, details, current, onDetails, onAcceptAl
               {t.enregistrer}
             </button>
           ) : (
-            <button type="button" className="btn btn--link consent__btn consent__more" aria-expanded="false" onClick={onDetails}>
+            <button
+              type="button"
+              className="btn btn--link consent__btn consent__more"
+              aria-expanded="false"
+              onClick={() => {
+                demande.current = true;
+                onDetails();
+              }}
+            >
               {t.personnaliser}
             </button>
           )}

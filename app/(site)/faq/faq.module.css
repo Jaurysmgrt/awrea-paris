@@ -88,16 +88,15 @@
   padding-block: var(--spacing-m);
   font-size: var(--text-lead);
 }
-/* ouverte, la réponse se rapproche de sa question, au rythme du volet */
-.question[open] > summary {
-  padding-bottom: var(--spacing-s);
+/* la réponse est plus près de sa question que la ligne : en marge fixe, pour que la hauteur du volet soit
+   juste dès le premier instant et que rien ne bouge une fois ouvert (lib/deploi.ts) */
+.question > summary + * {
+  margin-top: calc(-1 * var(--spacing-2xs));
 }
 
 /* survol d'une question : les questions fermées voisines s'estompent, comme dans le menu */
 .panneau summary {
-  transition:
-    color var(--dur-vif) var(--ease),
-    padding-bottom var(--dur-panneau) var(--ease);
+  transition: color var(--dur-vif) var(--ease);
 }
 @media (hover: hover) {
   .panneau:has(summary:hover) details:not([open]) > summary:not(:hover) {

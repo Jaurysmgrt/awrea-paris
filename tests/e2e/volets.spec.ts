@@ -1,32 +1,51 @@
 /**
  * Volets et sous-menus qui se déplient en douceur (22/12, « le texte arrive d'un coup, ça fait
- * brusque ») : la hauteur glisse, le contenu se pose en fondu, dans tous les navigateurs
- * (lib/deploi.ts, sans interpolate-size, absent de Safari et de Firefox).
+ * brusque ») : la hauteur glisse, le contenu se pose en fondu, rien ne saute à la fin, dans tous les
+ * navigateurs (lib/deploi.ts, sans interpolate-size, absent de Safari et de Firefox).
  */
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import { acceptCookies, waitForHydration } from "./helpers";
 
+type Image = { h: number; o: number; glisse: boolean };
+
 /** Hauteur du bloc et opacité de son contenu, image par image, après un clic. */
-async function suivre(page: Page, bouton: Locator, bloc: Locator, contenu: Locator) {
-  await bloc.evaluate((el) => el.setAttribute("data-suivi", ""));
-  await contenu.evaluate((el) => el.setAttribute("data-suivi-contenu", ""));
-  await page.evaluate(() => {
-    const w = window as unknown as { __suivi: { h: number; o: number }[] };
-    const [b, c] = [document.querySelector("[data-suivi]")!, document.querySelector("[data-suivi-contenu]")!];
-    w.__suivi = [];
-    const releve = () => {
-      w.__suivi.push({ h: Math.round(b.getBoundingClientRect().height), o: Number(getComputedStyle(c).opacity) });
-      if (w.__suivi.length < 200) requestAnimationFrame(releve);
-    };
-    requestAnimationFrame(releve);
-  });
+async function suivre(page: Page, bouton: Locator, bloc: string, contenu = bloc) {
+  await page.evaluate(
+    ([b, c]) => {
+      const w = window as unknown as { __suivi: Image[]; __tour: number };
+      const tour = (w.__tour = (w.__tour ?? 0) + 1);
+      w.__suivi = [];
+      const releve = () => {
+        if (w.__tour !== tour) return;
+        const [bloc, contenu] = [document.querySelector<HTMLElement>(b), document.querySelector(c)];
+        w.__suivi.push({ h: bloc?.getBoundingClientRect().height ?? 0, o: contenu ? Number(getComputedStyle(contenu).opacity) : 0, glisse: Boolean(bloc && "glisse" in bloc.dataset) });
+        requestAnimationFrame(releve);
+      };
+      requestAnimationFrame(releve);
+    },
+    [bloc, contenu],
+  );
   await bouton.click();
   await page.waitForTimeout(1300);
-  const etats = await page.evaluate(() => (window as unknown as { __suivi: { h: number; o: number }[] }).__suivi);
-  await page.evaluate(() => document.querySelectorAll("[data-suivi], [data-suivi-contenu]").forEach((e) => (e.removeAttribute("data-suivi"), e.removeAttribute("data-suivi-contenu"))));
-  const [depart, arrivee] = [etats[0].h, etats.at(-1)!.h];
-  const entre = etats.filter((e) => e.h > Math.min(depart, arrivee) + 2 && e.h < Math.max(depart, arrivee) - 2);
-  return { depart, arrivee, etapes: new Set(entre.map((e) => e.h)).size, fondu: etats.some((e) => e.o > 0.05 && e.o < 0.95), fin: etats.at(-1)!.o };
+  const images = await page.evaluate(() => (window as unknown as { __suivi: Image[] }).__suivi);
+  const [depart, arrivee] = [images[0].h, images.at(-1)!.h];
+  const derniere = images.map((i) => i.glisse).lastIndexOf(true);
+  return {
+    depart,
+    arrivee,
+    /** hauteurs différentes vues en chemin */
+    etapes: new Set(images.filter((i) => i.h > Math.min(depart, arrivee) + 2 && i.h < Math.max(depart, arrivee) - 2).map((i) => Math.round(i.h))).size,
+    fondu: images.some((i) => i.o > 0.05 && i.o < 0.95),
+    /** écart entre la dernière image du glissement et la suivante, puis la place finale */
+    saut: Math.max(...images.slice(derniere + 1).map((i) => Math.abs(i.h - images[derniere].h))),
+  };
+}
+
+/** Le bloc a glissé d'une hauteur à l'autre, sans saut à la fin. */
+function enDouceur(s: Awaited<ReturnType<typeof suivre>>, sens: "ouvre" | "ferme") {
+  expect(sens === "ouvre" ? s.arrivee - s.depart : s.depart - s.arrivee).toBeGreaterThan(24);
+  expect(s.etapes).toBeGreaterThan(5);
+  expect(s.saut).toBeLessThanOrEqual(2);
 }
 
 test.describe("Volets en douceur", () => {
@@ -37,16 +56,15 @@ test.describe("Volets en douceur", () => {
     const volet = page.locator(".product__details details").first();
     const [titre, texte] = [volet.locator("summary"), volet.locator(".disclosure__body")];
     await titre.scrollIntoViewIfNeeded();
-    const ouverture = await suivre(page, titre, volet, texte);
-    expect(ouverture.arrivee).toBeGreaterThan(ouverture.depart + 40);
-    expect(ouverture.etapes).toBeGreaterThan(5);
+    const ouverture = await suivre(page, titre, ".product__details details", ".product__details details .disclosure__body");
+    enDouceur(ouverture, "ouvre");
     expect(ouverture.fondu).toBe(true);
-    expect(ouverture.fin).toBe(1);
     await expect(volet).toHaveAttribute("open", "");
     await expect(texte).toBeVisible();
-    const fermeture = await suivre(page, titre, volet, texte);
+    await expect(texte).toHaveCSS("opacity", "1");
+    const fermeture = await suivre(page, titre, ".product__details details");
+    enDouceur(fermeture, "ferme");
     expect(fermeture.arrivee).toBe(ouverture.depart);
-    expect(fermeture.etapes).toBeGreaterThan(5);
     await expect(volet).not.toHaveAttribute("open", "");
     await expect(volet).not.toHaveAttribute("data-ferme", "");
     // au clavier, et deux gestes coup sur coup : le volet reprend là où il en est
@@ -60,7 +78,41 @@ test.describe("Volets en douceur", () => {
     await expect(volet).not.toHaveAttribute("data-glisse", "");
   });
 
-  test("animations apaisées : le volet s’ouvre aussitôt", async ({ page }) => {
+  test("FAQ : une réponse s’ouvre sans que rien ne bouge à la fin", async ({ page }) => {
+    await acceptCookies(page);
+    await page.goto("/faq");
+    await waitForHydration(page);
+    const question = "[role=tabpanel][data-actif=true] details:nth-of-type(2)";
+    const titre = page.locator(`${question} > summary`);
+    enDouceur(await suivre(page, titre, question), "ouvre");
+    enDouceur(await suivre(page, titre, question), "ferme");
+  });
+
+  test("accueil : « Lire la suite » déplie le texte, « Réduire » le replie", async ({ page }) => {
+    await acceptCookies(page);
+    await page.goto("/");
+    await waitForHydration(page);
+    await expect(page.locator("html")).toHaveAttribute("data-justification", "1");
+    const bouton = page.locator(".repli__bouton");
+    await bouton.scrollIntoViewIfNeeded();
+    enDouceur(await suivre(page, bouton, ".repli", ".repli__suite"), "ouvre");
+    await expect(bouton).toHaveAttribute("aria-expanded", "true");
+    const repli = await suivre(page, bouton, ".repli", ".repli__suite");
+    enDouceur(repli, "ferme");
+    expect(repli.fondu).toBe(true);
+    await expect(page.locator(".repli__suite")).toBeHidden();
+    await expect(bouton).toHaveAttribute("aria-expanded", "false");
+  });
+
+  test("cookies : « Personnaliser » déplie les catégories", async ({ page }) => {
+    await page.goto("/contact");
+    await page.waitForTimeout(1500); // le bandeau arrive en fondu
+    enDouceur(await suivre(page, page.getByRole("button", { name: "Personnaliser" }), ".consent__choices"), "ouvre");
+    await expect(page.getByRole("button", { name: "Enregistrer mes choix" })).toBeVisible();
+    await expect(page.getByRole("switch").nth(1)).toBeFocused();
+  });
+
+  test("animations apaisées : tout s’ouvre aussitôt", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await acceptCookies(page);
     await page.goto("/boutique/top-evina");
@@ -69,6 +121,13 @@ test.describe("Volets en douceur", () => {
     await volet.locator("summary").click();
     await expect(volet).toHaveAttribute("open", "");
     await expect(volet).not.toHaveAttribute("data-glisse", "");
+    await page.goto("/");
+    await waitForHydration(page);
+    const bouton = page.locator(".repli__bouton");
+    await bouton.click();
+    await expect(page.locator(".repli__suite")).toBeVisible();
+    await bouton.click();
+    await expect(page.locator(".repli__suite")).toBeHidden();
   });
 
   test("téléphone : les sous-menus et les filtres se déplient de même", async ({ page }) => {
@@ -78,9 +137,9 @@ test.describe("Volets en douceur", () => {
     await waitForHydration(page);
     const filtrer = page.locator("main").getByRole("button", { name: "Filtrer", exact: true });
     const panneau = page.locator("main form", { hasText: "Filtrer par" });
-    const filtres = await suivre(page, filtrer, panneau, panneau);
-    expect(filtres.etapes).toBeGreaterThan(5);
-    expect(filtres.fin).toBe(1);
+    const filtres = await suivre(page, filtrer, "main form");
+    enDouceur(filtres, "ouvre");
+    expect(filtres.fondu).toBe(true);
     await page.getByRole("button", { name: "Voir les pièces" }).click();
     await expect(panneau).toBeHidden();
     await expect(filtrer).toBeFocused();
@@ -88,11 +147,10 @@ test.describe("Volets en douceur", () => {
     const menu = page.locator("#site-menu");
     const listes = menu.locator(".site-menu__sub");
     await page.waitForTimeout(900);
-    const sous = await suivre(page, menu.getByRole("button", { name: "La marque" }), listes.nth(0), listes.nth(0));
-    expect(sous.etapes).toBeGreaterThan(5);
+    enDouceur(await suivre(page, menu.getByRole("button", { name: "La marque" }), "#site-menu .site-menu__sub"), "ouvre");
     await expect(menu.getByRole("link", { name: "À propos" })).toBeVisible();
     // ouvrir l'autre entrée referme la première
-    await menu.getByRole("button", { name: "Collections" }).click();
+    enDouceur(await suivre(page, menu.getByRole("button", { name: "Collections" }), "#site-menu .site-menu__sub"), "ferme");
     await expect(listes.nth(0)).toBeHidden();
     await expect(listes.nth(1)).toBeVisible();
     await expect(menu.getByRole("button", { name: "La marque" })).toHaveAttribute("aria-expanded", "false");

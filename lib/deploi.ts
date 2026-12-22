@@ -6,8 +6,9 @@
  * En JavaScript plutôt qu'en CSS : animer une hauteur automatique (interpolate-size) n'existe ni dans
  * Safari ni dans Firefox, où tout s'ouvrait d'un coup. Animations apaisées : ouverture immédiate.
  *
- * Deux usages : les volets <details class="disclosure"> (components/ui/VoletsDoux.tsx, pour tout le
- * site) et les blocs qu'un bouton React montre ou cache (`deployer`).
+ * Trois usages : les volets <details class="disclosure"> (components/ui/VoletsDoux.tsx, pour tout le
+ * site), les blocs qu'un bouton React montre ou cache (`deployer`, `deplier`) et les textes qui
+ * s'allongent sur place (`etirer`).
  */
 import { flushSync } from "react-dom";
 import { cssVar, dur, prefersReducedMotion } from "@/lib/motion";
@@ -27,20 +28,22 @@ export function mesurer(bloc: HTMLElement, contenu: Element[]) {
   return etat;
 }
 
-/** Fait glisser le bloc d'un état à l'autre ; `fin` est appelée une fois en place, sauf s'il est repris entre-temps. */
+/** Fait glisser le bloc d'un état à l'autre ; `fin` change l'état tout de suite (flushSync pour React), une fois en place, sauf s'il est repris entre-temps. */
 export function glisser(bloc: HTMLElement, de: Keyframe, a: Keyframe, { ouvre, contenu, opacites, fin }: { ouvre: boolean; contenu: Element[]; opacites: number[]; fin?: () => void }) {
   const duration = dur() * 1000 * (ouvre ? OUVRE : FERME);
   const easing = cssVar("--ease") || "ease";
   bloc.dataset.glisse = "";
-  const hauteur = bloc.animate([de, a], { duration, easing });
+  // fill : le bloc tient sa dernière image jusqu'à ce que son nouvel état soit en place, sans éclair
+  const hauteur = bloc.animate([de, a], { duration, easing, fill: "forwards" });
   const fondus = contenu.map((c, i) =>
-    c.animate(ouvre ? [{ opacity: opacites[i] }, { opacity: opacites[i], offset: 0.1 }, { opacity: 1 }] : [{ opacity: opacites[i] }, { opacity: 0, offset: 0.7 }, { opacity: 0 }], { duration, easing: "linear" }),
+    c.animate(ouvre ? [{ opacity: opacites[i] }, { opacity: opacites[i], offset: 0.1 }, { opacity: 1 }] : [{ opacity: opacites[i] }, { opacity: 0, offset: 0.7 }, { opacity: 0 }], { duration, easing: "linear", fill: "forwards" }),
   );
   enCours.set(bloc, [hauteur, ...fondus]);
   hauteur.onfinish = () => {
-    enCours.delete(bloc);
-    delete bloc.dataset.glisse;
     fin?.();
+    enCours.delete(bloc);
+    [hauteur, ...fondus].forEach((a) => a.cancel());
+    delete bloc.dataset.glisse;
   };
 }
 
@@ -58,6 +61,17 @@ function ouvert(bloc: HTMLElement): Keyframe {
 export function deplier(bloc: HTMLElement | null) {
   if (!bloc || prefersReducedMotion()) return;
   glisser(bloc, ferme(bloc), ouvert(bloc), { ouvre: true, contenu: [bloc], opacites: [0] });
+}
+
+/** Un bloc dont le texte s'allonge ou se raccourcit sur place : sa hauteur glisse, ce qui y entre (`apparu`) se pose en fondu. */
+export function etirer(bloc: HTMLElement | null, changer: () => void, apparu: () => Element | null) {
+  if (!bloc || prefersReducedMotion()) return changer();
+  const { hauteur } = mesurer(bloc, []);
+  flushSync(changer);
+  const arrivee = bloc.getBoundingClientRect().height;
+  const ouvre = arrivee > hauteur;
+  const contenu = [ouvre ? apparu() : null].filter((e) => e !== null);
+  glisser(bloc, { height: `${hauteur}px` }, { height: `${arrivee}px` }, { ouvre, contenu, opacites: contenu.map(() => 0) });
 }
 
 /**

@@ -152,6 +152,75 @@ function measuringCopy(p: HTMLElement, box: HTMLElement): { copy: HTMLElement; l
   return { copy, letter: cs.letterSpacing, word: cs.wordSpacing };
 }
 
+/** Paragraphes déjà réglés, avec leur texte et leur largeur : un nouveau passage ne refait que ce qui a changé. */
+const regles = new WeakMap<HTMLElement, string>();
+const etat = (p: HTMLElement) => `${p.getBoundingClientRect().width.toFixed(1)} ${p.textContent}`;
+/** Césure de la page en cours, une fois ses motifs chargés. */
+let cesure: Hyphenate | null = null;
+
+function measuringBox(): HTMLElement {
+  const box = document.createElement("div");
+  box.className = "justif-mesure";
+  box.setAttribute("aria-hidden", "true");
+  document.body.append(box);
+  return box;
+}
+
+/** Règle un paragraphe : césure, puis le réglage qui donne les espaces les plus réguliers. S'arrête entre deux essais, pour rendre la main. */
+function* regler(p: HTMLElement, box: HTMLElement, hyphenate: Hyphenate): Generator<void> {
+  if (!p.dataset.cesure) {
+    const walker = document.createTreeWalker(p, NodeFilter.SHOW_TEXT);
+    const nodes: Text[] = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode as Text);
+    for (const n of nodes) {
+      const next = hyphenateText(n.data, hyphenate);
+      if (next !== n.data) n.data = next;
+    }
+    p.dataset.cesure = "1";
+  }
+  delete p.dataset.justif;
+  reset(p);
+  if (charsPerLine(p) < MIN_CHARS) {
+    p.dataset.justif = "gauche";
+    regles.set(p, etat(p));
+    return;
+  }
+  const { copy, letter, word } = measuringCopy(p, box);
+  let best = { gap: widestGap(copy), tracking: 0, words: 0 };
+  search: for (const words of WORDS) {
+    for (const tracking of TRACKING) {
+      if (best.gap <= SATISFAIT) break search;
+      if (!tracking && !words) continue;
+      copy.style.letterSpacing = tracking ? `${tracking}em` : letter;
+      copy.style.wordSpacing = words ? `${words}em` : word;
+      const gap = widestGap(copy);
+      if (gap < best.gap - 0.05) best = { gap, tracking, words };
+      yield;
+    }
+  }
+  if (!p.isConnected) return;
+  apply(p, best.tracking, best.words);
+  // contrôle sur le vrai paragraphe : aucun trou ne passe, même si la copie différait
+  if (best.gap > MAX_GAP || widestGap(p) > MAX_GAP) {
+    reset(p);
+    p.dataset.justif = "gauche";
+  }
+  regles.set(p, etat(p));
+}
+
+/**
+ * Règle tout de suite un paragraphe qui vient de changer (« Lire la suite », Repli.tsx), sans attendre
+ * le passage suivant : ses lignes et sa hauteur sont justes dès la première image. Sans effet sur
+ * téléphone, dans l'Édition et tant que les motifs de césure ne sont pas là.
+ */
+export function justifier(p: HTMLElement) {
+  if (!cesure || !window.matchMedia(WIDE).matches || getComputedStyle(p).textAlign !== "justify") return;
+  const box = measuringBox();
+  const essais = regler(p, box, cesure);
+  while (!essais.next().done);
+  box.remove();
+}
+
 export function Justification({ active }: { active: boolean }) {
   const pathname = usePathname();
   useEffect(() => {
@@ -178,51 +247,13 @@ export function Justification({ active }: { active: boolean }) {
         }
         return alive();
       };
-      const box = document.createElement("div");
-      box.className = "justif-mesure";
-      box.setAttribute("aria-hidden", "true");
-      document.body.append(box);
+      cesure = hyphenate;
+      const box = measuringBox();
       try {
         for (const p of paragraphs()) {
-          if (!p.isConnected) continue;
-          if (!p.dataset.cesure) {
-            const walker = document.createTreeWalker(p, NodeFilter.SHOW_TEXT);
-            const nodes: Text[] = [];
-            while (walker.nextNode()) nodes.push(walker.currentNode as Text);
-            for (const n of nodes) {
-              const next = hyphenateText(n.data, hyphenate);
-              if (next !== n.data) n.data = next;
-            }
-            p.dataset.cesure = "1";
-          }
-          // pour chaque paragraphe, le réglage qui donne les espaces les plus réguliers
-          delete p.dataset.justif;
-          reset(p);
-          if (charsPerLine(p) < MIN_CHARS) {
-            p.dataset.justif = "gauche";
-            if (!(await breathe())) return;
-            continue;
-          }
-          const { copy, letter, word } = measuringCopy(p, box);
-          let best = { gap: widestGap(copy), tracking: 0, words: 0 };
-          search: for (const words of WORDS) {
-            for (const tracking of TRACKING) {
-              if (best.gap <= SATISFAIT) break search;
-              if (!tracking && !words) continue;
-              copy.style.letterSpacing = tracking ? `${tracking}em` : letter;
-              copy.style.wordSpacing = words ? `${words}em` : word;
-              const gap = widestGap(copy);
-              if (gap < best.gap - 0.05) best = { gap, tracking, words };
-              if (!(await breathe())) return;
-            }
-          }
-          if (!p.isConnected) continue;
-          apply(p, best.tracking, best.words);
-          // contrôle sur le vrai paragraphe : aucun trou ne passe, même si la copie différait
-          if (best.gap > MAX_GAP || widestGap(p) > MAX_GAP) {
-            reset(p);
-            p.dataset.justif = "gauche";
-          }
+          if (!p.isConnected || regles.get(p) === etat(p)) continue;
+          const essais = regler(p, box, hyphenate);
+          while (!essais.next().done) if (!(await breathe())) return;
           if (!(await breathe())) return;
         }
         done();
@@ -245,6 +276,7 @@ export function Justification({ active }: { active: boolean }) {
     if (main) observer.observe(main, { childList: true, subtree: true });
     return () => {
       cancelled = true;
+      cesure = null;
       window.clearTimeout(timer);
       wide.removeEventListener("change", later);
       window.removeEventListener("resize", later);
