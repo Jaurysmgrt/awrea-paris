@@ -1340,3 +1340,12 @@ couverts par des tests (`tests/unit/rapprochement.test.ts`, règles du rapproche
 - Fiches : « alliant fluidité et sophistication » devient « à la fois fluide et sophistiquée » (Evina, ce qui éteint l'alerte de la nuit), « boutons-pression » (Aura, Gaïa), « Découpes de dentelle » et « fermeture » sans majuscule (Gaïa), virgule, point et « élasthanne » (Aria), points oubliés à la fin des textes (Aura, Sienna, Evina).
 - Même genre de fautes trouvées en relisant les textes pour Google, à valider avec elle : titres d'Aria (tiret) et d'Evina (virgule et espace), descriptions d'Evina, de Kira et de Gaïa.
 - Toujours à la lecture (`lib/commerce/textes-propres.ts`) : la base n'est pas réécrite. Publication après son accord.
+
+## Photos de Gaïa, d'Aria et d'Evina seules sur fond blanc (22/12, demande de la créatrice)
+
+- Trois photos envoyées par la créatrice, placées en deuxième photo de leur fiche, comme Sienna et Kira :
+  `gaia-seul`, `aria-seule`, `evina-seul`. Fond ramené au blanc pur sans toucher aux pièces, format 2:3 complété
+  de blanc ; originaux dans `ressources-awrea/PHOTOS IA EN ATTENDANT/`.
+- Evina : la photo appartient à la couleur blanche, elle ne paraît jamais quand la cliente choisit le noir ; au
+  survol dans la boutique, la carte montre toujours le top en noir.
+- Textes des images en français et en anglais, parcours de test étendus aux cinq fiches.

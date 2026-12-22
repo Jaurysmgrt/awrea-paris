@@ -111,7 +111,10 @@ export const products: Product[] = [
     leadTimeProvisional: true,
     isNew: true,
     variants: sizes("aria", "ARI"),
-    images: [visuel("aria-1", "La robe Aria portée, haut sans manches en dentelle noire, drapé froncé à l’anneau doré et jupe sirène en satin noir", 1330, 1995)],
+    images: [
+      visuel("aria-1", "La robe Aria portée, haut sans manches en dentelle noire, drapé froncé à l’anneau doré et jupe sirène en satin noir", 1330, 1995),
+      visuel("aria-seule", "La robe Aria en entier sur fond blanc, haut sans manches en dentelle noire, drapé froncé à l’anneau doré et jupe sirène noire froncée", 1024, 1536),
+    ],
     detailImage: visuel("aria-detail", "Détail de la robe Aria : le drapé froncé tenu par un anneau doré sur la dentelle noire", 950, 1425),
     description: [
       "Aria se lit en deux temps. En haut, la dentelle noire, sans manches, traversée d’un drapé froncé qu’un anneau doré vient retenir.",
@@ -180,7 +183,10 @@ export const products: Product[] = [
     leadTimeProvisional: true,
     isNew: true,
     variants: sizes("gaia", "GAI"),
-    images: [visuel("gaia-1", "Le body Gaïa porté, noir à manches longues, encolure bateau et bandes de dentelle florale en biais", 1494, 2240)],
+    images: [
+      visuel("gaia-1", "Le body Gaïa porté, noir à manches longues, encolure bateau et bandes de dentelle florale en biais", 1494, 2240),
+      visuel("gaia-seul", "Le body Gaïa seul sur fond blanc, noir à manches longues, encolure bateau, dentelle à fleurs à l’épaule et à la taille", 1024, 1536),
+    ],
     detailImage: visuel("gaia-detail", "Détail du body Gaïa : une bande de dentelle florale posée en biais", 1030, 1544),
     description: [
       "Gaïa est noir, à manches longues, avec une encolure bateau qui dégage la ligne des épaules.",
@@ -216,10 +222,11 @@ export const products: Product[] = [
     images: [
       visuel("evina-1", "Le top Evina porté, blanc, col en V profond, manches amples et taille froncée", 1024, 1536),
       visuel("evina-noir", "Le top Evina porté, noir, col en V profond, manches amples, avec une jupe en satin noir", 1024, 1536),
+      visuel("evina-seul", "Le top Evina seul sur fond blanc, blanc, col en V profond, manches amples et taille froncée", 1024, 1536),
     ],
     // pastilles blanche et noire sous les tailles (demande du 20/12)
     couleurs: [
-      { teinte: "blanc", photos: ["/media/img/evina-1"] },
+      { teinte: "blanc", photos: ["/media/img/evina-1", "/media/img/evina-seul"] },
       { teinte: "noir", photos: ["/media/img/evina-noir"] },
     ],
     description: [
