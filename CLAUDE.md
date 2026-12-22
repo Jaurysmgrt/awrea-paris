@@ -56,7 +56,7 @@ base, compilation et parcours Playwright doivent être verts.
   18 px sur 32 px, chapeaux 20 px sur 32 px, jamais sous 16 px. Fraunces n'est plus chargée (ses
   fichiers restent dans `public/fonts` pour les e-mails déjà envoyés). Aucune autre police ; la police du logo (Croisan, licence
   personnelle) n'est jamais chargée : le logo vient des fichiers officiels (`content/brand/assets.ts`).
-  Ni faux italique ni faux gras. Seule exception : l'Atelier, outil privé, en police système
+  Ni faux italique ni faux gras. Chiffres droits partout, titres, PDF et e-mails compris (22/12, `DESIGN.md`). Seule exception : l'Atelier, outil privé, en police système
   lisible (choix de la créatrice du 09/11, `DESIGN.md` › Atelier).
 - Langage des maquettes (`ressources-awrea/DA PRÉSENTATION`, référence) étendu à tout le site : champs
   sans cadre soulignés d'un filet, boutons noirs en pilule (`.btn`), pastille
@@ -67,7 +67,7 @@ base, compilation et parcours Playwright doivent être verts.
   n'était pas assez blanc ») : le blanc cassé devient un blanc pur, les noirs et les gris pierre
   restent ; menu toujours blanc sur le film de l'accueil, sous-menus toujours sur le blanc (bande
   comprise, même au-dessus d'une section noire ; mode Nuit inchangé), en « vitrine » depuis le 20/12 (liens
-  à gauche, photos des pièces par prix sous le nom de la collection ; Savoir-faire : ses deux liens seuls au milieu, 21/12 ; un seul fondu ; `DESIGN.md`). Demande du 14/12 (« je veux plus de traits du
+  à gauche, photos des pièces par prix sous le nom de la collection ; « La marque » (ancien « Savoir-faire », 22/12) : À propos, Étapes de confection et Le détail du savoir-faire, seuls au milieu ; un seul fondu ; `DESIGN.md`). Demande du 14/12 (« je veux plus de traits du
   tout ») : aucun filet ni soulignement sur le site public, hors champs à remplir et tableau des délais du Savoir-faire (21/12, « le A ») ; la page en cours,
   le choix en cours et le survol à l'encre, les autres entrées estompées (`--fg-estompe`, 21/12 : « je
   préfère le truc d'avant pour savoir où l'on est ») ; les liens d'une phrase à l'encre en demi-gras, sans trait. L'Atelier garde ses filets.
@@ -83,11 +83,10 @@ base, compilation et parcours Playwright doivent être verts.
   (règle de `styles/base.css`, choix de la créatrice du 27/10/2026) ; jamais de trou entre les mots
   (`components/ui/Justification.tsx` : césure française et anglaise, réglage fin de l'interlettrage,
   fer à gauche pour une colonne de moins de 50 caractères ou un espace de plus de 2 fois l'espace normal),
-  60 à 70 caractères par ligne pour les textes de lecture, sauf ceux des pages `.prose` (pages
-  pratiques et légales, journal), qui remplissent leur colonne sur tablette et ordinateur jusqu'à
-  `--measure-large`, environ 115 caractères (demande du 14/12) (les textes courts centrés, chapeaux,
-  introductions et notes, prennent toute la largeur de la page en lignes équilibrées, demande du
-  06/12 : `--measure-centre`), textes alignés sur le bord de leur titre (contrôlés par
+  textes toujours sur toute la largeur de leur colonne ou de la page, sans limite de caractères par ligne
+  (22/12, « que le texte prenne toute la largeur de la page » : les règles de 60 à 70, 80 et 115 caractères
+  sont supprimées, `--measure: 100%` ; les textes centrés se remplissent d'un bord à l'autre dès la tablette ;
+  les formulaires gardent leur colonne), textes alignés sur le bord de leur titre (contrôlés par
   `tests/e2e/homogeneite.spec.ts`). Titres, chapeaux, notes, boutons, prix et navigation jamais
   justifiés.
 - Luxe discret : un message et un appel à l'action par section, du blanc mesuré (sans grands vides

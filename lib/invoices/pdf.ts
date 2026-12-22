@@ -18,6 +18,7 @@ import { identity } from "@/content/brand/identity";
 import { shop } from "@/content/settings";
 import { brandAssets } from "@/content/brand/assets";
 import { palette } from "@/styles/tokens";
+import { POLICE_PDF } from "@/lib/pdf-polices";
 import { formatDate, formatPrice } from "@/lib/format";
 import { invoiceLayout, type Invoice } from "./calcul";
 
@@ -76,8 +77,8 @@ export async function invoicePdf(inv: Invoice): Promise<Uint8Array> {
   const doc = await PDFDocument.create();
   doc.registerFontkit(fontkit);
   const f = await loadFonts();
-  const display = await doc.embedFont(f.display, { subset: true });
-  const body = await doc.embedFont(f.text, { subset: true });
+  const display = await doc.embedFont(f.display, POLICE_PDF);
+  const body = await doc.embedFont(f.text, POLICE_PDF);
   const logo = await embedLogo(doc);
   const title = `${inv.kind === "facture" ? "Facture" : "Avoir"} ${inv.number}`;
   doc.setTitle(`${title} · ${identity.name}`);

@@ -230,13 +230,19 @@
   .t-left {
     text-align: left;
   }
-  /* texte centré : toute la largeur de la page, en lignes équilibrées (demande du 06/12) */
+  /* texte centré : toute la largeur de la page (demande du 06/12) ; lignes équilibrées sur téléphone,
+     remplies d'un bord à l'autre dès la tablette (22/12) */
   p.t-center {
-    max-width: var(--measure-centre);
+    max-width: var(--measure);
     text-align: center;
     text-wrap: balance;
     hyphens: manual;
     margin-inline: auto;
+  }
+  @media (min-width: 48rem) {
+    p.t-center {
+      text-wrap: pretty;
+    }
   }
 
   .eyebrow {
@@ -255,14 +261,6 @@
   /* texte courant : la police des textes, sur la mesure de lecture */
   .prose > * + * {
     margin-top: var(--space-paragraph);
-  }
-  /* sur tablette et ordinateur, les paragraphes de lecture remplissent leur colonne, du bord de
-     leur titre au bord de leurs tableaux, jusqu'à --measure-large (14/12) ; sur téléphone, la
-     colonne est déjà toute la largeur de l'écran */
-  @media (min-width: 48rem) {
-    .prose p:where(:not(.t-center, .t-label, .eyebrow, .price, .badge, .t-h1, .t-h2, .t-h3, .t-h4, .t-display, .t-giant)) {
-      max-width: var(--measure-large);
-    }
   }
   .prose h2 {
     font-size: var(--text-step-3);

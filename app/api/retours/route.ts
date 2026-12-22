@@ -41,7 +41,7 @@ export async function POST(req: Request) {
       const v = p?.variants.find((x) => x.size === it.exchangeSize);
       if (!v || it.exchangeSize === line.size) return NextResponse.json({ error: `La taille demandée pour ${line.title} n’est pas disponible : choisissez le remboursement ou une autre taille.` }, { status: 409 });
     }
-    items.push({ handle: line.handle, title: line.title, size: line.size as Size, unitPrice: line.unitPrice, reason: it.reason, wish: it.wish, exchangeSize: it.wish === "echange" ? it.exchangeSize : undefined });
+    items.push({ handle: line.handle, title: line.title, size: line.size as Size, ...(line.color ? { color: line.color } : {}), unitPrice: line.unitPrice, reason: it.reason, wish: it.wish, exchangeSize: it.wish === "echange" ? it.exchangeSize : undefined });
   }
   const r = await submitReturn(order, items, d.comment);
   return NextResponse.json({ ok: true, id: r.id, labelPending: Boolean(r.labelPending) });

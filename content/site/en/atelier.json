@@ -1,75 +1,109 @@
 {
   "seo": {
-    "title": "The Atelier, pieces made to order | Awrea Paris",
+    "title": "Savoir-faire, lace, draping and gilding | Awrea Paris",
     "description": "Awrea Paris pieces are made to order, in the hands of French artisans, with care for their working conditions and for the environment. There is no stock."
   },
-  "titre": "The Atelier",
+  "titre": "Savoir-faire in detail",
   "chapeau": "An Awrea piece begins on the day you order it. It takes shape in your size, in the hands of French artisans.",
-  "chapitres": [
+  "gestes": [
     {
-      "titre": "Nothing is made in advance",
-      "citation": {
-        "officiel": true,
-        "texte": "Each piece is made to order, far from the logic of mass production."
-      },
-      "texte": "Your order sets the atelier to work. The piece is cut and assembled in your size, then sent to you.",
-      "image": {
-        "src": "/media/img/aura-detail",
-        "alt": "The Aura bodysuit up close, black lace sequinned with gold and black draping knotted at the bust",
-        "width": 990,
-        "height": 1486,
-        "provisoire": true
-      }
+      "titre": "Lace",
+      "texte": "Floral at the waist of the Odessa dress, set on the bias across the Gaïa bodysuit. It sits where the eye comes to rest.",
+      "images": [
+        {
+          "src": "/media/img/odessa-detail",
+          "alt": "The Odessa dress up close, black bustier with straps and a black lace waist",
+          "width": 990,
+          "height": 1486,
+          "focal": {
+            "x": 50,
+            "y": 62
+          },
+          "provisoire": true
+        },
+        {
+          "src": "/media/img/atelier-5",
+          "alt": "Ivory lace and a pair of scissors on the atelier table",
+          "width": 1200,
+          "height": 1500,
+          "focal": {
+            "x": 90,
+            "y": 45
+          }
+        }
+      ]
     },
     {
-      "titre": "French hands",
-      "citation": {
+      "titre": "Draping",
+      "texte": "The fabric knots at the bust of the Aura bodysuit. On the Aria dress, it gathers around a gold ring.",
+      "images": [
+        {
+          "src": "/media/img/aura-detail",
+          "alt": "The Aura bodysuit up close, black lace sequinned with gold and black draping knotted at the bust",
+          "width": 990,
+          "height": 1486,
+          "focal": {
+            "x": 50,
+            "y": 42
+          },
+          "provisoire": true
+        }
+      ]
+    },
+    {
+      "titre": "Gilding",
+      "texte": "Black and gold lace on the bust of the Sienna dress, sequins in the lace of the Aura bodysuit. Gold comes in touches and catches the light.",
+      "images": [
+        {
+          "src": "/media/img/sienna-detail",
+          "alt": "The Sienna dress up close, black and gold lace at the high neck, the waist gathered to a point",
+          "width": 990,
+          "height": 1487,
+          "focal": {
+            "x": 50,
+            "y": 45
+          },
+          "provisoire": true
+        },
+        {
+          "src": "/media/img/aria-detail",
+          "alt": "The Aria dress up close, gathered draping held by a gold ring over black lace",
+          "width": 950,
+          "height": 1425,
+          "focal": {
+            "x": 50,
+            "y": 60
+          },
+          "provisoire": true
+        }
+      ]
+    }
+  ],
+  "mains": {
+    "titre": "French hands",
+    "citations": [
+      {
         "officiel": true,
         "texte": "Our designs come to life in the hands of French artisans, guardians of a precious savoir-faire."
       },
-      "texte": "Lace, draping and the gleam of gilding call for steady hands: those of the artisans who make each piece.",
-      "image": {
-        "src": "/media/img/sienna-detail",
-        "alt": "The Sienna dress up close, black and gold lace at the high neck, the waist gathered to a point",
-        "width": 990,
-        "height": 1487,
-        "provisoire": true
-      }
-    },
-    {
-      "titre": "Time to do it well",
-      "citation": {
+      {
         "officiel": true,
         "texte": "We give essential attention to working conditions and to the recognition of these crafts, convinced that the beauty of a piece is also born of the ethics that accompany it."
-      },
-      "texte": "The weeks between your order and its dispatch are the weeks of making. They give the artisans time to do things well.",
-      "image": {
-        "src": "/media/img/odessa-detail",
-        "alt": "The Odessa dress up close, black bustier with straps and a black lace waist",
-        "width": 990,
-        "height": 1486,
-        "provisoire": true
       }
-    },
-    {
-      "titre": "Only what is desired",
-      "citation": {
-        "officiel": true,
-        "texte": "This choice lies at the heart of our vision: to produce only what is desired, with awareness and respect for the environment. There is no stock, only creations designed for the person who wears them."
-      },
-      "texte": "The Maison only makes the pieces that are ordered: nothing is produced in excess.",
-      "image": {
-        "src": "/media/img/gaia-detail",
-        "alt": "The Gaïa bodysuit up close, black jersey with bands of black lace set on the bias",
-        "width": 1030,
-        "height": 1544,
-        "provisoire": true
-      }
+    ],
+    "image": {
+      "src": "/media/img/atelier-1",
+      "alt": "Two hands pin a black fabric along a dressmaker’s tape measure",
+      "width": 1200,
+      "height": 800
     }
-  ],
-  "fin": {
-    "titre": "Your piece, step by step",
-    "texte": "From order to delivery, every step of the making can be followed in your account.",
+  },
+  "vision": {
+    "titre": "Only what is desired",
+    "citation": {
+      "officiel": true,
+      "texte": "This choice lies at the heart of our vision: to produce only what is desired, with awareness and respect for the environment. There is no stock, only creations designed for the person who wears them."
+    },
     "cta": {
       "label": "See the steps",
       "href": "/sur-commande"

@@ -6,12 +6,13 @@
  */
 import { fill } from "@/lib/edition/fill";
 import { formatDate } from "@/lib/format";
+import { tailleDuCertificat, type CouleursTexts } from "@/lib/commerce/couleurs";
 import type { PublicCertificate } from "@/lib/certificates";
 import type { Locale } from "@/lib/i18n/routing";
 
 export type CertificatTexts = typeof import("@/content/site/fr/certificat.json");
 
-export function CertificateSheet({ c, qr, word, claimCode, t, locale = "fr" }: { c: PublicCertificate; qr: string; word: string; claimCode?: string | null; t: CertificatTexts; locale?: Locale }) {
+export function CertificateSheet({ c, qr, word, claimCode, t, couleurs, locale = "fr" }: { c: PublicCertificate; qr: string; word: string; claimCode?: string | null; t: CertificatTexts; couleurs?: CouleursTexts; locale?: Locale }) {
   const [no, numero] = c.creation ? fill(t.creation, { numero: "\u0000" }).split("\u0000") : [];
   return (
     <article className="certificate certificate--sheet" aria-labelledby={`certificat-${c.serial}`}>
@@ -37,7 +38,7 @@ export function CertificateSheet({ c, qr, word, claimCode, t, locale = "fr" }: {
         {c.size ? (
           <div>
             <dt className="t-label">{t.faits.taille}</dt>
-            <dd className="t-body">{c.size}</dd>
+            <dd className="t-body">{tailleDuCertificat(c.size, couleurs)}</dd>
           </div>
         ) : null}
         {/* composition inconnue tant que la Maison ne l'a pas donnée : rien n'est inventé */}

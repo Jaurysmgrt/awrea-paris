@@ -25,12 +25,12 @@
     "chemin": "/"
   },
   "la-maison": {
-    "label": "La Maison",
+    "label": "À propos",
     "kind": "page",
     "chemin": "/la-maison"
   },
   "atelier": {
-    "label": "L’Atelier",
+    "label": "Le détail du savoir-faire",
     "kind": "page",
     "chemin": "/atelier"
   },

@@ -1,16 +1,16 @@
 {
   "seo": {
-    "title": "The Maison, the story of Awrea Paris | Awrea Paris",
+    "title": "About Awrea Paris, the story of the Maison",
     "description": "The story of Awrea Paris: a fascination with contrasts, lace and draping, then the strength of gilding. Delicacy meets strength."
   },
-  "titre": "The Maison",
+  "titre": "About",
   "portrait": {
-    "src": "/media/img/creatrice-portrait",
-    "alt": "Black and white portrait of the Awrea Paris designer, seated, in a long-sleeved black lace top, her gaze turned to the side",
-    "width": 657,
-    "height": 986
+    "src": "/media/img/creatrice-portrait-2",
+    "alt": "Black and white portrait of the designer of Awrea Paris, seated, in a black lace top, looking at the camera",
+    "width": 1600,
+    "height": 2400
   },
-  "legende": "The designer of Awrea Paris.",
+  "legende": "Léane Soubrier, designer of Awrea Paris.",
   "prononciation": "Awrea is pronounced “Orea”.",
   "apropos": {
     "officiel": true,
@@ -18,19 +18,66 @@
       "Delicacy meets strength.",
       "Elegance becomes a signature."
     ],
-    "paragraphes": [
-      "Awrea Paris was born of a fascination with contrasts, with the duality that gives femininity all its singularity: softness and power, delicacy and daring, subtlety and brilliance. At the heart of our collections, lace and draping shape a delicate and sculptural femininity. Materials reveal themselves with finesse, lines follow the body, volumes take shape with fluidity. Every detail evokes an almost instinctive elegance, a balance between sensuality and sophistication.",
-      "Then comes the gilding. Precious, luminous and bold, it brings a new strength to the silhouettes. It catches the light, underlines the details and makes its presence felt. More than an ornament, it becomes a signature: the expression of a femininity that is not afraid to be noticed, to take up space and to assert its character.",
-      "It is in this meeting between the finesse of materials and the power of gold that the identity of Awrea Paris is born. An aesthetic where softness never excludes strength, where delicacy becomes daring and where each creation plays on the balance between sensuality, character and refinement. We imagine pieces for women who embrace their contrasts, who know how to be soft without giving up their power, delicate without losing their daring. Women who do not simply seek to be noticed, but to leave an impression, a presence, a memory.",
-      "Awrea Paris does not follow a conventional vision of elegance. It offers a singular interpretation of it, sculptural and luminous, where every material, every drape and every gleam of gold contributes to one and the same vision."
-    ]
+    "ouverture": "Awrea Paris was born of a fascination with contrasts, with the duality that gives femininity all its singularity: softness and power, delicacy and daring, subtlety and brilliance.",
+    "moments": [
+      {
+        "phrase": "At the heart of our collections, lace and draping shape a delicate and sculptural femininity.",
+        "texte": [
+          "Materials reveal themselves with finesse, lines follow the body, volumes take shape with fluidity. Every detail evokes an almost instinctive elegance, a balance between sensuality and sophistication."
+        ],
+        "images": [
+          {
+            "src": "/media/img/maison-portant",
+            "alt": "The collection on its rail in front of a curtain of lights, the Aura bodysuit in glittering lace at the front",
+            "width": 2400,
+            "height": 1600
+          }
+        ]
+      },
+      {
+        "phrase": "Then comes the gilding.",
+        "texte": [
+          "Precious, luminous and bold, it brings a new strength to the silhouettes. It catches the light, underlines the details and makes its presence felt. More than an ornament, it becomes a signature: the expression of a femininity that is not afraid to be noticed, to take up space and to assert its character.",
+          "It is in this meeting between the finesse of materials and the power of gold that the identity of Awrea Paris is born. An aesthetic where softness never excludes strength, where delicacy becomes daring and where each creation plays on the balance between sensuality, character and refinement."
+        ],
+        "images": [
+          {
+            "src": "/media/img/maison-or",
+            "alt": "The designer, in profile, chooses a piece from the rail; at the front, black and gold lace catches the light",
+            "width": 1352,
+            "height": 1803
+          },
+          {
+            "src": "/media/img/maison-aura",
+            "alt": "The Aura bodysuit held up in front of a clothes rail, glittering lace and black draping knotted at the bust",
+            "width": 2400,
+            "height": 1599,
+            "focal": {
+              "x": 78,
+              "y": 50
+            }
+          }
+        ]
+      },
+      {
+        "phrase": "We imagine pieces for women who embrace their contrasts, who know how to be soft without giving up their power, delicate without losing their daring.",
+        "texte": [
+          "Women who do not simply seek to be noticed, but to leave an impression, a presence, a memory."
+        ],
+        "images": [
+          {
+            "src": "/media/img/maison-choix",
+            "alt": "The designer holds up a black dress in front of the collection rail and looks at it",
+            "width": 2400,
+            "height": 1320
+          }
+        ]
+      }
+    ],
+    "fin": "Awrea Paris does not follow a conventional vision of elegance. It offers a singular interpretation of it, sculptural and luminous, where every material, every drape and every gleam of gold contributes to one and the same vision."
   },
   "suite": {
-    "titre": "The atelier",
-    "texte": "Each Awrea piece is made to order, once your order is placed, in the hands of French artisans.",
-    "cta": {
-      "label": "Step into the atelier",
-      "href": "/atelier"
-    }
+    "label": "See the savoir-faire in detail",
+    "href": "/atelier"
   }
 }

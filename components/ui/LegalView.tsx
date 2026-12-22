@@ -48,10 +48,8 @@ function CookieTable({ t }: { t: JuridiqueTexts["cookies"] }) {
               <thead>
                 <tr>
                   <th scope="col">{t.nom}</th>
-                  <th scope="col">{t.fournisseur}</th>
                   <th scope="col">{t.finalite}</th>
                   <th scope="col">{t.duree}</th>
-                  <th scope="col">{t.nature}</th>
                 </tr>
               </thead>
               <tbody>
@@ -59,11 +57,12 @@ function CookieTable({ t }: { t: JuridiqueTexts["cookies"] }) {
                   <tr key={c.name}>
                     <th scope="row">
                       <code>{c.name}</code>
+                      <span className="t-note">
+                        {c.provider}, {c.kind}
+                      </span>
                     </th>
-                    <td data-label={t.fournisseur}>{c.provider}</td>
                     <td data-label={t.finalite}>{c.purpose}</td>
                     <td data-label={t.duree}>{c.duration}</td>
-                    <td data-label={t.nature}>{c.kind}</td>
                   </tr>
                 ))}
               </tbody>
@@ -156,29 +155,37 @@ function Block({ block, t }: { block: LegalBlock; t: JuridiqueTexts }) {
     );
   }
   if ("table" in block) {
+    const { caption, head, rows, sous } = block.table;
     return (
       <div className="table-scroll legal__table">
         <table className="table">
-          <caption className="sr-only">{block.table.caption}</caption>
+          <caption className="sr-only">{caption}</caption>
           <thead>
             <tr>
-              {block.table.head.map((h, i) => (
-                <th key={i} scope="col">
-                  {h}
-                </th>
-              ))}
+              {head.map((h, i) =>
+                i === sous ? null : (
+                  <th key={i} scope="col">
+                    {h}
+                  </th>
+                ),
+              )}
             </tr>
           </thead>
           <tbody>
-            {block.table.rows.map((row, i) => (
+            {rows.map((row, i) => (
               <tr key={i}>
                 {row.map((cell, j) =>
-                  j === 0 ? (
+                  j === sous ? null : j === 0 ? (
                     <th key={j} scope="row">
                       <LegalText text={cell} />
+                      {sous ? (
+                        <span className="t-note">
+                          {head[sous]} : <LegalText text={row[sous]} />
+                        </span>
+                      ) : null}
                     </th>
                   ) : (
-                    <td key={j} data-label={block.table.head[j]}>
+                    <td key={j} data-label={head[j]}>
                       <LegalText text={cell} />
                     </td>
                   ),

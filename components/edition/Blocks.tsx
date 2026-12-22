@@ -73,7 +73,7 @@ async function Bloc({ b, first }: { b: Block; first: boolean }) {
     }
     case "citation":
       return (
-        <figure className="bloc container-prose bloc-citation t-center">
+        <figure className="bloc container bloc-citation t-center">
           <blockquote className="t-display bloc-citation__texte">« {text(b.citation)} »</blockquote>
           {text(b.auteur) ? <figcaption className="t-label">{text(b.auteur)}</figcaption> : null}
         </figure>
@@ -133,7 +133,7 @@ async function Bloc({ b, first }: { b: Block; first: boolean }) {
     case "appel": {
       const cta = lien(b.cta);
       return (
-        <div className="bloc container-text bloc-appel stack-m t-center">
+        <div className="bloc container bloc-appel stack-m t-center">
           <Title value={b.titre} first={first} />
           <Paragraphes value={b.texte} className="t-lead t-center" />
           {cta ? (
@@ -146,7 +146,7 @@ async function Bloc({ b, first }: { b: Block; first: boolean }) {
     }
     case "texte":
       return (
-        <div className="bloc container-prose bloc-texte stack-m">
+        <div className="bloc container bloc-texte stack-m">
           {text(b.surtitre) ? <p className="eyebrow">{text(b.surtitre)}</p> : null}
           <Title value={b.titre} first={first} />
           <Paragraphes value={b.texte} />

@@ -144,7 +144,7 @@ export default async function ClientesPage({ searchParams }: { searchParams: Pro
                         {[c.firstName, c.lastName].filter(Boolean).join(" ") || "Nom inconnu"}
                       </Link>
                       <br />
-                      <span className="t-note table__mail">{c.email}</span>
+                      <span className="t-note table__mail">{c.email.split("@")[0]}<wbr />@{c.email.split("@").slice(1).join("@")}</span>
                     </th>
                     <td role="cell" data-titre="Catégorie">
                       <span className="status status--info">{LIBELLE_CATEGORIE[categorieActivite(c, maintenant)]}</span>

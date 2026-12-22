@@ -62,7 +62,7 @@ export async function POST(req: Request) {
       if (!session) return;
       await saveCartSnapshot(
         session,
-        cart.lines.map((l) => ({ handle: l.productHandle, title: l.title, size: l.size, quantity: l.quantity, unitPrice: l.unitPrice })),
+        cart.lines.map((l) => ({ handle: l.productHandle, title: l.title, size: l.size, ...(l.color ? { color: l.color } : {}), quantity: l.quantity, unitPrice: l.unitPrice })),
         cart.subtotal,
       ).catch((e) => console.error("[cart] relance", e));
     });

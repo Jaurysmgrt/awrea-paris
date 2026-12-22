@@ -303,21 +303,10 @@
   --space-paragraph: var(--spacing-line); /* entre deux paragraphes : une ligne, 32 */
   --space-block: 2rem; /* entre deux blocs d'une section : 32 → 48 → 64 */
   --space-section: var(--space-block); /* au-dessus et au-dessous de chaque section */
-  /* mesure du texte courant : 60 à 70 caractères, relative à la taille du texte (522 px à 18 px,
-     580 px pour un chapeau à 20 px). Chasse moyenne d'un texte français du site (mesurée le 24/11
-     sur la page Livraison et retours, les CGV, La Maison et la FAQ) : 0,453 em en Mulish, soit
-     64 caractères. */
-  --measure: 29em;
-  /* textes courts centrés (chapeaux, introductions, notes) : toute la largeur de la page, lignes
-     équilibrées (demande du 06/12 : « que le texte remplisse la largeur de la page ») ; les longs
-     textes de lecture gardent --measure */
-  --measure-centre: 100%;
-  /* textes de lecture des pages .prose (pages pratiques et légales, journal, suivi…) sur tablette et
-     ordinateur : ils remplissent leur colonne au lieu de former un petit bloc à côté d'un grand vide
-     (demande du 14/12 : « que le texte prenne toute la page »), jusqu'à 52 em, environ 115
-     caractères ; au-delà, sur les très grands écrans, la ligne s'arrête pour que l'œil retrouve sans
-     peine le début de la suivante (l'interlignage de 32 px garde ces lignes confortables) */
-  --measure-large: 52em;
+  /* largeur des textes (22/12, demande de la créatrice : « que le texte prenne toute la largeur de la
+     page ») : aucune limite, un texte va toujours d'un bord à l'autre de sa colonne ou de la page. Les
+     règles d'avant (29 em, 52 em, 36 em) sont supprimées ; l'Atelier garde sa mesure (styles/admin.css) */
+  --measure: 100%;
 
   /* pastilles des couleurs d'une pièce (fiche, 20/12) : la couleur du tissu, jamais une couleur de
      l'interface ; tirées des quatre couleurs de la Maison, l'ivoire est un mélange du blanc et du

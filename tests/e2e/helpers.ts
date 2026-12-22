@@ -64,8 +64,8 @@ export function readStore(): Record<string, unknown> {
 }
 
 /** Boîte d'envoi simulée du mode démonstration. */
-export function outbox(): { to: string; subject: string; text: string }[] {
-  return (readStore()["email:outbox"] as { to: string; subject: string; text: string }[] | undefined) ?? [];
+export function outbox(): { to: string; subject: string; text: string; html: string }[] {
+  return (readStore()["email:outbox"] as { to: string; subject: string; text: string; html: string }[] | undefined) ?? [];
 }
 
 /**

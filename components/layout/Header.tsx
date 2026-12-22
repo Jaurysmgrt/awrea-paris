@@ -1,6 +1,7 @@
 /**
  * En-tête du site (maquette EN-TÊTE DU SITE) : logo entier centré, navigation centrée dessous,
- * cinq entrées au plus (Accueil, Savoir-faire, Collections, Contact, Mon Panier), aucune bannière.
+ * cinq entrées au plus (Accueil, La marque, Collections, Contact), aucune bannière. « La marque »
+ * réunit depuis le 22/12 À propos, Étapes de confection et Le détail du savoir-faire.
  * Composant serveur : il lit les entrées dans le document « navigation »
  * (content/site/fr/navigation.json, modifiable dans l'éditeur Édition) et les confie à la barre
  * interactive (HeaderBar, components/layout/Menu.tsx).

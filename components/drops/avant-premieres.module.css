@@ -56,8 +56,6 @@
 }
 .texte {
   width: 100%;
-  max-width: var(--container-text);
-  margin-inline: auto;
 }
 .texte > * + * {
   margin-top: var(--space-paragraph);

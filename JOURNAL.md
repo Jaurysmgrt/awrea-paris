@@ -1288,3 +1288,35 @@ couverts par des tests (`tests/unit/rapprochement.test.ts`, règles du rapproche
 - Base clientes Supabase (21/12, « on peut connecter Supabase », « on est d’accord que c’est gratuit ») : projet gratuit « awrea-paris » créé dans son compte (Paris), les trois migrations passées sur cette base neuve, plus un durcissement relevé par l’analyse de sécurité de Supabase (la fonction de création des profils n’est plus appelable par l’API) et le dossier public « medias » des photos de l’Atelier. Les deux clés publiques sont posées dans Vercel ; le site reste en démonstration tant que la créatrice n’y a pas mis elle-même la clé secrète. Les e-mails attendent un nom de domaine vérifié (Resend).
 - E-mails en mode essai (21/12, « j’ai pas de nom de domaine encore mais on peut pas déjà connecter tout ça pour faire des tests ») : avec Resend et l’adresse d’essai `onboarding@resend.dev`, seuls les essais de l’Atelier partent (éditeur, lettre, parcours) ; les e-mails aux clientes et les alertes restent gardés dans E-mails › Envoyés, jamais refusés au milieu d’une commande ; un essai refusé par Resend le dit en clair ; Réglages › Connexions affiche « En mode essai » (`lib/email/mode-essai.ts`, `tests/unit/mode-essai.test.ts`).
 - Atelier › E-mails plus logique (21/12, « rends ça plus logique avec les mêmes fonctionnalités, je trouve ça pas forcément intuitif ») : onglets dans l’ordre de ce qu’elle fait (La lettre, Automatiques, Parcours, puis Inscrites et Envoyés) ; sous les onglets, la même ligne partout dit si les e-mails partent (branché, mode essai, pas encore branché) ; les e-mails automatiques en listes rangées par moment, dans l’ordre où une cliente les reçoit (la commande étape par étape, après la livraison, inscriptions et demandes), ceux des rendez-vous repliés en fin de page, « Textes communs » devenu « Le bas de tous vos e-mails » ; parcours : vos parcours et les modèles d’abord, l’accord d’envoi ensuite ; l’éditeur ramène à l’onglet d’où vient l’e-mail ; Envoyés dit pour chaque e-mail s’il est parti ou gardé ; le logo s’affiche dans l’aperçu de la lettre. Mêmes fonctions, aucune retirée.
+- Vérification complète et chiffres droits (22/12, « fais une vérification de tout sans publier », puis, sur « AW-1041 », « cette typo pour les chiffres elle est pas lisible et pas belle ») : les chiffres des titres, des certificats, des factures, avoirs et bordereaux et des titres d’e-mails sont droits, à la hauteur des capitales, dans la même police (`styles/base.css`, `lib/pdf-polices.ts`). Défauts trouvés et corrigés, chacun avec son test : le titre et le numéro des factures et avoirs étaient illisibles depuis le 07/12 (« ctu 6 »), la police italique des PDF est réenregistrée ; la couleur choisie se perdait après la commande (e-mail, suivi, facture, confection, retour, avoir, certificat, panier abandonné) et suit maintenant la pièce, sans jamais rembourser deux fois ; la tâche de nuit de relecture des brouillons échouait en ligne depuis fin octobre (une liste lue comme une valeur) ; dans l’e-mail « Commande reçue », la livraison et le total s’alignent sur les prix ; sur téléphone, une pièce à une seule photo la montre en pleine largeur, sans compteur ; une alerte de sécurité d’une bibliothèque est levée. Dans l’Atelier, les tableaux des factures (sans colonnes de TVA en franchise) et des certificats tiennent en entier sur un ordinateur portable, et l’en-tête du téléphone ne s’étire plus sur les pages courtes. Rien n’est publié sans son accord.
+
+## Articles et pages légales lisibles (22/12, demande de la créatrice : « c'est pas lisible »)
+- Conditions générales de vente (fr, en) : les pavés (jusqu'à 2 361 caractères) découpés en paragraphes courts, douze
+  petits titres ajoutés aux articles 3, 5 et 7 ; aucun mot du contrat changé (vérifié par comparaison), version inchangée.
+- Colonne de 36 em au fer à gauche, titres de rubrique plus petits et plus proches de leur texte, sommaire court sur téléphone.
+- Tableaux des données personnelles et des cookies à trois colonnes : plus de nom coupé (« AWREA_CONSEN T »).
+- Articles du journal : texte de 20 px, titre et texte sur le même bord, photo entière à l'écran, trois photos plus grandes ;
+  page Journal : deux articles côte à côte, sans vide.
+- Faits remis à jour : mention « visuel provisoire » retirée de la page Propriété intellectuelle (elle n'existe plus depuis
+  le 19/12), base clientes hébergée à Paris (région relevée dans Supabase), top Evina plus annoncé « tout en blanc ».
+
+## Le détail du savoir-faire, autour des trois gestes (22/12, avis demandé par la créatrice, proposition)
+- La page /atelier répétait quatre fois la même idée avec la même mise en page et sans montrer un seul geste. Elle suit
+  désormais la dentelle, le drapé et la dorure : de grandes photos de près, un titre, deux phrases. Puis les artisans
+  français et la vision de la Maison, avec les phrases officielles, et le bouton vers les étapes.
+- Elle porte le nom du menu, « Le détail du savoir-faire », au lieu de « L’Atelier ».
+
+## Textes sur toute la largeur et page À propos (22/12, demandes de la créatrice)
+- « Supprimer une règle pour qu'à chaque fois le texte prenne toute la largeur de la page » : les limites de largeur (29, 36
+  et 52 em) sont retirées de tout le site public ; le contrôle automatique vérifie désormais que chaque texte remplit sa
+  colonne. Les pages légales et les articles redeviennent justifiés sur tablette et ordinateur (choix du 27/10).
+- Page À propos : le texte officiel, mot pour mot, en trois moments (la dentelle et le drapé, la dorure, les femmes),
+  chacun avec ses photos ; la devise sur deux lignes, le portrait visible dès le premier écran ; cinq vraies photos
+  envoyées par la créatrice, dont un nouveau portrait net (plus aucune photo provisoire sur cette page, photographe non cité à sa
+  demande) ; son nom en légende ; même nom dans la page et dans le menu du bas.
+- Menu : l'entrée « Savoir-faire » devient « La marque » (nom choisi par la créatrice) et réunit À propos, Étapes de
+  confection et Le détail du savoir-faire ; « The brand » en anglais.
+- Crédit photo : la créatrice ne souhaite pas citer le photographe ; le champ « à compléter » disparaît des mentions légales, qui
+  précisent que les photos de la page À propos sont de vraies photographies.
+- Atelier : sur un ordinateur dont la police système est large, le tableau des certificats dépassait de 4 px (contrôle du 22/12) et la
+  liste des clientes cachait la colonne « Lettre » ; le numéro de commande passe sous la pièce, l'adresse e-mail se coupe avant le @.

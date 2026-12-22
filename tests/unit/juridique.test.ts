@@ -9,7 +9,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { legalFields } from "@/content/legal/fields";
 import { legalPages } from "@/content/fr/legal";
 import { identity } from "@/content/brand/identity";
-import { anchorsOf, fromDoc, fromPage, type LegalDocContent } from "@/lib/legal/doc";
+import { anchorsOf, fromDoc, fromPage, withToc, type LegalDocContent } from "@/lib/legal/doc";
 
 const doc = (name: string, lang = "fr") => JSON.parse(readFileSync(new URL(`../../content/site/${lang}/${name}.json`, import.meta.url), "utf8")) as LegalDocContent;
 const cgv = doc("cgv");
@@ -88,6 +88,15 @@ test("CGV : listes en vraies listes, aucune puce tapée dans le texte", () => {
     [2, 2, 7],
   );
   for (const t of texts(cgv.sections)) assert.doesNotMatch(t, /^\s*[-–—•]\s/, t);
+});
+
+test("CGV lisibles (22/12) : aucun pavé, un petit titre par idée, sommaire court, même découpe en anglais", () => {
+  const forme = (d: LegalDocContent) => d.sections.map((s) => s.blocs.map((b) => Object.keys(b)[0]));
+  assert.deepEqual(forme(cgvEn), forme(cgv));
+  for (const d of [cgv, cgvEn]) for (const s of d.sections) for (const b of s.blocs) if ("texte" in b) assert.ok(b.texte.length <= 520, `${s.id} : paragraphe de ${b.texte.length} caractères`);
+  // les petits titres qui aident à lire un article n'allongent pas le sommaire
+  const { toc } = withToc(fromDoc(cgv, "/cgv"));
+  assert.deepEqual(toc.filter((s) => s.subs.length).map((s) => s.id), ["garanties", "donnees"]);
 });
 
 test("CGV et mentions légales : typographie française (apostrophes, guillemets, espaces insécables)", () => {
@@ -193,7 +202,7 @@ test("registre légal : informations réelles reportées, rien d’inventé pour
   assert.equal(identity.foundingLocation, "");
   assert.doesNotMatch(JSON.stringify(legalFields), /Croissy|Déroulède/);
   // pas encore connus : à compléter, jamais devinés
-  for (const k of ["siege", "mediateur", "creditsPhotos"] as const) assert.equal(legalFields[k].value, "", k);
+  for (const k of ["siege", "mediateur"] as const) assert.equal(legalFields[k].value, "", k);
   // réponses de la créatrice du 12/11 : marque déposée à l'INPI, code APE et franchise confirmés
   assert.equal(legalFields.marque.value, "5225836");
   assert.match(legalFields.marque.label, /INPI/);

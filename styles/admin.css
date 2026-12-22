@@ -119,6 +119,13 @@
     grid-template-columns: minmax(0, 1fr);
     background: var(--color-ivory);
   }
+  /* téléphone et tablette : l'en-tête garde sa hauteur ; sur une page courte (Rapports, Instagram), il
+     s'étirait pour remplir l'écran (22/12) */
+  @media (max-width: 63.99rem) {
+    .admin {
+      grid-template-rows: auto 1fr;
+    }
+  }
   @media (min-width: 64rem) {
     .admin {
       grid-template-columns: minmax(var(--container-sidebar-min), var(--container-sidebar)) minmax(0, 1fr);
@@ -832,13 +839,23 @@
   .table--commandes .table__nombre {
     white-space: nowrap;
   }
-  .table--commandes .table__mail {
+  .table .table__mail {
     overflow-wrap: anywhere;
   }
   .table--commandes .status {
     white-space: normal;
     line-height: var(--leading-label);
     margin-block-end: var(--spacing-3xs);
+  }
+  /* liste des clientes : tient en entier sur un ordinateur portable, quelle que soit la police du
+     système (22/12) ; la date et l'adresse passent à la ligne plutôt que de sortir de l'écran */
+  .table--clientes .table__date {
+    white-space: normal;
+  }
+  @media (min-width: 48rem) {
+    .table--clientes tr > :first-child {
+      width: 30%;
+    }
   }
   /* sur téléphone, chaque commande devient une carte : plus de tableau qui défile de côté */
   @media (max-width: 47.99rem) {

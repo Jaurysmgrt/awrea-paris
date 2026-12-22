@@ -24,11 +24,15 @@ CONTACT, NEWSLETTER), étendu à toutes les pages.
 
 - Titres en Cormorant Garamond depuis le 07/12/2026 (demande : Fraunces « un peu manuscrite ça fait
   bizarre ») : deux faces statiques tirées de la police variable de Google Fonts (graisse 300 droite,
-  graisse 400 italique), réduites aux alphabets latins, chiffres alignés compris (`lnum`, posé sur le
-  « 10 % » de la fenêtre privilège : les chiffres elzéviriens par défaut font lire « IO »).
+  graisse 400 italique), réduites aux alphabets latins, chiffres droits compris (`lnum`).
   Cormorant a des capitales plus petites que Fraunces (0,625 em contre 0,7) : `size-adjust: 112%`
   (`app/fonts.ts`) garde l'échelle des titres sans toucher aux tokens ; ses accents hauts sont
   dessinés ainsi. Approche `--tracking-display` à 0 (Cormorant est déjà serrée).
+- **Chiffres droits partout** (demande du 22/12/2026, sur « AW-1041 » : « pas lisible et pas belle ») :
+  tous à la hauteur des capitales, dans la même police. Ceux d'origine de Cormorant montent et
+  descendent, le 1 s'y lit comme un I. Réglage unique du site dans `styles/base.css`
+  (`font-variant-numeric: lining-nums` sur `body`), des PDF dans `lib/pdf-polices.ts`, des titres des
+  e-mails dans `lib/email/render.ts` et `templates.ts`.
 - Cormorant Garamond et Mulish chargées par `next/font/local` (`app/fonts.ts`) : les familles
   s'appellent `cormorant` et `mulish` dans le CSS ; aucun appel extérieur ; licences OFL jointes. Toutes deux
   préchargées : chaque page les emploie, sur tous les appareils. Mulish garde son sous-ensemble latin
@@ -101,17 +105,17 @@ l'œil sur les captures de la page Livraison et retours, de la fiche et de l'acc
   libre, h1 à h4 sans classe) arrondissent leur rapport au multiple de 8 px supérieur ; les titres
   du design system utilisent les `--lh-step-*` de leur palier.
 
-- Mesure : `--measure: 29em`, soit 64 caractères de Mulish (chasse moyenne des textes français du
-  site, mesurée le 24/11 : 0,453 em) ; `--container-text: 31rem` (496 px, 61 caractères). L'Atelier garde sa mesure (24,5 em). Corps de texte (`p.t-body`, textes
-  des pages `.prose`) justifiés sur tablette et ordinateur, avec césure automatique et dernière ligne
-  au fer à gauche ; alignés à gauche sur téléphone (choix de la créatrice du 27/10/2026). Chapeaux,
-  notes, textes centrés et lignes courtes (`.t-left`) jamais justifiés.
-- Pleine largeur des textes de lecture (demande du 14/12 : « que le texte prenne toute la page,
-  pas un petit bloc ») : sur tablette et ordinateur, les paragraphes des pages `.prose` (pages
-  pratiques et légales, articles du journal, suivi) remplissent leur colonne, du bord de leur titre
-  au bord de leurs tableaux, jusqu'à `--measure-large: 52em` (environ 115 caractères, 912 px à
-  côté du sommaire sur un écran de 1440 px) ; au-delà, la ligne s'arrête et la page se centre. Les
-  textes posés à côté d'une photo gardent `--measure`.
+- Largeur des textes (22/12, demande de la créatrice : « supprimer une règle pour qu'à chaque fois le texte prenne
+  toute la largeur de la page ») : `--measure: 100%`, aucune limite de caractères par ligne. Un texte va d'un bord à
+  l'autre de sa colonne ou de la page ; à côté d'une photo ou d'un sommaire, il prend toute la place qui reste ; un texte
+  centré se remplit d'un bord à l'autre dès la tablette (équilibré sur téléphone). Les formulaires gardent leur
+  colonne. L'Atelier garde sa mesure (24,5 em). Corps de texte (`p.t-body`, textes des pages `.prose`) justifiés sur
+  tablette et ordinateur, avec césure et dernière ligne au fer à gauche ; alignés à gauche sur téléphone (choix du
+  27/10/2026). Chapeaux, notes, textes centrés et lignes courtes (`.t-left`) jamais justifiés.
+- Articles du journal et pages légales (22/12, « c'est pas lisible ») : articles en 20 px sur 32 ; titres de rubrique
+  de 28 à 32 px, plus près de leur texte que du précédent ; paragraphes de 520 caractères au plus dans les CGV, un petit
+  titre par idée ; tableaux à trois colonnes, noms en bas de casse, le détail sous le nom ; sommaire réduit aux
+  rubriques sur téléphone.
 - Justification sans trou (`components/ui/Justification.tsx`, `lib/typo/cesure.ts`) : sur tablette
   et ordinateur, après l'affichage, les mots de 7 lettres et plus reçoivent leurs coupures possibles
   (motifs de césure du paquet `hyphen`, français ou anglais britannique, trois lettres au moins de
@@ -164,8 +168,9 @@ au-dessus d'une section noire (mode Nuit inchangé). Depuis le 20/12 (« La vitr
 pleine largeur : les liens en colonne à gauche (`--container-card`), puis une rangée de photos, les pièces
 de la boutique du plus petit prix au plus grand avec leur nom et leur prix (7 dès 1440 px, 5 dès 1024 px,
 3 en dessous), sous le nom de leur collection en petit titre (« Collection Hypnotic Lace », lien vers sa
-page, 21/12 : « on voit pas quelle est la collection »). Le menu Savoir-faire n'a plus de vitrine
-depuis le 21/12 (« j'aurais juste mis les titres qui sont à gauche, en plein milieu ») : ses deux liens
+page, 21/12 : « on voit pas quelle est la collection »). Le menu « La marque » (« Savoir-faire »
+jusqu'au 22/12, où il a gagné À propos) n'a plus de vitrine
+depuis le 21/12 (« j'aurais juste mis les titres qui sont à gauche, en plein milieu ») : ses trois liens
 seuls, côte à côte (« je les aurais mis l'un à côté de l'autre »), au milieu de la feuille (`data-seul`) ; les étapes de confection en mots
 (`etapes`, le nom de chaque étape en petit titre) restent possibles dans l'Édition. Le mot survolé de la navigation sert de
 titre, aucun titre répété. Ouverture après 120 ms de survol ; le haut de la page, la feuille et son contenu
@@ -210,8 +215,8 @@ par la mannequin (`product.model`, donnée par la Maison) s'affiche sous le choi
 | Animations au strict minimum | `app/(site)/layout.tsx`, `styles/base.css` | choix de la créatrice du 01/11/2026 (« kitsch, vu et revu », puis « le strict minimum ») : retirés les apparitions au défilement (`RevealObserver`), le fond qui glissait d'une couleur à l'autre (`ThemeShift` : chaque section porte sa couleur), les boutons magnétiques (`Magnetic`), le halo qui suivait le curseur (`LightHalo`), la pose du film, l'ouverture animée de l'enveloppe (déjà ouverte) et les points qui pulsaient sur les silhouettes. Restent : sortie du film d'ouverture, fondu blanc entre les pages, survols discrets |
 | Fiche d'une pièce | `app/(site)/boutique/[handle]/page.tsx`, `ProductForm`, `CreeePourVous`, `Traceability` | collection et pastille « Nouveau » sur une ligne, nom, prix, accroche, taille (« Trouver ma taille » avec sa règle), puis, pour une pièce en plusieurs couleurs, « Couleur : Noir » et une pastille ronde de 24 px par couleur (`ChoixCouleur`, `.pastille`, 20/12 : la couleur du tissu, `--teinte-*`, bordée d’un filet discret, la couleur choisie entourée d’un anneau à l’encre, cible de 48 px ; la galerie montre les photos de la couleur, qui se posent en fondu quand on en change, l’adresse la garde, `?couleur=noir`) et bouton ; juste dessous, le bloc « Créée pour vous » (cahier du 23/11/2026) entre deux filets : petit titre, une phrase, trois repères (confectionnée une à une, un numéro de création qui n’appartient qu’à elle, vérifiée avant son départ : la pièce unique, 14/12), chacun avec sa petite icône (ciseaux, étiquette, coche), le délai de confection dit une seule fois avec l’horloge (« Délai de confection : …, avant l’expédition. », `data-delai`) ; icônes au trait un peu plus appuyé que celui de l’en-tête (`--icone-trait-appuye`, 1,5 px), en face de la première ligne (20/12 : retirées un temps, remises à la demande de la créatrice, l’étiquette à la place du losange) et le lien « Découvrir la confection » (20/12) vers `/sur-commande#etapes` ; tout le reste dans des rubriques fermées (la pièce, matières, fabrication avec le certificat, livraison) ; la rubrique des matières s’ouvre sur le titre « Composition », puis « Entretien », leurs lignes sans puce (20/12). Le message de taille n'apparaît qu'une fois la taille choisie ou oubliée (retour « trop de texte, brouillon », 01/11/2026). Galerie (`ProductGallery`, `lib/commerce/galerie.ts`, 21/12) : toutes les photos en portrait 2:3 ; sur ordinateur, la première photo et la loupe sur toute la largeur, les autres par deux, et une photo sans voisine sur toute la largeur (jamais une petite photo à côté d’un vide) ; la loupe se pose sur la photo de détail là où elle est, sans la répéter. Les photos déposées dans l’Atelier sont préparées au dépôt (`lib/commerce/photos-pieces.ts`) : portrait 2:3 en prolongeant un fond uni, 2 400 px au plus et une copie de 960 px pour les téléphones |
 | Prendre rendez-vous | `app/(site)/rendez-vous/`, `components/appointments/PriseDeRendezVous.tsx`, `BookingForm` | photo pleine largeur sous la navigation (64 % de la hauteur de l'écran, 78 % sur ordinateur), puis section noire centrée : titre, texte (648 px au plus), bouton `.btn--capsule` ivoire et sa petite phrase. La réservation s'ouvre à la place du bouton, en colonne de 46 rem alignée à gauche ; le rendez-vous, le jour et l'heure en pastilles. Section noire aussi en mode Nuit (`data-nuit="noir"`, dossier du 02/11/2026) |
-| Chapeau centré | `PageHeader leadCentre`, `.page-head__lead--centre` | page « À la demande » : le chapeau se centre sur l'axe du titre sur tous les écrans, jamais justifié (dossier du 02/11/2026) ; depuis le 06/12, sur toute la largeur de la page (`--measure-centre`), en lignes équilibrées |
-| Textes courts centrés | `p.t-center`, `.page-head--center .page-head__lead`, têtes de section centrées | chapeaux, introductions et notes centrés : toute la largeur de la page, lignes équilibrées (`text-wrap: balance`, `--measure-centre`, demande du 06/12 : « que le texte remplisse la largeur de la page ») ; les textes posés à côté d'une photo gardent leur mesure de 60 à 70 caractères, et les longs textes de lecture (CGV, journal) remplissent leur colonne depuis le 14/12 (`--measure-large`) ; un formulaire dans un bloc centré garde la largeur d'une colonne de texte |
+| Chapeau centré | `PageHeader leadCentre`, `.page-head__lead--centre` | page « À la demande » : le chapeau se centre sur l'axe du titre sur tous les écrans, jamais justifié (dossier du 02/11/2026) ; depuis le 06/12, sur toute la largeur de la page (`--measure`), en lignes équilibrées |
+| Textes courts centrés | `p.t-center`, `.page-head--center .page-head__lead`, têtes de section centrées | chapeaux, introductions et notes centrés : toute la largeur de la page, remplies d'un bord à l'autre dès la tablette, équilibrées sur téléphone (`--measure`, demandes du 06/12 et du 22/12 : « que le texte remplisse la largeur de la page ») ; les textes posés à côté d'une photo prennent toute leur colonne (22/12), et les longs textes de lecture (CGV, journal) remplissent la leur depuis le 14/12 ; un formulaire dans un bloc centré garde la largeur d'une colonne de texte |
 | Rythme vertical | `--space-block`, `--space-section`, `.section`, `.section--tall` | resserré le 06/12 (« réduire tous les espaces vides, un site homogène ») : 32 → 48 → 64 px entre deux blocs ; chaque section en garde autant au-dessus et au-dessous, si bien que deux sections sont séparées par 64 → 96 → 128 px partout ; la grande section (`.section--tall`) suit le même rythme ; tête de page, pied de page, fiche produit, journal et grilles sur les mêmes mesures ; une section restée vide ne laisse aucun blanc |
 | Étapes de confection (« Made to Order ») | `app/(site)/sur-commande/Frise.tsx`, `frise.module.css`, `Espaces.tsx`, `espaces.module.css`, `Delais.tsx`, `sur-commande.module.css` | cahier du 23/11/2026, refonte du 07/12 (« rajoute des photos pour éviter que ça fasse trop texte »), frise chronologique du 21/12 (« revoit la page savoir-faire qu'elle fasse moins IA », puis « refait une frise chronologique », le sens laissé au choix) : sous l'ancre `#etapes`, le titre et l'introduction centrés sur toute la largeur de la page, sans petit sur-titre (« le texte en haut ne fait pas toute la page »), puis la frise : sur ordinateur, les cinq étapes côte à côte, de gauche à droite, leurs photographies de l'atelier en noir et blanc en une rangée à la même hauteur (4:5), puis une ligne fine à l'encre qui court sur toute la largeur, un point de 8 px (`--size-repere`) au début de chaque étape, et dessous le nom de l'étape en petit titre italique et son texte, chacun sur la même ligne que ceux des autres étapes (sous-grille) ; version épurée du 21/12 (« trop chargé », « la version 2 ») : la grande phrase de chaque étape n'est plus montrée (elle reste dans le document), les textes de la frise au fer à gauche, sans césure ; sur téléphone et tablette, la ligne descend le long des étapes, un point devant chaque nom, la photo sous le nom. Ni numéro, ni icône, ni alternance gauche, droite. Juste sous la frise, les délais côte à côte : le temps de confection, puis la livraison après l'expédition (plus de section à part depuis le 14/12), en tableau depuis le 21/12 (« structure le texte avec pourquoi pas un tableau », « le A ») : titre en petit titre, une ligne par famille de pièces ou par mode de livraison, le nom à gauche et la durée à droite, un filet fin à l'encre entre les lignes, au-dessus de la première et sous la dernière, seuls filets du site public avec ceux des champs ; une note dessous, alignée d'un tableau à l'autre ; la note sur les commandes de plusieurs pièces est retirée. L'engagement, le suivi et le conseil sous leur titre, côte à côte sur le blanc, chacun son nom en petit titre, sa phrase, son texte et son lien (plus de cartes numérotées sur un fond gris, ni de carrousel, ni de flèches). Mots officiels inchangés. Rien ne bouge au défilement. La page L'Atelier (`app/(site)/atelier`) : le titre du chapitre, la phrase de la créatrice et le texte au milieu de la hauteur de la photo, alignés sur le bord du titre, la photo à droite, toujours du même côté |
 | Sommaire des pages légales | `LegalView`, `.legal__toc` | deux niveaux (rubriques numérotées quand les titres ne le sont pas, intertitres en retrait) ; à gauche du texte et toujours visible sur ordinateur, au-dessus sur téléphone |
@@ -264,7 +269,7 @@ menu (« La vitrine », fondu d'ensemble) ne change pas.
   l'italique réservé aux titres en Cormorant Garamond, aucun texte sous 16 px, interlignages des paragraphes dans la
   police des textes sur la grille de 8 px, entre 1,45 et 1,8 (1,6 pour les chapeaux), grille de 8 px, paragraphes alignés à gauche sur téléphone, justifiés au-delà
   seulement sans espace de plus de 2 fois l'espace normal et avec 50 caractères par ligne au moins,
-  75 caractères par ligne au plus (120 dans les pages `.prose` depuis le 14/12), et
+  chaque paragraphe sur toute la largeur de sa colonne (22/12), et
   chaque texte aligné sur le bord de son titre (2 px près) ; et les polices téléchargées : Cormorant
   Garamond et Mulish préchargées, jamais Fraunces ni Avenir.
 

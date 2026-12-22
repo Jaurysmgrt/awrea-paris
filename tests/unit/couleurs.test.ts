@@ -5,9 +5,12 @@
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { couleursDe, imagesCouleur, tailleEtCouleur, trouverVariante, variantesCouleur } from "@/lib/commerce/couleurs";
+import { couleursDe, enTaille, imagesCouleur, tailleDuCertificat, tailleEtCouleur, trouverVariante, variantesCouleur } from "@/lib/commerce/couleurs";
 import { products } from "@/data/demo/products";
-import type { Product } from "@/lib/commerce/types";
+import { piecesARendre } from "@/lib/commerce/remboursement";
+import { linesOf } from "@/lib/invoices/calcul";
+import { confectionAlerts } from "@/lib/agents/confection";
+import type { Order, Product } from "@/lib/commerce/types";
 
 const image = (src: string) => ({ src, alt: src, width: 10, height: 15 });
 const piece = {
@@ -62,4 +65,37 @@ test("le top Evina se propose en blanc et en noir", () => {
   assert.ok(evina);
   assert.deepEqual(couleursDe(evina).map((c) => c.teinte), ["blanc", "noir"]);
   assert.equal(imagesCouleur(evina, "noir")[0].src, "/media/img/evina-noir");
+});
+
+// 22/12 : la couleur choisie manquait dans la facture, l'e-mail « Commande reçue », la liste de
+// confection, le compte, les retours et le certificat, alors que la pièce est faite à la demande
+test("la facture et la liste de confection disent la couleur", () => {
+  const commande = { lines: [{ title: "Le top Evina", handle: "top-evina", size: "M", color: "noir", quantity: 1, unitPrice: 12000 }], shipping: { method: "Colissimo", price: 0 }, total: 12000 } as unknown as Order;
+  assert.equal(linesOf(commande)[0].detail, "Taille M · Noir · création sur demande");
+  const sans = { ...commande, lines: [{ ...commande.lines[0], color: undefined }] };
+  assert.equal(linesOf(sans)[0].detail, "Taille M · création sur demande");
+  const evina = products.find((p) => p.handle === "top-evina")!;
+  const alerte = confectionAlerts([{ ...commande, id: "o-1", number: "AW-1", name: "Camille D.", email: "camille@exemple.fr", status: "paid", createdAt: "2026-01-02T10:00:00.000Z" } as Order], [evina], new Date("2026-12-22T10:00:00.000Z"));
+  assert.deepEqual(alerte[0].pieces, ["Le top Evina (M · Noir)"]);
+});
+
+test("une phrase et un certificat disent la couleur, dans la langue de la page", () => {
+  const en = { ligne: "{taille} · {couleur}", noms: { blanc: "White", noir: "Black", ivoire: "Ivory", pierre: "Stone", taupe: "Taupe" } };
+  assert.equal(enTaille("Le top Evina", "M", "noir"), "Le top Evina en taille M, en noir");
+  assert.equal(enTaille("Le top Kira", "M"), "Le top Kira en taille M");
+  assert.equal(tailleDuCertificat("M · Noir", en), "M · Black");
+  assert.equal(tailleDuCertificat("M · Noir", undefined), "M · Noir");
+  assert.equal(tailleDuCertificat("M", en), "M");
+});
+
+test("un retour compte chaque couleur à part, sans jamais rendre deux fois la même pièce", () => {
+  const ligne = { title: "Le top Evina", handle: "top-evina", size: "M", quantity: 1, unitPrice: 12000 };
+  const lignes = [{ ...ligne, color: "blanc" }, { ...ligne, color: "noir" }, { ...ligne, handle: "sur-mesure-1" }] as unknown as Order["lines"];
+  assert.deepEqual(piecesARendre(lignes, []).map((l) => l.color), ["blanc", "noir"]);
+  assert.deepEqual(piecesARendre(lignes, [{ handle: "top-evina", size: "M", color: "blanc" }]).map((l) => l.color), ["noir"]);
+  // retour d'avant le 22/12, sans couleur : prudence, aucune des deux ne se rend une seconde fois
+  assert.deepEqual(piecesARendre(lignes, [{ handle: "top-evina", size: "M" }]), []);
+  // une pièce sans couleur, commandée en deux exemplaires : il en reste une
+  const deux = [{ ...ligne, handle: "top-kira", quantity: 2 }] as unknown as Order["lines"];
+  assert.equal(piecesARendre(deux, [{ handle: "top-kira", size: "M" }]).length, 1);
 });

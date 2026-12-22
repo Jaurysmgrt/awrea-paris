@@ -21,6 +21,7 @@ import { orderLink } from "@/lib/commerce/order-access";
 import { identity } from "@/content/brand/identity";
 import { createReturn, getReturn, reasonLabel, returnsOf, saveReturn, type ReturnItem, type ReturnRequest } from "./returns";
 import { createReturnLabel, demoLabelPdf, storeLabel, storedLabel } from "./labels";
+import { enTaille, tailleEtCouleurFr } from "@/lib/commerce/couleurs";
 import type { Order } from "@/lib/commerce/types";
 
 const first = (r: ReturnRequest) => r.name.split(" ")[0] || "Madame";
@@ -40,7 +41,7 @@ export async function submitReturn(order: Order, items: ReturnItem[], comment?: 
   const pdf = await returnLabelPdf(r, order);
   // bordereau : envoi à la charge de la cliente (article 7 des CGV, `shop.returnLabelPrepaid`)
   const bordereau = Boolean(label?.carrier.startsWith("Bordereau"));
-  const list = items.map((i) => `${i.title} en taille ${i.size}, ${i.wish === "echange" ? `pour un échange contre la taille ${i.exchangeSize}` : "pour un remboursement"}`);
+  const list = items.map((i) => `${enTaille(i.title, i.size, i.color)}, ${i.wish === "echange" ? `pour un échange contre la taille ${i.exchangeSize}` : "pour un remboursement"}`);
   await sendEmail({
     to: order.email,
     subject: `Votre retour ${r.id}`,
@@ -71,7 +72,7 @@ export async function submitReturn(order: Order, items: ReturnItem[], comment?: 
       preheader: `${items.length} pièce(s) en retour`,
       title: `Retour ${r.id}`,
       paragraphs: [
-        `${r.name} (${order.email}) retourne : ${items.map((i) => `${i.title} en taille ${i.size}, motif « ${reasonLabel[i.reason]} », ${i.wish === "echange" ? `échange en ${i.exchangeSize}` : "remboursement"}`).join(" ; ")}.`,
+        `${r.name} (${order.email}) retourne : ${items.map((i) => `${enTaille(i.title, i.size, i.color)}, motif « ${reasonLabel[i.reason]} », ${i.wish === "echange" ? `échange en ${i.exchangeSize}` : "remboursement"}`).join(" ; ")}.`,
         ...(r.comment ? [`Son mot : « ${r.comment} »`] : []),
         pending ? "L’étiquette prépayée n’a pas pu être obtenue automatiquement : déposez-la dans l’Atelier, rubrique Retours." : bordereau ? "Le bordereau de retour lui a été envoyé ; l’envoi est à sa charge." : "L’étiquette lui a été envoyée.",
       ],
@@ -137,7 +138,7 @@ async function rembourserRetour(id: string): Promise<{ r: ReturnRequest; amount:
     (await listInvoices()).find((i) => i.kind === "avoir" && i.orderNumber === order.number && i.reason === motifAvoir) ??
     (await issueCreditNote(
       order,
-      items.map((i, k) => ({ title: i.title, detail: `Taille ${i.size} · retour ${r.id}`, quantity: 1, unitTtc: parts[k] })),
+      items.map((i, k) => ({ title: i.title, detail: `Taille ${tailleEtCouleurFr(i.size, i.color)} · retour ${r.id}`, quantity: 1, unitTtc: parts[k] })),
       motifAvoir,
     ));
   const amount = note.totals.ttc;
@@ -180,7 +181,7 @@ export async function exchangeReturn(id: string): Promise<ReturnRequest> {
     ...brandEmail({
       preheader: "Échange de taille expédié.",
       title: "Votre échange",
-      paragraphs: [`Bonjour ${first(r)},`, `Nous vous envoyons ${items.map((i) => `${i.title} en taille ${i.exchangeSize}`).join(" et ")}. Nous vous écrivons avec son numéro de suivi dès qu’elle est confiée au transporteur.`],
+      paragraphs: [`Bonjour ${first(r)},`, `Nous vous envoyons ${items.map((i) => enTaille(i.title, i.exchangeSize!, i.color)).join(" et ")}. Nous vous écrivons avec son numéro de suivi dès qu’elle est confiée au transporteur.`],
       cta: { label: "Suivre ma commande", href: orderLink(order) },
       signature: "Avec toute notre attention,\nl’atelier Awrea Paris",
     }),

@@ -8,6 +8,7 @@ import { getCertificate, certificateQr, creatorWord, emailHash, toPublic } from 
 import { CertificateSheet, type CertificatTexts } from "@/components/certificate/CertificateSheet";
 import { getCustomerSession } from "@/lib/auth/customer";
 import { getDoc } from "@/lib/edition/read";
+import type { CatalogueTexts } from "@/lib/commerce/texts";
 import { getLocale } from "@/lib/i18n/server";
 import { fill } from "@/lib/edition/fill";
 
@@ -28,7 +29,7 @@ export default async function CertificatPage({ params }: Params) {
   const { serial } = await params;
   const c = await getCertificate(serial);
   if (!c) notFound();
-  const [session, qr, t] = await Promise.all([getCustomerSession(), certificateQr(c.serial), getDoc<CertificatTexts>("certificat")]);
+  const [session, qr, t, catalogue] = await Promise.all([getCustomerSession(), certificateQr(c.serial), getDoc<CertificatTexts>("certificat"), getDoc<CatalogueTexts>("catalogue")]);
   const mine = Boolean(session && (c.customerId === session.id || c.ownerEmailHash === emailHash(session.email)));
 
   return (
@@ -40,7 +41,7 @@ export default async function CertificatPage({ params }: Params) {
           </div>
         ) : null}
         <div className="stack-l">
-          <CertificateSheet c={toPublic(c)} qr={qr} word={creatorWord(c)} t={t} locale={await getLocale()} />
+          <CertificateSheet c={toPublic(c)} qr={qr} word={creatorWord(c)} t={t} couleurs={catalogue.couleurs} locale={await getLocale()} />
           <div className="no-print stack-s">
             <CertificateActions serial={c.serial} mine={mine} signedIn={Boolean(session)} t={t.actions} />
             <p className="t-note">

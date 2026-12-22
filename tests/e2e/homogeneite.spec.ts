@@ -11,9 +11,7 @@ import { auditInPage, type DesignAudit } from "./design-audit";
  * d'app/fonts.ts). Cormorant Garamond et Mulish préchargées, jamais Fraunces ni Avenir. L'italique réservé aux titres, aucun texte sous 16 px, aucune dorure dans
  * l'interface, espacements multiples de 8 px, interlignage 1,6 (notes de 18 px sur 32 px),
  * paragraphes alignés à gauche sur téléphone et justifiés au-delà, avec césure et sans trou entre
- * les mots, de 75 caractères par ligne au plus (sauf les textes courts centrés, sur toute la largeur
- * de la page depuis le 06/12, et les textes de lecture des pages .prose, qui remplissent leur colonne
- * jusqu'à 120 caractères depuis le 14/12), et textes alignés sur le bord de leur titre.
+ * les mots, sur toute la largeur de leur colonne (22/12), et textes alignés sur le bord de leur titre.
  */
 const PAGES = [
   "/", "/collections", "/collections/hypnotic-lace", "/boutique", "/boutique/robe-odessa", "/boutique/body-aura", "/outfits",
@@ -58,6 +56,10 @@ test("polices téléchargées : Cormorant Garamond et Mulish préchargées ; jam
     const pile = await page.evaluate(() => getComputedStyle(document.body).fontFamily);
     expect(pile, path).toMatch(/^mulish, /);
     expect(pile, path).not.toMatch(/avenir/i);
+    // chiffres droits jusque dans les titres (22/12, sur « AW-1041 » : « pas lisible et pas belle »)
+    // (un titre retiré de la page entre-temps, comme celui du bandeau des cookies, n'a plus de style)
+    const chiffres = await page.locator("h1, h2, h3, h4").evaluateAll((ts) => ts.filter((t) => t.isConnected && !getComputedStyle(t).fontVariantNumeric.includes("lining-nums")).map((t) => t.textContent));
+    expect(chiffres, `${path} : titres sans chiffres droits`).toEqual([]);
   }
   expect(fichiers.filter((u) => /fraunces|avenir/i.test(u)), "Fraunces ou Avenir téléchargée").toEqual([]);
   expect(fichiers.filter((u) => /mulish/i.test(u)).length, "Mulish téléchargée").toBeGreaterThan(0);
@@ -92,7 +94,7 @@ for (const size of SIZES) {
         // justifiés seulement sans trou : aucun espace au-delà de 2 fois l'espace normal, 50 caractères par ligne au moins
         if (size.width < 768) expect(a.justified, "paragraphes justifiés sur téléphone").toEqual([]);
         expect(a.gappy, "paragraphes justifiés trop étroits ou sans césure").toEqual([]);
-        expect(a.wide, "paragraphes trop longs : plus de 75 caractères par ligne, 120 dans les pages .prose").toEqual([]);
+        expect(a.narrow, "paragraphes qui ne prennent pas toute la largeur de leur colonne").toEqual([]);
         expect(a.misaligned, "textes décalés par rapport à leur titre").toEqual([]);
       });
     }

@@ -5,8 +5,8 @@
  * (seulement les titres en Cormorant Garamond), textes sous 16 px, couleurs saturées (aucune dorure dans
  * l'interface), espacements sur la grille de 8 px, interlignage 1,6 du texte courant (et notes sur
  * la grille), paragraphes justifiés seulement sur tablette et ordinateur, avec césure et assez de
- * caractères par ligne pour qu'aucun trou ne se creuse entre les mots, et mesure des paragraphes
- * (75 caractères par ligne au plus).
+ * caractères par ligne pour qu'aucun trou ne se creuse entre les mots, et paragraphes
+ * sur toute la largeur de leur colonne (22/12).
  */
 export interface DesignAudit {
   /** piles de polices des éléments qui portent du texte, telles que le navigateur les calcule */
@@ -22,8 +22,8 @@ export interface DesignAudit {
   justified: string[];
   /** paragraphes justifiés dont un espace dépasse 2 fois l'espace normal, ou trop étroits (moins de 50 caractères par ligne) */
   gappy: string[];
-  /** paragraphes de plusieurs lignes plus larges que 75 caractères */
-  wide: string[];
+  /** paragraphes de plusieurs lignes qui ne prennent pas toute la largeur de leur colonne */
+  narrow: string[];
   /** titres alignés à gauche dont le texte qui suit ne commence pas au même bord (à 2 px près) */
   misaligned: string[];
 }
@@ -123,7 +123,7 @@ export function auditInPage(): DesignAudit {
   // ------------------------------------------------- alignement à gauche et mesure
   const justified: string[] = [];
   const gappy: string[] = [];
-  const wide: string[] = [];
+  const narrow: string[] = [];
   for (const p of Array.from(document.querySelectorAll("p"))) {
     if (skip(p) || !shown(p) || !ownText(p)) continue;
     const cs = getComputedStyle(p);
@@ -134,12 +134,13 @@ export function auditInPage(): DesignAudit {
     const advance = ctx.measureText(text).width / Math.max(1, text.length);
     const lines = Math.round(p.getBoundingClientRect().height / parseFloat(cs.lineHeight));
     const chars = Math.round(p.getBoundingClientRect().width / advance);
-    // les textes courts centrés prennent toute la largeur de la page, en lignes équilibrées
-    // (demande du 06/12) : la mesure ne vaut que pour les textes de lecture ; ceux des pages .prose
-    // remplissent leur colonne jusqu'à --measure-large, environ 115 caractères, comme le chapeau
-    // qui les annonce (demande du 14/12) ; les autres gardent 75 caractères au plus
-    const mesure = p.closest(".prose, .article-head") ? 120 : 75;
-    if (lines > 1 && chars > mesure && cs.textAlign !== "center") wide.push(`${describe(p)} ${chars} caractères`);
+    // un texte de plusieurs lignes prend toute la largeur de sa colonne (22/12, « que le texte prenne
+    // toute la largeur de la page ») : plus aucune limite de caractères par ligne
+    const colonne = p.parentElement!;
+    const cc = getComputedStyle(colonne);
+    const libre = colonne.clientWidth - parseFloat(cc.paddingLeft) - parseFloat(cc.paddingRight);
+    const seul = !/grid|flex/.test(cc.display) || (cc.display === "grid" && cc.gridTemplateColumns.split(" ").length === 1);
+    if (lines > 1 && seul && libre - p.getBoundingClientRect().width > 2) narrow.push(`${describe(p)} ${Math.round(p.getBoundingClientRect().width)} px sur ${Math.round(libre)}`);
     if (cs.textAlign === "justify") {
       justified.push(describe(p));
       if (lines > 1) {
@@ -196,7 +197,7 @@ export function auditInPage(): DesignAudit {
     leading: Array.from(leading),
     justified,
     gappy,
-    wide,
+    narrow,
     misaligned,
   };
 }

@@ -2,8 +2,9 @@
   "principal": [
     { "label": "Home", "href": "/" },
     {
-      "label": "Savoir-faire",
+      "label": "The brand",
       "sousMenu": [
+        { "label": "About", "href": "/la-maison" },
         { "label": "The making, step by step", "href": "/sur-commande" },
         { "label": "The craftsmanship in detail", "href": "/atelier" }
       ]

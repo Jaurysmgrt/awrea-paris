@@ -13,7 +13,7 @@ export default async function NotFound() {
   const t = await getDoc<Introuvable>("introuvable");
   return (
     <Section theme="ink" className="not-found" data-nuit="noir">
-      <div className="container-prose t-center stack-m not-found__inner">
+      <div className="container t-center stack-m not-found__inner">
         <h1 className="t-giant">{t.titre}</h1>
         <p className="t-lead t-center">{t.texte}</p>
         <div className="not-found__actions">

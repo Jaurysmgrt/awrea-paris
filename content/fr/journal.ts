@@ -57,7 +57,7 @@ export const articles: Article[] = [
       { type: "p", text: "Elle se pose là où le regard s’arrête. À la taille de la robe Odessa, sous un bustier noir à bretelles. À la taille du top Kira, entre deux manches amples. En bandes posées en biais sur le jersey noir du body Gaïa." },
       { type: "image", ...visuel("odessa-detail", "Détail de la robe Odessa : la dentelle florale noire de la taille sous le bustier", 990, 1486), caption: "La robe Odessa, la dentelle de la taille." },
       { type: "h2", text: "Le drapé" },
-      { type: "p", text: "Le drapé donne la forme. Sur le body Aura, il se noue sur le buste. Sur la robe Aria, il se fronce autour d’un anneau doré, au-dessus d’une jupe sirène en satin. Le top Evina, tout en blanc, le porte à la taille, sous un col en V profond." },
+      { type: "p", text: "Le drapé donne la forme. Sur le body Aura, il se noue sur le buste. Sur la robe Aria, il se fronce autour d’un anneau doré, au-dessus d’une jupe sirène en satin. Le top Evina le porte à la taille, sous un col en V profond." },
       {
         type: "moodboard",
         images: [

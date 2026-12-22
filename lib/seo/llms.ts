@@ -64,8 +64,8 @@ export async function buildLlms(full: boolean): Promise<string> {
   }
   L.push("");
   L.push("## Pages essentielles");
-  L.push(`- [La Maison, histoire et manifeste](${absolute("/la-maison")})`);
-  L.push(`- [L’Atelier](${absolute("/atelier")})`);
+  L.push(`- [À propos, l’histoire de la Maison](${absolute("/la-maison")})`);
+  L.push(`- [Le détail du savoir-faire](${absolute("/atelier")})`);
   L.push(`- [Boutique](${absolute("/boutique")})`);
   L.push(`- [Questions fréquentes](${absolute("/faq")})`);
   L.push(`- [Livraison et retours](${absolute("/livraison-retours")})`);

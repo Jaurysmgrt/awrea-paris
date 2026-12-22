@@ -25,9 +25,11 @@ export type LegalBlock =
   | { lines: string[] }
   /** fiche : un intitulé et sa valeur par ligne (coordonnées de l'éditrice, de l'hébergeur) */
   | { dl: { term: string; value: string }[] }
-  | { h3: string; id?: string }
+  /** toc: false : petit titre qui aide à lire l'article, sans allonger le sommaire */
+  | { h3: string; id?: string; toc?: false }
   | { h4: string }
-  | { table: { caption: string; head: string[]; rows: string[][] } }
+  /** sous : numéro d'une colonne rangée sous le nom de la ligne (le tableau garde trois colonnes lisibles) */
+  | { table: { caption: string; head: string[]; rows: string[][]; sous?: number } }
   | { box: { title?: string; paragraphs: string[] } }
   | { widget: LegalWidget };
 
@@ -55,7 +57,7 @@ export type DocBlock =
   | { lignes: string[] }
   | { liste: string[] }
   | { fiche: { libelle: string; valeur: string }[] }
-  | { intertitre: string; id?: string }
+  | { intertitre: string; id?: string; sommaire?: boolean }
   | { sousTitre: string }
   /** encadré (information obligatoire sur les garanties légales, article 8 des CGV) */
   | { encadre: { titre?: string; paragraphes: string[] } }
@@ -104,7 +106,7 @@ export function blockFromDoc(b: DocBlock): LegalBlock | null {
   if ("lignes" in b) return { lines: b.lignes };
   if ("liste" in b) return { list: b.liste };
   if ("fiche" in b) return { dl: b.fiche.map((x) => ({ term: x.libelle, value: x.valeur })) };
-  if ("intertitre" in b) return b.id ? { h3: b.intertitre, id: b.id } : { h3: b.intertitre };
+  if ("intertitre" in b) return { h3: b.intertitre, ...(b.id ? { id: b.id } : {}), ...(b.sommaire === false ? { toc: false as const } : {}) };
   if ("sousTitre" in b) return { h4: b.sousTitre };
   if ("encadre" in b) return { box: b.encadre.titre ? { title: b.encadre.titre, paragraphs: b.encadre.paragraphes } : { paragraphs: b.encadre.paragraphes } };
   if ("type" in b && WIDGETS.includes(b.type)) return { widget: b.type };
@@ -179,7 +181,7 @@ export function withToc(view: LegalPageView): { view: LegalPageView; toc: TocEnt
     id: s.id,
     title: s.title,
     official: s.official,
-    subs: s.blocks.flatMap((b) => (typeof b === "object" && "h3" in b && b.id ? [{ id: b.id, title: plainText(b.h3) }] : [])),
+    subs: s.blocks.flatMap((b) => (typeof b === "object" && "h3" in b && b.id && b.toc !== false ? [{ id: b.id, title: plainText(b.h3) }] : [])),
   }));
   return { view: { ...view, sections }, toc };
 }

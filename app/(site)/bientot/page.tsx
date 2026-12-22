@@ -34,7 +34,7 @@ export default async function BientotPage() {
         </div>
       </Section>
       <Section theme="ivory" className="section" labelledBy="bientot-boutique">
-        <div className="container-text stack-l">
+        <div className="container stack-l">
           <h2 id="bientot-boutique" className="t-h3">
             {b.titre}
           </h2>

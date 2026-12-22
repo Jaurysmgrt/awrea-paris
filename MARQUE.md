@@ -23,7 +23,8 @@
 - **Collection en cours : « Hypnotic Lace »** (identifiant `hypnotic-lace`). Elle remplace
   « Lace is more » partout (redirection permanente en place).
 - La créatrice signe « La Créatrice ». Son nom, Léane Soubrier, figure dans les mentions légales
-  officielles (éditrice du site) ; ailleurs, le site dit « la créatrice ».
+  officielles (éditrice du site) et, depuis le 22/12, sous son portrait de la page À propos ; ailleurs, le
+  site dit « la créatrice ».
 - Phrases de la créatrice reprises du premier cahier des charges (`content/brand/identity.ts`), à
   citer telles quelles : « La couleur n'est pas au rendez-vous mais la lumière de la dorure suffit à
   révéler l'essentiel. » et le manifeste « Consommer plus juste. »
@@ -287,10 +288,8 @@ pastille « Nouveau » (sur la fiche). Depuis le 06/12, photos aux angles droits
   pour répartir les mots ; une colonne trop étroite (moins de 50 caractères par ligne) ou un
   paragraphe où un espace dépasserait 2 fois l'espace normal reste au fer à gauche.
 - Chaque texte commence au même bord que son titre (contrôle automatique, à 2 px près).
-- **60 à 70 caractères par ligne** (`--measure`), jamais de colonne trop étroite (contrôle
-  automatique : 75 au plus, `tests/e2e/homogeneite.spec.ts`). Depuis le 14/12, les longs textes de
-  lecture (pages pratiques et légales, journal) remplissent leur colonne sur tablette et ordinateur,
-  jusqu'à 115 caractères environ (`--measure-large`), plutôt que de former un petit bloc.
+- **Textes sur toute la largeur** de leur colonne ou de la page, sans limite de caractères par ligne (demande de la
+  créatrice du 22/12/2026, contrôle automatique : `tests/e2e/homogeneite.spec.ts`).
 - Titres et chapeaux des maquettes centrés quand la page le demande (classe `t-center`).
 
 ### Espacements
@@ -325,9 +324,9 @@ pastille « Nouveau » (sur la fiche). Depuis le 06/12, photos aux angles droits
 
 ### Navigation et pied de page (maquettes EN-TÊTE DU SITE et BAS DE PAGE)
 
-- En-tête : logo centré, puis cinq entrées centrées : Accueil ; Savoir-faire ⌄ (Étapes de
-  confection, Le détail du savoir-faire, Prendre rendez-vous ; « Sur commande » devenu « À la
-  demande » le 02/11, puis « Savoir-faire » le 09/11) ; Collections ⌄ (Hypnotic Lace, Toutes les pièces,
+- En-tête : logo centré, puis les entrées centrées : Accueil ; La marque ⌄ (À propos, Étapes de
+  confection, Le détail du savoir-faire ; « Sur commande » devenu « À la demande » le 02/11, « Savoir-faire »
+  le 09/11, puis « La marque » le 22/12, nom choisi par la créatrice) ; Collections ⌄ (Hypnotic Lace, Toutes les pièces,
   Rechercher une pièce) ; Contact ; Mon Panier ⌄ (Mon panier, Mon compte, Mes envies). La page en
   cours reste soulignée.
 - Pied de page : filet centré, quatre colonnes en capitales : LA MARQUE (Contact, À propos),

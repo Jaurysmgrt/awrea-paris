@@ -8,6 +8,7 @@ import Link from "@/components/ui/Link";
 import { listReturns, reasonLabel, statusLabel } from "@/lib/returns";
 import { getOrders } from "@/lib/commerce/orders";
 import { partsDuRetour } from "@/lib/commerce/remboursement";
+import { tailleEtCouleurFr } from "@/lib/commerce/couleurs";
 import { formatDate, formatPrice } from "@/lib/format";
 import { ActionButton } from "@/components/admin/ActionButton";
 import { LabelUpload } from "@/components/admin/LabelUpload";
@@ -57,7 +58,7 @@ export default async function RetoursPage() {
                   <ul className="stack-s">
                     {r.items.map((i, k) => (
                       <li key={k} className="t-body">
-                        {i.title}, taille {i.size} · {reasonLabel[i.reason]} · {i.wish === "echange" ? `échange en ${i.exchangeSize}` : `remboursement ${formatPrice(parts[refund.indexOf(i)] ?? i.unitPrice)}`}
+                        {i.title}, taille {tailleEtCouleurFr(i.size, i.color)} · {reasonLabel[i.reason]} · {i.wish === "echange" ? `échange en ${i.exchangeSize}` : `remboursement ${formatPrice(parts[refund.indexOf(i)] ?? i.unitPrice)}`}
                       </li>
                     ))}
                   </ul>

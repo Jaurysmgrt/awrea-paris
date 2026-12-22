@@ -16,6 +16,7 @@ import { listInbox, type InboxMessage } from "@/lib/inbox";
 import { getAllProducts } from "@/lib/commerce";
 import { getOrder, statusLabel, trackingUrl } from "@/lib/commerce/orders";
 import { leadTimeText } from "@/lib/commerce/availability";
+import { tailleEtCouleurFr } from "@/lib/commerce/couleurs";
 import type { Order, Product } from "@/lib/commerce/types";
 import { orderTimeline } from "@/lib/customers/order-timeline";
 import { withStages } from "@/lib/store/order-stages";
@@ -48,7 +49,7 @@ function orderFacts(o: Order | null, email: string): string {
   if (!o) return "Aucune commande trouvée pour ce numéro.";
   if (o.email.toLowerCase() !== email.toLowerCase()) return "Une commande porte ce numéro mais l’adresse e-mail ne correspond pas : ne donner aucune information.";
   const t = orderTimeline(o);
-  return `Commande ${o.number} du ${o.createdAt.slice(0, 10)}. Étape : ${statusLabel[o.status]}. Pièces : ${o.lines.map((l) => `${l.title} (${l.size})`).join(", ")}. Total : ${formatPrice(o.total)}. Livraison : ${o.shipping.method}.${t.leadTime ? ` Délai de fabrication annoncé : ${leadTimeText(t.leadTime)}.` : ""}${t.estimate ? ` Fin de confection estimée entre le ${dateFr(t.estimate.from)} et le ${dateFr(t.estimate.to)}${t.late ? ", date passée : confier à la créatrice" : ""}.` : ""}${o.shipping.tracking ? ` Suivi : ${trackingUrl(o.shipping.carrier, o.shipping.tracking)}` : ""}`;
+  return `Commande ${o.number} du ${o.createdAt.slice(0, 10)}. Étape : ${statusLabel[o.status]}. Pièces : ${o.lines.map((l) => `${l.title} (${tailleEtCouleurFr(l.size, l.color)})`).join(", ")}. Total : ${formatPrice(o.total)}. Livraison : ${o.shipping.method}.${t.leadTime ? ` Délai de fabrication annoncé : ${leadTimeText(t.leadTime)}.` : ""}${t.estimate ? ` Fin de confection estimée entre le ${dateFr(t.estimate.from)} et le ${dateFr(t.estimate.to)}${t.late ? ", date passée : confier à la créatrice" : ""}.` : ""}${o.shipping.tracking ? ` Suivi : ${trackingUrl(o.shipping.carrier, o.shipping.tracking)}` : ""}`;
 }
 
 function catalogueFacts(products: Product[], text: string): string {

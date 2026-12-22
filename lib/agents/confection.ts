@@ -10,6 +10,7 @@
  */
 import { orderTimeline, productionStart } from "@/lib/customers/order-timeline";
 import { longestLeadTime } from "@/lib/commerce/availability";
+import { tailleEtCouleurFr } from "@/lib/commerce/couleurs";
 import type { LeadTime, Order, Product } from "@/lib/commerce/types";
 
 const DAY = 86_400_000;
@@ -82,7 +83,7 @@ export function confectionAlerts(orders: Order[], products: Pick<Product, "handl
       daysLeft,
       sinceReceived,
       leadTime: t.leadTime,
-      pieces: o.lines.map((l) => `${l.title} (${l.size})`),
+      pieces: o.lines.map((l) => `${l.title} (${tailleEtCouleurFr(l.size, l.color)})`),
     });
   }
   return out.sort((a, b) => a.daysLeft - b.daysLeft);

@@ -680,9 +680,8 @@
     color: var(--fg-soft);
   }
   /* l'avantage mis en avant (07/12 : « pas assez marquant », puis « reste épuré ») : seulement la
-     taille, sans aplat ni couleur ; le chiffre en très grand dans la police des titres, en chiffres
-     alignés (les chiffres elzéviriens de Cormorant feraient lire « IO »), la ligne qui le précise
-     dessous ; il s'adapte au mode Nuit par les rôles de couleur */
+     taille, sans aplat ni couleur ; le chiffre en très grand dans la police des titres, la ligne qui
+     le précise dessous ; il s'adapte au mode Nuit par les rôles de couleur */
   .privilege__avantage {
     display: grid;
     gap: var(--spacing-3xs);
@@ -695,7 +694,6 @@
     font-size: var(--text-step-6);
     line-height: var(--lh-step-6);
     letter-spacing: var(--tracking-display);
-    font-variant-numeric: lining-nums;
     white-space: nowrap;
   }
   /* le consentement à la taille des notes, comme les conditions de l'offre : la fenêtre reste

@@ -138,6 +138,9 @@ test.describe("Pages légales", () => {
     await acceptCookies(page);
     await page.goto("/cookies");
     for (const cat of ["Nécessaires", "Mesure d’audience", "Personnalisation"]) await expect(page.locator("caption", { hasText: cat })).toHaveCount(1);
+    // noms techniques entiers, sur une seule ligne (« AWREA_CONSEN T » jusqu'au 22/12)
+    const coupes = await page.locator(".legal__table code").evaluateAll((cs) => cs.filter((c) => c.getClientRects().length > 1).map((c) => c.textContent));
+    expect(coupes, "noms de cookies coupés").toEqual([]);
     // la politique ne liste que les outils réellement branchés (cahier du 10/11) : sans pixel
     // publicitaire configuré, aucune catégorie « Publicité »
     const publicite = Boolean(process.env.NEXT_PUBLIC_META_PIXEL_ID || process.env.NEXT_PUBLIC_TIKTOK_PIXEL_ID || process.env.NEXT_PUBLIC_GOOGLE_ADS_ID);

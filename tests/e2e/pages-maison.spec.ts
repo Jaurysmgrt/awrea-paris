@@ -11,6 +11,7 @@ import laMaison from "../../content/site/fr/la-maison.json";
 import atelier from "../../content/site/fr/atelier.json";
 import surCommande from "../../content/site/fr/sur-commande.json";
 import { shop } from "../../content/settings";
+import { TEXTES_OFFICIELS } from "../../lib/ai/maison";
 import { couperPhrases } from "../../lib/typo/phrases";
 
 /** Texte comparable : espaces insécables et retours à la ligne ramenés à une espace simple, coupures
@@ -171,28 +172,44 @@ test.describe("Pages de la Maison", () => {
     expect(duree.split(",").every((d) => parseFloat(d) < 0.05)).toBeTruthy();
   });
 
-  test("La Maison : le texte À propos en entier, dans l'ordre, avec le portrait de la créatrice", async ({ page }) => {
+  test("À propos : le texte officiel mot pour mot, en trois moments, avec le portrait de la créatrice dès le premier écran", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
     await open(page, "/la-maison");
-    await expect(page.getByRole("heading", { level: 1 })).toContainText(laMaison.apropos.titre[0]);
     const official = await officialText(page);
     expect(official).toContain(plain(laMaison.apropos.titre.join(" ")));
-    let last = -1;
-    for (const p of laMaison.apropos.paragraphes) {
-      const at = official.indexOf(plain(p));
-      expect(at, p.slice(0, 40)).toBeGreaterThan(last);
-      last = at;
-    }
-    await expect(page.locator('main img[src*="creatrice-portrait"]')).toBeVisible();
+    // le texte découpé en trois moments (22/12) reste mot pour mot le texte officiel, dans l'ordre
+    const mots = (x: string) => plain(x).replace(/\s/g, "");
+    expect(mots(official)).toBe(mots([TEXTES_OFFICIELS.aPropos.titre, ...TEXTES_OFFICIELS.aPropos.paragraphes].join(" ")));
+    // la devise sur deux lignes, une phrase par ligne, et le visage de la créatrice sans défiler
+    const lignes = await page.locator("h1 > span").evaluateAll((els) => els.map((el) => Math.round(el.getBoundingClientRect().height / parseFloat(getComputedStyle(el).lineHeight))));
+    expect(lignes).toEqual([1, 1]);
+    const portrait = page.locator('main img[src*="creatrice-portrait"]');
+    await expect(portrait).toBeVisible();
+    expect((await portrait.boundingBox())!.y).toBeLessThan(600);
+    // chaque moment a sa photo, ses mots en titre et sa suite
+    const moments = page.locator("main ul > li").filter({ has: page.locator("h2") });
+    await expect(moments).toHaveCount(3);
+    for (const m of await moments.all()) await expect(m.locator("img").first()).toBeVisible();
     // la légende sans crédit à compléter (07/12 : la mention du photographe retirée)
     await expect(page.locator("main figcaption")).toContainText(laMaison.legende);
     await expect(page.locator("main figcaption")).not.toContainText("À COMPLÉTER");
   });
 
-  test("L'Atelier : les phrases officielles du teasing, sans fait inventé", async ({ page }) => {
+  test("Le détail du savoir-faire : les trois gestes en photos, les phrases officielles, sans fait inventé", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
     await open(page, "/atelier");
+    // le titre de la page est celui du menu (22/12)
+    await expect(page.getByRole("heading", { level: 1 })).toHaveAccessibleName(atelier.titre);
     const official = await officialText(page);
-    for (const chapitre of atelier.chapitres) expect(official).toContain(plain(chapitre.citation.texte));
-    await expect(page.locator("main h2")).toHaveCount(atelier.chapitres.length + 1);
+    for (const c of [...atelier.mains.citations, atelier.vision.citation]) expect(official).toContain(plain(c.texte));
+    await expect(page.locator("main h2")).toHaveText([...atelier.gestes.map((g) => g.titre), atelier.mains.titre, atelier.vision.titre]);
+    // les photos d'un même geste ont la même hauteur et restent dans la page
+    for (const photos of await page.locator("main ul > li > div:first-child").all()) {
+      const boites = await photos.locator("img").evaluateAll((els) => els.map((el) => el.getBoundingClientRect()).map((r) => ({ h: Math.round(r.height), d: Math.round(r.right) })));
+      expect(new Set(boites.map((b) => b.h)).size).toBe(1);
+      for (const b of boites) expect(b.d).toBeLessThanOrEqual(1440);
+    }
+    await expect(page.locator("main").getByRole("link", { name: atelier.vision.cta.label })).toHaveAttribute("href", "/sur-commande");
     await expect(page.locator("main").getByText(/numéro d’édition|fait main à Paris|atelier parisien/i)).toHaveCount(0);
   });
 

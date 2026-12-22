@@ -47,9 +47,9 @@ export function brandEmail(input: BrandEmailInput): { html: string; text: string
   // comme sur le site : le grand titre (40 px) en Cormorant Garamond droite fine, la signature et la devise
   // (petits titres, 24 px) en Cormorant Garamond italique
   // ecriture-ok : style CSS en ligne, jamais d'espace avant « : » ni « ; »
-  const title = `font-family:${fontStacks.display};font-style:normal;font-weight:300;`;
+  const title = `font-family:${fontStacks.display};font-variant-numeric:lining-nums;font-style:normal;font-weight:300;`;
   // ecriture-ok : style CSS en ligne, jamais d'espace avant « : » ni « ; »
-  const display = `font-family:${fontStacks.display};font-style:italic;font-weight:400;`;
+  const display = `font-family:${fontStacks.display};font-variant-numeric:lining-nums;font-style:italic;font-weight:400;`;
   const p = (t: string) =>
     `<p lang="fr" style="margin:0 0 32px;font-family:${fontStacks.text};font-weight:400;font-size:18px;line-height:32px;color:${ink};text-align:justify;hyphens:auto;-webkit-hyphens:auto;">${esc(t)}</p>`;
   const items = (input.items ?? [])
