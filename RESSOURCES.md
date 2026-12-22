@@ -107,6 +107,7 @@ ils sont marqués comme officiels dans leurs documents de contenu.
 | `TOP EVINA.png` | Top Evina : blanc, col en V profond, manches amples, drapé froncé à la taille | `evina-1` |
 | `TOP EVINA.png`, mise en noir (20/12) | Top Evina en noir, avec une jupe en satin noir : la photo blanche passée en noir à la demande de la créatrice, photo provisoire générée (`provisoire: true`) en attendant le shooting | `evina-noir` |
 | `TOP EVINA SEUL.jpg` (reçue le 22/12) | Top Evina blanc seul sur fond blanc ; deuxième photo de la couleur blanche, jamais montrée avec le noir ; fond ramené au blanc pur ; marquée provisoire comme les autres visuels | `evina-seul` |
+| `TOP EVINA SEUL.jpg`, mise en noir (22/12) | Top Evina noir seul sur fond blanc : la photo blanche passée en noir à la demande de la créatrice, avec les mêmes tons que `evina-noir` ; deuxième photo de la couleur noire ; photo provisoire générée (`provisoire: true`) en attendant le shooting | `evina-seul-noir` |
 | `TOP KIRA.jpg` | Top Kira : noir, col en V, manches amples, taille en dentelle | `kira-1` |
 | `TOP KIRA SEUL.jpg` (reçue le 22/12) | Top Kira seul sur fond blanc ; deuxième photo de sa fiche, marquée provisoire comme les autres visuels | `kira-seul` |
 

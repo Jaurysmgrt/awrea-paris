@@ -1348,6 +1348,11 @@ couverts par des tests (`tests/unit/rapprochement.test.ts`, règles du rapproche
   de blanc ; originaux dans `ressources-awrea/PHOTOS IA EN ATTENDANT/`.
 - Evina : la photo appartient à la couleur blanche, elle ne paraît jamais quand la cliente choisit le noir ; au
   survol dans la boutique, la carte montre toujours le top en noir.
+- « Fais le packshot du top Evina en noir, prends la base de celui en blanc, et il faut que ce soit le même noir » :
+  `evina-seul-noir`, même coupe et mêmes plis que la photo blanche, tons alignés sur le top noir porté (moyenne 31,7
+  sur 255 des deux côtés) ; deuxième photo de la couleur noire.
+- Galerie sur téléphone et tablette : elle se parcourt aussi au clavier (touche Tab, puis les flèches). Kira et Evina,
+  sans photo de détail, ne le permettaient pas ; trouvé par le contrôle d'accessibilité, qui couvre aussi Kira.
 - Textes des images en français et en anglais, parcours de test étendus aux cinq fiches.
 
 ## Connexion avec Google : plus de bouton qui mène à une erreur (22/12, message de la créatrice : « j'arrive pas à créer un compte »)

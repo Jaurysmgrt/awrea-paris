@@ -27,8 +27,9 @@ test("top Evina : pastilles blanche et noire, photos et panier de la couleur cho
   await expect(couleurs).toContainText("Couleur : Noir");
   await expect(page).toHaveURL(/\?couleur=noir$/);
   await expect(page.locator(".gallery__slide--image img").first()).toHaveAttribute("src", /evina-noir/);
-  // le top seul en blanc (22/12) reste avec le blanc
-  await expect(page.locator('.gallery__slide--image img[src*="evina-seul"]')).toHaveCount(0);
+  // le top seul (22/12) suit la couleur : en noir avec le noir, le blanc reste avec le blanc
+  await expect(page.locator(".gallery__slide--image img")).toHaveCount(2);
+  await expect(page.locator(".gallery__slide--image img").nth(1)).toHaveAttribute("src", /evina-seul-noir/);
 
   await page.locator(".product-form .size-picker").first().getByText("M", { exact: true }).click();
   await page.locator(".product-form").first().getByRole("button", { name: /Ajouter au panier/ }).click();
@@ -87,14 +88,36 @@ test("Atelier : couleurs d'une pièce, puis suppression du brouillon", async ({ 
   expect(r.status()).toBe(400);
 });
 
-// 22/12 : une couleur n'a qu'une photo ; sur téléphone, elle laissait un vide à droite et « 1 / 1 »
+// 22/12 : une couleur à une seule photo laissait un vide à droite sur téléphone, et « 1 / 1 ». Le noir
+// d'Evina en a deux depuis : on essaie sur une copie du top, réglée dans l'Atelier puis supprimée
 test("téléphone : une photo seule prend toute la largeur, sans compteur", async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/boutique/top-evina?couleur=noir");
-  await refuserCookies(page);
-  const photo = (await page.locator(".gallery__slide--image img").first().boundingBox())!;
-  expect(Math.round(photo.x)).toBe(Math.round(390 - photo.x - photo.width));
-  await expect(page.locator(".gallery__count")).toHaveCount(0);
+  await adminLogin(page);
+  const atelier = async (chemin: string, data: object = {}) => {
+    const r = await page.request.post(`${ATELIER}/api/pieces/${chemin}`, { data });
+    expect(r.ok(), `${chemin} : ${await r.text()}`).toBeTruthy();
+    return (await r.json()) as { handle: string };
+  };
+  const { handle } = await atelier("top-evina/dupliquer");
+  try {
+    const photo = (nom: string) => `/media/img/${nom}`;
+    await atelier(`${handle}/couleurs`, {
+      couleurs: [
+        { teinte: "blanc", photos: [photo("evina-1"), photo("evina-seul"), photo("evina-seul-noir")] },
+        { teinte: "noir", photos: [photo("evina-noir")] },
+      ],
+    });
+    await atelier(`${handle}/statut`, { statut: "en-ligne" });
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(`/boutique/${handle}?couleur=noir`);
+    await refuserCookies(page);
+    await expect(page.locator(".gallery__slide")).toHaveCount(1);
+    const boite = (await page.locator(".gallery__slide--image img").first().boundingBox())!;
+    expect(Math.round(boite.x)).toBe(Math.round(390 - boite.x - boite.width));
+    await expect(page.locator(".gallery__count")).toHaveCount(0);
+  } finally {
+    await atelier(`${handle}/statut`, { statut: "brouillon" });
+    await atelier(`${handle}/supprimer`);
+  }
 });
 
 // 22/12 : la pièce est faite à la demande, et la couleur se perdait après la commande

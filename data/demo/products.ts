@@ -223,11 +223,12 @@ export const products: Product[] = [
       visuel("evina-1", "Le top Evina porté, blanc, col en V profond, manches amples et taille froncée", 1024, 1536),
       visuel("evina-noir", "Le top Evina porté, noir, col en V profond, manches amples, avec une jupe en satin noir", 1024, 1536),
       visuel("evina-seul", "Le top Evina seul sur fond blanc, blanc, col en V profond, manches amples et taille froncée", 1024, 1536),
+      visuel("evina-seul-noir", "Le top Evina seul sur fond blanc, noir, col en V profond, manches amples et taille froncée", 1024, 1536),
     ],
     // pastilles blanche et noire sous les tailles (demande du 20/12)
     couleurs: [
       { teinte: "blanc", photos: ["/media/img/evina-1", "/media/img/evina-seul"] },
-      { teinte: "noir", photos: ["/media/img/evina-noir"] },
+      { teinte: "noir", photos: ["/media/img/evina-noir", "/media/img/evina-seul-noir"] },
     ],
     description: [
       "Evina est la pièce claire de la collection. Un top blanc, au col en V profond, aux manches amples.",
