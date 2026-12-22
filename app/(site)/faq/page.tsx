@@ -11,12 +11,20 @@ import { faqSchema } from "@/lib/seo/schema";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Section } from "@/components/ui/Section";
+import { Visuel } from "@/components/home/Visuel";
+import ed from "@/components/home/editorial.module.css";
+import { ThemesFaq } from "./ThemesFaq";
 
 /**
  * Questions fréquentes : document de contenu « faq » (content/site/fr/faq.json), modifiable dans
  * l'éditeur Édition. Les délais de fabrication viennent du catalogue ({hauts}, {robes}), la livraison
  * offerte des réglages ({seuil}) ; les réponses suivent les conditions générales de vente officielles.
+ * Refaite le 22/12 à la demande de la créatrice, avec un lien dans « Service client » en bas du site :
+ * un thème à la fois (ThemesFaq), les réponses en volets, puis une photo et l'invitation à écrire.
  */
+/** la photo du bas de page : à côté du texte sur grand écran, sur toute la largeur en dessous */
+const PHOTO = { sizes: "(min-width: 64rem) 45vw, 100vw" } as const;
+
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getDoc<FaqDoc>("faq", { plain: true });
   return pageMetadata({ title: t.seo.title, description: t.seo.description, path: "/faq" });
@@ -63,40 +71,38 @@ export default async function FaqPage() {
       <JsonLd data={faqSchema(schemaItems)} />
       <PageHeader title={t.titre} lead={t.chapeau} crumbs={[{ name: plain.titre, path: "/faq" }]} />
       <Section theme="ivory" className="section section--flush-top" aria-label={t.titre}>
-        <div className="container grid-12 faq">
-          <nav className="faq__nav" aria-label={t.themes}>
-            <ul className="stack">
-              {groups.map((g, i) => (
-                <li key={g.id}>
-                  <a href={`#theme-${i}`} className="link link--quiet">
-                    {g.title}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-          <div className="faq__groups stack-l">
-            {groups.map((g, i) => (
-              <section key={g.id} id={`theme-${i}`} aria-labelledby={`theme-${i}-t`}>
-                <h2 id={`theme-${i}-t`} className="t-label t-accent faq__title">
-                  {g.title}
-                </h2>
-                {g.items.map((it) => (
-                  <details key={it.id} id={`${g.id}-${it.id}`} className="disclosure disclosure--question">
-                    <summary>{it.q}</summary>
-                    <div className="disclosure__body">
-                      <p className="t-body">
-                        <Answer text={it.a} />
-                      </p>
-                    </div>
-                  </details>
-                ))}
-              </section>
-            ))}
-            <p className="t-body">
-              {t.fin.texte}{" "}
-              <Link href="/contact" className="text-link">
-                {t.fin.lien}
+        <div className="container">
+          <ThemesFaq
+            label={plain.themes}
+            themes={groups.map((g) => ({
+              id: g.id,
+              titre: g.title,
+              contenu: g.items.map((it) => (
+                <details key={it.id} id={`${g.id}-${it.id}`} className="disclosure disclosure--question">
+                  <summary>{it.q}</summary>
+                  <div className="disclosure__body">
+                    <p className="t-body">
+                      <Answer text={it.a} />
+                    </p>
+                  </div>
+                </details>
+              )),
+            }))}
+          />
+        </div>
+      </Section>
+
+      <Section theme="ivory" className="section" labelledBy="faq-ecrire">
+        <div className={`container ${ed.split}`}>
+          <Visuel image={t.fin.image} ratio="landscape" {...PHOTO} />
+          <div className={ed.texte}>
+            <h2 id="faq-ecrire" className="t-h2">
+              {t.fin.titre}
+            </h2>
+            <p className="t-lead">{t.fin.texte}</p>
+            <p className={ed.action}>
+              <Link href={t.fin.cta.href} className="btn">
+                {t.fin.cta.label}
               </Link>
             </p>
           </div>

@@ -463,6 +463,7 @@ test.describe("Pied de page de la maquette et lettre de la Maison", () => {
       ["Guide des tailles", "/guide-des-tailles"],
       ["Livraison & retours", "/livraison-retours"],
       ["Suivre ma commande", "/suivi"],
+      ["FAQ", "/faq"],
       ["Mentions légales", "/mentions-legales"],
       ["CGV", "/cgv"],
       ["Confidentialité", "/confidentialite"],

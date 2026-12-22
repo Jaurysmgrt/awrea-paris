@@ -1,0 +1,126 @@
+/*
+ * Questions fréquentes (22/12) : les thèmes en grandes lettres à gauche, les questions du thème choisi à
+ * droite ; sur téléphone, les thèmes au-dessus, rangés sur deux colonnes. Aucun trait : le blanc
+ * sépare les questions. Animations du site seulement : le fondu d'un thème à l'autre, les questions
+ * voisines qui s'estompent au survol, le volet qui glisse (.disclosure). Tokens seulement.
+ */
+.grille {
+  display: grid;
+  gap: var(--space-block) var(--spacing-gutter);
+  align-items: start;
+}
+.themes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--spacing-gutter);
+}
+/* un nombre impair de thèmes : le premier, au nom le plus long, prend toute la ligne */
+.theme:first-child:nth-last-child(odd) {
+  grid-column: 1 / -1;
+}
+.theme {
+  min-height: var(--spacing-touch);
+  font-family: var(--font-display);
+  font-style: var(--font-style-title);
+  font-weight: var(--font-weight-title);
+  font-size: var(--text-step-2);
+  line-height: var(--lh-step-2);
+  text-align: left;
+  color: var(--fg-estompe);
+  cursor: pointer;
+  transition: color var(--dur-vif) var(--ease);
+}
+.theme[aria-selected="true"] {
+  color: var(--fg);
+}
+@media (hover: hover) {
+  .theme:hover {
+    color: var(--fg);
+  }
+}
+
+/* tous les thèmes dans la même case : la page garde sa hauteur de l'un à l'autre */
+.panneaux {
+  display: grid;
+  min-width: 0;
+}
+.panneau {
+  grid-area: 1 / 1;
+  min-width: 0;
+  transition: opacity var(--dur-panneau) var(--ease);
+}
+.panneau[data-actif="false"] {
+  opacity: 0;
+  visibility: hidden;
+  transition: none;
+}
+/* le nom du thème est déjà dans la liste : gardé pour les lecteurs d'écran */
+.titre {
+  position: absolute;
+  width: var(--border-width-hair);
+  height: var(--border-width-hair);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* survol d'une question : les questions fermées voisines s'estompent, comme dans le menu */
+@media (hover: hover) {
+  .panneau summary {
+    transition: color var(--dur-vif) var(--ease);
+  }
+  .panneau:has(summary:hover) details:not([open]) > summary:not(:hover) {
+    color: var(--fg-estompe);
+  }
+}
+
+/* dès la tablette, deux colonnes : la liste reste à l'écran pendant que l'on lit les réponses. Une ligne
+   par thème, à la hauteur d'une question (64 px) sur ordinateur : les deux colonnes avancent ensemble */
+@media (min-width: 48rem) {
+  .grille {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+  .themes {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--spacing-2xs);
+    position: sticky;
+    top: calc(var(--header-h) + var(--spacing-l));
+  }
+}
+/* mêmes colonnes que la photo et le texte du bas de page (.split) : les questions s'alignent sur ce texte.
+   Un nom un peu long prend sur l'intervalle plutôt que de passer à la ligne */
+@media (min-width: 64rem) {
+  .grille {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  }
+  .themes {
+    margin-inline-end: calc(-1 * var(--spacing-m));
+  }
+  .theme {
+    font-size: var(--text-step-3);
+    line-height: var(--lh-step-3);
+  }
+}
+
+/* sans JavaScript : tous les thèmes l'un sous l'autre, chacun sous son nom */
+@media (scripting: none) {
+  .themes {
+    display: none;
+  }
+  .panneaux {
+    gap: var(--space-block);
+  }
+  .panneau,
+  .panneau[data-actif="false"] {
+    grid-area: auto;
+    opacity: 1;
+    visibility: visible;
+  }
+  .titre {
+    position: static;
+    width: auto;
+    height: auto;
+    clip-path: none;
+    white-space: normal;
+  }
+}
