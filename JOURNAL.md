@@ -1453,3 +1453,28 @@ couverts par des tests (`tests/unit/rapprochement.test.ts`, règles du rapproche
   réponses restent dans les pages concernées, les conditions générales de vente et les faits donnés à l'assistante.
 - Chaque thème s'ouvre sur sa première réponse. « Une autre question ? » est au pied de la photo : la page ne se termine
   plus par une seconde photo.
+
+## Questions fréquentes : une liste aux lignes fines, sans photo (22/12, demande de la créatrice)
+
+- « Je veux un design de FAQ comme celui-là, avec des lignes fines entre chaque question, garder le + et − au bout, le
+  menu en haut mais plus compréhensible et esthétique, et pas de photos à chaque fois. » D'après le modèle envoyé : les
+  trois thèmes en haut, puis les questions sur toute la largeur, une ligne fine entre chacune. C'est, avec le tableau
+  des délais et les champs à remplir, la seule place des lignes sur le site public.
+- Les photos de la surjeteuse et de la dentelle noire ne servent plus sur cette page ; leurs fichiers restent au dépôt.
+
+## Photos qui ne se chargent pas, défauts d'affichage, volets en douceur (22/12, demandes de la créatrice)
+
+- Photos cassées dans Safari (Aura, Odessa, Sienna, capture de la créatrice) : les fichiers en ligne sont bons. Une
+  photo dont le chargement échoue reste cassée, le navigateur ne la redemande jamais. Le site la redemande maintenant
+  lui-même (`ReprisePhotos`). Safari n'est pas disponible ici : l'échec a été simulé dans Chromium.
+- Tout le parcours cliente a été relu à l'écran, de 360 à 2560 px, jour et nuit. Corrigés : l'enveloppe de la
+  confirmation par-dessus le menu, le panneau « Filtrer » ouvert hors de l'écran, une bande blanche sous le pied de page
+  des grands écrans, un défilement vide sur les pages courtes, le bouton des collections et celui de la liste d'envies
+  sur deux lignes, les photos de l'accueil un peu floues sur tablette, les délais et « Suivre ma commande » coupés en
+  fin de ligne, le dernier logo de paiement seul sur sa ligne, la liste d'envies vide mal alignée, la bulle de
+  l'assistante sur les signes de la FAQ, le message du navigateur à la rétractation, « Commande reçue » sur deux lignes.
+- « Quand tu ouvres le menu déroulant dans une fiche produit, le texte arrive d'un coup, ça fait brusque » : l'ouverture
+  reposait sur une propriété CSS que ni Safari ni Firefox ne connaissent. Elle est maintenant faite par le site
+  (`lib/deploi.ts`) : la hauteur glisse, le texte se pose en fondu, et de même à la fermeture. Vaut pour tous les volets,
+  les sous-menus du téléphone, « Filtrer », le récapitulatif de la commande, « Lire la suite » et le cadeau du panier.
+- Essais ajoutés : `tests/e2e/affichage.spec.ts` et `tests/e2e/volets.spec.ts`.

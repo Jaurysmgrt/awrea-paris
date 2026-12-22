@@ -1057,8 +1057,9 @@
     justify-items: center;
   }
   /* liens du pied, informations secondaires : 16 px, pour que les plus longs (« Suivre ma
-     commande ») tiennent sur une ligne dans leur colonne, de 360 à 1023 px (23/11) */
+     commande ») tiennent sur une ligne dans leur colonne, de 360 à 1023 px (23/11 ; jamais coupés, 22/12) */
   .site-footer__link {
+    white-space: nowrap;
     min-height: var(--spacing-touch);
     font-size: var(--text-step--1);
     text-align: center;
@@ -1095,6 +1096,12 @@
     align-items: center;
     justify-content: center;
     gap: var(--spacing-xs) var(--spacing-m);
+  }
+  /* petit téléphone : les six logos sur la même ligne, aucun seul dessous (22/12) */
+  @media (max-width: 29.99rem) {
+    .site-footer__moyens {
+      column-gap: var(--spacing-xs);
+    }
   }
   .site-footer__moyens li {
     display: flex;

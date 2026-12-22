@@ -34,7 +34,7 @@ export function glisser(bloc: HTMLElement, de: Keyframe, a: Keyframe, { ouvre, c
   bloc.dataset.glisse = "";
   const hauteur = bloc.animate([de, a], { duration, easing });
   const fondus = contenu.map((c, i) =>
-    c.animate(ouvre ? [{ opacity: opacites[i] }, { opacity: opacites[i], offset: 0.25 }, { opacity: 1 }] : [{ opacity: opacites[i] }, { opacity: 0, offset: 0.7 }, { opacity: 0 }], { duration, easing: "linear" }),
+    c.animate(ouvre ? [{ opacity: opacites[i] }, { opacity: opacites[i], offset: 0.1 }, { opacity: 1 }] : [{ opacity: opacites[i] }, { opacity: 0, offset: 0.7 }, { opacity: 0 }], { duration, easing: "linear" }),
   );
   enCours.set(bloc, [hauteur, ...fondus]);
   hauteur.onfinish = () => {

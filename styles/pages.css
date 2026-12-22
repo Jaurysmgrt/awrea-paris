@@ -468,6 +468,11 @@
     display: grid;
     gap: var(--spacing-l);
   }
+  /* à côté d'une petite photo, le bouton occupe toute sa colonne : ses marges se resserrent pour que
+     « Ajouter au panier » tienne sur une ligne (22/12) */
+  .complete-look .btn--block {
+    padding-inline: var(--spacing-s);
+  }
   @media (min-width: 48rem) {
     .complete-look {
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1483,6 +1488,7 @@
     align-items: center;
     gap: var(--spacing-s);
     min-height: var(--spacing-touch);
+    text-align: left;
   }
   .checkout-summary__body[data-open="false"] {
     display: none;

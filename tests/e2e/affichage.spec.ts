@@ -72,6 +72,24 @@ test.describe("Affichage du parcours", () => {
     }
   });
 
+  test("pied de page : ni lien ni logo de paiement renvoyé à la ligne, de 360 à 1024 px", async ({ page }) => {
+    await acceptCookies(page);
+    await page.goto("/contact");
+    for (const width of [360, 390, 820, 1024]) {
+      await page.setViewportSize({ width, height: 800 });
+      const { liens, logos, large } = await page.evaluate(() => ({
+        liens: [...document.querySelectorAll(".site-footer__link")].filter((e) => {
+          const plage = document.createRange();
+          plage.selectNodeContents(e);
+          return new Set([...plage.getClientRects()].map((r) => Math.round(r.top / 8))).size > 1;
+        }).length,
+        logos: new Set([...document.querySelectorAll(".site-footer__moyens li")].map((e) => Math.round((e.getBoundingClientRect().top + e.getBoundingClientRect().bottom) / 16))).size,
+        large: document.documentElement.scrollWidth > innerWidth,
+      }));
+      expect({ width, liens, logos, large }).toEqual({ width, liens: 0, logos: 1, large: false });
+    }
+  });
+
   test("FAQ : la bulle « Une question ? » ne couvre pas les questions", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 789 });
     await acceptCookies(page);

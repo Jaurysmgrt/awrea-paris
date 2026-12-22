@@ -38,7 +38,7 @@
     "totalHorsLivraison": "Total before delivery",
     "surDemande": "Each piece is made to order. Your order leaves the atelier as soon as the last piece is ready, in about {delai}.",
     "commander": "Place my order",
-    "moyens": "No account needed · Card · Apple Pay · Google Pay · PayPal",
+    "moyens": "No account needed · Card · Apple Pay · Google Pay · PayPal",
     "erreur": "Something went wrong. Please try again in a moment.",
     "refus": {
       "quantite": "For more than {n} identical pieces, write to the Maison and we will talk it through together.",
