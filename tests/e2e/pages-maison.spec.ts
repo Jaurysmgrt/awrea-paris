@@ -362,7 +362,7 @@ test.describe("Pages de la Maison", () => {
     await open(page, "/contact");
     await waitForHydration(page);
     await expect(page.getByRole("heading", { level: 1 })).toHaveAccessibleName("Contact");
-    await expect(page.locator('main img[src*="contact-sacs"]')).toBeVisible();
+    await expect(page.locator('main img[src*="contact-etiquettes"]')).toBeVisible();
     const form = page.locator("main form");
     // étiquettes de la maquette (l'astérisque des champs obligatoires est masqué aux lecteurs d'écran,
     // qui annoncent l'attribut required)

@@ -144,9 +144,14 @@ test.describe("Éditeur visuel", () => {
     test.setTimeout(180_000);
     await adminLogin(page);
     await acceptCookies(page);
+    // la page Contact montre la photo officielle des étiquettes depuis le 22/12 : l'essai se fait sur la
+    // première photo d'attente du « Détail du savoir-faire »
+    const CHEMIN = "gestes.0.images.0";
+    const attente = "img[src*='odessa-detail']";
     const api = (p: string) => `${ATELIER}/api/edition${p}`;
-    const read = async () => (await (await page.request.get(`${api("/documents")}?ids=contact`)).json()).docs.contact.locales.fr as { draft: { image: { src: string; provisoire?: boolean } } | null };
-    const abandon = () => page.request.post(api("/brouillon"), { data: { doc: "contact", locale: "fr", abandon: true } });
+    const read = async () => (await (await page.request.get(`${api("/documents")}?ids=atelier`)).json()).docs.atelier.locales.fr as { draft: { gestes: { images: { src: string; provisoire?: boolean }[] }[] } | null };
+    const brouillon = async () => (await read()).draft!.gestes[0].images[0];
+    const abandon = () => page.request.post(api("/brouillon"), { data: { doc: "atelier", locale: "fr", abandon: true } });
     const uploaded: string[] = [];
     await abandon();
 
@@ -155,30 +160,30 @@ test.describe("Éditeur visuel", () => {
       await page.goto(`${ATELIER}/pages/photos?filtre=provisoires`);
       await expect(page.getByRole("heading", { level: 1, name: "Photos" })).toBeVisible();
       await expect(page.getByRole("link", { name: /Photos provisoires à remplacer/ })).toHaveAttribute("aria-current", "page");
-      // la même photo d'attente sert aussi à la frise d'« À la demande » : la carte de la page Contact
-      const contactCard = page.locator("li").filter({ has: page.locator("img[src*='contact-sacs']") }).filter({ hasText: "/contact" });
-      await expect(contactCard.first()).toContainText("Provisoire");
-      await expect(contactCard.first()).toContainText("/contact");
-      await expect(contactCard.first().getByRole("link", { name: /Remplacer sur la page/ })).toBeVisible();
+      // la même photo d'attente sert aussi à la fiche de la pièce : la carte de la page
+      const carte = page.locator("li").filter({ has: page.locator(attente) }).filter({ hasText: "/atelier" });
+      await expect(carte.first()).toContainText("Provisoire");
+      await expect(carte.first()).toContainText("/atelier");
+      await expect(carte.first().getByRole("link", { name: /Remplacer sur la page/ })).toBeVisible();
       // le portrait de la créatrice est une photo officielle : jamais dans ce filtre
       await expect(page.locator("img[src*='creatrice-portrait']")).toHaveCount(0);
 
-      // mode Édition sur la page Contact : la photo porte la pastille
-      await page.goto(`${ATELIER}/api/edition/entrer?chemin=/contact`);
+      // mode Édition sur la page : la photo porte la pastille
+      await page.goto(`${ATELIER}/api/edition/entrer?chemin=/atelier`);
       const guide = page.getByRole("dialog", { name: "Guide de l’édition" });
       const dock = page.getByRole("region", { name: "Édition de la page" });
       await expect(dock.or(guide).first()).toBeVisible();
       if (await guide.isVisible()) await guide.getByRole("button", { name: "Passer le guide" }).click();
-      const photo = page.locator("[data-ed-img='contact|fr|image']");
+      const photo = page.locator(`[data-ed-img='atelier|fr|${CHEMIN}']`);
       await expect(photo).toHaveAttribute("data-ed-provisoire", "Provisoire");
 
       // filtre de la barre d'édition : la photo de cette page se remplace d'un clic
       await dock.getByRole("button", { name: /Photos provisoires/ }).click();
       const list = page.getByRole("dialog", { name: "Photos provisoires à remplacer" });
       const here = list.getByRole("region", { name: /Sur cette page/ });
-      await expect(here.locator("img[src*='contact-sacs']")).toBeVisible();
+      await expect(here.locator(attente)).toBeVisible();
       await expect(list.getByRole("region", { name: /Ailleurs sur le site/ })).toContainText("/");
-      await here.getByRole("button", { name: /^Remplacer/ }).first().click();
+      await here.locator("li").filter({ has: page.locator(attente) }).getByRole("button", { name: /^Remplacer/ }).first().click();
 
       // panneau de la photo : pastille et case cochée, puis envoi d'une nouvelle photo
       const panel = page.getByRole("dialog", { name: "Modifier la photo" });
@@ -189,23 +194,23 @@ test.describe("Éditeur visuel", () => {
       await expect(box).not.toBeChecked({ timeout: 30_000 });
       await expect(panel.getByRole("status")).toContainText("n’est plus marquée provisoire");
       await expect(panel.getByText("Provisoire", { exact: true })).toHaveCount(0);
-      await panel.getByRole("textbox", { name: /Description pour les personnes/ }).fill("Sacs en papier blanc de la Maison, photo d’essai");
+      await panel.getByRole("textbox", { name: /Description pour les personnes/ }).fill("Détail d’une robe en dentelle, photo d’essai");
       await panel.getByRole("button", { name: "Enregistrer" }).click();
       await expect(dock.getByRole("alert")).toContainText("Photo enregistrée en brouillon");
 
       // le brouillon garde la nouvelle photo, sans marqueur ; la pastille quitte la page
-      const draft = (await read()).draft!;
-      expect(draft.image.src).toMatch(/\/media\/edition\/|\/api\/media\//);
-      expect(draft.image.provisoire).toBeUndefined();
-      uploaded.push(draft.image.src);
+      const image = await brouillon();
+      expect(image.src).toMatch(/\/media\/edition\/|\/api\/media\//);
+      expect(image.provisoire).toBeUndefined();
+      uploaded.push(image.src);
       await expect(photo).not.toHaveAttribute("data-ed-provisoire");
 
       // le public ne voit jamais le brouillon : le visuel d'attente reste en ligne, sans mention
       // « visuel provisoire » sous la photo depuis le 19/12
       const visitor = await browser.newContext();
       const pub = await visitor.newPage();
-      await pub.goto("/contact");
-      await expect(pub.locator("img[src*='contact-sacs']").first()).toBeVisible();
+      await pub.goto("/atelier");
+      await expect(pub.locator(attente).first()).toBeVisible();
       await expect(pub.getByText(/visuel provisoire/i)).toHaveCount(0);
       await visitor.close();
 
@@ -215,14 +220,14 @@ test.describe("Éditeur visuel", () => {
       await panel.getByRole("checkbox", { name: "Photo provisoire" }).check();
       await panel.getByRole("button", { name: "Enregistrer" }).click();
       await expect(dock.getByRole("alert")).toContainText("Photo enregistrée en brouillon");
-      expect((await read()).draft!.image.provisoire).toBe(true);
+      expect((await brouillon()).provisoire).toBe(true);
       await expect(photo).toHaveAttribute("data-ed-provisoire", "Provisoire");
 
       // décochée de nouveau : dans la médiathèque, la photo en ligne attend la publication
-      expect((await page.request.post(api("/brouillon"), { data: { doc: "contact", locale: "fr", path: "image", image: { src: draft.image.src, alt: "Sacs en papier blanc de la Maison, photo d’essai", width: 1200, height: 900, provisoire: false } } })).ok()).toBeTruthy();
-      expect((await read()).draft!.image.provisoire).toBeUndefined();
+      expect((await page.request.post(api("/brouillon"), { data: { doc: "atelier", locale: "fr", path: CHEMIN, image: { src: image.src, alt: "Détail d’une robe en dentelle, photo d’essai", width: 1200, height: 900, provisoire: false } } })).ok()).toBeTruthy();
+      expect((await brouillon()).provisoire).toBeUndefined();
       await page.goto(`${ATELIER}/pages/photos?filtre=provisoires`);
-      await expect(contactCard.first()).toContainText("Remplacée dans le brouillon");
+      await expect(carte.first()).toContainText("Remplacée dans le brouillon");
     } finally {
       await abandon();
       for (const src of uploaded) {
