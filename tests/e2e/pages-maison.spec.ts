@@ -183,6 +183,11 @@ test.describe("Pages de la Maison", () => {
     // la devise sur deux lignes, une phrase par ligne, et le visage de la créatrice sans défiler
     const lignes = await page.locator("h1 > span").evaluateAll((els) => els.map((el) => Math.round(el.getBoundingClientRect().height / parseFloat(getComputedStyle(el).lineHeight))));
     expect(lignes).toEqual([1, 1]);
+    // des tailles de lecture (22/12, « la typo est trop grosse ») : la devise au plus en titre de section,
+    // l'ouverture et les titres des moments en titres de bloc
+    const taille = (s: string) => page.locator(s).evaluateAll((els) => Math.max(...els.map((el) => parseFloat(getComputedStyle(el).fontSize))));
+    expect(await taille("h1")).toBeLessThanOrEqual(56);
+    expect(await taille("main p[data-officiel], main li h2")).toBeLessThanOrEqual(32);
     const portrait = page.locator('main img[src*="creatrice-portrait"]');
     await expect(portrait).toBeVisible();
     expect((await portrait.boundingBox())!.y).toBeLessThan(600);

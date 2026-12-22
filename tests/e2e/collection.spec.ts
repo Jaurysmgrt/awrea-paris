@@ -292,6 +292,61 @@ test.describe("Fiche d'une pièce", () => {
     await expect(page.locator(".gallery").getByText(/visuel provisoire/i)).toHaveCount(0);
   });
 
+  // demande du 22/12 : « alterne le noir et blanc en fond quand on défile la page »
+  test("fiche : le fond passe au noir à « Créée pour vous », revient au blanc, puis finit dans le noir", async ({ page }) => {
+    await open(page, "/boutique/robe-sienna");
+    const html = page.locator("html");
+    const fond = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+    const bouton = page.locator(".product .btn--solid").first();
+    const auMilieu = (selecteur: string) => page.locator(selecteur).first().evaluate((el) => window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - window.innerHeight / 2 + 48, behavior: "instant" }));
+    await expect.poll(fond).toBe("rgb(255, 255, 255)");
+    await auMilieu("[data-soir]");
+    await expect(html).toHaveAttribute("data-ambiance", "sombre");
+    await expect.poll(fond).toBe("rgb(10, 10, 10)");
+    // le bouton suit le fond : clair sur le noir
+    await expect(bouton).toHaveCSS("background-color", "rgb(255, 255, 255)");
+    await auMilieu("#look-title");
+    await expect(html).toHaveAttribute("data-ambiance", "clair");
+    await expect.poll(fond).toBe("rgb(255, 255, 255)");
+    await auMilieu(".site-footer");
+    await expect.poll(fond).toBe("rgb(10, 10, 10)");
+    // en remontant tout en haut, la fiche redevient blanche et rien ne reste bloqué
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+    await expect.poll(fond).toBe("rgb(255, 255, 255)");
+    await expect(bouton).toHaveCSS("background-color", "rgb(10, 10, 10)");
+    await expect(html).not.toHaveAttribute("data-ambiance-glisse");
+  });
+
+  // demande du 22/12 : « des petites animations quand on survole les tailles »
+  test("fiche : au survol d'une taille, l'encre monte dans la pastille, puis redescend", async ({ page }) => {
+    await open(page, "/boutique/robe-sienna");
+    const tailles = page.locator("main .size-picker .chip");
+    const m = tailles.nth(2);
+    await expect(m).toHaveCSS("background-size", "100% 0%");
+    await m.hover();
+    await expect(m).toHaveCSS("background-size", "100% 100%");
+    await expect(m).toHaveCSS("color", "rgb(255, 255, 255)");
+    await tailles.nth(4).hover();
+    await expect(m).toHaveCSS("background-size", "100% 0%");
+    await expect(m).toHaveCSS("color", "rgb(10, 10, 10)");
+    // la taille choisie reste remplie quand la souris s'en va
+    await m.click();
+    await page.mouse.move(0, 0);
+    await expect(m).toHaveCSS("background-size", "100% 100%");
+  });
+
+  // photos envoyées par la créatrice le 22/12 : la pièce seule sur fond blanc, après la photo portée
+  for (const [piece, portee, seule] of [["robe-sienna", "sienna-1", "sienna-seule"], ["top-kira", "kira-1", "kira-seul"]]) {
+    test(`${piece} : la pièce portée d'abord, puis la pièce seule sur fond blanc`, async ({ page }) => {
+      await open(page, `/boutique/${piece}`);
+      const photos = page.locator(".gallery__slide--image img");
+      await expect(photos.nth(0)).toHaveAttribute("src", new RegExp(portee));
+      await expect(photos.nth(1)).toHaveAttribute("src", new RegExp(seule));
+      await photos.nth(1).scrollIntoViewIfNeeded();
+      await expect.poll(() => photos.nth(1).evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
+    });
+  }
+
   test("version anglaise : « Made for you », le lien reste dans la langue", async ({ browser }) => {
     // le site suit la langue de l'appareil : un appareil réglé en anglais
     const ctx = await browser.newContext({ locale: "en-GB", viewport: { width: 1440, height: 900 } });

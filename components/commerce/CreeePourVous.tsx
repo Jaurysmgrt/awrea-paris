@@ -10,6 +10,7 @@ import s from "./CreeePourVous.module.css";
  * plus appuyé que celui de l'en-tête (choix de la créatrice du 20/12, à la place du losange) ; puis le délai de confection de la pièce, dit une seule fois sur la fiche
  * (`data-delai`) et jamais présenté comme le délai total ; enfin un lien discret vers les étapes de
  * la page Savoir-faire (/sur-commande#etapes). Compact : rien n'y est replié, rien n'y est ajouté.
+ * Depuis le 22/12, le fond de la fiche passe du blanc au noir à partir d'ici (`data-soir`, Ambiance.tsx).
  * Textes : documents « fiche-piece » (pourVous, surDemande.lien) et « catalogue » (surDemande.fiche).
  */
 export interface TextesCreeePourVous {
@@ -20,7 +21,7 @@ export interface TextesCreeePourVous {
 
 export function CreeePourVous({ t, delai, lien }: { t: TextesCreeePourVous; delai: string; lien: string }) {
   return (
-    <div className={s.bloc}>
+    <div className={s.bloc} data-soir>
       <h2 className={`t-h4 ${s.titre}`}>{t.titre}</h2>
       <p className="t-note t-left">{t.texte}</p>
       <ul className={s.points}>

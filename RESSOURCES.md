@@ -100,10 +100,12 @@ ils sont marqués comme officiels dans leurs documents de contenu.
 | `ROBE ODESSA.png` | Robe Odessa : bretelles, bustier noir, taille en dentelle, jupe longue | `odessa-1`, `odessa-detail` |
 | `ROBE ARIA.jpg` | Robe Aria : sans manches, dentelle et drapé froncé avec anneau doré, jupe sirène en satin froncé | `aria-1`, `aria-detail` |
 | `ROBE SIENNA.png` | Robe Sienna : col montant dos nu, dentelle noire et or, taille froncée en pointe | `sienna-1`, `sienna-detail` |
+| `ROBE SIENNA ENTIERE.jpg` (reçue le 22/12) | Robe Sienna entière, seule sur fond blanc ; deuxième photo de sa fiche, fond ramené au blanc pur ; marquée provisoire comme les autres visuels | `sienna-seule` |
 | `BODY GAÏA.png` | Body Gaïa : jersey noir, manches longues, bandes de dentelle en biais | `gaia-1`, `gaia-detail` |
 | `TOP EVINA.png` | Top Evina : blanc, col en V profond, manches amples, drapé froncé à la taille | `evina-1` |
 | `TOP EVINA.png`, mise en noir (20/12) | Top Evina en noir, avec une jupe en satin noir : la photo blanche passée en noir à la demande de la créatrice, photo provisoire générée (`provisoire: true`) en attendant le shooting | `evina-noir` |
 | `TOP KIRA.jpg` | Top Kira : noir, col en V, manches amples, taille en dentelle | `kira-1` |
+| `TOP KIRA SEUL.jpg` (reçue le 22/12) | Top Kira seul sur fond blanc ; deuxième photo de sa fiche, marquée provisoire comme les autres visuels | `kira-seul` |
 
 Recadrées en 2:3, déclinées en 480, 960 et 1 600 px (WebP) dans `public/media/img/`. Deux fichiers
 (Body Gaïa, Robe Aria) portaient le filigrane de l'outil de génération : le recadrage l'écarte. Chaque

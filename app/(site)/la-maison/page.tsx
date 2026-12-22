@@ -11,7 +11,8 @@ import styles from "./la-maison.module.css";
 
 /**
  * À propos : le texte officiel de la créatrice, en entier et dans l'ordre, marqué data-officiel. Sa
- * devise ouvre la page en très grand titre (une phrase par ligne), son portrait à côté des premiers mots ;
+ * devise ouvre la page (une phrase par ligne), son portrait à côté des premiers mots ; tailles de lecture
+ * depuis le 22/12 (« la typo est trop grosse ») : la devise en titre de section, le reste en titres de bloc ;
  * la suite se lit en trois moments (la dentelle et le drapé, la dorure, les femmes), chacun avec ses
  * photos et sa première phrase en titre (22/12). Textes : content/site/<langue>/la-maison.json.
  */
@@ -34,7 +35,7 @@ export default async function MaisonPage() {
       <Section theme="ivory" as="header" className="page-header">
         <div className="container page-head page-head--center cadre-une-ligne">
           <Breadcrumbs items={[{ name: t.titre, path: "/la-maison" }]} />
-          <h1 className={`page-head__title t-display ${styles.devise}`} style={{ "--lettres": Math.max(...t.apropos.titre.map((x) => x.length)) } as CSSProperties} data-officiel>
+          <h1 className={`page-head__title t-h2 ${styles.devise}`} style={{ "--lettres": Math.max(...t.apropos.titre.map((x) => x.length)) } as CSSProperties} data-officiel>
             {t.apropos.titre.map((ligne, i) => (
               <Fragment key={ligne}>
                 {i ? " " : null}
@@ -51,7 +52,7 @@ export default async function MaisonPage() {
           <div className={styles.lecture}>
             {/* la prononciation du nom, en petite note avant le texte officiel (demande de la créatrice du 14/12) */}
             <p className="t-note">{t.prononciation}</p>
-            <p className="t-h2" data-officiel>
+            <p className="t-h3" data-officiel>
               {t.apropos.ouverture}
             </p>
           </div>
@@ -68,7 +69,7 @@ export default async function MaisonPage() {
                 ))}
               </div>
               <div className={styles.texte} data-officiel>
-                <h2 className="t-h2">{m.phrase}</h2>
+                <h2 className="t-h3">{m.phrase}</h2>
                 {m.texte.map((p, k) => (
                   <p key={k} className="t-body">
                     {p}

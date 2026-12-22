@@ -255,6 +255,17 @@ Au survol d'une pièce, la seconde photo se pose et la photo s'approche
 lentement (6 % en 1,6 s). Les textes ne bougent jamais ; rien en animations apaisées ; le
 menu (« La vitrine », fondu d'ensemble) ne change pas.
 
+Fiche d'une pièce (22/12, « alterne le noir et blanc en fond quand on défile la page ») : le fond est
+blanc pour la pièce, passe au noir quand « Créée pour vous » arrive au milieu de l'écran, revient au
+blanc pour « Pour l'accompagner » et finit dans le noir du pied de page ; tout s'inverse en mode Nuit. Le
+seuil est l'élément marqué `data-soir` (`components/signature/Ambiance.tsx`). Pendant la seconde du
+glissement, les boutons suivent exactement le fond (`data-ambiance-glisse`). Au survol d'une taille
+(même demande), l'encre monte dans la pastille en 0,32 s et la lettre passe au clair ; elle reste
+pour la taille choisie (`.size-picker .chip`, `styles/commerce.css`).
+
+Page À propos (22/12, « la typo est trop grosse ») : la devise prend la taille d'un titre de section (32 à
+56 px), le texte d'ouverture et la première phrase de chaque moment celle d'un titre de bloc (28 à 32 px).
+
 ### Contrôles automatiques
 
 - `npm run audit:tokens` : valeurs en dur, italique hors de la police des titres, police des
