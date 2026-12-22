@@ -336,12 +336,12 @@ test.describe("Fiche d'une pièce", () => {
   });
 
   // photos envoyées par la créatrice le 22/12 : la pièce seule sur fond blanc, après la photo portée
-  for (const [piece, photo] of [["robe-sienna", "sienna"], ["top-kira", "kira"]]) {
+  for (const [piece, portee, seule] of [["robe-sienna", "sienna-1", "sienna-seule"], ["top-kira", "kira-1", "kira-seul"]]) {
     test(`${piece} : la pièce portée d'abord, puis la pièce seule sur fond blanc`, async ({ page }) => {
       await open(page, `/boutique/${piece}`);
       const photos = page.locator(".gallery__slide--image img");
-      await expect(photos.nth(0)).toHaveAttribute("src", new RegExp(`${photo}-1`));
-      await expect(photos.nth(1)).toHaveAttribute("src", new RegExp(`${photo}-2`));
+      await expect(photos.nth(0)).toHaveAttribute("src", new RegExp(portee));
+      await expect(photos.nth(1)).toHaveAttribute("src", new RegExp(seule));
       await photos.nth(1).scrollIntoViewIfNeeded();
       await expect.poll(() => photos.nth(1).evaluate((el: HTMLImageElement) => el.naturalWidth)).toBeGreaterThan(0);
     });

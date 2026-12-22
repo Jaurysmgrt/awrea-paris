@@ -146,7 +146,7 @@ export const products: Product[] = [
     variants: sizes("sienna", "SIE"),
     images: [
       visuel("sienna-1", "La robe Sienna portée, col montant, buste en dentelle noire et or, taille froncée en pointe et jupe longue en jersey noir", 1536, 2304),
-      visuel("sienna-2", "La robe Sienna en entier sur fond blanc, col montant, buste en dentelle noire et or, fronces à la taille et jupe longue noire", 1024, 1536),
+      visuel("sienna-seule", "La robe Sienna en entier sur fond blanc, col montant, buste en dentelle noire et or, fronces à la taille et jupe longue noire", 1024, 1536),
     ],
     detailImage: visuel("sienna-detail", "Détail de la robe Sienna : la dentelle noire et or du buste et les fronces de la taille", 990, 1487),
     description: [
@@ -255,7 +255,7 @@ export const products: Product[] = [
     variants: sizes("kira", "KIR"),
     images: [
       visuel("kira-1", "Le top Kira porté, noir, col en V, manches amples et taille en dentelle noire", 1024, 1536),
-      visuel("kira-2", "Le top Kira seul sur fond blanc, noir, col en V, manches amples drapées et taille en dentelle noire à fleurs", 1024, 1536),
+      visuel("kira-seul", "Le top Kira seul sur fond blanc, noir, col en V, manches amples drapées et taille en dentelle noire à fleurs", 1024, 1536),
     ],
     description: [
       "Kira répond à Evina, en noir. Un col en V, des manches amples, et la taille en dentelle noire.",
