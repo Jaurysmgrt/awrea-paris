@@ -42,7 +42,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
     <article>
       <JsonLd data={articleSchema({ title: a.title, description: a.seo.description, path: `/journal/${a.slug}`, image: shareImage, date: a.date })} />
       <Section theme="ivory" as="header" className="article-head">
-        <div className="container-prose page-head">
+        <div className="container page-head">
           <Breadcrumbs items={[{ name: t.titre, path: "/journal" }, { name: a.title, path: `/journal/${a.slug}` }]} />
           <p className="t-label t-soft">
             {a.category} · <time dateTime={a.date}>{formatDate(a.date, locale)}</time> · {fill(t.lecture, { minutes: a.readingMinutes })}
@@ -59,7 +59,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         </div>
       </Section>
       <Section theme="ivory" className="section">
-        <div className="container-prose prose article-body" lang={fr}>
+        <div className="container prose article-body" lang={fr}>
           {a.body.map((b, i) => {
             switch (b.type) {
               case "p":
@@ -98,7 +98,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
       </Section>
       {others.length ? (
         <Section theme="pearl" className="section" labelledBy="more-title">
-          <div className="container-prose article-more">
+          <div className="container article-more">
             <h2 id="more-title" className="t-label">
               {t.aLireAussi}
             </h2>

@@ -38,9 +38,14 @@
   text-wrap: balance;
 }
 .texte > p {
-  max-width: var(--measure-centre);
+  max-width: var(--measure);
   text-align: center;
   text-wrap: balance;
+}
+@media (min-width: 48rem) {
+  .texte > p {
+    text-wrap: pretty;
+  }
 }
 .suite {
   width: 100%;

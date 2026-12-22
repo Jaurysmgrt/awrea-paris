@@ -37,7 +37,6 @@
 }
 .texte {
   margin-top: var(--space-title);
-  max-width: var(--container-text);
 }
 .lien {
   margin-top: var(--spacing-2xs);

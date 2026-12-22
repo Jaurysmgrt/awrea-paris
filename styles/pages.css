@@ -61,7 +61,7 @@
   }
   /* chapeau sous un titre centré : toute la largeur de la page, lignes équilibrées (06/12) */
   .page-head--center .page-head__lead {
-    max-width: var(--measure-centre);
+    max-width: var(--measure);
     margin-inline: auto;
     text-align: center;
     text-wrap: balance;
@@ -69,9 +69,15 @@
   /* chapeau centré sur l'axe du titre (page « À la demande », dossier de la créatrice du 02/11 :
      « jamais aligné à gauche », environ 650 px de large), sur téléphone comme sur ordinateur */
   .page-head__lead--centre {
-    max-width: var(--measure-centre);
+    max-width: var(--measure);
     text-align: center;
     text-wrap: balance;
+  }
+  @media (min-width: 48rem) {
+    .page-head--center .page-head__lead,
+    .page-head__lead--centre {
+      text-wrap: pretty;
+    }
   }
 
   /* ============================================================ OUVERTURE */
@@ -393,8 +399,6 @@
   }
   .empty {
     padding-block: var(--space-section);
-    max-width: var(--container-prose);
-    margin-inline: auto;
   }
 
   /* =========================================================== FICHE PRODUIT */
@@ -763,20 +767,14 @@
   .journal-list--seule {
     padding-top: 0;
   }
-  .article-head .container {
+  .article-head .container:not(.page-head) {
     padding-bottom: 0;
   }
-  /* article du journal (22/12, « c'est pas lisible ») : une colonne de 36 em au milieu de la page, un
-     texte de 20 px au fer à gauche, des intertitres près de leur texte */
-  .article-head .container-prose,
-  .article-body.container-prose,
-  .article-more.container-prose {
-    max-width: calc(var(--measure-lecture) + 2 * var(--spacing-gutter));
-  }
+  /* article du journal (22/12) : le texte sur toute la largeur de la page, en 20 px, des intertitres
+     près de leur texte */
   .article-body > p {
     font-size: var(--text-lead);
     line-height: var(--leading-text);
-    text-align: left;
   }
   .article-body > * + * {
     margin-top: var(--spacing-m);
@@ -826,11 +824,10 @@
   .article-moodboard li + li {
     margin-top: 0;
   }
-  /* les trois photos débordent de la colonne du texte : assez grandes pour voir la matière */
+  /* les trois photos sur toute la largeur du texte : assez grandes pour voir la matière */
   @media (min-width: 64rem) {
     .article-moodboard {
       gap: var(--spacing-gutter);
-      margin-inline: calc(-1 * var(--spacing-2xl));
     }
   }
   .journal-more {
@@ -1023,11 +1020,10 @@
   @media (min-width: 64rem) {
     /* le sommaire à gauche, la date puis le texte à droite ; l'ensemble centré sous le titre */
     .legal__layout:has(> .legal__toc) {
-      grid-template-columns: minmax(0, var(--container-sidebar)) minmax(0, var(--measure-lecture));
+      grid-template-columns: minmax(0, var(--container-sidebar)) minmax(0, 1fr);
       grid-template-areas:
         "toc date"
         "toc body";
-      justify-content: center;
       column-gap: var(--spacing-2xl);
     }
     .legal__layout:has(> .legal__toc) > .legal__updated {
@@ -1113,14 +1109,8 @@
       display: none;
     }
   }
-  /* pages légales (22/12, « c'est pas lisible ») : environ 80 caractères par ligne, au fer à gauche ;
-     des titres à la taille d'un texte de lecture, plus près de leur texte que du précédent */
-  .legal__body {
-    max-width: var(--measure-lecture);
-  }
-  .legal__body p {
-    text-align: left;
-  }
+  /* pages légales (22/12) : le texte prend toute la place à droite du sommaire ; des titres à la taille
+     d'un texte de lecture, plus près de leur texte que du précédent */
   .legal__body h2 {
     font-size: var(--text-step-2);
     line-height: var(--lh-step-2);

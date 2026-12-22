@@ -152,8 +152,8 @@
   }
 
   /* Paragraphes de texte : alignés à gauche (fer à gauche) sur téléphone, pour qu'aucun trou ne se
-     creuse entre les mots ; text-wrap: pretty équilibre les lignes et évite les mots isolés, la
-     mesure est tenue à 60–70 caractères ; espacement des mots et des lettres fixe. Les textes
+     creuse entre les mots ; text-wrap: pretty équilibre les lignes et évite les mots isolés ; ils
+     prennent toute la largeur de leur colonne (22/12) ; espacement des mots et des lettres fixe. Les textes
      centrés (.t-center) le restent. Sur tablette et ordinateur, les corps de texte sont justifiés
      (règle suivante). Contrôlé page par page (tests/e2e/homogeneite.spec.ts). */
   p:where(:not(.t-label, .t-nav, .eyebrow, .price, .t-h1, .t-h2, .t-h3, .t-h4, .t-display, .t-giant, .t-center, .badge)) {

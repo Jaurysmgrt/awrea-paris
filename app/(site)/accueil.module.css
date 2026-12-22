@@ -63,9 +63,14 @@
   text-align: center;
 }
 .maisonChute > p {
-  max-width: var(--measure-centre);
+  max-width: var(--measure);
   margin-inline: auto;
   text-wrap: balance;
+}
+@media (min-width: 48rem) {
+  .maisonChute > p {
+    text-wrap: pretty;
+  }
 }
 @media (min-width: 64rem) {
   .grande {

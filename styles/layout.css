@@ -918,9 +918,6 @@
     flex-wrap: wrap;
     gap: 0 var(--spacing-m);
   }
-  .search__empty {
-    max-width: var(--container-prose);
-  }
   .search__results {
     display: grid;
     gap: var(--spacing-xl);
@@ -1295,9 +1292,6 @@
   .consent__nom {
     font-size: var(--text-step-0);
     line-height: var(--leading-label);
-  }
-  .consent__text {
-    max-width: var(--container-prose);
   }
   /* « Tout refuser » et « Tout accepter » : deux pilules au filet identiques, l'une sous l'autre
      (CNIL : refuser aussi simple qu'accepter) ; « Personnaliser » : un lien souligné dessous ;

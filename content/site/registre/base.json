@@ -25,7 +25,7 @@
     "chemin": "/"
   },
   "la-maison": {
-    "label": "La Maison",
+    "label": "À propos",
     "kind": "page",
     "chemin": "/la-maison"
   },

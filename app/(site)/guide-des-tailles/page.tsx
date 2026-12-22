@@ -35,7 +35,7 @@ export default async function GuideDesTaillesPage() {
 
       {/* ------------------------------------------------ LE TABLEAU */}
       <Section theme="ivory" className="section section--flush-top" labelledBy="tailles-tableau">
-        <div className="container-prose">
+        <div className="container">
           <h2 id="tailles-tableau" className={`t-h2 ${styles.titre}`}>
             {t.tableau.titre}
           </h2>
@@ -55,7 +55,7 @@ export default async function GuideDesTaillesPage() {
 
       {/* ------------------------------------------------ PRENDRE SES MESURES */}
       <Section theme="pearl" className="section--tall" labelledBy="tailles-mesures">
-        <div className="container-prose">
+        <div className="container">
           <div className={`${ed.tete} ${styles.tete}`}>
             <h2 id="tailles-mesures" className="t-h2">
               {t.mesures.titre}

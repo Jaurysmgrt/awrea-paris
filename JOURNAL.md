@@ -1304,3 +1304,11 @@ couverts par des tests (`tests/unit/rapprochement.test.ts`, règles du rapproche
   désormais la dentelle, le drapé et la dorure : de grandes photos de près, un titre, deux phrases. Puis les artisans
   français et la vision de la Maison, avec les phrases officielles, et le bouton vers les étapes.
 - Elle porte le nom du menu, « Le détail du savoir-faire », au lieu de « L’Atelier ».
+
+## Textes sur toute la largeur et page À propos (22/12, demandes de la créatrice)
+- « Supprimer une règle pour qu'à chaque fois le texte prenne toute la largeur de la page » : les limites de largeur (29, 36
+  et 52 em) sont retirées de tout le site public ; le contrôle automatique vérifie désormais que chaque texte remplit sa
+  colonne. Les pages légales et les articles redeviennent justifiés sur tablette et ordinateur (choix du 27/10).
+- Page À propos : le texte officiel, mot pour mot, en trois moments (la dentelle et le drapé, la dorure, les femmes),
+  chacun avec ses photos ; la devise sur deux lignes, le portrait visible dès le premier écran ; trois vraies photos
+  envoyées par la créatrice, dont un nouveau portrait net ; son nom en légende ; même nom dans la page et dans le menu du bas.

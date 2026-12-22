@@ -22,9 +22,15 @@
 }
 .centre > p,
 .centre > .tete > p {
-  max-width: var(--measure-centre);
+  max-width: var(--measure);
   margin-inline: auto;
   text-wrap: balance;
+}
+@media (min-width: 48rem) {
+  .centre > p,
+  .centre > .tete > p {
+    text-wrap: pretty;
+  }
 }
 
 /* espace entre une tête de section et ce qui la suit */
@@ -32,21 +38,12 @@
   margin-top: var(--space-block);
 }
 
-/* deux colonnes : la photo et le texte ; une seule sous 1024 px, la photo d’abord. Sur tablette
-   portrait, la colonne garde la mesure du texte courant (60 à 70 caractères), centrée : à côté de
-   la photo, elle tombait sous 50 caractères et la justification se repliait au fer à gauche
-   (parcours UX du 23/11) */
+/* deux colonnes : la photo et le texte ; une seule sous 1024 px, la photo d’abord. Le texte prend toute
+   la largeur de sa colonne (22/12) */
 .split {
   display: grid;
   gap: var(--space-block) var(--spacing-gutter);
   align-items: center;
-}
-@media (min-width: 48rem) and (max-width: 63.99rem) {
-  .split > * {
-    width: 100%;
-    max-width: var(--container-text);
-    margin-inline: auto;
-  }
 }
 @media (min-width: 64rem) {
   .split {

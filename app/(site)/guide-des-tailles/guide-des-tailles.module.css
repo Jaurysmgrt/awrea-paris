@@ -49,13 +49,13 @@
     margin-inline: auto;
   }
   .tete p {
-    max-width: var(--measure-centre);
+    max-width: var(--measure);
   }
   .legende {
     text-align: center;
   }
   .aConfirmer {
-    max-width: var(--measure-centre);
+    max-width: var(--measure);
     margin-inline: auto;
     text-align: center;
   }

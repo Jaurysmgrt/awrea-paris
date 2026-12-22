@@ -82,7 +82,6 @@
   grid-column: 2;
   grid-row: 3;
   margin-top: var(--spacing-m);
-  max-width: var(--container-text);
 }
 
 /* ordinateur : la frise côte à côte ; chaque étape est une colonne, ses rangées (photo, ligne, nom,

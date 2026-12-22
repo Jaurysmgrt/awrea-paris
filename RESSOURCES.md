@@ -118,6 +118,9 @@ remplace la règle « aucune image générée » jusqu'à leur remplacement.
 | Fichier | Contenu | Où |
 | --- | --- | --- |
 | `PHOTO À PROPOS.png` | Portrait en noir et blanc de la créatrice, en dentelle | Page La Maison (`creatrice-portrait`). Crédit du photographe : [À COMPLÉTER] |
+| `DSC06447.png` (envoyé le 22/12) | Portrait en noir et blanc de la créatrice, de face, en dentelle | Page À propos (`creatrice-portrait-2`), à la place du premier portrait, trop petit. Crédit du photographe : [À COMPLÉTER] |
+| `DSC06437.png` (envoyé le 22/12) | Le vrai body Aura tenu à la main devant le portant | Page À propos (`maison-aura`), recadré en 3:2 |
+| `DSC06334.png` (envoyé le 22/12) | La créatrice lève une robe devant le portant | Page À propos (`maison-choix`), recadré pour écarter le bras d'une autre personne et les cartons à code |
 | `CONDITION GÉNÉRALES DE VENTE/` | CGV officielles en images, articles 1 à 11 (onze fichiers) | Transcrites mot pour mot dans la page `/cgv` ; incohérences avec le fonctionnement du site notées dans LEGAL-A-COMPLETER.md |
 | `MENTIONS LÉGALES/` | Mentions légales en trois images (éditrice, identité, hébergement, propriété intellectuelle, données personnelles) | Transcrites dans la page `/mentions-legales` ; informations reportées dans le registre légal (`content/legal/fields.ts`) |
 

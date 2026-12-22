@@ -3,7 +3,7 @@
  * trois espaces dans espaces.module.css. Tokens seulement.
  * Chaque section s'ouvre au centre de la page, sur l'axe du titre et du chapeau (demande du 09/12 :
  * « centre bien le texte », la moitié droite restait vide) : le titre, puis l'introduction sur toute
- * la largeur de la page, en lignes équilibrées (.t-center, --measure-centre ; 21/12 : « le texte en
+ * la largeur de la page (.t-center, --measure ; 21/12 : « le texte en
  * haut ne fait pas toute la page ») ; plus de petit sur-titre (21/12).
  */
 .tete {
@@ -36,7 +36,6 @@
 .duree {
   display: grid;
   align-content: start;
-  max-width: var(--container-text);
 }
 .titre {
   margin: 0;
