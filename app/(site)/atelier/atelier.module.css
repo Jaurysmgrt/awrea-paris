@@ -1,7 +1,7 @@
 /*
  * Le détail du savoir-faire : les trois gestes de la Maison (22/12, « tu en penses quoi »). Les photos
  * de près d'abord, en grand, puis le titre et deux phrases au centre, comme sur la page des étapes ; seule la
- * composition des photos change d'un geste à l'autre. Tokens seulement.
+ * composition des photos change d'une partie à l'autre, jusqu'en bas de la page. Tokens seulement.
  */
 .gestes {
   display: grid;
@@ -18,22 +18,12 @@
   gap: var(--spacing-s);
   margin-top: var(--spacing-l);
 }
-.mains {
-  display: grid;
-  gap: var(--space-block) var(--spacing-gutter);
-}
-.mains blockquote,
-.vision {
+.legende blockquote {
   margin: 0;
 }
-.vision {
-  margin-top: var(--space-title);
-}
-.mains blockquote + blockquote {
-  margin-top: var(--space-paragraph);
-}
-.mains blockquote:first-of-type {
-  margin-top: var(--space-title);
+.citations {
+  display: grid;
+  gap: var(--space-paragraph);
 }
 
 @media (min-width: 48rem) {
@@ -51,11 +41,5 @@
   .duo figure:last-child > * {
     height: 100%;
     aspect-ratio: auto;
-  }
-}
-@media (min-width: 64rem) {
-  .mains {
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    align-items: center;
   }
 }

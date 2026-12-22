@@ -92,10 +92,20 @@
       }
     ],
     "image": {
-      "src": "/media/img/atelier-1",
+      "src": "/media/img/atelier-mains",
       "alt": "Deux mains épinglent une étoffe noire le long d’un mètre de couturière",
       "width": 1200,
       "height": 800
+    },
+    "matiere": {
+      "src": "/media/img/atelier-bobines",
+      "alt": "Des bobines de fil côte à côte, la lumière glissant sur les fils croisés",
+      "width": 2000,
+      "height": 1500,
+      "focal": {
+        "x": 62,
+        "y": 40
+      }
     }
   },
   "vision": {
@@ -107,6 +117,16 @@
     "cta": {
       "label": "Voir les étapes",
       "href": "/sur-commande"
+    },
+    "image": {
+      "src": "/media/img/atelier-rouleaux",
+      "alt": "Des rouleaux de tissu clairs et noirs posés sur la table de l’atelier, dans une lumière rasante",
+      "width": 2000,
+      "height": 1333,
+      "focal": {
+        "x": 50,
+        "y": 62
+      }
     }
   }
 }

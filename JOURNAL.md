@@ -1385,3 +1385,13 @@ couverts par des tests (`tests/unit/rapprochement.test.ts`, règles du rapproche
 - « Cette photo, place-la dans À propos à la place de cette photo du portant » : les patrons en papier, en noir et
   blanc (`maison-patrons`), prennent la place de `maison-choix` dans la dernière partie de la page. L'ancienne photo
   reste dans le dépôt. Le texte officiel ne change pas.
+
+## Le détail du savoir-faire : les bobines et les rouleaux (22/12, demande de la créatrice)
+
+- « Place ces deux-là en fonction de la page du site, pour que cela fasse épuré, bien organisé et lisible, marque haut
+  de gamme » : les bobines de fil à côté des mains qui épinglent (« Des mains françaises »), les rouleaux de tissu en
+  grand au-dessus de « Ce qui est désiré, seulement ».
+- Toute la page suit maintenant le même rythme : les photos, le titre, le texte au centre, deux photos et une grande
+  photo en alternance. « Des mains françaises » ne passe donc plus à côté de sa photo. Aucun texte ajouté ni changé.
+- La photo des mains tirait sur le crème : copie en gris neutre (`atelier-mains`) pour s'accorder aux bobines ;
+  l'originale (`atelier-1`) reste dans le dépôt.
