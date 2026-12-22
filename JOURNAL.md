@@ -1432,3 +1432,52 @@ couverts par des tests (`tests/unit/rapprochement.test.ts`, règles du rapproche
   largeur, comme l'ancienne photo : tout le mot et le logo se lisent, et la page garde son équilibre.
 - La page n'a donc plus de visuel provisoire. Les sacs (`contact-sacs`) restent dans le dépôt. Le test de l'éditeur sur
   les photos provisoires se fait maintenant sur « Le détail du savoir-faire », qui en garde quatre.
+
+## Étapes de confection : le texte de « La sélection » (22/12, demande de la créatrice)
+
+- « Vous choisissez votre modèle et ses caractéristiques… » laissait croire à une pièce à personnaliser. À la demande de
+  la créatrice, le texte dit maintenant que la cliente sélectionne sa pièce sur le site : « Vous parcourez la collection
+  sur le site et sélectionnez la pièce qui vous ressemble. C’est votre commande qui lui donne naissance. » Même longueur,
+  donc même place dans la frise. Version anglaise revue dans le même sens.
+
+## Questions fréquentes : un menu plus fin et neuf questions (22/12, demande de la créatrice)
+
+- « Change le menu de la FAQ de design, je le trouve un peu gros et pas assez design ; il y a aussi trop de questions,
+  réduis-les et ne mets que les plus pertinentes. »
+- Une seule composition : à gauche une grande photo d'atelier, une par thème ; à droite les thèmes sur une ligne, à la
+  taille du texte (ils étaient plus grands que les questions), un point sous le thème choisi, celui de la frise des
+  étapes de confection. Le point glisse d'un thème à l'autre, la photo et les questions changent en fondu.
+- Trois thèmes au lieu de cinq (Pièces, Commande, Livraison et retours) et neuf questions au lieu de vingt-quatre.
+  Matières et entretien, suivi de la commande et du colis, livraison et prix, annulation et retour sont réunis deux par
+  deux. Partent de la page : le compte, le cadeau, le retard, le colis abîmé, le certificat, la créatrice. Ces
+  réponses restent dans les pages concernées, les conditions générales de vente et les faits donnés à l'assistante.
+- Chaque thème s'ouvre sur sa première réponse. « Une autre question ? » est au pied de la photo : la page ne se termine
+  plus par une seconde photo.
+
+## Questions fréquentes : une liste aux lignes fines, sans photo (22/12, demande de la créatrice)
+
+- « Je veux un design de FAQ comme celui-là, avec des lignes fines entre chaque question, garder le + et − au bout, le
+  menu en haut mais plus compréhensible et esthétique, et pas de photos à chaque fois. » D'après le modèle envoyé : les
+  trois thèmes en haut, puis les questions sur toute la largeur, une ligne fine entre chacune. C'est, avec le tableau
+  des délais et les champs à remplir, la seule place des lignes sur le site public.
+- Les photos de la surjeteuse et de la dentelle noire ne servent plus sur cette page ; leurs fichiers restent au dépôt.
+
+## Photos qui ne se chargent pas, défauts d'affichage, volets en douceur (22/12, demandes de la créatrice)
+
+- Photos cassées dans Safari (Aura, Odessa, Sienna, capture de la créatrice) : les fichiers en ligne sont bons. Une
+  photo dont le chargement échoue reste cassée, le navigateur ne la redemande jamais. Le site la redemande maintenant
+  lui-même (`ReprisePhotos`). Safari n'est pas disponible ici : l'échec a été simulé dans Chromium.
+- Tout le parcours cliente a été relu à l'écran, de 360 à 2560 px, jour et nuit. Corrigés : l'enveloppe de la
+  confirmation par-dessus le menu, le panneau « Filtrer » ouvert hors de l'écran, une bande blanche sous le pied de page
+  des grands écrans, un défilement vide sur les pages courtes, le bouton des collections et celui de la liste d'envies
+  sur deux lignes, les photos de l'accueil un peu floues sur tablette, les délais et « Suivre ma commande » coupés en
+  fin de ligne, le dernier logo de paiement seul sur sa ligne, la liste d'envies vide mal alignée, la bulle de
+  l'assistante sur les signes de la FAQ, le message du navigateur à la rétractation, « Commande reçue » sur deux lignes.
+- « Quand tu ouvres le menu déroulant dans une fiche produit, le texte arrive d'un coup, ça fait brusque » : l'ouverture
+  reposait sur une propriété CSS que ni Safari ni Firefox ne connaissent. Elle est maintenant faite par le site
+  (`lib/deploi.ts`) : la hauteur glisse, le texte se pose en fondu, et de même à la fermeture. Vaut pour tous les volets,
+  les sous-menus du téléphone, « Filtrer », le récapitulatif de la commande, « Lire la suite », le cadeau du panier, les
+  conditions du privilège et « Personnaliser » des cookies. Mesuré image par image : 56 ouvertures et fermetures, aucune ne
+  saute à la fin. « Lire la suite » se justifie dès la première image (`justifier`, `Justification.tsx`), et un
+  paragraphe déjà réglé n'est plus repris à chaque changement de la page.
+- Essais ajoutés : `tests/e2e/affichage.spec.ts` et `tests/e2e/volets.spec.ts`.

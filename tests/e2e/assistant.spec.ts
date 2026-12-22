@@ -28,7 +28,7 @@ test.describe("Assistante clientes (mode démonstration sans clé API)", () => {
     const card = panel.locator(".assistant__piece", { hasText: "La robe Odessa" });
     await expect(card).toBeVisible();
     // la carte donne le délai de fabrication, jamais un stock
-    await expect(card).toContainText(/Sur demande, \d+ à \d+ semaines/);
+    await expect(card).toContainText(/Sur demande, \d+\s+à\s+\d+\s+semaines/);
     await expect(card).not.toContainText(/stock|épuisé|restante/i);
 
     await panel.getByLabel("Votre question").fill("Je voudrais parler à la créatrice, mon e-mail est cliente.test@exemple.fr");

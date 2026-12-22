@@ -1,37 +1,54 @@
 /*
- * Questions fréquentes (22/12) : les thèmes en grandes lettres à gauche, les questions du thème choisi à
- * droite ; sur téléphone, les thèmes au-dessus, rangés sur deux colonnes. Aucun trait : le blanc
- * sépare les questions. Animations du site seulement : le fondu d'un thème à l'autre, les questions
- * voisines qui s'estompent au survol, le volet qui glisse (.disclosure). Tokens seulement.
+ * Questions fréquentes, une liste (22/12, modèle envoyé par la créatrice : « des lignes fines entre chaque
+ * question, garder le + et le − au bout, le menu en haut mais plus compréhensible et esthétique, et pas
+ * de photos ») : les thèmes en onglets posés sur la première ligne, un trait plus épais sous le thème
+ * ouvert, puis les questions sur toute la largeur, une ligne fine sous chacune, et l'invitation à écrire
+ * au centre. Avec le tableau des délais, la seule page publique qui porte des lignes, à sa demande.
+ * Animations du site seulement : le trait qui glisse sous le nouveau thème, le fondu de ses questions,
+ * le volet qui s'ouvre (.disclosure). Tokens seulement.
  */
-.grille {
-  display: grid;
-  gap: var(--space-block) var(--spacing-gutter);
-  align-items: start;
-}
+
+/* les thèmes : trois colonnes égales, posées sur la première ligne de la liste ; en titres fins sur
+   ordinateur, au texte courant sur tablette, sur deux lignes au téléphone (16 px, dès 360 px) */
 .themes {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: var(--spacing-gutter);
-}
-/* un nombre impair de thèmes : le premier, au nom le plus long, prend toute la ligne */
-.theme:first-child:nth-last-child(odd) {
-  grid-column: 1 / -1;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  border-bottom: var(--border-width-hair) solid var(--fg);
 }
 .theme {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
   min-height: var(--spacing-touch);
-  font-family: var(--font-display);
-  font-style: var(--font-style-title);
-  font-weight: var(--font-weight-title);
-  font-size: var(--text-step-2);
-  line-height: var(--lh-step-2);
-  text-align: left;
+  padding-inline: 0;
+  padding-bottom: var(--spacing-s);
+  font-family: var(--font-body);
+  font-size: var(--text-step--1);
+  line-height: var(--leading-label);
+  text-align: center;
   color: var(--fg-estompe);
   cursor: pointer;
   transition: color var(--dur-vif) var(--ease);
 }
 .theme[aria-selected="true"] {
   color: var(--fg);
+}
+/* le trait du thème ouvert, sur la ligne : il arrive de l'ancien thème en glissant (ThemesFaq.tsx) */
+.theme::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: calc(-1 * var(--border-width-hair));
+  left: 0;
+  height: calc(3 * var(--border-width-hair));
+  background: var(--fg);
+  transform-origin: left;
+  opacity: 0;
+}
+.theme[aria-selected="true"]::after {
+  opacity: 1;
 }
 @media (hover: hover) {
   .theme:hover {
@@ -42,7 +59,6 @@
 /* tous les thèmes dans la même case : la page garde sa hauteur de l'un à l'autre */
 .panneaux {
   display: grid;
-  min-width: 0;
 }
 .panneau {
   grid-area: 1 / 1;
@@ -54,7 +70,7 @@
   visibility: hidden;
   transition: none;
 }
-/* le nom du thème est déjà dans la liste : gardé pour les lecteurs d'écran */
+/* le nom du thème est déjà dans le menu : gardé pour les lecteurs d'écran */
 .titre {
   position: absolute;
   width: var(--border-width-hair);
@@ -64,41 +80,67 @@
   white-space: nowrap;
 }
 
+/* une question : une ligne fine dessous, le + ou le − au bout */
+.question {
+  border-bottom: var(--border-width-hair) solid var(--fg);
+}
+.question > summary {
+  padding-block: var(--spacing-m);
+  font-size: var(--text-lead);
+}
+/* la réponse est plus près de sa question que la ligne : en marge fixe, pour que la hauteur du volet soit
+   juste dès le premier instant et que rien ne bouge une fois ouvert (lib/deploi.ts) */
+.question > summary + * {
+  margin-top: calc(-1 * var(--spacing-2xs));
+}
+
 /* survol d'une question : les questions fermées voisines s'estompent, comme dans le menu */
+.panneau summary {
+  transition: color var(--dur-vif) var(--ease);
+}
 @media (hover: hover) {
-  .panneau summary {
-    transition: color var(--dur-vif) var(--ease);
-  }
   .panneau:has(summary:hover) details:not([open]) > summary:not(:hover) {
     color: var(--fg-estompe);
   }
 }
 
-/* dès la tablette, deux colonnes : la liste reste à l'écran pendant que l'on lit les réponses. Une ligne
-   par thème, à la hauteur d'une question (64 px) sur ordinateur : les deux colonnes avancent ensemble */
-@media (min-width: 48rem) {
-  .grille {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  }
-  .themes {
-    grid-template-columns: minmax(0, 1fr);
-    row-gap: var(--spacing-2xs);
-    position: sticky;
-    top: calc(var(--header-h) + var(--spacing-l));
+.fin {
+  margin-top: var(--space-section);
+}
+.fin > * {
+  text-align: center;
+}
+.fin > * + * {
+  margin-top: var(--spacing-s);
+}
+.fin > .action {
+  margin-top: var(--spacing-m);
+}
+
+@media (max-width: 47.9375rem) {
+  .nom {
+    width: min-content;
   }
 }
-/* mêmes colonnes que la photo et le texte du bas de page (.split) : les questions s'alignent sur ce texte.
-   Un nom un peu long prend sur l'intervalle plutôt que de passer à la ligne */
-@media (min-width: 64rem) {
-  .grille {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-  }
-  .themes {
-    margin-inline-end: calc(-1 * var(--spacing-m));
-  }
+@media (min-width: 48rem) {
   .theme {
-    font-size: var(--text-step-3);
-    line-height: var(--lh-step-3);
+    font-size: var(--text-step-0);
+  }
+}
+@media (min-width: 64rem) {
+  .theme {
+    padding-bottom: var(--spacing-m);
+    font-family: var(--font-display);
+    font-weight: var(--font-weight-title);
+    font-size: var(--text-step-2);
+    line-height: var(--lh-step-2);
+    letter-spacing: 0;
+  }
+  .question > summary {
+    padding-block: var(--spacing-line);
+  }
+  .question > div {
+    padding-bottom: var(--spacing-line);
   }
 }
 

@@ -18,6 +18,7 @@ import { Media } from "@/components/ui/Media";
 import { useTexts } from "@/components/content/Texts";
 import { useLocale } from "@/components/providers/LocaleProvider";
 import { shop } from "@/content/settings";
+import { deployer } from "@/lib/deploi";
 import { formatPrice } from "@/lib/format";
 import { longestLeadTime } from "@/lib/commerce/availability";
 import { delaiLivraisonTexte } from "@/lib/commerce/delais-livraison";
@@ -76,6 +77,7 @@ export function CheckoutForm({ paiement = "essai", stripeTest = false }: { paiem
   const [state, setState] = useState<"idle" | "loading" | "error">("idle");
   const [error, setError] = useState("");
   const [summaryOpen, setSummaryOpen] = useState(false);
+  const recap = useRef<HTMLDivElement>(null);
   const [terms, setTerms] = useState(false);
   const startedRef = useRef(false);
   const { manquants, verifier, effacer } = useChampsManquants<Requis>();
@@ -307,11 +309,11 @@ export function CheckoutForm({ paiement = "essai", stripeTest = false }: { paiem
   return (
     <div className="checkout">
       <aside className="checkout-summary scene" data-theme="pearl" aria-label={t.recapitulatif}>
-        <button type="button" className="checkout-summary__toggle" aria-expanded={summaryOpen} onClick={() => setSummaryOpen((v) => !v)}>
+        <button type="button" className="checkout-summary__toggle" aria-expanded={summaryOpen} onClick={() => deployer([{ bloc: recap.current, ouvre: !summaryOpen }], () => setSummaryOpen(!summaryOpen))}>
           <span className="t-label">{summaryOpen ? t.recapMasquer : t.recapAfficher}</span>
           <span className="price">{formatPrice(total, locale)}</span>
         </button>
-        <div className="checkout-summary__body" data-open={summaryOpen}>
+        <div ref={recap} className="checkout-summary__body" data-open={summaryOpen}>
           {summary}
         </div>
       </aside>

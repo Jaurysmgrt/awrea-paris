@@ -27,6 +27,7 @@ import { useTexts } from "@/components/content/Texts";
 import { useConsent } from "@/components/consent/ConsentProvider";
 import { useLocale } from "@/components/providers/LocaleProvider";
 import { stripLocale } from "@/lib/i18n/routing";
+import { etirer } from "@/lib/deploi";
 import { track } from "@/lib/analytics/track";
 import { EMAIL_MAX, emailPlausible } from "@/app/api/newsletter/regles";
 import { ecrireMemoire, lireMemoire, noterInscription, pageExclue, peutAfficher } from "./memoire-privilege";
@@ -55,6 +56,7 @@ export function FenetrePrivilege() {
   const [alerte, setAlerte] = useState("");
   // téléphone : conditions repliées (dès la tablette, toujours lisibles : le bouton est masqué)
   const [conditions, setConditions] = useState(false);
+  const piedRef = useRef<HTMLParagraphElement>(null);
   const dejaVue = useRef(false);
   const pagesVues = useRef(new Set<string>());
 
@@ -249,10 +251,10 @@ export function FenetrePrivilege() {
                     </p>
                   ) : null}
                   <div className="privilege__pied">
-                    <button type="button" className="link link--quiet privilege__deplier" aria-expanded={conditions} aria-controls={`${id}-conditions`} onClick={() => setConditions((v) => !v)}>
+                    <button type="button" className="link link--quiet privilege__deplier" aria-expanded={conditions} aria-controls={`${id}-conditions`} onClick={() => etirer(piedRef.current, () => setConditions(!conditions), () => document.getElementById(`${id}-conditions`))}>
                       {t.conditionsTitre}
                     </button>
-                    <p className="t-note t-left privilege__conditions">
+                    <p ref={piedRef} className="t-note t-left privilege__conditions">
                       <span id={`${id}-conditions`} className="privilege__conditions-texte" data-replie={!conditions || undefined}>
                         {t.conditions}
                       </span>{" "}

@@ -39,6 +39,9 @@
 .clear {
   margin-left: auto;
 }
+.toggle {
+  scroll-margin-top: var(--spacing-s);
+}
 @media (min-width: 64rem) {
   .toggle {
     display: none;

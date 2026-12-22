@@ -48,10 +48,10 @@ export function normalizeLeadTime(min: number | null | undefined, max: number | 
   return { min: Math.min(lo, hi), max: Math.max(lo, hi) };
 }
 
-/** Délai lisible : « 2 à 3 semaines », « 3 semaines », « 1 semaine ». */
+/** Délai lisible : « 2 à 3 semaines », « 3 semaines », « 1 semaine » ; d'un seul tenant (espaces insécables). */
 export function leadTimeText(t: LeadTime, tpl: LeadTimeTemplates = FR): string {
-  if (t.min === t.max) return t.min === 1 ? tpl.une : put(tpl.fixe, { n: t.min });
-  return put(tpl.plage, { min: t.min, max: t.max });
+  const texte = t.min !== t.max ? put(tpl.plage, { min: t.min, max: t.max }) : t.min === 1 ? tpl.une : put(tpl.fixe, { n: t.min });
+  return texte.replace(/ /g, "\u00a0");
 }
 
 /** Délai le plus long d'un ensemble de pièces : une commande part quand sa dernière pièce est prête. */

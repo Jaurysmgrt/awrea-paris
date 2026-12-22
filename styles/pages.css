@@ -268,15 +268,16 @@
     .collection-row__media {
       grid-column: 1 / span 5;
     }
+    /* six colonnes : à 1024 et 1280 px, le bouton tient sur une ligne (22/12) */
     .collection-row__text {
-      grid-column: 7 / span 5;
+      grid-column: 7 / span 6;
     }
     .collection-row--flip .collection-row__media {
       grid-column: 8 / span 5;
       grid-row: 1;
     }
     .collection-row--flip .collection-row__text {
-      grid-column: 2 / span 5;
+      grid-column: 1 / span 6;
       grid-row: 1;
     }
   }
@@ -466,6 +467,11 @@
   .complete-look {
     display: grid;
     gap: var(--spacing-l);
+  }
+  /* à côté d'une petite photo, le bouton occupe toute sa colonne : ses marges se resserrent pour que
+     « Ajouter au panier » tienne sur une ligne (22/12) */
+  .complete-look .btn--block {
+    padding-inline: var(--spacing-s);
   }
   @media (min-width: 48rem) {
     .complete-look {
@@ -1267,6 +1273,15 @@
   .account__head > button {
     margin-left: auto;
   }
+  @media (max-width: 47.99rem) {
+    .account__head {
+      flex-direction: column;
+      gap: var(--spacing-3xs);
+    }
+    .account__head > button {
+      margin-left: 0;
+    }
+  }
   .account__actions {
     display: flex;
     flex-wrap: wrap;
@@ -1473,6 +1488,7 @@
     align-items: center;
     gap: var(--spacing-s);
     min-height: var(--spacing-touch);
+    text-align: left;
   }
   .checkout-summary__body[data-open="false"] {
     display: none;
@@ -1611,6 +1627,9 @@
   }
   .confirmation__details {
     margin-top: var(--spacing-xl);
+  }
+  .envelope + .confirmation__details {
+    margin-top: 0;
   }
   .confirmation__line {
     display: grid;

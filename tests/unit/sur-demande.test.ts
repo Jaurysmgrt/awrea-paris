@@ -40,11 +40,11 @@ test("délais provisoires par catégorie : bodys et tops 2 à 3 semaines, robes 
 
 test("délai lisible, avec les modèles du document « catalogue »", () => {
   const delai = (doc("catalogue") as { delai: { plage: string; fixe: string; une: string } }).delai;
-  assert.equal(leadTimeText({ min: 2, max: 3 }), "2 à 3 semaines");
-  assert.equal(leadTimeText({ min: 3, max: 3 }), "3 semaines");
-  assert.equal(leadTimeText({ min: 1, max: 1 }), "1 semaine");
-  assert.equal(leadTimeText({ min: 3, max: 4 }, delai), "3 à 4 semaines");
-  assert.equal(leadTimeText({ min: 2, max: 2 }, { plage: "{min} to {max} weeks", fixe: "{n} weeks", une: "1 week" }), "2 weeks");
+  assert.equal(leadTimeText({ min: 2, max: 3 }), "2\u00a0à\u00a03\u00a0semaines");
+  assert.equal(leadTimeText({ min: 3, max: 3 }), "3\u00a0semaines");
+  assert.equal(leadTimeText({ min: 1, max: 1 }), "1\u00a0semaine");
+  assert.equal(leadTimeText({ min: 3, max: 4 }, delai), "3\u00a0à\u00a04\u00a0semaines");
+  assert.equal(leadTimeText({ min: 2, max: 2 }, { plage: "{min} to {max} weeks", fixe: "{n} weeks", une: "1 week" }), "2\u00a0weeks");
 });
 
 test("une commande part quand sa pièce la plus longue à faire est prête", () => {
@@ -53,7 +53,7 @@ test("une commande part quand sa pièce la plus longue à faire est prête", () 
 });
 
 test("mention courte sans accord : elle suit « Le body » comme « La robe »", () => {
-  assert.equal(madeToOrderLabel({ leadTime: { min: 2, max: 3 } }), "création sur demande, 2 à 3 semaines de fabrication");
+  assert.equal(madeToOrderLabel({ leadTime: { min: 2, max: 3 } }), "création sur demande, 2\u00a0à\u00a03\u00a0semaines de fabrication");
 });
 
 test("panier : dix pièces identiques au plus par ligne, ajouts groupés compris", () => {

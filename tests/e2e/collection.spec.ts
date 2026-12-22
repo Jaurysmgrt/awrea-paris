@@ -360,7 +360,7 @@ test.describe("Fiche d'une pièce", () => {
     await open(page, "/en/boutique/body-aura");
     const titre = page.getByRole("heading", { level: 2, name: "Made for you" });
     await expect(titre).toBeVisible();
-    await expect(page.locator("main [data-delai]")).toHaveText(/^Making time: \d+ to \d+ weeks, before dispatch\.$/);
+    await expect(page.locator("main [data-delai]")).toHaveText(/^Making time: \d+\s+to\s+\d+\s+weeks, before dispatch\.$/);
     await expect(page.locator("main").getByRole("link", { name: "Discover the making" })).toHaveAttribute("href", "/en/sur-commande#etapes");
     await ctx.close();
   });
@@ -413,5 +413,50 @@ test.describe("Fiche d'une pièce", () => {
     await expect(main.getByText(plain(fiche.livraison), { exact: false })).toBeVisible();
     await expect(main.getByText(/livraison offerte/i)).toHaveCount(0);
     await expect(main.locator(".atelier-note")).toHaveCount(0);
+  });
+});
+
+/** Photo manquée (22/12, capture de la créatrice : trois cases vides et un « ? » dans Safari). */
+test.describe("Photo manquée, photo redemandée", () => {
+  const PHOTOS = /\/media\/img\/(aura-1|odessa-1|sienna-1)(-\d+)?\.webp/;
+  const cassees = (page: Page) => page.evaluate(() => [...document.querySelectorAll<HTMLImageElement>("main .product-card__media > .media:first-child img")].filter((i) => i.currentSrc && i.complete && !i.naturalWidth).length);
+  const chargees = (page: Page) => page.evaluate(() => [...document.querySelectorAll<HTMLImageElement>("main .product-card__media > .media:first-child img")].filter((i) => /aura-1|odessa-1|sienna-1/.test(i.currentSrc) && i.naturalWidth > 0).length);
+
+  test("une coupure de quelques secondes : les photos reviennent seules", async ({ page }) => {
+    await acceptCookies(page);
+    const refus = new Map<string, number>();
+    await page.route(PHOTOS, (route) => {
+      const photo = route.request().url().match(PHOTOS)![1];
+      const n = refus.get(photo) ?? 0;
+      refus.set(photo, n + 1);
+      return n < 2 ? route.abort("connectionreset") : route.continue();
+    });
+    await page.goto("/collections/hypnotic-lace");
+    await waitForHydration(page);
+    await card(page, "robe-sienna").scrollIntoViewIfNeeded();
+    await expect.poll(() => refus.size).toBe(3);
+    // en attendant, jamais l'icône du navigateur
+    await expect(page.locator("main img[data-panne]").first()).toHaveCSS("opacity", "0");
+    await expect.poll(() => chargees(page), { timeout: 15_000 }).toBe(3);
+    await expect(page.locator("main img[data-panne]")).toHaveCount(0);
+    expect(await cassees(page)).toBe(0);
+  });
+
+  test("une longue coupure : les photos reviennent avec le réseau, sans recharger la page", async ({ page }) => {
+    test.setTimeout(60_000);
+    await acceptCookies(page);
+    let coupe = true;
+    await page.route(PHOTOS, (route) => (coupe ? route.abort("internetdisconnected") : route.continue()));
+    await page.goto("/collections/hypnotic-lace");
+    await waitForHydration(page);
+    await card(page, "robe-sienna").scrollIntoViewIfNeeded();
+    await expect(page.locator("main img[data-panne]")).toHaveCount(3);
+    // tous les essais épuisés
+    await page.waitForTimeout(10_000);
+    await expect(page.locator("main img[data-panne]")).toHaveCount(3);
+    coupe = false;
+    await page.evaluate(() => window.dispatchEvent(new Event("online")));
+    await expect.poll(() => chargees(page), { timeout: 10_000 }).toBe(3);
+    await expect(page.locator("main img[data-panne]")).toHaveCount(0);
   });
 });

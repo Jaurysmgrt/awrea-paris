@@ -38,6 +38,7 @@ import { useCart } from "@/components/commerce/CartProvider";
 import { useWishlist } from "@/components/commerce/WishlistProvider";
 import { useTexts } from "@/components/content/Texts";
 import { loadSearchIndex } from "@/components/search/load";
+import { deployer } from "@/lib/deploi";
 import { fill } from "@/lib/edition/fill";
 import { CONSENT_OPEN_EVENT } from "@/lib/consent";
 import { stripLocale } from "@/lib/i18n/routing";
@@ -669,7 +670,18 @@ export function Menu({ open, onClose, nav, actions, onSearch }: { open: boolean;
           aria-expanded={deplie === i}
           aria-controls={id}
           data-current={entry.sousMenu.some((s) => isCurrent(actions.pathname, s.href)) || undefined}
-          onClick={() => setDeplie((d) => (d === i ? null : i))}
+          onClick={() => {
+            // le sous-menu ouvert se replie pendant que le nouveau se déplie
+            const liste = (n: number | null) => (n === null ? null : document.getElementById(`${uid}-sous-menu-${n}`));
+            const suivant = deplie === i ? null : i;
+            deployer(
+              [
+                { bloc: liste(deplie), ouvre: false },
+                { bloc: liste(suivant), ouvre: true },
+              ],
+              () => setDeplie(suivant),
+            );
+          }}
         >
           {entry.label}
           <Chevron />

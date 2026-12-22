@@ -120,6 +120,12 @@
     transition: none !important;
   }
 
+  /* photo manquée, le temps qu'elle soit redemandée (ReprisePhotos.tsx) : ni « ? » ni cadre du navigateur,
+     le fond de la case seul */
+  img[data-panne] {
+    opacity: 0 !important;
+  }
+
   ::selection {
     background: var(--fg);
     color: var(--bg);

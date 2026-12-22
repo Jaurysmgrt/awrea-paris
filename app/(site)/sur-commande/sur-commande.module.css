@@ -26,8 +26,9 @@
    fin à l'encre, puis la note. L'un sous l'autre sur téléphone ; côte à côte sur ordinateur, les deux
    colonnes partageant leurs rangées (sous-grille) : titres, lignes et notes à la même hauteur, la
    colonne la plus courte gardant une ligne vide. --rangs (le plus grand nombre de lignes) et --lignes
-   (rangées en tout : titre, lignes, note) sont posés par Delais.tsx. Le seul trait du site public
-   hors des champs à remplir, à la demande de la créatrice (le 14/12, « plus de traits du tout »). */
+   (rangées en tout : titre, lignes, note) sont posés par Delais.tsx. Avec la liste
+   des Questions fréquentes (22/12), les seuls traits du site public hors des champs à remplir, à la
+   demande de la créatrice (le 14/12, « plus de traits du tout »). */
 .delais {
   display: grid;
   gap: var(--space-block);

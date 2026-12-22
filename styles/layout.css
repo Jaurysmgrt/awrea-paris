@@ -293,6 +293,14 @@
     .site-header__search {
       display: inline-flex;
     }
+    /* à gauche, le monogramme seul : en revenant en haut d'une page, le logo entier passait un instant
+       à sa place pendant le fondu (22/12) */
+    .site-header .site-header__mark-full {
+      display: none;
+    }
+    .site-header .site-header__mark-mini {
+      display: block;
+    }
     /* le monogramme n'apparaît qu'une fois le logo entier sorti de l'écran */
     .site-header__mark {
       justify-self: start;
@@ -413,17 +421,19 @@
       height var(--dur-panneau) var(--ease),
       visibility 0s;
   }
-  /* le voile sur le reste de la page, sous l'en-tête */
+  /* le voile sur le reste de la page, sous l'en-tête : peint hors de sa boîte (sans hauteur), sinon une
+     page courte, « Cette page n’existe pas », défilait sur 232 px de vide (22/12) */
   .site-header::after {
     content: "";
     position: absolute;
     top: 100%;
     left: 0;
     right: 0;
-    height: 100vh;
+    height: 0;
     z-index: -1;
     pointer-events: none;
-    background-color: color-mix(in oklab, var(--bg) var(--voile-menu), transparent);
+    --voile: color-mix(in oklab, var(--bg) var(--voile-menu), transparent);
+    border-image: linear-gradient(var(--voile), var(--voile)) fill 0 / 0 / 0 0 100vh 0;
     opacity: 0;
     visibility: hidden;
     transition:
@@ -993,6 +1003,9 @@
      colonnes sur téléphone, quatre dès la tablette. */
   .site-footer {
     padding-block: var(--space-section) var(--spacing-l);
+    /* page plus courte que l'écran (grand écran, liste d'envies vide) : son fond continue jusqu'en bas,
+       sans bande blanche dessous ni défilement de plus (22/12) */
+    border-image: linear-gradient(var(--bg), var(--bg)) fill 0 / 0 / 0 0 100vh 0;
   }
   .site-footer__inner {
     display: grid;
@@ -1044,8 +1057,9 @@
     justify-items: center;
   }
   /* liens du pied, informations secondaires : 16 px, pour que les plus longs (« Suivre ma
-     commande ») tiennent sur une ligne dans leur colonne, de 360 à 1023 px (23/11) */
+     commande ») tiennent sur une ligne dans leur colonne, de 360 à 1023 px (23/11 ; jamais coupés, 22/12) */
   .site-footer__link {
+    white-space: nowrap;
     min-height: var(--spacing-touch);
     font-size: var(--text-step--1);
     text-align: center;
@@ -1082,6 +1096,12 @@
     align-items: center;
     justify-content: center;
     gap: var(--spacing-xs) var(--spacing-m);
+  }
+  /* petit téléphone : les six logos sur la même ligne, aucun seul dessous (22/12) */
+  @media (max-width: 29.99rem) {
+    .site-footer__moyens {
+      column-gap: var(--spacing-xs);
+    }
   }
   .site-footer__moyens li {
     display: flex;

@@ -64,7 +64,8 @@
 
 @media (min-width: 48rem) {
   .list {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    /* « Commande reçue », la plus longue, tient sur sa ligne (22/12) */
+    grid-template-columns: minmax(max-content, 1fr) repeat(4, minmax(0, 1fr));
     column-gap: var(--spacing-2xs);
   }
   .step {

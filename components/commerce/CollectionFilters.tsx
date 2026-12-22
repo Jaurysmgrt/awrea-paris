@@ -16,7 +16,9 @@ import { useId, useRef, useState, useTransition, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { useLocalize } from "@/components/providers/LocaleProvider";
 import Link from "@/components/ui/Link";
+import { deployer } from "@/lib/deploi";
 import { fill } from "@/lib/edition/fill";
+import { prefersReducedMotion } from "@/lib/motion";
 import type { FilterGroup } from "./piece-filters";
 import s from "./CollectionFilters.module.css";
 
@@ -38,6 +40,7 @@ export function CollectionFilters({ action, groups, count, texts, children }: { 
   const [pending, startTransition] = useTransition();
   const [open, setOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
+  const panelRef = useRef<HTMLFormElement>(null);
   const uid = useId();
   const panelId = `${uid}-filtres`;
   const titleId = `${uid}-titre`;
@@ -79,12 +82,19 @@ export function CollectionFilters({ action, groups, count, texts, children }: { 
     });
   };
 
+  // le bouton est souvent au bas du premier écran du téléphone, et le panneau s'ouvre dessous : il
+  // remonte sous l'en-tête, sinon rien ne semble se passer (22/12)
+  const basculer = () => {
+    deployer([{ bloc: panelRef.current, ouvre: !open }], () => setOpen(!open));
+    toggleRef.current?.scrollIntoView({ block: open ? "nearest" : "start", behavior: prefersReducedMotion() ? "auto" : "smooth" });
+  };
+
   const found = count === 0 ? texts.resultats.aucune : count === 1 ? texts.resultats.une : fill(texts.resultats.plusieurs, { n: count });
 
   return (
     <div className={s.listing}>
       <div className={s.bar}>
-        <button ref={toggleRef} type="button" className={`btn btn--outline ${s.toggle}`} aria-expanded={open} aria-controls={panelId} onClick={() => setOpen((o) => !o)}>
+        <button ref={toggleRef} type="button" className={`btn btn--outline ${s.toggle}`} aria-expanded={open} aria-controls={panelId} onClick={basculer}>
           {active ? fill(texts.boutonActifs, { n: active }) : texts.bouton}
         </button>
         <p role="status" className={`t-note t-left ${s.count}`}>
@@ -97,7 +107,7 @@ export function CollectionFilters({ action, groups, count, texts, children }: { 
         ) : null}
       </div>
 
-      <form id={panelId} className={s.panel} data-open={open} action={localize(action)} method="get" aria-labelledby={titleId} onSubmit={(e) => e.preventDefault()}>
+      <form ref={panelRef} id={panelId} className={s.panel} data-open={open} action={localize(action)} method="get" aria-labelledby={titleId} onSubmit={(e) => e.preventDefault()}>
         <h2 id={titleId} className={s.title}>
           {texts.titre}
         </h2>
@@ -132,8 +142,8 @@ export function CollectionFilters({ action, groups, count, texts, children }: { 
           type="button"
           className={`btn btn--block ${s.close}`}
           onClick={() => {
-            setOpen(false);
-            toggleRef.current?.focus();
+            basculer();
+            toggleRef.current?.focus({ preventScroll: true });
           }}
         >
           {texts.fermer}

@@ -1,12 +1,13 @@
 "use client";
 import Link from "@/components/ui/Link";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useCart } from "./CartProvider";
 import { Media } from "@/components/ui/Media";
 import { Icon } from "@/components/ui/Icon";
 import { BoutonFermer } from "@/components/ui/BoutonFermer";
 import { useTexts } from "@/components/content/Texts";
 import { useLocale } from "@/components/providers/LocaleProvider";
+import { deplier } from "@/lib/deploi";
 import { formatPrice } from "@/lib/format";
 import { shop } from "@/content/settings";
 import { earliestGiftDate, latestGiftDate } from "@/lib/commerce/international";
@@ -34,6 +35,11 @@ export function CartDrawer() {
   const { cart, isOpen, close, dispatch, busy, error, lastAdded } = useCart();
   const ref = useRef<HTMLDialogElement>(null);
   const [codesOpen, setCodesOpen] = useState(false);
+  // les champs du cadeau se déplient quand la cliente vient de cocher la case, pas à l'ouverture du panier
+  const cadeauCoche = useRef(false);
+  const arriveeCadeau = useCallback((e: HTMLElement | null) => {
+    if (cadeauCoche.current) deplier(e);
+  }, []);
   const giftMessage = cart?.gift.message ?? "";
   const [message, setMessage] = useState(giftMessage);
   const [syncedMessage, setSyncedMessage] = useState(giftMessage);
@@ -170,11 +176,15 @@ export function CartDrawer() {
 
               <div className="drawer__gift">
                 <label className="check">
-                  <input type="checkbox" checked={cart?.gift.wrap ?? false} onChange={(e) => dispatch({ type: "gift", wrap: e.target.checked, message })} />
+                  <input type="checkbox" checked={cart?.gift.wrap ?? false} onChange={(e) => {
+                      cadeauCoche.current = e.target.checked;
+                      dispatch({ type: "gift", wrap: e.target.checked, message });
+                    }}
+                  />
                   <span>{fill(t.cadeau, { prix: formatPrice(shop.giftWrapPrice, locale) })}</span>
                 </label>
                 {cart?.gift.wrap ? (
-                  <div className="field">
+                  <div ref={arriveeCadeau} className="field">
                     <label htmlFor="gift-message" className="field__label">
                       {t.message}
                     </label>
@@ -191,7 +201,7 @@ export function CartDrawer() {
                   </div>
                 ) : null}
                 {gift?.wrap ? (
-                  <>
+                  <div ref={arriveeCadeau} className="drawer__gift">
                     <label className="check">
                       <input type="checkbox" checked={gift.hidePrices !== false} onChange={(e) => setGift({ hidePrices: e.target.checked })} />
                       <span>{t.masquerPrix}</span>
@@ -211,7 +221,7 @@ export function CartDrawer() {
                       />
                       <span className="field__hint">{t.dateAide}</span>
                     </div>
-                  </>
+                  </div>
                 ) : null}
               </div>
 

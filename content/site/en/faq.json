@@ -9,7 +9,7 @@
   "groupes": [
     {
       "id": "tailles",
-      "titre": "Sizes and fabrics",
+      "titre": "Your piece",
       "questions": [
         {
           "id": "choisir",
@@ -17,30 +17,20 @@
           "r": "The [size guide](/guide-des-tailles) starts from body measurements: bust, waist and hips. The page of each piece links to it, with advice on the cut of the piece. Between two sizes, the assistant or the designer will advise you before you order."
         },
         {
-          "id": "disponibles",
-          "q": "Are all sizes available?",
-          "r": "Yes. Every size offered can always be ordered: your piece is made in the one you choose. No piece is ever sold out."
-        },
-        {
-          "id": "conseil",
-          "q": "Can I talk about my piece with the designer?",
-          "r": "Yes. Write to her from the [Contact](/contact) page. The designer will answer you herself about the piece, its cut and the size that will suit you."
-        },
-        {
           "id": "matieres",
-          "q": "What materials are the pieces made of?",
-          "r": "Satin-finish stretch knit and, for most of them, guipure lace. The composition of each piece is given on its page, under “Composition & care”."
+          "q": "What are the pieces made of, and how should I care for them?",
+          "r": "Satin-finish stretch knit and, for most of the pieces, guipure lace. Lace is washed by hand in cold water, or entrusted to a professional cleaner. The composition and the advice for each piece are given on its page, under “Composition & care”."
         },
         {
-          "id": "entretien",
-          "q": "How should I care for my piece?",
-          "r": "Gently. Lace is washed by hand in cold water, or entrusted to a professional cleaner. The advice for each piece is given on its page, under “Composition & care”."
+          "id": "fabrication",
+          "q": "Where, and by whom, are the pieces made?",
+          "r": "Each piece is made after you order, in your size, by French artisans. The Maison keeps no stock: this choice respects the environment, and it gives the artisans time to do things well. The details are on the page [The making, step by step](/sur-commande)."
         }
       ]
     },
     {
       "id": "commande",
-      "titre": "Orders",
+      "titre": "Your order",
       "questions": [
         {
           "id": "delais",
@@ -48,81 +38,30 @@
           "r": "Your piece is made after you order. Allow {hauts} of making for a bodysuit or a top, {robes} for a dress, then 5 to 10 working days for delivery. The exact time appears on the page of each piece, in the bag and at checkout."
         },
         {
-          "id": "etapes",
-          "q": "How can I follow the making of my order?",
-          "r": "Your order goes through five steps: Order received, In the making, Ready, Dispatched, Delivered. You can follow them in your account, or on the page [Track my order](/suivi) with your order number and your email address. An email lets you know when your piece goes into the making, when it is ready and when it leaves."
+          "id": "suivi",
+          "q": "How can I follow my order?",
+          "r": "In your account, or on the page [Track my order](/suivi) with your order number and your email address. An email lets you know when your piece goes into the making, when it is ready and when it leaves, with the tracking number of your parcel."
         },
         {
           "id": "paiement",
           "q": "How can I pay, and when am I charged?",
           "r": "By card, PayPal, Google Pay or Apple Pay. The full amount is charged on the day of the order, and the making begins once payment is confirmed. The Maison never sees your card details."
-        },
-        {
-          "id": "annulation",
-          "q": "Can I cancel my order?",
-          "r": "Yes, within two days of the Maison accepting your order, and as long as it has not been delivered to you. Write to us at {email} with your order number. Your right of withdrawal is otherwise unaffected."
-        },
-        {
-          "id": "compte",
-          "q": "Do I need an account to order?",
-          "r": "No. An email address is enough. An account lets you follow your orders and keep your wish list."
-        },
-        {
-          "id": "cadeau",
-          "q": "Can I give a piece as a gift?",
-          "r": "Yes. From the bag, add gift wrapping and your message."
         }
       ]
     },
     {
       "id": "livraison",
-      "titre": "Delivery",
+      "titre": "Delivery and returns",
       "questions": [
-        {
-          "id": "ou",
-          "q": "Where do you deliver?",
-          "r": "To metropolitan France, as our terms and conditions of sale provide, by an independent carrier, to the address you give when you order."
-        },
         {
           "id": "frais",
-          "q": "How much does delivery cost?",
-          "r": "Delivery costs are added to the price of the piece and shown before payment. Tracked delivery is complimentary for orders of {seuil} or more."
+          "q": "Where do you deliver, and at what cost?",
+          "r": "To metropolitan France, to the address you give when you order. Delivery costs are added to the price of the piece and shown before payment. Tracked delivery is complimentary for orders of {seuil} or more."
         },
-        {
-          "id": "colis",
-          "q": "How can I track my parcel?",
-          "r": "The tracking number is sent to you by email on the day of dispatch. You will also find it in your account and on the page [Track my order](/suivi)."
-        },
-        {
-          "id": "retard",
-          "q": "What if my piece is delayed?",
-          "r": "The Maison writes to you as soon as a delay seems likely. If your order is not delivered within seven days of the date given, except in cases of force majeure, you may ask in writing for the sale to be cancelled: the sums paid will be returned to you within fourteen days."
-        },
-        {
-          "id": "abime",
-          "q": "My parcel arrived damaged. What should I do?",
-          "r": "Write to us at {email} within 48 hours of delivery for a damaged parcel, or within 14 days for a problem with the piece. Give your order number and attach photographs: the Maison will deal with your request as quickly as possible. The legal guarantee of conformity and the guarantee against hidden defects also apply."
-        }
-      ]
-    },
-    {
-      "id": "retours",
-      "titre": "Returns",
-      "questions": [
         {
           "id": "retractation",
-          "q": "Can I change my mind?",
-          "r": "Yes, even if your piece was made after you ordered it. You have fourteen days after receiving it to withdraw, online on the page [Withdrawal](/retractation), or by any clear statement sent by email or by post. Only a personalised creation, made to your measurements or specific requests, is excluded."
-        },
-        {
-          "id": "renvoyer",
-          "q": "How do I send a piece back?",
-          "r": "The piece comes back in its original, complete condition, with its packaging and its invoice. You may try it on as you would in a shop; if it has been worn, soiled or damaged, its loss of value may be deducted from the refund. Return costs are at your expense. Everything is explained on the page [Delivery and returns](/livraison-retours)."
-        },
-        {
-          "id": "remboursement",
-          "q": "When will I be refunded?",
-          "r": "No later than fourteen days after your withdrawal request, delivery costs included, to the means of payment used for your order. The Maison may wait until it has received the piece, or proof that it has been sent."
+          "q": "Can I cancel my order or return my piece?",
+          "r": "Yes. The order can be cancelled within two days of the Maison accepting it, as long as it has not been delivered to you, by writing to {email}. You may also withdraw up to fourteen days after receiving your piece, on the page [Withdrawal](/retractation) or by any clear statement. Only a personalised creation, made to your measurements or specific requests, is excluded. Return costs are at your expense. Everything is explained on the page [Delivery and returns](/livraison-retours)."
         },
         {
           "id": "echange",
@@ -130,47 +69,11 @@
           "r": "Yes. As each piece is made to order, the new size is made for you, with its own making time."
         }
       ]
-    },
-    {
-      "id": "maison",
-      "titre": "The Maison",
-      "questions": [
-        {
-          "id": "qui",
-          "q": "Who is behind Awrea Paris?",
-          "r": "A young designer, who founded her house of women’s ready-to-wear around a fascination with contrasts. Lace and draping shape her silhouettes, and gilding lights up some of the pieces. The current collection is called Hypnotic Lace. The story of the house is told on the page [About](/la-maison)."
-        },
-        {
-          "id": "fabrication",
-          "q": "Where, and by whom, are the pieces made?",
-          "r": "Each piece is made after you order, in your size, by French artisans. The Maison pays particular attention to their working conditions and to the value of their craft."
-        },
-        {
-          "id": "sans-stock",
-          "q": "Why is there no stock?",
-          "r": "Because the Maison only makes the pieces that are ordered, with no stock at all. This choice respects the environment, and it gives the artisans time to do things well. The details are on the page [The making, step by step](/sur-commande)."
-        },
-        {
-          "id": "certificat",
-          "q": "Does my piece come with a certificate?",
-          "r": "Yes. Each piece made receives a unique creation number, for example “Creation no. 0001”, written on its certificate of authenticity. A code allows this certificate to be verified online."
-        }
-      ]
     }
   ],
   "fin": {
-    "image": {
-      "src": "/media/img/atelier-dentelle-noire",
-      "alt": "Black lace held up against the light, its mesh and flowers in black and white",
-      "width": 1333,
-      "height": 2000,
-      "focal": {
-        "x": 50,
-        "y": 22
-      }
-    },
     "titre": "Another question?",
-    "texte": "Write to us. The designer will reply within 48 working hours.",
+    "texte": "Write to us. The designer will reply within 48 working hours.",
     "cta": {
       "label": "Write to the Maison",
       "href": "/contact"
