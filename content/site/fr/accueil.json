@@ -5,14 +5,14 @@
   },
   "ouverture": {
     "video": {
-      "src": "/media/video/hero-desktop.mp4",
-      "poster": "/media/video/hero-desktop.webp"
+      "src": "/media/video/mesures-desktop.mp4",
+      "poster": "/media/video/mesures-desktop.webp"
     },
     "videoMobile": {
-      "src": "/media/video/hero-mobile.mp4",
-      "poster": "/media/video/hero-mobile.webp"
+      "src": "/media/video/mesures-mobile.mp4",
+      "poster": "/media/video/mesures-mobile.webp"
     },
-    "videoLabel": "Film d’ouverture : une femme de dos, en corset et dentelle noire, en noir et blanc"
+    "videoLabel": "Film d’ouverture : des mains prennent les mesures au mètre ruban sur une dentelle blanche, en noir et blanc"
   },
   "maison": {
     "texte": {

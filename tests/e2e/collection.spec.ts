@@ -336,7 +336,13 @@ test.describe("Fiche d'une pièce", () => {
   });
 
   // photos envoyées par la créatrice le 22/12 : la pièce seule sur fond blanc, après la photo portée
-  for (const [piece, portee, seule] of [["robe-sienna", "sienna-1", "sienna-seule"], ["top-kira", "kira-1", "kira-seul"]]) {
+  for (const [piece, portee, seule] of [
+    ["robe-sienna", "sienna-1", "sienna-seule"],
+    ["top-kira", "kira-1", "kira-seul"],
+    ["body-gaia", "gaia-1", "gaia-seul"],
+    ["robe-aria", "aria-1", "aria-seule"],
+    ["top-evina", "evina-1", "evina-seul"],
+  ]) {
     test(`${piece} : la pièce portée d'abord, puis la pièce seule sur fond blanc`, async ({ page }) => {
       await open(page, `/boutique/${piece}`);
       const photos = page.locator(".gallery__slide--image img");

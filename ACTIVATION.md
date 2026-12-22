@@ -374,18 +374,32 @@ remboursement passe toujours par la confirmation de la créatrice dans l'Atelier
    migration, les commandes ne se recopient plus dans Supabase (l'erreur est notée dans les journaux
    du serveur) ; elles restent gardées dans le stockage du site.
 3. **Authentication** › **URL Configuration** : *Site URL* = `https://www.awreaparis.com` ;
-   *Redirect URLs* : ajouter `https://www.awreaparis.com/api/account/callback`.
+   *Redirect URLs* : ajouter `https://www.awreaparis.com/**`. Tant que le nom de domaine n'est pas
+   acheté : `https://awrea-paris.vercel.app` et `https://awrea-paris.vercel.app/**`. Sans ce réglage,
+   la cliente est renvoyée vers une adresse d'essai (`localhost`) après sa connexion.
 4. **Authentication** › **Emails** › **SMTP Settings** : activer un SMTP personnalisé avec Resend
    (étape 6) — hôte `smtp.resend.com`, port `465`, utilisateur `resend`, mot de passe = la clé
    Resend, expéditeur `atelier@awreaparis.com`. Les codes de connexion partent alors au nom de la
-   maison.
+   maison. Sans ce réglage, Supabase n'envoie ses codes qu'aux adresses de votre équipe Supabase, et
+   quelques-uns par heure seulement : les clientes ne peuvent pas créer de compte par e-mail.
 5. **Authentication** › **Emails** › **Templates** › **Magic Link** : sujet « Votre code de
    connexion à Awrea Paris », et coller le contenu de `supabase/templates/code-de-connexion.html`
    (il affiche le code à six chiffres que le site demande).
-6. Connexion avec Google ou Apple (facultatif) : **Authentication** › **Sign In / Providers** ›
-   Google (identifiants créés dans la console Google Cloud, « Identifiants OAuth ») et Apple
-   (« Sign in with Apple », compte développeur Apple). L'adresse de retour à donner à Google et à
-   Apple est affichée par Supabase sur la même page.
+6. Connexion avec Google (facultatif, gratuit, aucun nom de domaine nécessaire) :
+   1. [console.cloud.google.com/auth](https://console.cloud.google.com/auth/overview) › créer un
+      projet « Awrea Paris » › nom de l'application « Awrea Paris », votre adresse e-mail, public
+      **External** (Externe) ;
+   2. **Audience** › **Publish app** (Publier l'application) : sinon seules les adresses de test
+      peuvent se connecter ;
+   3. **Clients** › **Create client** › **Web application** ; *Authorized JavaScript origins* :
+      l'adresse du site ; *Authorized redirect URIs* : l'adresse de retour affichée par Supabase dans
+      **Authentication** › **Sign In / Providers** › **Google** (*Callback URL*) ;
+   4. copier le *Client ID* et le *Client secret* dans cette même page de Supabase, activer Google,
+      **Save**. Le secret ne va nulle part ailleurs, ni dans le site, ni dans un message.
+
+   Le bouton « Continuer avec Google » paraît alors seul sur le site, en une minute environ : il
+   n'est montré que si la connexion est activée (`lib/auth/fournisseurs.ts`). Apple fonctionne de même
+   (« Sign in with Apple »), avec un compte développeur Apple payant.
 7. **Project Settings** › **API Keys** : copier les clés.
 
 | Variable | Valeur |

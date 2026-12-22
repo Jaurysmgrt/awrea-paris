@@ -79,7 +79,8 @@
         "description": "A long sleeveless dress: black lace, a gathered drape with a gold ring, a mermaid skirt in black satin. Made to order by French artisans."
       },
       "images": [
-        "The Aria dress worn, sleeveless black lace top, gathered drape with a gold ring and a black satin mermaid skirt"
+        "The Aria dress worn, sleeveless black lace top, gathered drape with a gold ring and a black satin mermaid skirt",
+        "The Aria dress in full on a white background, sleeveless black lace top, gathered drape with a gold ring and a gathered black mermaid skirt"
       ],
       "detailImage": "Detail of the Aria dress: the gathered drape held by a gold ring on the black lace"
     },
@@ -136,7 +137,8 @@
         "description": "A black bodysuit with long sleeves and a boat neck, crossed on the bias by bands of floral lace. Made to order by French artisans."
       },
       "images": [
-        "The Gaïa bodysuit worn, black with long sleeves, a boat neck and bands of floral lace on the bias"
+        "The Gaïa bodysuit worn, black with long sleeves, a boat neck and bands of floral lace on the bias",
+        "The Gaïa bodysuit alone on a white background, black with long sleeves, a boat neck, floral lace at the shoulder and at the waist"
       ],
       "detailImage": "Detail of the Gaïa bodysuit: a band of floral lace set on the bias"
     },
@@ -161,7 +163,9 @@
       },
       "images": [
         "The Evina top worn, white, with a deep V neck, full sleeves and a gathered waist",
-        "The Evina top worn, black, with a deep V neck and full sleeves, over a black satin skirt"
+        "The Evina top worn, black, with a deep V neck and full sleeves, over a black satin skirt",
+        "The Evina top alone on a white background, white, with a deep V neck, full sleeves and a gathered waist",
+        "The Evina top alone on a white background, black, with a deep V neck, full sleeves and a gathered waist"
       ]
     },
     "top-kira": {

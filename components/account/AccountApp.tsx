@@ -14,10 +14,13 @@ import { TermsCheckbox } from "./TermsCheckbox";
 import { useChampsManquants } from "@/components/ui/useChampsManquants";
 import { AddressesPanel, CertificatesPanel, DataPanel, OrdersPanel, ProfilePanel, SizesPanel, WishPanel, type AccountOrder } from "./panels";
 import type { PublicCertificate } from "@/lib/certificates";
+import type { Fournisseur } from "@/lib/auth/fournisseurs";
 
 type AccountData = {
   mode: "supabase" | "demo";
   user: { id: string; email: string } | null;
+  /** Google et Apple, seulement s'ils sont activés */
+  fournisseurs?: Fournisseur[];
   profile?: CustomerProfile | null;
   needsTerms?: boolean;
   orders?: AccountOrder[];
@@ -77,7 +80,7 @@ export function AccountApp() {
 
   if (deleted) return <p className="t-lead">{t.data.deleted}</p>;
   if (!data) return <p className="t-note">Chargement…</p>;
-  if (!data.user) return <LoginPanel demo={data.mode === "demo"} notice={notice} onSignedIn={load} />;
+  if (!data.user) return <LoginPanel fournisseurs={data.fournisseurs ?? []} notice={notice} onSignedIn={load} />;
 
   if (data.needsTerms) {
     return (

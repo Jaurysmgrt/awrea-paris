@@ -99,11 +99,15 @@ ils sont marqués comme officiels dans leurs documents de contenu.
 | `BODY AURA.png` | Body Aura : dentelle pailletée d'or, drapé noué sur le buste, manches longues | `aura-1`, `aura-detail` |
 | `ROBE ODESSA.png` | Robe Odessa : bretelles, bustier noir, taille en dentelle, jupe longue | `odessa-1`, `odessa-detail` |
 | `ROBE ARIA.jpg` | Robe Aria : sans manches, dentelle et drapé froncé avec anneau doré, jupe sirène en satin froncé | `aria-1`, `aria-detail` |
+| `ROBE ARIA ENTIERE.jpg` (reçue le 22/12) | Robe Aria entière, seule sur fond blanc ; deuxième photo de sa fiche, fond ramené au blanc pur ; marquée provisoire comme les autres visuels | `aria-seule` |
 | `ROBE SIENNA.png` | Robe Sienna : col montant dos nu, dentelle noire et or, taille froncée en pointe | `sienna-1`, `sienna-detail` |
 | `ROBE SIENNA ENTIERE.jpg` (reçue le 22/12) | Robe Sienna entière, seule sur fond blanc ; deuxième photo de sa fiche, fond ramené au blanc pur ; marquée provisoire comme les autres visuels | `sienna-seule` |
 | `BODY GAÏA.png` | Body Gaïa : jersey noir, manches longues, bandes de dentelle en biais | `gaia-1`, `gaia-detail` |
+| `BODY GAÏA SEUL.jpg` (reçue le 22/12) | Body Gaïa seul sur fond blanc ; deuxième photo de sa fiche, fond ramené au blanc pur ; marquée provisoire comme les autres visuels | `gaia-seul` |
 | `TOP EVINA.png` | Top Evina : blanc, col en V profond, manches amples, drapé froncé à la taille | `evina-1` |
 | `TOP EVINA.png`, mise en noir (20/12) | Top Evina en noir, avec une jupe en satin noir : la photo blanche passée en noir à la demande de la créatrice, photo provisoire générée (`provisoire: true`) en attendant le shooting | `evina-noir` |
+| `TOP EVINA SEUL.jpg` (reçue le 22/12) | Top Evina blanc seul sur fond blanc ; deuxième photo de la couleur blanche, jamais montrée avec le noir ; fond ramené au blanc pur ; marquée provisoire comme les autres visuels | `evina-seul` |
+| `TOP EVINA SEUL.jpg`, mise en noir (22/12) | Top Evina noir seul sur fond blanc : la photo blanche passée en noir à la demande de la créatrice, avec les mêmes tons que `evina-noir` ; deuxième photo de la couleur noire ; photo provisoire générée (`provisoire: true`) en attendant le shooting | `evina-seul-noir` |
 | `TOP KIRA.jpg` | Top Kira : noir, col en V, manches amples, taille en dentelle | `kira-1` |
 | `TOP KIRA SEUL.jpg` (reçue le 22/12) | Top Kira seul sur fond blanc ; deuxième photo de sa fiche, marquée provisoire comme les autres visuels | `kira-seul` |
 
@@ -125,6 +129,8 @@ remplace la règle « aucune image générée » jusqu'à leur remplacement.
 | `DSC06334.png` (envoyé le 22/12) | La créatrice lève une robe devant le portant | Page À propos (`maison-choix`), recadré pour écarter le bras d'une autre personne et les cartons à code |
 | `DSC06428.png` (envoyé le 22/12) | Le portant de la collection, net, devant un rideau de lumières | Page À propos (`maison-portant`), recadré en 3:2 pour écarter une épaule et le carton du bas |
 | `DSC06358.jpeg` (envoyé le 22/12) | La créatrice de profil devant le portant, en couleur, dentelle noire et or | Page À propos (`maison-or`), recadré en 3:4 pour écarter la personne à l'arrière-plan |
+| `4110281-uhd_3840_2160_30fps.mp4` (envoyé le 22/12) | Des mains prennent des mesures au mètre ruban sur une dentelle blanche, en couleur, 14 s | Film d'ouverture de l'accueil (`public/media/video/mesures-desktop` et `mesures-mobile`), passé en noir et blanc, boucle fondue, cadrage propre au téléphone. Original non versé au dépôt (17 Mo). Le nom du fichier est celui d'une banque de vidéos : origine et licence à confirmer par la créatrice |
+| `PHOTOS ATELIER NOIR ET BLANC/` (envoyées le 22/12) | Bobines de fil, rouleaux de tissu et patrons en papier, passés en noir et blanc | Pas encore placées sur le site. Origine et licence à confirmer par la créatrice |
 | `CONDITION GÉNÉRALES DE VENTE/` | CGV officielles en images, articles 1 à 11 (onze fichiers) | Transcrites mot pour mot dans la page `/cgv` ; incohérences avec le fonctionnement du site notées dans LEGAL-A-COMPLETER.md |
 | `MENTIONS LÉGALES/` | Mentions légales en trois images (éditrice, identité, hébergement, propriété intellectuelle, données personnelles) | Transcrites dans la page `/mentions-legales` ; informations reportées dans le registre légal (`content/legal/fields.ts`) |
 

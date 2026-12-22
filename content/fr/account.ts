@@ -25,7 +25,7 @@ export const accountCopy = {
     change: "Changer d’adresse",
     demo: "Mode démonstration : aucun e-mail n’est envoyé, voici votre code :",
     noAccount: "Le compte n’est jamais nécessaire pour commander : il garde simplement vos commandes, vos tailles et vos envies.",
-    oauthUnavailable: "La connexion avec Google ou Apple sera disponible dès que la base clientes sera reliée (Supabase). En attendant, utilisez votre adresse e-mail.",
+    oauthUnavailable: "Cette connexion n’est pas disponible pour le moment. Vous pouvez utiliser votre adresse e-mail.",
     failed: "La connexion n’a pas abouti. Merci de réessayer.",
     // champs oubliés, dits sous le champ (jamais par la bulle du navigateur)
     manquants: {

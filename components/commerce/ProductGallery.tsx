@@ -35,6 +35,7 @@ function Galerie({ product, images, fondu }: { product: Product; images: Product
   const t = useTexts<CatalogueTexts>("catalogue");
   const track = useRef<HTMLUListElement>(null);
   const [index, setIndex] = useState(0);
+  const [defile, setDefile] = useState(false);
   const slides = disposer(images, product);
 
   useEffect(() => {
@@ -51,12 +52,19 @@ function Galerie({ product, images, fondu }: { product: Product; images: Product
     el.querySelectorAll("li").forEach((li) => io.observe(li));
     // le masquage des légendes des photos voisines n'agit qu'une fois la photo affichée suivie
     if (el.parentElement) el.parentElement.dataset.pret = "true";
-    return () => io.disconnect();
+    // au clavier (22/12) : sans photo de détail à ouvrir (Kira, Evina), rien n'arrêtait la touche Tab dans
+    // le carrousel ; il reçoit le focus quand il défile, et les flèches passent d'une photo à l'autre
+    const taille = new ResizeObserver(() => setDefile(el.scrollWidth > el.clientWidth + 1));
+    taille.observe(el);
+    return () => {
+      io.disconnect();
+      taille.disconnect();
+    };
   }, []);
 
   return (
     <div className="gallery" data-fondu={fondu || undefined}>
-      <ul ref={track} className="gallery__track" aria-label={fill(t.galerie.photos, { piece: product.title })}>
+      <ul ref={track} className="gallery__track" tabIndex={defile ? 0 : undefined} aria-label={fill(t.galerie.photos, { piece: product.title })}>
         {slides.map((s, i) => (
           <li
             key={s.key}

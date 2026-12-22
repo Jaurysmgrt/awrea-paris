@@ -183,6 +183,39 @@ test.describe("Compte client", () => {
     await expect(page.locator("dialog.drawer")).toBeVisible();
   });
 
+  // 22/12 : le bouton Google menait à une page d'erreur de Supabase (« provider is not enabled »)
+  test("Google et Apple : proposés seulement quand la connexion est activée", async ({ page }) => {
+    await acceptCookies(page);
+    // connexion non activée : aucun bouton, et un ancien lien revient au compte avec un message
+    await page.goto("/compte");
+    await expect(page.locator("#login-email")).toBeVisible();
+    await expect(page.getByRole("button", { name: /Continuer avec/ })).toHaveCount(0);
+    await page.goto("/api/account/oauth/google?next=/compte");
+    await expect(page).toHaveURL(/\/compte\?connexion=google-indisponible$/);
+    await expect(page.locator(".account-login").getByRole("alert")).toHaveText(/pas disponible pour le moment/);
+
+    // Google activé : un seul bouton, à la largeur de celui du code ; les conditions d'abord pour créer
+    await page.route("**/api/account", (r) => r.fulfill({ json: { user: null, mode: "supabase", fournisseurs: ["google"] } }));
+    let parti = "";
+    await page.route("**/api/account/oauth/**", (r) => {
+      parti = new URL(r.request().url()).pathname + new URL(r.request().url()).search;
+      return r.fulfill({ body: "ok" });
+    });
+    await page.goto("/compte");
+    const google = page.getByRole("button", { name: "Continuer avec Google" });
+    await expect(google).toBeVisible();
+    await expect(page.getByRole("button", { name: "Continuer avec Apple" })).toHaveCount(0);
+    const largeur = async (l: ReturnType<Page["getByRole"]>) => Math.round((await l.boundingBox())!.width);
+    expect(await largeur(google)).toBe(await largeur(page.getByRole("button", { name: "Recevoir mon code" })));
+    await page.getByRole("radio", { name: "Créer un compte" }).click();
+    await google.click();
+    await expect(page.getByText("Cochez d’abord l’acceptation des conditions pour créer votre compte.")).toBeVisible();
+    expect(parti).toBe("");
+    await page.locator('input[name="terms"]').check();
+    await google.click();
+    await expect.poll(() => parti).toBe("/api/account/oauth/google?next=/compte&cgu=1");
+  });
+
   test("création refusée sans acceptation des CGU ; connexion refusée pour une adresse inconnue", async ({ request }) => {
     const r1 = await request.post("/api/account/login", { data: { email: "sans.cgu@exemple.fr", mode: "signup", terms: false } });
     expect(r1.status()).toBe(400);

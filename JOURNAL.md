@@ -1340,3 +1340,42 @@ couverts par des tests (`tests/unit/rapprochement.test.ts`, règles du rapproche
 - Fiches : « alliant fluidité et sophistication » devient « à la fois fluide et sophistiquée » (Evina, ce qui éteint l'alerte de la nuit), « boutons-pression » (Aura, Gaïa), « Découpes de dentelle » et « fermeture » sans majuscule (Gaïa), virgule, point et « élasthanne » (Aria), points oubliés à la fin des textes (Aura, Sienna, Evina).
 - Même genre de fautes trouvées en relisant les textes pour Google, à valider avec elle : titres d'Aria (tiret) et d'Evina (virgule et espace), descriptions d'Evina, de Kira et de Gaïa.
 - Toujours à la lecture (`lib/commerce/textes-propres.ts`) : la base n'est pas réécrite. Publication après son accord.
+
+## Photos de Gaïa, d'Aria et d'Evina seules sur fond blanc (22/12, demande de la créatrice)
+
+- Trois photos envoyées par la créatrice, placées en deuxième photo de leur fiche, comme Sienna et Kira :
+  `gaia-seul`, `aria-seule`, `evina-seul`. Fond ramené au blanc pur sans toucher aux pièces, format 2:3 complété
+  de blanc ; originaux dans `ressources-awrea/PHOTOS IA EN ATTENDANT/`.
+- Evina : la photo appartient à la couleur blanche, elle ne paraît jamais quand la cliente choisit le noir ; au
+  survol dans la boutique, la carte montre toujours le top en noir.
+- « Fais le packshot du top Evina en noir, prends la base de celui en blanc, et il faut que ce soit le même noir » :
+  `evina-seul-noir`, même coupe et mêmes plis que la photo blanche, tons alignés sur le top noir porté (moyenne 31,7
+  sur 255 des deux côtés) ; deuxième photo de la couleur noire.
+- Galerie sur téléphone et tablette : elle se parcourt aussi au clavier (touche Tab, puis les flèches). Kira et Evina,
+  sans photo de détail, ne le permettaient pas ; trouvé par le contrôle d'accessibilité, qui couvre aussi Kira.
+- Textes des images en français et en anglais, parcours de test étendus aux cinq fiches.
+
+## Connexion avec Google : plus de bouton qui mène à une erreur (22/12, message de la créatrice : « j'arrive pas à créer un compte »)
+
+- Cause : Google n'est pas activé dans Supabase, mais le site montrait toujours les boutons Google et Apple ; la
+  cliente tombait sur la réponse brute « provider is not enabled ».
+- Les boutons ne paraissent que si la connexion est activée, d'après Supabase lui-même (`lib/auth/fournisseurs.ts`,
+  réponse gardée une minute) : Google s'affichera seul dès que la créatrice l'aura activé, sans nouvelle mise en ligne.
+- Un ancien lien revient à « Mon compte » avec un message, qui ne parle plus de Supabase ni de base clientes.
+- `ACTIVATION.md` : étapes de Google à jour, adresse du site provisoire (sans elle, retour vers `localhost`), et limite
+  des e-mails de Supabase sans service d'envoi (adresses de l'équipe seulement).
+- Contrôle automatique rendu fiable : le test du jeton chiffré de Google Agenda échouait au hasard une fois sur 256
+  (son altération pouvait ne rien changer) ; il change maintenant un bit à coup sûr.
+
+## Nouveau film de l'accueil, en noir et blanc (22/12, demande de la créatrice)
+
+- « Mets ces photos et vidéo en noir et blanc et mets déjà la vidéo en remplacement de la vidéo actuelle de la page
+  d'accueil » : des mains prennent les mesures sur une dentelle blanche. Fond assombri pour faire ressortir la dentelle
+  et garder le menu blanc lisible, fin et début fondus (plus de saut à la reprise), cadrage à part pour le téléphone,
+  qui commence quand les doigts tiennent le mètre depuis le col.
+- Poids : 3,3 Mo sur ordinateur, 2,0 Mo sur téléphone (0,3 Mo avant, en plus petit et moins net). La première image
+  s'affiche tout de suite et la vidéo se charge une fois la page prête (`VideoLazy`) ; elle n'est plus téléchargée
+  en entier d'avance en « économie de données » ni en animations apaisées, où elle ne se lance que sur demande.
+- L'ancien film reste dans `public/media/video` (`hero-desktop`, `hero-mobile`) pour pouvoir y revenir.
+- Trois photos (bobines, rouleaux, patrons) passées en noir et blanc, rangées dans `ressources-awrea/`, pas encore placées.
+- À confirmer avec la créatrice : l'origine de la vidéo et des photos (le nom du fichier est celui d'une banque de vidéos).

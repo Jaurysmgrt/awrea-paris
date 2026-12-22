@@ -90,7 +90,7 @@ test.describe("Pages de la Maison", () => {
       await expect(page.locator("main [data-film]").getByRole("heading")).toHaveCount(0);
       await expect(page.locator("main [data-film]").getByRole("link")).toHaveCount(0);
       // le film se met en pause (WCAG 2.2.2)
-      await expect(page.locator("main [data-film]").getByRole("button", { name: /une femme de dos/ })).toBeVisible();
+      await expect(page.locator("main [data-film]").getByRole("button", { name: /des mains prennent les mesures/ })).toBeVisible();
       // le logo entier, en grand, en haut, et le menu, en blanc sur le film
       await expect(logo).toHaveCount(1);
       const l = (await logo.boundingBox())!;
