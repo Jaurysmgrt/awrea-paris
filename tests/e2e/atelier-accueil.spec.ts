@@ -176,8 +176,12 @@ test("Visites du site : comptées pour tout le monde, sans rien poser sur l'appa
   await recu;
   await cliente.waitForURL("**/boutique/robe-aria");
   await waitForHydration(cliente);
+  // le voile du changement de page se lève d'abord : la case est sous son étiquette, touchée de force
+  await expect(cliente.locator("html")).not.toHaveAttribute("data-voile");
   const taille = cliente.locator("main").getByRole("radio").first();
-  await taille.check({ force: true });
+  await expect(async () => {
+    await taille.check({ force: true, timeout: 1000 });
+  }).toPass();
   recu = envoi();
   await cliente.locator("main").getByRole("button", { name: /^Ajouter au panier/ }).first().click();
   await recu;
