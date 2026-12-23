@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import fs from "node:fs";
-import { acceptCookies, signUp, waitForHydration } from "./helpers";
+import { acceptCookies, ipUnique, signUp, waitForHydration } from "./helpers";
 
 /** Base clientes (mode démonstration) : création de compte, commandes et leur confection, préférences, RGPD. */
 test.describe("Compte client", () => {
@@ -353,9 +353,9 @@ test.describe("Compte client", () => {
   });
 
   test("création refusée sans acceptation des CGU ; connexion refusée pour une adresse inconnue", async ({ request }) => {
-    const r1 = await request.post("/api/account/login", { data: { email: "sans.cgu@exemple.fr", mode: "signup", terms: false } });
+    const r1 = await request.post("/api/account/login", { data: { email: "sans.cgu@exemple.fr", mode: "signup", terms: false }, headers: ipUnique() });
     expect(r1.status()).toBe(400);
-    const r2 = await request.post("/api/account/login", { data: { email: `inconnue.${Date.now()}@exemple.fr`, mode: "login" } });
+    const r2 = await request.post("/api/account/login", { data: { email: `inconnue.${Date.now()}@exemple.fr`, mode: "login" }, headers: ipUnique() });
     expect(r2.status()).toBe(404);
     const r3 = await request.get("/api/account/export");
     expect(r3.status()).toBe(401);

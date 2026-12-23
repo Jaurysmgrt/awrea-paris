@@ -38,6 +38,9 @@ export const VIEWPORTS = [
 
 /** Crée un compte cliente (mode démonstration : le code de connexion s'affiche à l'écran). */
 export async function signUp(page: Page, email: string) {
+  // les demandes de code sont limitées par adresse IP (inchangé) : chaque création de compte a la sienne
+  const ip = ipUnique();
+  await page.route("**/api/account/login", (r) => r.continue({ headers: { ...r.request().headers(), ...ip } }));
   await page.goto("/compte");
   await page.getByRole("radio", { name: "Créer un compte" }).click();
   await page.locator("#login-email").fill(email);

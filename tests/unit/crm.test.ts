@@ -241,3 +241,11 @@ test("historique : inscription, confirmation, commandes et rendez-vous, du plus 
   assert.equal(h[0].texte, "Commande AW-9, 123,45 €");
   assert.match(h[1].texte, /fenêtre de bienvenue/);
 });
+
+test("histoire d'une cliente : la création du compte se lit une seule fois (23/12)", () => {
+  const fiche: FicheCRM = { ...nouvelleFiche("a@b.fr", T0), historique: [{ at: T1.toISOString(), type: "compte" }] };
+  const textes = (compte: { creeLe: string } | null) => historique({ fiche, compte, commandes: [], rendezVous: [] });
+  assert.deepEqual(textes({ creeLe: T0.toISOString() }), [{ at: T0.toISOString(), type: "compte", texte: "Compte créé" }]);
+  // compte supprimé depuis : ce que la fiche a noté reste
+  assert.deepEqual(textes(null).map((m) => m.texte), ["Compte créé"]);
+});

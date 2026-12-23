@@ -164,10 +164,10 @@ partage par pièce.
 
 ## 15. E-mails
 
-**Fait** : confirmation, bienvenue, panier abandonné, après-achat, demande d'avis, anniversaire,
+**Fait** : confirmation, bienvenue, panier abandonné, après-achat, demande d'avis,
 relance, rendez-vous (confirmation, rappel, annulation), arrivée de la commande. **En cours** :
 e-mails des étapes (« Commande reçue », « En confection », « Prête », « Expédiée »), modifiables dans
-l'Atelier › E-mails. **Retiré** : retour en stock. **À faire** : navigation abandonnée, invitations
+l'Atelier › E-mails. **Retiré** : retour en stock. **À faire** : anniversaire, navigation abandonnée, invitations
 du Cercle, double confirmation de la lettre, liens WhatsApp / message Instagram.
 
 ## 16. Sécurité

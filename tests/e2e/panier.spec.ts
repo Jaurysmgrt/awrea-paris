@@ -109,7 +109,7 @@ test.describe("Ajouter au panier, sur chaque modèle", () => {
     await page.goto("/boutique/robe-odessa");
     await expect(page.locator(".product-form__status")).toContainText(/Taille L, celle de votre compte/);
     await page.locator(".product-form__actions").getByRole("button", { name: "Ajouter au panier" }).click();
-    await expect(page.locator("dialog.drawer .cart-line", { hasText: "La robe Odessa" })).toContainText(/taille\s*:?\s*L\b/i);
+    await expect(page.locator("dialog.drawer .cart-line", { hasText: "La robe Odessa" })).toContainText(/Taille\sL(?![a-zà-ÿ])/);
     // aucune taille de haut enregistrée : le body la demande encore
     await page.goto("/boutique/body-aura");
     await waitForHydration(page);
