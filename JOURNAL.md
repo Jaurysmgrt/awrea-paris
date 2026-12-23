@@ -1567,3 +1567,14 @@ couverts par des tests (`tests/unit/rapprochement.test.ts`, règles du rapproche
   confirmer par la ou le juriste.
 - Vérifié sur europa.eu, commission.europa.eu et entreprendre.service-public.gouv.fr. Légifrance refuse les lectures automatiques :
   les articles L216-6, L216-7 et L. 241-5 n'ont pas été relus dans leur texte officiel.
+
+## Page après paiement : l'enveloppe en dentelle (23/12, demandes de la Maison)
+
+- « Je la trouve bizarre, l'enveloppe est pas forcément belle » : l'enveloppe au trait laisse la place à une enveloppe en dentelle
+  noire, d'après un modèle envoyé. Trois reprises en chemin : « plus réaliste », « pas un mélange de dentelle », « avec les poils, type
+  Chantilly ». Une première version tissée avec la dentelle photographiée de la robe Odessa mêlait des zones claires et foncées ;
+  la version gardée est un dessin original (`scripts/dentelle`), une seule dentelle partout. Le modèle n'est pas publié.
+- « Faut que la petite pancarte se mette par-dessus » : le rabat s'ouvre, la carte sort, passe devant et se pose. Une fois, 4 s.
+- La page : le message et ses gestes à côté de l'enveloppe, la photo de la pièce à côté du prix et des étapes, le numéro de création
+  sur le noir. « Merci » n'est plus écrit deux fois.
+- Paiement refusé : un seul message et un bouton « Revenir au paiement », à la place de deux phrases qui disaient la même chose.

@@ -2208,7 +2208,7 @@
    téléphone), un menu de gauche qui tient dans l'écran d'un ordinateur portable, et une barre
    d'onglets du téléphone où les cinq mots tiennent, même sur 360 px. */
 @layer components {
-  .admin :is(.table th, .table td, .t-label, .eyebrow, .admin-nav__titre, .status, .totals__total, .envelope__ref),
+  .admin :is(.table th, .table td, .t-label, .eyebrow, .admin-nav__titre, .status, .totals__total),
   .admin td[data-titre]::before,
   .admin-login-shell :is(.t-label, .eyebrow) {
     text-transform: none;

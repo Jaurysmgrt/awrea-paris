@@ -107,7 +107,7 @@ test.describe("Version anglaise (/en)", () => {
     const { number, token } = (await res.json()) as { number: string; token: string };
     await page.goto(`/en/commande/confirmation?n=${encodeURIComponent(number)}&t=${encodeURIComponent(token)}`);
     const recap = page.locator(".confirmation__details");
-    await expect(recap.locator("p.t-label").first()).toHaveText("Order received");
+    await expect(recap.getByText("Order received", { exact: true })).toBeVisible();
     await expect(recap.getByText("The Kira top", { exact: true })).toBeVisible();
     await expect(recap.getByText("Delivery · Tracked Colissimo in France")).toBeVisible();
     await expect(recap.getByText(/Le top Kira|Commande reçue|Colissimo suivi/)).toHaveCount(0);

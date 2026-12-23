@@ -5,7 +5,7 @@ import { Section } from "@/components/ui/Section";
 import { Envelope } from "@/components/signature/Envelope";
 import { verify } from "@/lib/auth/session";
 import { getOrder } from "@/lib/commerce/orders";
-import { catalogueTranslations } from "@/lib/commerce";
+import { catalogueTranslations, getProductsByHandles } from "@/lib/commerce";
 import { commandeEnLangue } from "@/lib/commerce/langue";
 import { pieceTitle } from "@/lib/commerce/translations";
 import { formatPrice } from "@/lib/format";
@@ -22,13 +22,16 @@ import { orderAccessToken, orderLink } from "@/lib/commerce/order-access";
 import { confirmerRetour } from "@/lib/paiement/suivi";
 import { RelirePanier, ViderPanier } from "@/components/commerce/ViderPanier";
 import { OrderTotals } from "@/components/commerce/OrderTotals";
-import { tailleEtCouleur } from "@/lib/commerce/couleurs";
+import { imagesCouleur, tailleEtCouleur } from "@/lib/commerce/couleurs";
+import { Media } from "@/components/ui/Media";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = (await getDoc<CommerceTexts>("commerce", { plain: true })).confirmation;
   return pageMetadata({ title: t.seo.title, description: t.seo.description, path: "/commande/confirmation", noindex: true });
 }
 export const dynamic = "force-dynamic";
+
+const PHOTO = { sizes: "(min-width: 64rem) 30rem, (min-width: 48rem) 40rem, 100vw" } as const;
 
 export default async function ConfirmationPage({
   searchParams,
@@ -53,7 +56,7 @@ export default async function ConfirmationPage({
   const certificates = order ? await certificatesOfOrder(order).catch(() => []) : [];
   // la suite de la commande : frise de la confection, délai et fin prévue, e-mails à chaque étape ;
   // la commande se lit dans la langue de la page (noms des pièces, livraison, remise)
-  const [suite, suivi, catalogue, tc, commerce, coulisses, vue, traductions] = await Promise.all([
+  const [suite, suivi, catalogue, tc, commerce, coulisses, vue, traductions, pieces] = await Promise.all([
     order ? timelineOf(order) : null,
     getDoc<SuiviTexts>("suivi-commande"),
     getDoc<CatalogueTexts>("catalogue"),
@@ -62,8 +65,23 @@ export default async function ConfirmationPage({
     getDoc<CoulissesTexts>("coulisses"),
     order ? commandeEnLangue(order, locale) : null,
     certificates.length ? catalogueTranslations(locale) : null,
+    order ? getProductsByHandles([...new Set(order.lines.map((l) => l.handle))], { includeUpcoming: true, locale }).catch(() => []) : [],
   ]);
   const t = commerce.confirmation;
+  const titre = enAttente ? t.attente.titre : echec ? t.nonAbouti.titre : first ? fill(t.titrePrenom, { prenom: first }) : t.titre;
+  const confirmee = !order || paye;
+  // le numéro reste d'un seul tenant : « AW-1051 » ne se coupe pas en fin de ligne
+  const [avant, apres] = t.confirmeeNumero.split("{commande}");
+  const message = !order
+    ? emailPart ? t.recapitulatif : null
+    : fill(enAttente ? t.attente.texte : echec ? t.nonAbouti.texte : emailPart ? t.recapitulatifA : t.numeroAGarder, { commande: order.number, email: order.email });
+  // la photo de chaque pièce commandée, dans sa couleur ; une pièce retirée du catalogue n'en a plus
+  const photos = (vue?.lines ?? []).flatMap((l) => {
+    const p = pieces.find((x) => x.handle === l.handle);
+    const image = p ? imagesCouleur(p, l.color)[0] : undefined;
+    return image ? [{ cle: `${l.handle}-${l.color ?? ""}`, image }] : [];
+  });
+  const vues = photos.filter((p, i) => photos.findIndex((q) => q.cle === p.cle) === i);
 
   return (
     <>
@@ -78,79 +96,40 @@ export default async function ConfirmationPage({
             items={order.lines.length}
           />
         ) : null}
-        <div className="container-prose confirmation__inner">
-          {!order || paye ? (
-            <Envelope
-              greeting={first ? fill(t.salutationPrenom, { prenom: first }) : t.salutation}
-              note={t.mot}
-              signature={t.signature}
-              reference={order ? fill(t.reference, { commande: order.number }) : undefined}
-            />
-          ) : null}
-          <div className="confirmation__details stack-m">
-            <h1 className="t-h2 t-center">
-              {enAttente ? t.attente.titre : echec ? t.nonAbouti.titre : first ? fill(t.titrePrenom, { prenom: first }) : t.titre}
-            </h1>
-            <p className="t-body t-center" role={enAttente ? "status" : undefined}>
-              {!order ? (emailPart ? t.texte : t.texteSansEmail) : enAttente ? fill(t.attente.texte, { commande: order.number, email: order.email }) : echec ? fill(t.nonAbouti.texte, { commande: order.number }) : fill(emailPart ? t.texteCommande : t.texteCommandeSansEmail, { commande: order.number, email: order.email })}
-            </p>
-            {echec ? (
-              <p className="notice t-body" role="status">
-                {t.echec}{" "}
-                <Link href="/commande" className="link">
-                  {commerce.commande.page.titre}
-                </Link>
+        <div className={confirmee ? "container confirmation__accueil" : "container-prose confirmation__accueil confirmation__accueil--seul"}>
+          {/* la carte de remerciement porte le titre de la page ; un paiement en attente ou refusé n'en a pas */}
+          {confirmee ? <Envelope titre={titre} mot={t.mot} signature={t.signature} /> : null}
+          <div className="confirmation__message">
+            {confirmee ? (
+              <h2 className="t-h3">
+                {order ? (
+                  <>
+                    {avant}
+                    <span className="confirmation__commande">{order.number}</span>
+                    {apres}
+                  </>
+                ) : (
+                  t.confirmee
+                )}
+              </h2>
+            ) : (
+              <h1 className="t-h2">{titre}</h1>
+            )}
+            {message ? (
+              <p className="t-body t-center" role={enAttente || echec ? "status" : undefined}>
+                {message}
               </p>
             ) : null}
-            {vue && !echec ? (
-              <div className="notice stack">
-                <p className="t-label">{suivi.statuts[vue.status]}</p>
-                <ul className="stack">
-                  {vue.lines.map((l, i) => (
-                    // taille, quantité et prix de la ligne, comme le récapitulatif, l'e-mail et la facture :
-                    // les lignes, la remise et la livraison recomposent le total
-                    <li key={i} className="confirmation__line">
-                      <span className="t-body">{l.title}</span>
-                      <span className="t-label t-soft">{fill(commerce.commande.ligne, { taille: tailleEtCouleur(l.size, l.color, catalogue.couleurs), n: l.quantity })}</span>
-                      <span className="price">{formatPrice(l.unitPrice * l.quantity, locale)}</span>
-                    </li>
-                  ))}
-                </ul>
-                <OrderTotals order={vue} t={commerce} locale={locale} />
-                {suite ? (
-                  <div className="stack-s">
-                    <OrderStages timeline={suite.timeline} t={suivi.frise} delai={suite.timeline.leadTime ? delaiText(catalogue, suite.timeline.leadTime) : null} locale={locale} />
-                    <p className="t-note">{suivi.confirmation.suite}</p>
-                  </div>
-                ) : null}
-                {certificates.length ? (
-                  <div className="stack-s confirmation__certificates">
-                    <p className="t-label">
-                      {certificates.length > 1 ? t.certificats : t.certificat}
-                    </p>
-                    {/* la pièce unique, rendue tangible (14/12) : son numéro de création, donné à la
-                        commande et jamais réattribué, en titre ; le certificat en lien dessous */}
-                    <ul className="stack-s">
-                      {certificates.map((c) => (
-                        <li key={c.serial} className="confirmation__creation">
-                          {c.creation ? <span className="t-h4 confirmation__numero">{fill(tc.creation, { numero: c.creation })}</span> : null}
-                          <Link href={`/certificat/${c.serial}`} className="link">
-                            {fill(t.voirCertificat, { piece: pieceTitle(traductions, c.productHandle, c.productTitle) })}
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                    {certificates.some((c) => c.creation) ? (
-                      <p className="t-note t-left">{certificates.length > 1 ? t.numerosUniques : t.numeroUnique}</p>
-                    ) : null}
-                  </div>
-                ) : null}
-              </div>
-            ) : null}
             <div className="confirmation__actions">
-              <Link href={order ? orderLink(order) : "/suivi"} className="btn">
-                {t.suivre}
-              </Link>
+              {echec ? (
+                <Link href="/commande" className="btn">
+                  {t.reprendre}
+                </Link>
+              ) : (
+                <Link href={order ? orderLink(order) : "/suivi"} className="btn">
+                  {t.suivre}
+                </Link>
+              )}
               {paye && order ? (
                 <a href={`/api/factures/${encodeURIComponent(order.number)}?t=${encodeURIComponent(orderAccessToken(order))}`} className="link link--quiet">
                   {t.facture}
@@ -162,7 +141,68 @@ export default async function ConfirmationPage({
             </div>
           </div>
         </div>
+        {vue && !echec ? (
+          <div className="container confirmation__details" data-photo={vues.length ? "" : undefined}>
+            {vues.length ? (
+              <div className="confirmation__photos" data-nombre={Math.min(vues.length, 2)}>
+                {vues.map((p) => (
+                  <Media key={p.cle} image={p.image} sizes={PHOTO.sizes} />
+                ))}
+              </div>
+            ) : null}
+            <div className="confirmation__recap">
+              <section className="stack-s" aria-labelledby="commande">
+                <h2 id="commande" className="t-h3">
+                  {vue.lines.reduce((n, l) => n + l.quantity, 0) > 1 ? t.titrePieces : t.titrePiece}
+                </h2>
+                <ul className="stack-s">
+                  {vue.lines.map((l, i) => (
+                    // taille, quantité et prix de la ligne, comme le récapitulatif, l'e-mail et la facture :
+                    // les lignes, la remise et la livraison recomposent le total
+                    <li key={i} className="confirmation__line">
+                      <span className="t-body">{l.title}</span>
+                      <span className="t-label t-soft">{fill(commerce.commande.ligne, { taille: tailleEtCouleur(l.size, l.color, catalogue.couleurs), n: l.quantity })}</span>
+                      <span className="price">{formatPrice(l.unitPrice * l.quantity, locale)}</span>
+                    </li>
+                  ))}
+                </ul>
+                <OrderTotals order={vue} t={commerce} locale={locale} />
+              </section>
+              {suite ? (
+                <section className="stack-s" aria-labelledby="suite">
+                  <h2 id="suite" className="t-h3">
+                    {t.titreSuite}
+                  </h2>
+                  <OrderStages colonne timeline={suite.timeline} t={suivi.frise} delai={suite.timeline.leadTime ? delaiText(catalogue, suite.timeline.leadTime) : null} locale={locale} />
+                  <p className="t-note">{suivi.confirmation.suite}</p>
+                </section>
+              ) : null}
+            </div>
+          </div>
+        ) : null}
       </Section>
+      {certificates.length && !echec ? (
+        // la pièce unique, rendue tangible (14/12) : son numéro de création, donné à la commande et
+        // jamais réattribué, en grand ; le certificat en lien dessous. Au moment du soir (23/12).
+        <Section theme="ink" className="section" labelledBy="certificats">
+          <div className="container-prose confirmation__certificates">
+            <h2 id="certificats" className="t-h4 t-center">
+              {certificates.length > 1 ? t.certificats : t.certificat}
+            </h2>
+            <ul className="confirmation__creations">
+              {certificates.map((c) => (
+                <li key={c.serial} className="confirmation__creation">
+                  {c.creation ? <span className="t-h2 confirmation__numero">{fill(tc.creation, { numero: c.creation })}</span> : null}
+                  <Link href={`/certificat/${c.serial}`} className="link">
+                    {fill(t.voirCertificat, { piece: pieceTitle(traductions, c.productHandle, c.productTitle) })}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            {certificates.some((c) => c.creation) ? <p className="t-body t-center">{certificates.length > 1 ? t.numerosUniques : t.numeroUnique}</p> : null}
+          </div>
+        </Section>
+      ) : null}
       <AtelierNote t={coulisses} moment="finitions" theme="ivory" link={false} />
     </>
   );

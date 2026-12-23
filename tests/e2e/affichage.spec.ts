@@ -27,12 +27,31 @@ test.describe("Affichage du parcours", () => {
       await acceptCookies(page);
       await page.goto("/commande/confirmation");
       const bande = await boite(page, ".site-header__band");
-      for (const sel of [".envelope__flap", ".envelope__letter"]) expect((await boite(page, sel)).y).toBeGreaterThan(bande.y + bande.height);
+      for (const sel of [".envelope__rabat", ".envelope__letter"]) expect((await boite(page, sel)).y).toBeGreaterThan(bande.y + bande.height);
       const [lettre, premier, dernier] = [await boite(page, ".envelope__letter"), await boite(page, ".envelope__greeting"), await boite(page, ".envelope__sign")];
       expect(premier.y - lettre.y).toBeGreaterThanOrEqual(8);
       expect(lettre.y + lettre.height - dernier.y - dernier.height).toBeGreaterThanOrEqual(8);
     });
   }
+
+  test("confirmation : la carte finit posée devant l’enveloppe, tout de suite en animations apaisées", async ({ page }) => {
+    await acceptCookies(page);
+    // au premier plan : ce que l'on touche au milieu de la carte est la carte, pas la dentelle
+    const devant = () => page.evaluate(() => {
+      const r = document.querySelector(".envelope__letter")!.getBoundingClientRect();
+      return Boolean(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)?.closest(".envelope__letter"));
+    });
+    const enCours = () => page.evaluate(() => document.querySelector(".envelope")!.getAnimations({ subtree: true }).filter((x) => x.playState === "running").length);
+    await page.goto("/commande/confirmation");
+    await expect.poll(enCours, { timeout: 10_000 }).toBe(0);
+    expect(await devant()).toBe(true);
+    await expect(page.locator(".envelope__greeting")).toHaveCSS("opacity", "1");
+
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.reload();
+    expect(await enCours()).toBe(0);
+    expect(await devant()).toBe(true);
+  });
 
   test("grand écran : le fond du pied de page continue jusqu’en bas, sans bande blanche", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 2560 });

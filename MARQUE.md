@@ -312,7 +312,7 @@ pastille « Nouveau » (sur la fiche) ; sous le prix, « Réalisée à l’unit�
   | `awrea-logo.png` (708 × 293) | logo entier | en-tête (centré au-dessus de la navigation), pied de page, Atelier, bon de livraison, factures |
   | `awrea-logo-blanc.png` (708 × 293) | logo entier en blanc | e-mails : bande noire et mode sombre (`awrea-logo.png` en mode clair) |
   | `awrea-monogramme.png` (380 × 325) | monogramme « AW » et « PARIS » | en-tête compact au défilement, certificat |
-  | `awrea-aw.png` (380 × 212) | « AW » seul | petites tailles : icônes `app/icon.png` et `app/apple-icon.png`, cachet de l'enveloppe |
+  | `awrea-aw.png` (380 × 212) | « AW » seul | petites tailles : icônes `app/icon.png` et `app/apple-icon.png` |
 
 - Déclarés dans `content/brand/assets.ts` (adresse, largeur, hauteur) et affichés par
   `components/brand/Logo.tsx` en masque CSS : ils prennent la couleur du texte, noir sur fond clair,

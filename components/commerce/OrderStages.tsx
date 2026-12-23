@@ -31,12 +31,15 @@ export function stageNotes(timeline: OrderTimeline, t: OrderStagesTexts, delai?:
   ];
 }
 
-/** `locale` : langue des dates (celle de la page ; le français par défaut). */
-export function OrderStages({ timeline, t, delai, label, className, locale = "fr" }: { timeline: OrderTimeline; t: OrderStagesTexts; delai?: string | null; label?: string; className?: string; locale?: Locale }) {
+/**
+ * `locale` : langue des dates (celle de la page ; le français par défaut). `colonne` : les étapes l'une
+ * sous l'autre à toutes les largeurs, à côté de la photo de la pièce (page après paiement).
+ */
+export function OrderStages({ timeline, t, delai, label, className, colonne, locale = "fr" }: { timeline: OrderTimeline; t: OrderStagesTexts; delai?: string | null; label?: string; className?: string; colonne?: boolean; locale?: Locale }) {
   const notes = stageNotes(timeline, t, delai, locale);
   const stateText = { done: t.franchie, current: t.enCours, todo: t.aVenir } as const;
   return (
-    <div className={[styles.stages, className].filter(Boolean).join(" ")}>
+    <div className={[styles.stages, className].filter(Boolean).join(" ")} data-colonne={colonne || undefined}>
       <ol className={styles.list} aria-label={label ?? t.titre}>
         {timeline.steps.map((s) => (
           <li key={s.stage} className={styles.step} data-state={s.state} aria-current={s.state === "current" ? "step" : undefined}>

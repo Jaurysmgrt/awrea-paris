@@ -32,9 +32,20 @@
   .skip-link,
   .no-print,
   .admin__side,
-  .envelope,
+  .envelope__dentelle,
+  .envelope__ombre,
   .breadcrumb {
     display: none !important;
+  }
+  /* la carte de remerciement seule : c'est elle qui porte le titre du récapitulatif */
+  .envelope {
+    aspect-ratio: auto;
+  }
+  .envelope__letter {
+    position: static;
+    translate: none;
+    min-height: 0;
+    box-shadow: none;
   }
   .scene,
   [data-theme] {
