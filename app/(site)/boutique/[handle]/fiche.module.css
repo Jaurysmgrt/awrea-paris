@@ -1,7 +1,7 @@
 /*
  * Fiche d'une pièce, langage de la maquette PAGE PRODUIT : photos aux angles arrondis, pastille
- * « Nouveau », nom de la pièce dans la police des textes (« Le body Aura ») avec son prix juste
- * dessous, puis la taille et le bouton, le bloc « Créée pour vous » et les rubriques fermées. Tokens seulement.
+ * « Nouveau », nom de la pièce dans la police des textes (« Le body Aura ») avec son prix et « Réalisé
+ * à l'unité, rien que pour vous » (23/12) juste dessous, puis la taille et le bouton, le bloc « Créée pour vous » et les rubriques fermées. Tokens seulement.
  */
 
 /* photos de la galerie à angles droits, comme les cartes de la collection ; sur grand écran,
@@ -49,6 +49,12 @@
 }
 .surtitre > p {
   margin: 0;
+}
+
+/* la pièce faite à l'unité, dite sous le prix : même graisse que les liens d'une phrase */
+.unite {
+  margin: var(--spacing-3xs) 0 0;
+  font-weight: var(--font-weight-semibold);
 }
 
 /* « Pour l'accompagner », faute de pièces choisies par la Maison (07/12) : trois pièces de la même

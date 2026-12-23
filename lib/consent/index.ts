@@ -9,8 +9,14 @@
  * Chaque choix est aussi enregistré côté serveur comme preuve (voir lib/consent/store.ts).
  */
 export const CONSENT_COOKIE = "awrea_consent";
-/** à changer quand la politique cookies évolue de façon substantielle : le choix est redemandé */
-export const CONSENT_POLICY_VERSION = "2026-10";
+/** un outil de publicité est branché (variables publiques, lues à la compilation) */
+const PUBLICITE = [process.env.NEXT_PUBLIC_META_PIXEL_ID, process.env.NEXT_PUBLIC_TIKTOK_PIXEL_ID, process.env.NEXT_PUBLIC_GOOGLE_ADS_ID].some((v) => v?.trim());
+/**
+ * À changer quand la politique cookies évolue de façon substantielle : le choix est redemandé. Le jour
+ * où un outil de publicité est branché, la version change d'elle-même : un « Tout accepter » donné
+ * quand la publicité n'était pas proposée ne vaut pas accord pour elle.
+ */
+export const CONSENT_POLICY_VERSION = PUBLICITE ? "2026-12p" : "2026-12";
 /** 13 mois */
 export const CONSENT_MAX_AGE_DAYS = 395;
 export const CONSENT_MAX_AGE_MS = CONSENT_MAX_AGE_DAYS * 24 * 60 * 60 * 1000;
@@ -57,6 +63,10 @@ export function newConsentId(): string {
   return Math.random().toString(36).slice(2, 12) + Date.now().toString(36);
 }
 
+/** choix fait avant que la page soit prête : posé par le script de <head>, lu par ConsentProvider */
+export const CHOIX_TOT = "__awreaChoixTot";
+export type ChoixTot = { choix?: "refuser" | "accepter" | "personnaliser"; pret?: boolean };
+
 /**
  * Script en ligne exécuté dans <head>, avant l'affichage : marque la page quand un choix valide
  * existe déjà, pour que le bandeau rendu côté serveur ne s'affiche pas du tout.
@@ -68,5 +78,8 @@ export function consentHeadScript(): string {
     `var m=document.cookie.match(/(?:^|; )${CONSENT_COOKIE}=2\\.[A-Za-z0-9_-]+\\.[01]{3}\\.(\\d+)\\.([A-Za-z0-9_-]+)/);`,
     `if(m&&Date.now()-Number(m[1])<${CONSENT_MAX_AGE_MS}&&m[2]==='${CONSENT_POLICY_VERSION}')document.documentElement.dataset.consent='set'`,
     "}catch(e){}",
+    // la fenêtre est là dès la première image : un choix touché avant que la page soit prête la referme
+    // tout de suite, et ConsentProvider l'enregistre à son arrivée
+    `window.${CHOIX_TOT}={};addEventListener('click',function(e){var c=window.${CHOIX_TOT},b=!c.pret&&e.target.closest&&e.target.closest('.consent [data-choix]');if(!b)return;c.choix=b.dataset.choix;if(c.choix!=='personnaliser')document.documentElement.dataset.consent='set'},true);`,
   ].join("");
 }

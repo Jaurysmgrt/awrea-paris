@@ -22,6 +22,8 @@ export const DEMO_SESSION_COOKIE = "awrea_session";
 /** indice non sensible (aucune donnée personnelle) qui dit au navigateur qu'une session existe */
 export const SIGNED_IN_HINT = "awrea_signed_in";
 const SESSION_DAYS = 30;
+/** l'indice dure autant que la session : celle de Supabase se renouvelle à chaque visite */
+const HINT_DAYS = isSupabaseConfigured ? 365 : SESSION_DAYS;
 const CODE_TTL_MS = 10 * 60 * 1000;
 const MAX_CODE_ATTEMPTS = 5;
 
@@ -41,8 +43,13 @@ export async function getCustomerSession(): Promise<CustomerSession | null> {
 
 async function setHint(on: boolean) {
   const jar = await cookies();
-  if (on) jar.set(SIGNED_IN_HINT, "1", { sameSite: "lax", secure: process.env.NODE_ENV === "production", path: "/", maxAge: SESSION_DAYS * 24 * 3600 });
+  if (on) jar.set(SIGNED_IN_HINT, "1", { sameSite: "lax", secure: process.env.NODE_ENV === "production", path: "/", maxAge: HINT_DAYS * 24 * 3600 });
   else jar.delete(SIGNED_IN_HINT);
+}
+
+/** Remet l'indice d'accord avec la session : effacé si elle a pris fin, prolongé si elle continue. */
+export async function accorderIndice(ouverte: boolean) {
+  if (ouverte || (await cookies()).has(SIGNED_IN_HINT)) await setHint(ouverte);
 }
 
 export type StartResult = { ok: true; demoCode?: string } | { ok: false; error: string; status: number };

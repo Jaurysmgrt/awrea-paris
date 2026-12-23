@@ -10,6 +10,8 @@ import { Tabs } from "@/components/ui/Tabs";
 import { useWishlist } from "@/components/commerce/WishlistProvider";
 import { accountCopy as t } from "@/content/fr/account";
 import { oublierTaillesDuCompte } from "@/lib/commerce/tailles-compte";
+import { noterCompte } from "@/lib/customers/compte-ouvert";
+import { compteAMontrer } from "@/lib/customers/compte-montre";
 import type { Address, CustomerProfile } from "@/lib/customers/types";
 import { Conditions } from "./Conditions";
 import { montrer } from "./montrer";
@@ -88,6 +90,8 @@ export function AccountApp() {
     (j: AccountData, cree = false) => {
       if (j.user && !j.needsTerms && (cree || j.nouveau) && premiereOuverture(j.user.id)) setCreation(true);
       setData(j);
+      // l'en-tête montre aussitôt le compte ouvert, ou refermé
+      noterCompte(j.user ? compteAMontrer(j.profile) : null);
       if (j.user) void sync();
     },
     [sync],
@@ -127,7 +131,10 @@ export function AccountApp() {
   if (!data.user) return <LoginPanel fournisseurs={data.fournisseurs ?? []} codeParEmail={data.codeParEmail !== false} notice={notice} onSignedIn={() => relire()} />;
   const aCreer = !data.profile?.termsAcceptedAt;
   if (data.needsTerms) return <Conditions creation={aCreer} email={data.user.email} onAccepted={() => relire(aCreer)} onAutre={sortir} />;
-  return <Espace data={data} setData={setData} creation={creation} arrivee={arrivee} onSortir={sortir} onDeleted={() => setDeleted(true)} />;
+  return <Espace data={data} setData={setData} creation={creation} arrivee={arrivee} onSortir={sortir} onDeleted={() => {
+        noterCompte(null);
+        setDeleted(true);
+      }} />;
 }
 
 /** Ce que contient chaque rubrique aujourd'hui, en quelques mots, sous son nom. */
@@ -175,6 +182,7 @@ function Espace({
 
   const surProfil = (p: CustomerProfile) => {
     oublierTaillesDuCompte();
+    noterCompte(compteAMontrer(p));
     setData((d) => (d ? { ...d, profile: p } : d));
   };
   const etat = etats(data, profile, handles.length);

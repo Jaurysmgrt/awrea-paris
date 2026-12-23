@@ -36,6 +36,8 @@ import { Price } from "@/components/ui/Price";
 import type { Image } from "@/lib/commerce/types";
 import { useCart } from "@/components/commerce/CartProvider";
 import { useWishlist } from "@/components/commerce/WishlistProvider";
+import { useCompteOuvert } from "@/lib/customers/compte-ouvert";
+import type { CompteOuvert } from "@/lib/customers/compte-montre";
 import { useTexts } from "@/components/content/Texts";
 import { loadSearchIndex } from "@/components/search/load";
 import { deployer } from "@/lib/deploi";
@@ -145,6 +147,7 @@ const Compteur = ({ n, nu = false }: { n: number; nu?: boolean }) =>
 
 interface Actions {
   pathname: string;
+  compte: CompteOuvert | null;
   panier: number;
   envies: number;
   onSearch: () => void;
@@ -155,6 +158,7 @@ interface Actions {
 
 /** Une sous-entrée : lien, ou bouton qui ouvre la recherche ou le panier. */
 function SousEntree({ item, a, className }: { item: NavLink; a: Actions; className: string }) {
+  const t = useTexts<SiteTexts>("site").entete;
   const pieces = usePieces();
   if (item.type === "recherche") {
     return (
@@ -193,6 +197,15 @@ function SousEntree({ item, a, className }: { item: NavLink; a: Actions; classNa
   }
   if (!item.href) return null;
   const envies = item.type === "envies";
+  // cliente connectée : « Mon compte » la salue par son prénom (menu du téléphone)
+  if (a.compte && item.href === "/compte") {
+    return (
+      <Link href={item.href} className={className} aria-current={isCurrent(a.pathname, item.href) ? "page" : undefined} aria-label={a.compte.prenom ? fill(t.compteDe, { prenom: a.compte.prenom }) : t.compteOuvert} onClick={a.onDone}>
+        <Icon name="user" plein className="icone" />
+        {a.compte.prenom ? fill(t.bonjour, { prenom: a.compte.prenom }) : item.label}
+      </Link>
+    );
+  }
   return (
     <Link href={item.href} className={className} aria-current={isCurrent(a.pathname, item.href) ? "page" : undefined} aria-label={envies ? pieces.nom(item.label, a.envies) : undefined} onClick={a.onDone}>
       {item.label}
@@ -270,6 +283,7 @@ export function HeaderBar({ nav, vitrines = [], titres = [] }: { nav: Navigation
   const uid = useId();
   const { cart, open: openCart } = useCart();
   const { handles } = useWishlist();
+  const compte = useCompteOuvert();
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchMounted, setSearchMounted] = useState(false);
@@ -437,7 +451,7 @@ export function HeaderBar({ nav, vitrines = [], titres = [] }: { nav: Navigation
     };
   }, [ouvert, uid]);
 
-  const actions: Actions = { pathname, panier: count, envies: handles.length, onSearch: openSearch, onCart: openCart, onDone: fermer };
+  const actions: Actions = { pathname, compte, panier: count, envies: handles.length, onSearch: openSearch, onCart: openCart, onDone: fermer };
 
   return (
     <>
@@ -579,9 +593,17 @@ export function HeaderBar({ nav, vitrines = [], titres = [] }: { nav: Navigation
                 <span className="site-header__search-mot">{t.rechercher}</span>
               </button>
 
-              {/* la petite icône de compte, seule ; son nom, « Compte », est lu par les lecteurs d'écran */}
-              <Link href="/compte" className="site-header__account link link--quiet" aria-label={t.compte} aria-current={isCurrent(pathname, "/compte") ? "page" : undefined}>
-                <Icon name="user" className="icone" />
+              {/* la petite icône de compte, seule ; son nom, « Compte », est lu par les lecteurs d'écran.
+                  Cliente connectée (23/12 : « on ne se rend pas compte qu'on est connecté ») : l'icône se
+                  remplit, et son prénom s'écrit à côté sur grand écran */}
+              <Link
+                href="/compte"
+                className="site-header__account link link--quiet"
+                aria-label={compte ? (compte.prenom ? fill(t.compteDe, { prenom: compte.prenom }) : t.compteOuvert) : t.compte}
+                aria-current={isCurrent(pathname, "/compte") ? "page" : undefined}
+              >
+                <Icon name="user" plein={Boolean(compte)} className="icone" />
+                {compte?.prenom ? <span className="site-header__prenom">{compte.prenom}</span> : null}
               </Link>
 
               {/* les envies et le panier en petites icônes, partout (demande du 14/12 : plus d'entrée

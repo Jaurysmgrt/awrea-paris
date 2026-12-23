@@ -229,6 +229,19 @@
       display: none;
     }
   }
+  /* cliente connectée (23/12) : l'icône de compte est remplie, son prénom à côté dès 1440 px, comme
+     « Rechercher » */
+  .site-header__prenom {
+    display: none;
+  }
+  @media (min-width: 90rem) {
+    .site-header__prenom {
+      display: inline-block;
+      max-width: calc(var(--spacing-m) * 6);
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
   .site-header__burger {
     width: var(--spacing-m);
     height: var(--spacing-2xs);
@@ -1240,7 +1253,7 @@
   }
 
   /* ========================================================= COOKIES
-     Un filet fin, du papier ivoire, une typographie fine ; un fondu discret au bas de l’écran.
+     Un filet fin, du papier ivoire, une typographie fine, au bas de l’écran dès l’arrivée.
      Choix obligatoire (choix de la créatrice du 01/11) : tant qu’aucun choix n’est fait, un voile
      couvre la page, qui ne défile plus ; les pages à lire avant de choisir ne sont pas voilées
      (ConsentProvider). */
@@ -1252,7 +1265,6 @@
     inset: 0;
     z-index: var(--z-cookie-veil);
     background: color-mix(in oklab, var(--color-ink) 45%, transparent);
-    animation: consent-veil-in var(--dur) var(--ease) var(--dur) both;
   }
   html.consent-bloque,
   html:not([data-consent="set"]):has(.consent-veil) {
@@ -1260,11 +1272,6 @@
   }
   .consent:focus {
     outline: none;
-  }
-  @keyframes consent-veil-in {
-    from {
-      opacity: 0;
-    }
   }
   /* le bandeau porte toutes ses couleurs, accent compris : il ne suit jamais l'alternance de la
      scène (sans quoi son titre passait blanc sur blanc au passage d'une section noire) */
@@ -1284,7 +1291,10 @@
     background: var(--bg);
     color: var(--fg);
     padding-block: var(--spacing-s) calc(var(--spacing-s) + env(safe-area-inset-bottom));
-    animation: consent-in var(--dur) var(--ease) var(--dur) both;
+  }
+  /* là dès la première image à l'arrivée (23/12) ; en fondu seulement quand on le rouvre */
+  .consent[data-rouvert="true"] {
+    animation: consent-in var(--dur-panneau) var(--ease) both;
   }
   /* mode nuit : le même bandeau, noir et or */
   html[data-mode="dark"] .consent {

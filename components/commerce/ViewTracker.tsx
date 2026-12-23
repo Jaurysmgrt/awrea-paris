@@ -1,34 +1,31 @@
 "use client";
 import { useEffect } from "react";
 import { useConsent } from "@/components/consent/ConsentProvider";
-import { track } from "@/lib/analytics/track";
+import { compterVue, track } from "@/lib/analytics/track";
 import { rememberSeen } from "@/lib/personalization/seen";
 
 /**
  * Consultation d'une fiche produit :
- *  - mesure d'audience acceptée → compteur agrégé de vues (sans donnée personnelle) ;
- *  - personnalisation acceptée → pièce mémorisée (sur l'appareil, et dans le compte si connectée)
- *    pour l'accueil personnalisé et les recommandations.
+ *  - toujours, un compteur anonyme de vues (une fois par pièce depuis l'arrivée sur le site) ;
+ *  - outils de mesure ou de publicité acceptés : l'évènement leur est transmis ;
+ *  - personnalisation acceptée : la pièce est retenue (sur l'appareil, et dans le compte si
+ *    connectée) pour la rangée « Vos dernières pièces regardées » (DernieresPieces.tsx).
  */
 export function ViewTracker({ handle, title, price, collection }: { handle: string; title?: string; price?: number; collection?: string }) {
   const { has } = useConsent();
-  const analytics = has("analytics");
   const personalization = has("personalization");
+  const outils = has("analytics") || has("advertising");
 
   useEffect(() => {
-    if (analytics) {
-      const key = `awrea_view_${handle}`;
-      let first = true;
-      try {
-        first = !sessionStorage.getItem(key);
-        sessionStorage.setItem(key, "1");
-      } catch {
-        /* stockage indisponible */
-      }
-      if (first) navigator.sendBeacon?.("/api/track", new Blob([JSON.stringify({ handle })], { type: "application/json" }));
-    }
-    if (title && price != null) track({ name: "view_item", handle, title, price });
-  }, [analytics, handle, title, price]);
+    compterVue(handle);
+  }, [handle]);
+
+  useEffect(() => {
+    if (!outils || !title || price == null) return;
+    // laisse le temps aux outils, chargés après accord, de s'initialiser (comme PurchaseTracker)
+    const t = window.setTimeout(() => track({ name: "view_item", handle, title, price }), 800);
+    return () => window.clearTimeout(t);
+  }, [outils, handle, title, price]);
 
   useEffect(() => {
     if (!personalization) return;

@@ -27,6 +27,8 @@ import type { LegalPage } from "@/lib/legal/doc";
 export type { LegalBlock, LegalPage, LegalSection } from "@/lib/legal/doc";
 
 const UPDATED = "2026-10-19";
+/** confidentialité et cookies : comptage anonyme des visites, liste complète des cookies (23/12) */
+const UPDATED_DONNEES = "2026-12-23";
 const COMPANY =
   "{{raisonSociale}}, {{formeJuridique}} exerçant sous le nom commercial {{nomCommercial}}, inscrite au {{immatriculation}} sous le numéro SIREN {{siren}} (SIRET {{siret}}), dont l’adresse est {{siege}}";
 const free = formatPrice(shop.freeShippingThreshold);
@@ -266,7 +268,7 @@ export const legalPages = {
       title: "Politique de confidentialité | Awrea Paris",
       description: "Données collectées, finalités, durées, destinataires et transferts, et comment exercer vos droits (RGPD) auprès d’Awrea Paris ou de la CNIL.",
     },
-    updated: UPDATED,
+    updated: UPDATED_DONNEES,
     version: legalVersions.confidentialite,
     intro: "Nous ne collectons que ce qui sert votre commande, votre compte et vos choix. Cette politique explique quelles données nous traitons, pourquoi, combien de temps, avec qui, et comment exercer vos droits.",
     sections: [
@@ -297,7 +299,8 @@ export const legalPages = {
                 ["E-mails après achat, sans caractère publicitaire (conseils d’entretien, demande d’avis)", "E-mail, pièces achetées", "Intérêt légitime (suivi de la relation), opposable à tout moment", "Durée de la relation commerciale"],
                 ["Avis vérifiés", "Prénom et initiale, texte, taille, photo facultative", "Consentement", "Durée de publication ; retrait sur demande"],
                 ["Personnalisation (pièces vues, collections préférées, panier en attente)", "Identifiants de pièces, dates", "Consentement (catégorie « personnalisation »)", "13 mois"],
-                ["Mesure d’audience", "Données de navigation agrégées", "Consentement (catégorie « mesure d’audience »)", "13 mois pour les traceurs, 25 mois pour les statistiques"],
+                ["Comptage des visites du site", "Totaux par jour : visites et leur provenance, pièces regardées, ajouts au panier, paiements commencés ; ni identifiant, ni adresse IP, ni appareil", "Intérêt légitime (savoir si le site est visité) ; données anonymes", "Sans limite : des totaux qui ne concernent aucune personne"],
+                ["Mesure d’audience", "Chemin par lequel vous êtes arrivée, joint à votre commande", "Consentement (catégorie « mesure d’audience »)", "Fin de la visite pour le traceur, durée de la commande ensuite"],
                 ["Publicité (Instagram, Facebook, TikTok, Google)", "Identifiants publicitaires, évènements (visite, ajout au panier, achat)", "Consentement (catégorie « publicité »)", "13 mois pour les traceurs"],
                 ["Assistante IA", "Messages échangés", "Intérêt légitime (vous répondre)", "Conversation conservée 30 jours"],
                 ["Contact, rendez-vous, sur-mesure", "Nom, e-mail, message, créneau, mesures communiquées", "Mesures précontractuelles ; intérêt légitime", "{{delaiConservationDevis}}"],
@@ -379,7 +382,7 @@ export const legalPages = {
       title: "Politique cookies | Awrea Paris",
       description: "Les cookies et traceurs du site Awrea Paris, par catégorie, avec leur finalité et leur durée, et comment modifier vos choix à tout moment.",
     },
-    updated: UPDATED,
+    updated: UPDATED_DONNEES,
     version: legalVersions.cookies,
     intro: "Un cookie est un petit fichier déposé sur votre appareil ; d’autres traceurs (stockage local, pixels) fonctionnent de façon comparable. Nous n’utilisons que ceux qui sont nécessaires, et tous les autres uniquement avec votre accord.",
     sections: [
@@ -398,6 +401,13 @@ export const legalPages = {
         blocks: [{ list: categoriesActives.map((c) => `**${c.label}.** ${c.summary}`) }],
       },
       { id: "liste", title: "La liste complète", blocks: [{ widget: "cookie-table" }] },
+      {
+        id: "comptage",
+        title: "Le comptage des visites",
+        blocks: [
+          "Pour savoir si le site est visité, la Maison compte les visites, leur provenance (Instagram ou Google, par exemple), les pièces regardées, les ajouts au panier et les paiements commencés. Ce sont de simples totaux par jour, sans aucune donnée personnelle : rien n’est déposé sur votre appareil, et rien ne permet de vous reconnaître.",
+        ],
+      },
       {
         id: "instagram",
         title: "Le flux Instagram",

@@ -1,5 +1,9 @@
 {
   "nouveau": "Nouveau",
+  "unite": {
+    "feminin": "Réalisée à l’unité, rien que pour vous",
+    "masculin": "Réalisé à l’unité, rien que pour vous"
+  },
   "delai": {
     "plage": "{min} à {max} semaines",
     "fixe": "{n} semaines",
@@ -128,6 +132,9 @@
   },
   "completer": {
     "titre": "Pour l’accompagner"
+  },
+  "regardees": {
+    "titre": "Vos dernières pièces regardées"
   },
   "modele": "Chaque pièce est créée sur demande, sans stock, par des artisans français. Elle se commande dans toutes ses tailles et part de l’atelier après son délai de fabrication."
 }

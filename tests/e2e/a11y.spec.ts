@@ -46,6 +46,31 @@ test.describe("Accessibilité WCAG 2.1 AA (axe-core)", () => {
     expect(consent!.expires * 1000 - Date.now()).toBeLessThanOrEqual(396 * 24 * 3600 * 1000);
   });
 
+  test("bandeau cookies : là dès l’arrivée, et un choix fait avant que la page soit prête compte (23/12)", async ({ page }) => {
+    // les scripts de la page arrivent en retard, comme sur un téléphone au réseau lent
+    let ouvrir = () => {};
+    let retenus = 0;
+    const feuVert = new Promise<void>((r) => (ouvrir = r));
+    // une expression exacte : avec baseURL, le motif « **/chunks/**/*.js » ne retient rien
+    await page.route(/\/_next\/static\/chunks\/[^?]*\.js/, async (route) => {
+      retenus += 1;
+      await feuVert;
+      await route.continue();
+    });
+    await page.goto("/", { waitUntil: "commit" });
+    const banner = page.locator(".consent");
+    await expect(banner).toBeVisible();
+    expect(await banner.evaluate((e) => [getComputedStyle(e).opacity, e.getAnimations().length])).toEqual(["1", 0]);
+    expect(await page.evaluate(() => document.documentElement.dataset.hydrated)).toBeUndefined();
+    expect(retenus, "les scripts sont bien retenus").toBeGreaterThan(0);
+    await banner.getByRole("button", { name: "Tout refuser", exact: true }).click();
+    await expect(banner).toBeHidden();
+    ouvrir();
+    await expect.poll(async () => (await page.context().cookies()).find((c) => c.name === "awrea_consent")?.value ?? "").toMatch(/^2\.[A-Za-z0-9_-]+\.000\./);
+    await expect(banner).toHaveCount(0);
+    await expect(page.locator("main")).not.toHaveAttribute("inert", "");
+  });
+
   test("cookies : la politique cookies se lit avant de choisir, sans voile", async ({ page }) => {
     await page.goto("/cookies");
     await expect(page.getByRole("region", { name: "Cookies" })).toBeVisible();
@@ -62,6 +87,8 @@ test.describe("Accessibilité WCAG 2.1 AA (axe-core)", () => {
     await expect(banner.getByRole("switch")).toHaveCount(3);
     await expect(banner.getByRole("switch", { name: "Publicité" })).toHaveCount(0);
     await expect(banner.getByRole("switch", { name: "Nécessaires" })).toBeDisabled();
+    // le bandeau ne parle pas de publicité tant qu'aucun outil n'est branché (23/12)
+    await expect(banner).not.toContainText(/publicit/i);
     await banner.getByRole("switch", { name: "Mesure d’audience" }).check();
     await banner.getByRole("button", { name: "Enregistrer mes choix" }).click();
     await expect(banner).toBeHidden();

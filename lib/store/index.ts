@@ -23,6 +23,8 @@ export interface KV {
   incr(key: string, ttlSeconds: number): Promise<number>;
   /** Lit un compteur sans l'incrémenter (0 s'il n'existe pas ou a expiré) */
   peek(key: string): Promise<number>;
+  /** Lit plusieurs compteurs d'un coup, dans l'ordre demandé (courbes de l'Atelier). */
+  peekAll(keys: string[]): Promise<number[]>;
   /**
    * Numéro d'ordre permanent (numéro de création d'une pièce, par exemple) : incrémenté de façon
    * atomique, jamais remis à zéro ni expiré, jamais deux fois le même même en cas d'appels simultanés.
@@ -84,6 +86,12 @@ class UpstashKV implements KV {
   }
   async peek(key: string) {
     return Number((await this.cmd<string | null>("GET", key)) ?? 0);
+  }
+  async peekAll(keys: string[]) {
+    // une commande pour mille compteurs, au lieu d'une par compteur
+    const lots = Array.from({ length: Math.ceil(keys.length / 1000) }, (_, i) => keys.slice(i * 1000, (i + 1) * 1000));
+    const lus = await Promise.all(lots.map((lot) => this.cmd<(string | null)[]>("MGET", ...lot)));
+    return lus.flat().map((n) => Number(n ?? 0));
   }
   async next(key: string) {
     // INCR est atomique côté Redis, et la clé ne reçoit aucune expiration
@@ -171,7 +179,11 @@ class FileKV implements KV {
   }
   async peek(key: string) {
     const c = this.counters.get(key);
-    return c && c.exp > Date.now() ? c.n : 0;
+    // un numéro d'ordre permanent (next) vit dans le fichier
+    return c && c.exp > Date.now() ? c.n : Number((await this.load())[key]) || 0;
+  }
+  async peekAll(keys: string[]) {
+    return Promise.all(keys.map((k) => this.peek(k)));
   }
   // verrous en mémoire : un seul processus lit et écrit le fichier
   private verrous = new Map<string, { jeton: string; exp: number }>();

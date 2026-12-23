@@ -6,6 +6,9 @@
     "panierCourt": "Panier",
     "rechercher": "Rechercher",
     "compte": "Compte",
+    "compteDe": "Bonjour, {prenom}, votre compte",
+    "compteOuvert": "Votre compte, vous êtes connectée",
+    "bonjour": "Bonjour, {prenom}",
     "envies": "Mes envies",
     "compteur": "{libelle} : {nombre}",
     "pieces": {

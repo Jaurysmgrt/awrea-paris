@@ -2,6 +2,9 @@ import Link from "@/components/ui/Link";
 import { getProposals } from "@/lib/agents/perform";
 import { confectionAlerts } from "@/lib/agents/confection";
 import { getLog } from "@/lib/agents/log";
+import { statistiques } from "@/lib/agents/analytics";
+import { plageDe } from "@/lib/analytics/periodes";
+import { CourbeVisites } from "@/components/admin/CourbeVisites";
 import { getAllProducts } from "@/lib/commerce";
 import { getOrdersWithSource, statusLabel } from "@/lib/commerce/orders";
 import { withStages } from "@/lib/store/order-stages";
@@ -67,7 +70,7 @@ const RACCOURCIS: { href: string; label: string; site?: boolean }[] = [
 /**
  * Vue d'ensemble de l'Atelier, le centre de pilotage (brief de la créatrice du 03/11 et du 07/11) :
  * en ouvrant l'Atelier le matin, ce qui attend dans l'ordre où le faire, les gestes courants, quatre
- * chiffres, puis les dernières commandes, les prochains rendez-vous, les pièces qui se vendent et
+ * chiffres, la courbe des visites (23/12), puis les dernières commandes, les prochains rendez-vous, les pièces qui se vendent et
  * l'activité récente. Rien n'est inventé : chaque chiffre vient des commandes, des clientes et des
  * messages réels (calculs dans lib/admin/dashboard.ts) ; en mode essai, la page le dit.
  */
@@ -82,6 +85,7 @@ export default async function GestionHome() {
     reviews,
     customers,
     log,
+    visites,
   ] = await Promise.all([
     getProposals(),
     getOrdersWithSource().then(async (r) => ({ ...r, orders: await withStages(r.orders) })),
@@ -93,6 +97,8 @@ export default async function GestionHome() {
     // base clientes injoignable : le chiffre est dit indisponible, jamais « 0 »
     listCustomerStats().catch(() => null),
     getLog(60),
+    // compteurs injoignables : le chiffre est dit indisponible, jamais « 0 »
+    statistiques(plageDe({}, parisDay(new Date()).day)).catch(() => null),
   ]);
   // composant serveur dynamique : rendu une seule fois par requête, l'heure courante est voulue
   // eslint-disable-next-line react-hooks/purity
@@ -242,6 +248,27 @@ export default async function GestionHome() {
           </dd>
         </div>
       </dl>
+
+      <section className="panel" aria-labelledby="visites-title">
+        <div className="panel__head">
+          <h2 id="visites-title" className="t-h3">
+            Visites du site
+          </h2>
+          <Link href={atelierHref("/statistiques")} className="link">
+            Toutes les statistiques
+          </Link>
+        </div>
+        {visites ? (
+          <>
+            <p className="t-body">
+              {compte(visites.totaux.visites, "visite", "visites")} ces 30 derniers jours
+            </p>
+            <CourbeVisites points={visites.courbe} aujourdhui />
+          </>
+        ) : (
+          <p className="t-note">Les chiffres n’ont pas pu être lus. Rechargez la page dans un instant.</p>
+        )}
+      </section>
 
       <div className="pilotage__bas">
         <div className="stack-l">

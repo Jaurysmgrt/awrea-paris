@@ -691,6 +691,169 @@
     font-size: var(--text-step-3);
     line-height: var(--lh-step-3);
   }
+  /* Statistiques (23/12) : la courbe des visites, une ligne à l'encre sur des graduations discrètes ;
+     les nombres de l'axe se posent au-dessus de leur ligne, sans colonne à part */
+  .courbe {
+    display: grid;
+    gap: var(--spacing-xs);
+  }
+  .courbe__cadre {
+    display: grid;
+    gap: var(--spacing-3xs);
+    padding-top: var(--spacing-m);
+  }
+  .courbe__cadre:focus-visible {
+    outline: var(--border-width-focus) solid var(--fg);
+    outline-offset: var(--spacing-3xs);
+  }
+  .courbe__zone {
+    position: relative;
+    height: calc(var(--spacing-touch) * 5);
+    touch-action: pan-y;
+  }
+  .courbe__trace {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .courbe__ligne {
+    fill: none;
+    stroke: var(--fg);
+    stroke-width: var(--border-width-focus);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .courbe__aire {
+    fill: var(--fg);
+    opacity: 0.06;
+  }
+  .courbe__palier {
+    position: absolute;
+    inset-inline: 0;
+    border-bottom: var(--border-width-hair) solid var(--line);
+    font-size: var(--text-step--2);
+    line-height: var(--leading-label);
+    color: var(--fg-soft);
+    font-variant-numeric: tabular-nums;
+  }
+  .courbe__repere {
+    position: absolute;
+    inset-block: 0;
+    border-inline-start: var(--border-width-hair) solid var(--fg-soft);
+  }
+  .courbe__point {
+    position: absolute;
+    width: var(--spacing-3xs);
+    height: var(--spacing-3xs);
+    border-radius: var(--radius-full);
+    background: var(--fg);
+    box-shadow: 0 0 0 var(--border-width-focus) var(--bg); /* token-ok : cerne du point, pas une ombre */
+    transform: translate(-50%, 50%);
+  }
+  .courbe__bulle {
+    position: absolute;
+    bottom: 100%;
+    margin: 0;
+    padding: var(--spacing-3xs) var(--spacing-xs);
+    border-radius: var(--radius-soft);
+    background: var(--fg);
+    color: var(--bg);
+    white-space: nowrap;
+    pointer-events: none;
+    transform: translateX(-50%);
+  }
+  .courbe__bulle[data-visible="false"] {
+    visibility: hidden;
+  }
+  .courbe__bulle[data-bord="gauche"] {
+    transform: none;
+  }
+  .courbe__bulle[data-bord="droite"] {
+    transform: translateX(-100%);
+  }
+  .courbe__jours {
+    display: flex;
+    justify-content: space-between;
+    font-size: var(--text-step--2);
+    line-height: var(--leading-label);
+    color: var(--fg-soft);
+  }
+  /* une barre fine : la part d'un nombre par rapport au plus grand de sa liste */
+  .barre {
+    display: block;
+    grid-column: 1 / -1;
+    height: var(--spacing-3xs);
+    border-radius: var(--radius-pill);
+    background: color-mix(in oklab, var(--fg) 6%, transparent);
+    overflow: hidden;
+  }
+  .barre > span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--fg);
+    transform-origin: left;
+    transition: transform var(--dur-panneau) var(--ease);
+  }
+  /* les pièces qui plaisent : photo, nom et barre, puis trois nombres dont l'intitulé range la liste */
+  .admin .classement :is(th, td) {
+    padding: var(--spacing-2xs) 0 var(--spacing-2xs) var(--spacing-xs);
+    background: none;
+    vertical-align: middle;
+  }
+  .admin .classement tbody tr {
+    background: none;
+  }
+  .admin .classement tr > :first-child {
+    width: 100%;
+    padding-inline-start: 0;
+  }
+  .classement .produits__photo {
+    width: var(--spacing-touch);
+    border-radius: var(--radius-soft);
+  }
+  @media (max-width: 47.99rem) {
+    .classement .produits__photo {
+      display: none;
+    }
+  }
+  .classement__piece {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+  }
+  .classement__nom {
+    display: grid;
+    flex: 1;
+    gap: var(--spacing-3xs);
+    min-width: 0;
+  }
+  .classement .classement__nombre {
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+    color: var(--fg-soft);
+  }
+  .classement .classement__nombre[data-choisi="true"] {
+    color: var(--fg);
+    font-weight: var(--font-weight-semibold);
+  }
+  .classement__tri {
+    min-height: var(--spacing-touch);
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--fg-soft);
+    font: inherit;
+    cursor: pointer;
+  }
+  .classement__tri[aria-pressed="true"] {
+    color: var(--fg);
+  }
+  .classement__tri:focus-visible {
+    outline: var(--border-width-focus) solid var(--fg);
+  }
   .kpis__value--small {
     font-size: var(--text-step-1);
     line-height: var(--lh-step-1);
@@ -1527,6 +1690,8 @@
   .onglets {
     display: flex;
     flex-wrap: wrap;
+    /* le premier onglet s'aligne sur le bord des titres */
+    margin-inline-start: calc(-1 * var(--spacing-s));
   }
   .onglets .segmented__item[aria-current="page"] {
     color: var(--fg);

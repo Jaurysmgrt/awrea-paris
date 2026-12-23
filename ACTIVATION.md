@@ -547,6 +547,14 @@ art. 293 B du CGI » en franchise).
 
 ## Étape 11 · Mesure d'audience et publicité
 
+**Rien à brancher pour compter les visites** : l'Atelier montre chaque semaine les visites, leur
+provenance, les pièces regardées, les ajouts au panier et les paiements commencés. Ce sont des
+totaux anonymes, sans cookie. Les outils ci-dessous sont facultatifs.
+
+La publicité ne sert que si la Maison paie des annonces : un numéro (pixel) à créer gratuitement
+chez Meta ou TikTok, à poser dans la variable du tableau, puis une nouvelle mise en ligne. Dès qu'il
+est en place, le bandeau propose la catégorie « Publicité » et redemande son choix à chaque cliente.
+
 Tous ces outils ne se chargent **qu'après l'accord de la visiteuse** (bandeau cookies). Une
 variable vide = outil éteint.
 

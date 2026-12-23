@@ -3,13 +3,14 @@
  * centré, texte officiel de la collection (data-officiel), colonne « Filtrer par » (Catégorie, Prix,
  * Taille, Collection) dont les choix vivent dans l'adresse, cartes des pièces ; sur téléphone, le
  * panneau des filtres s'ouvre avec le bouton « Filtrer ». Fiche : nom dans la police des textes, prix, pastille
- * « Nouveau », bloc « Créée pour vous » (délai de confection, lien vers les étapes), guide des tailles.
+ * « Nouveau », « Réalisé à l'unité, rien que pour vous », bloc « Créée pour vous » (délai de confection, lien vers les étapes), guide des tailles.
  *
  * L'agent Catalogue peut publier une pièce d'essai pendant les tests (gestion.spec.ts) : les
  * vérifications portent sur les pièces de la collection, jamais sur un total exact.
  */
 import { expect, test, type Page } from "@playwright/test";
-import { acceptCookies, waitForHydration } from "./helpers";
+import { CONSENT_COOKIE, CONSENT_POLICY_VERSION, encodeConsent } from "../../lib/consent";
+import { acceptCookies, test_base, waitForHydration } from "./helpers";
 import boutique from "../../content/site/fr/boutique.json";
 import collectionsTexts from "../../content/site/fr/collections.json";
 import catalogue from "../../content/site/fr/catalogue.json";
@@ -365,7 +366,7 @@ test.describe("Fiche d'une pièce", () => {
     await ctx.close();
   });
 
-  test("nom dans la police des textes, prix, pastille, délai, commande sur demande, guide des tailles, sans série ni stock", async ({ page }) => {
+  test("nom dans la police des textes, prix, pastille, pièce faite à l'unité, délai, commande sur demande, guide des tailles, sans série ni stock", async ({ page }) => {
     await open(page, "/boutique/body-aura");
     const h1 = page.getByRole("heading", { level: 1, name: "Le body Aura" });
     await expect(h1).toBeVisible();
@@ -375,6 +376,8 @@ test.describe("Fiche d'une pièce", () => {
     const main = page.locator("main");
     await expect(main.locator(".product__price")).toHaveText(/^70\s€$/);
     await expect(main.locator(".badge", { hasText: catalogue.nouveau }).first()).toBeVisible();
+    // faite à l'unité, dit sous le prix et accordé au nom (23/12)
+    await expect(main.locator("[data-unite]")).toHaveText(catalogue.unite.masculin);
     // fiche allégée (retour du 01/11 : « trop de texte, brouillon ») : la taille et le bouton, puis le
     // bloc « Créée pour vous » (cahier du 23/11) où le délai de confection est dit une seule fois,
     // jamais comme un délai total ; tout le reste dans des rubriques fermées
@@ -458,5 +461,50 @@ test.describe("Photo manquée, photo redemandée", () => {
     await page.evaluate(() => window.dispatchEvent(new Event("online")));
     await expect.poll(() => chargees(page), { timeout: 10_000 }).toBe(3);
     await expect(page.locator("main img[data-panne]")).toHaveCount(0);
+  });
+});
+
+test.describe("Vos dernières pièces regardées (23/12)", () => {
+  const titre = catalogue.regardees.titre;
+  const voir = async (page: Page, handles: string[]) => {
+    for (const h of handles) {
+      await page.goto(`/boutique/${h}`);
+      await waitForHydration(page);
+      // la pièce est retenue une fois la page prête : jamais avant l'accord
+      await page.waitForTimeout(300);
+    }
+  };
+
+  test("avec l’accord « personnalisation » : trois au plus, jamais la pièce ouverte ni celles déjà proposées ; oubliées au retrait", async ({ page }) => {
+    await acceptCookies(page);
+    const value = encodeConsent({ id: "e2etests02", analytics: false, personalization: true, advertising: false, date: Date.now(), policy: CONSENT_POLICY_VERSION });
+    await page.context().addCookies([{ name: CONSENT_COOKIE, value, url: test_base() }]);
+    await voir(page, ["robe-odessa", "body-aura", "robe-aria", "robe-sienna"]);
+    const rangee = page.getByRole("region", { name: titre });
+    await rangee.scrollIntoViewIfNeeded();
+    const liens = await rangee.locator("li h3 a, li a").evaluateAll((as) => [...new Set(as.map((a) => a.getAttribute("href")!.split("/").pop()))]);
+    expect(liens.length).toBeGreaterThan(0);
+    expect(liens.length).toBeLessThanOrEqual(3);
+    expect(liens).not.toContain("robe-sienna");
+    const proposees = await page.locator('section[aria-labelledby="look-title"] li a').evaluateAll((as) => as.map((a) => a.getAttribute("href")!.split("/").pop()));
+    expect(liens.filter((h) => proposees.includes(h))).toEqual([]);
+    // « Mes envies » : de la dernière regardée à la plus ancienne
+    await page.goto("/liste-envies");
+    const premiere = page.getByRole("region", { name: titre }).locator("li").first();
+    await expect(premiere.locator('a[href="/boutique/robe-sienna"]').first()).toBeVisible();
+    // l'accord retiré : la rangée part, et ce que l'appareil retenait aussi
+    await page.locator("footer").getByRole("button", { name: "Gérer mes cookies" }).click();
+    await page.getByRole("region", { name: "Cookies" }).getByRole("button", { name: "Tout refuser" }).click();
+    await expect(page.getByRole("region", { name: titre })).toHaveCount(0);
+    expect(await page.evaluate(() => localStorage.getItem("awrea_seen"))).toBeNull();
+  });
+
+  test("sans accord : rien n’est retenu ni montré", async ({ page }) => {
+    await acceptCookies(page);
+    await voir(page, ["robe-odessa", "robe-sienna"]);
+    expect(await page.evaluate(() => localStorage.getItem("awrea_seen"))).toBeNull();
+    await page.goto("/liste-envies");
+    await waitForHydration(page);
+    await expect(page.getByRole("region", { name: titre })).toHaveCount(0);
   });
 });

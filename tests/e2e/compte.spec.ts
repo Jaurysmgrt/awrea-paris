@@ -107,6 +107,38 @@ test.describe("Compte client", () => {
     expect((await page.request.get(new URL(share).pathname)).status()).toBe(404);
   });
 
+  test("en-tête : le prénom de la cliente connectée, partout sur le site, jusqu’à la déconnexion (23/12)", async ({ page }) => {
+    await acceptCookies(page);
+    await signUp(page, `entete.${Date.now().toString(36)}@exemple.fr`);
+    const compte = page.locator(".site-header__account");
+    const rempli = () => compte.locator("svg").getAttribute("fill");
+    expect(await rempli()).toBe("currentColor");
+    await page.getByRole("tab", { name: /Mes informations/ }).click();
+    await page.getByLabel("Prénom").fill("Claire");
+    await page.getByRole("button", { name: "Enregistrer", exact: true }).click();
+    await expect(compte).toHaveAccessibleName("Bonjour, Claire, votre compte");
+    // sur une autre page, et après un rechargement
+    await page.goto("/faq");
+    await expect(compte).toHaveAccessibleName("Bonjour, Claire, votre compte");
+    expect(await rempli()).toBe("currentColor");
+    const large = page.viewportSize()!.width >= 1440;
+    await page.setViewportSize({ width: 1440, height: 810 });
+    await expect(compte.getByText("Claire", { exact: true })).toBeVisible();
+    await page.setViewportSize({ width: 390, height: 760 });
+    await expect(compte.getByText("Claire", { exact: true })).toBeHidden();
+    await page.getByRole("button", { name: "Menu" }).click();
+    await expect(page.locator("#site-menu").getByRole("link", { name: /^Bonjour, Claire/ })).toBeVisible();
+    await page.keyboard.press("Escape");
+    if (large) await page.setViewportSize({ width: 1440, height: 900 });
+    // déconnectée : l’icône redevient un simple trait
+    await page.goto("/compte");
+    await page.getByRole("button", { name: "Se déconnecter" }).click();
+    await expect(compte).toHaveAccessibleName("Compte");
+    expect(await rempli()).toBe("none");
+    await page.goto("/faq");
+    await expect(compte).toHaveAccessibleName("Compte");
+  });
+
   test("déconnexion : l’entrée revient entière, et l’on se reconnecte", async ({ page }) => {
     await acceptCookies(page);
     const email = `retour.${Date.now().toString(36)}@exemple.fr`;

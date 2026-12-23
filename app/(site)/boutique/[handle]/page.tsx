@@ -4,6 +4,7 @@ import { OuvrirAssistante } from "@/components/assistant/OuvrirAssistante";
 import { getAllProducts, getCollection, getProduct, getProductsByHandles, getPublicProducts } from "@/lib/commerce";
 import { piecesVoisines } from "@/lib/commerce/voisines";
 import { texteMatiere } from "@/lib/commerce/statut-pieces";
+import { pieceAuMasculin } from "@/lib/commerce/accord";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { productSchema } from "@/lib/seo/schema";
 import { getLocale } from "@/lib/i18n/server";
@@ -16,6 +17,7 @@ import { ProductForm } from "@/components/commerce/ProductForm";
 import { QuickAdd } from "@/components/commerce/QuickAdd";
 import { ProductCard } from "@/components/commerce/ProductCard";
 import { ViewTracker } from "@/components/commerce/ViewTracker";
+import { DernieresPieces } from "@/components/commerce/DernieresPieces";
 import { shop } from "@/content/settings";
 import { getDoc } from "@/lib/edition/read";
 import { delaiText, fill, type CatalogueTexts } from "@/lib/commerce/texts";
@@ -33,8 +35,8 @@ import { CouleurProvider } from "@/components/commerce/Couleur";
 /**
  * Fiche d'une pièce, dans le langage de la maquette PAGE PRODUIT : photos aux angles arrondis
  * (avec la mention « visuel provisoire » des images générées), pastille « Nouveau », nom dans la
- * police des textes (« Le body Aura »), prix « 70 € », la taille et le bouton, puis le bloc « Créée
- * pour vous » (cahier du 23/11 : la pièce faite après la commande, son délai de confection, dit une
+ * police des textes (« Le body Aura »), prix « 70 € », « Réalisé à l'unité, rien que pour vous »
+ * (23/12), la taille et le bouton, puis le bloc « Créée pour vous » (cahier du 23/11 : la pièce faite après la commande, son délai de confection, dit une
  * seule fois, et le lien vers les étapes) ; le reste (la pièce, les matières, la fabrication et le
  * certificat, la livraison) dans des rubriques fermées (retour de la créatrice du 01/11 : « trop de
  * texte, brouillon »). Aucune série, aucun stock.
@@ -146,6 +148,10 @@ export default async function ProductPage({ params }: { params: Promise<{ handle
                   <div className={s.identite}>
                     <h1 className={s.nom}>{product.title}</h1>
                     <Price amount={product.price} className="product__price" />
+                    {/* la pièce faite à l'unité, dite avant l'achat (choix de la créatrice du 23/12) */}
+                    <p className={`t-body t-left ${s.unite}`} data-unite>
+                      {pieceAuMasculin(product.title) ? t.unite.masculin : t.unite.feminin}
+                    </p>
                   </div>
                   <p className="t-lead">{product.tagline}</p>
                 </header>
@@ -276,6 +282,8 @@ export default async function ProductPage({ params }: { params: Promise<{ handle
           </div>
         </Section>
       ) : null}
+
+      <DernieresPieces titre={t.regardees.titre} sauf={[product, ...(look.length ? look : voisines)].map((p) => p.handle)} />
     </>
   );
 }

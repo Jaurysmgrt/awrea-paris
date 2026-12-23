@@ -1,8 +1,9 @@
 /**
  * Textes d'une fiche, remis au propre à la lecture : espaces en double, apostrophes, espaces
  * insécables, et les fautes relevées dans les fiches le 22/12 (corrigées avec l'accord de la
- * créatrice : « Oui », puis « Oui corrige le titre de Kira et les petites choses »). Rien n'est réécrit dans la base : le texte tapé dans l'Atelier y reste tel quel, et sa
- * forme corrigée s'affiche partout (fiche, Atelier, recherche, flux, llms.txt, certificats).
+ * créatrice : « Oui », puis « Oui corrige le titre de Kira et les petites choses »), et les mots que
+ * la Maison évite (« sublimer », « d'exception »), remplacés le 23/12 (« Vas-y change »). Rien n'est
+ * réécrit dans la base : le texte tapé dans l'Atelier y reste tel quel, et sa forme corrigée s'affiche partout (fiche, Atelier, recherche, flux, llms.txt, certificats).
  *
  * Les fautes sont des bouts de phrase exacts : aucune autre formulation n'est touchée. Une faute
  * nouvelle se corrige dans l'Atelier, pas ici.
@@ -36,6 +37,13 @@ const FAUTES: [RegExp, string][] = [
   [/manches trois quart(?!\p{L})/gu, "manches trois-quarts"],
   [/taille froncée, Créé sur demande/gu, "taille froncée. Créé sur demande"],
   [/Créé sur demande par des ateliers et artisans français$/gu, "Créé sur demande par des ateliers et artisans français."],
+  // les mots que la Maison évite, remplacés par ce que la pièce fait vraiment (23/12)
+  [/à ce body d’exception(?!\p{L})/gu, "à ce body drapé"],
+  [/jupe ajustée, sublimée par des fronces au milieu devant(?!\p{L})/gu, "jupe ajustée, froncée au milieu devant"],
+  [/Pensée pour sublimer la silhouette(?!\p{L})/gu, "Pensée pour dessiner la silhouette"],
+  [/tombé élégant en font une pièce d’exception(?!\p{L})/gu, "tombé élégant en font une pièce à part"],
+  [/coupe asymétrique audacieuse sublimée par(?!\p{L})/gu, "coupe asymétrique audacieuse, adoucie par"],
+  [/ce top étole sublime la silhouette(?!\p{L})/gu, "ce top étole souligne la silhouette"],
 ];
 
 /** Un texte de la fiche, au propre. */

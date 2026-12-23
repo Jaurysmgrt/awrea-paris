@@ -4,7 +4,7 @@
  * outils viennent de l'inventaire unique, content/fr/cookies.ts ; seuls leurs mots changent ici.
  */
 import type { Locale } from "@/lib/customers/types";
-import { categoriesActives, plateformesEn, type CookieCategoryInfo } from "@/content/fr/cookies";
+import { AUDIENCE_EXTERIEURE, categoriesActives, enumerer, plateformesEn, type CookieCategoryInfo } from "@/content/fr/cookies";
 
 export interface TextesBandeau {
   titre: string;
@@ -17,11 +17,16 @@ export interface TextesBandeau {
   personnaliser: string;
 }
 
+/** ce que font vraiment les cookies facultatifs, selon les outils branchés */
+const publicite = Boolean(plateformesEn);
+const usages = enumerer(["retiennent les pièces que vous regardez", AUDIENCE_EXTERIEURE ? "mesurent la fréquentation du site" : "notent par où vous êtes arrivée", ...(publicite ? ["mesurent nos publicités"] : [])]);
+const usagesEn = enumerer(["remember the pieces you look at", AUDIENCE_EXTERIEURE ? "measure visits to the site" : "note how you reached us", ...(publicite ? ["measure our advertising"] : [])], "and");
+
 export const bandeauCookies: Record<Locale, TextesBandeau> = {
   fr: {
     titre: "Cookies",
     texte:
-      "Les cookies nécessaires font fonctionner le site. Avec votre accord, d’autres mesurent l’audience, personnalisent votre visite et nous aident à faire connaître la Maison. Vous pouvez changer d’avis à tout moment depuis « Gérer mes cookies », en bas de chaque page.",
+      `Les cookies nécessaires font fonctionner le site. Avec votre accord, d’autres ${usages}. Vous pouvez changer d’avis à tout moment depuis « Gérer mes cookies », en bas de chaque page.`,
     politique: "Politique cookies",
     legende: "Choisir les cookies par catégorie",
     refuser: "Tout refuser",
@@ -32,7 +37,7 @@ export const bandeauCookies: Record<Locale, TextesBandeau> = {
   en: {
     titre: "Cookies",
     texte:
-      "Essential cookies keep the site working. With your consent, others measure visits, tailor your visit and help us make the Maison known. You can change your mind at any time from “Manage cookies”, at the foot of every page.",
+      `Essential cookies keep the site working. With your consent, others ${usagesEn}. You can change your mind at any time from “Manage cookies”, at the foot of every page.`,
     politique: "Cookie policy",
     legende: "Choose cookies by category",
     refuser: "Refuse all",
@@ -49,11 +54,11 @@ const categoriesEn: Record<string, Pick<CookieCategoryInfo, "label" | "summary">
   },
   analytics: {
     label: "Analytics",
-    summary: "Counting visits and the pieces viewed, in aggregate, to improve the site.",
+    summary: AUDIENCE_EXTERIEURE ? "Measuring visits to the site and its pieces, and how you reached us, to improve it." : "Knowing, if you place an order, whether you came from Instagram, Google or a link.",
   },
   personalization: {
     label: "Personalisation",
-    summary: "Remembering the pieces you have looked at, to offer you a selection, a welcome and reminders that suit you.",
+    summary: "Remembering the pieces you have looked at, to show them to you again during your visits.",
   },
   advertising: {
     label: "Advertising",

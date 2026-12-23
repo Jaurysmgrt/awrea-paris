@@ -195,7 +195,7 @@ export default async function ClientesPage({ searchParams }: { searchParams: Pro
 
       <section className="panel" aria-labelledby="sources-title">
         <h2 id="sources-title" className="t-h3">Ventes par source · 90 jours</h2>
-        <p className="t-note">D’où vient chaque commande.</p>
+        <p className="t-note">D’où vient chaque commande, quand la cliente a accepté les cookies ; sinon, elle est comptée en accès direct.</p>
         <div className="table-scroll" tabIndex={0} role="region" aria-labelledby="sources-title">
           <table className="table">
             <thead>
