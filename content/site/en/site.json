@@ -67,7 +67,8 @@
     },
     "bouton": "Sign up",
     "envoi": "One moment…",
-    "merci": "Thank you. If this address is not signed up yet, an email from the Maison is on its way: click its link to confirm your sign-up.",
+    "merci": "Thank you, your request has been noted.",
+    "merciEmail": "If this address is not signed up yet, an email from the Maison is on its way: open its link to confirm your sign-up.",
     "erreurs": {
       "nom": "Please enter your surname.",
       "prenom": "Please enter your first name.",

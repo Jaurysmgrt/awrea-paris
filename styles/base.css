@@ -190,9 +190,13 @@
       hyphenate-limit-chars: 7 3 3;
     }
   }
-  /* paragraphe dans un bloc centré : la colonne de lecture reste au centre */
-  :where(.t-center) > p {
+  /* paragraphe dans un bloc centré : centré lui aussi, sur l'axe du titre (23/12 : depuis que les
+     textes prennent toute la largeur, il restait collé au bord gauche sous un titre centré) */
+  .t-center > p:where(:not(.t-left)) {
     margin-inline: auto;
+    text-align: center;
+    text-align-last: auto;
+    hyphens: manual;
   }
 
   a {

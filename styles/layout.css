@@ -962,7 +962,8 @@
       grid-template-columns: repeat(3, minmax(0, 1fr));
       column-gap: var(--spacing-xl);
     }
-    .search__group--piece {
+    .search__group--piece,
+    .search-page__results > .search__empty {
       grid-column: 1 / -1;
     }
   }
@@ -1221,6 +1222,13 @@
   .newsletter__fields {
     display: grid;
     gap: var(--spacing-m);
+  }
+  /* après l'envoi : la réponse, centrée sous le titre centré de la lettre */
+  .newsletter__merci {
+    display: grid;
+    gap: var(--spacing-xs);
+    max-width: var(--container-text);
+    margin-inline: auto;
   }
   .newsletter__consent {
     display: grid;

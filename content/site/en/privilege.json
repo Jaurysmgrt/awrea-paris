@@ -24,7 +24,8 @@
     },
     "merci": {
       "titre": "Thank you",
-      "texte": "If this address is not signed up yet, an email from the Maison is on its way: click its link to confirm your sign-up and open your privilege, valid for 14 days on a first order."
+      "texte": "If this address is not signed up yet, an email from the Maison is on its way: click its link to confirm your sign-up and open your privilege, valid for 14 days on a first order.",
+      "sansEmail": "Your request has been noted."
     },
     "erreurs": {
       "email": "Enter a complete email address, for example name@example.com.",

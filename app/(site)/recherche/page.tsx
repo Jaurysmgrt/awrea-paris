@@ -38,7 +38,7 @@ export default async function RecherchePage({ searchParams }: { searchParams: Pr
           <input id="recherche-q" type="search" name="q" defaultValue={q} maxLength={80} className="search__input" enterKeyHint="search" />
         </form>
         {q ? (
-          <p className="t-note" role="status">
+          <p className="t-note t-center" role="status">
             {results.length ? fill(count, { n: results.length, q }) : fill(t.aucun, { q })}
           </p>
         ) : null}
@@ -48,7 +48,8 @@ export default async function RecherchePage({ searchParams }: { searchParams: Pr
           {groups.length ? (
             <SearchResults groups={groups} maxPieces={60} maxRows={30} />
           ) : (
-            <div className="search__empty stack-s">
+            // rien trouvé : les pistes centrées, sous le titre et le champ centrés de la page
+            <div className="search__empty stack-s t-center">
               <p className="t-body">
                 {t.essayez}{" "}
                 {t.suggestions.map((s, i) => (

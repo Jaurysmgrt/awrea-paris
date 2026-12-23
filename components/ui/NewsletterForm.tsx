@@ -32,8 +32,10 @@ export function NewsletterForm({ source = "site", compact = false }: { source?: 
   const t = useTexts<SiteTexts>("site").lettre;
   const locale = useLocale();
   const id = useId();
-  const merciRef = useRef<HTMLParagraphElement>(null);
+  const merciRef = useRef<HTMLDivElement>(null);
   const [etat, setEtat] = useState<Etat>("repos");
+  /** l'e-mail de confirmation part vraiment (dit par le serveur, le même pour toutes les adresses) */
+  const [envoi, setEnvoi] = useState(false);
   const [erreurs, setErreurs] = useState<ChampLettre[]>([]);
   const [alerte, setAlerte] = useState("");
 
@@ -82,11 +84,12 @@ export function NewsletterForm({ source = "site", compact = false }: { source?: 
         turnstile: form.get("cf-turnstile-response") || undefined,
       }),
     }).catch(() => null);
-    const json: { error?: string; champs?: ChampLettre[] } = res ? await res.json().catch(() => ({})) : {};
+    const json: { envoi?: boolean; error?: string; champs?: ChampLettre[] } = res ? await res.json().catch(() => ({})) : {};
     if (res?.ok) {
       track({ name: "newsletter" });
       // la fenêtre « Profitez de votre privilège » ne revient plus dans ce navigateur
       noterInscription();
+      setEnvoi(json.envoi === true);
       setEtat("merci");
       requestAnimationFrame(() => merciRef.current?.focus());
       return;
@@ -100,9 +103,11 @@ export function NewsletterForm({ source = "site", compact = false }: { source?: 
 
   if (etat === "merci") {
     return (
-      <p ref={merciRef} className="t-lead newsletter__merci" role="status" tabIndex={-1}>
-        {t.merci}
-      </p>
+      // centré, comme le titre de la lettre au-dessus de lui (23/12)
+      <div ref={merciRef} className="newsletter__merci" role="status" tabIndex={-1}>
+        <p className="t-lead t-center">{t.merci}</p>
+        {envoi ? <p className="t-body t-center">{t.merciEmail}</p> : null}
+      </div>
     );
   }
 

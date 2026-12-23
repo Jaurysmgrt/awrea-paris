@@ -7,7 +7,8 @@
  * Il ne recouvre jamais le contenu (arbitrage de design n° 9, parcours UX du 23/11) : absent de la
  * commande, de sa confirmation et du compte ; ailleurs, il s'efface pendant la saisie d'un champ et
  * sur la fiche tant que la barre d'achat ou la colonne de la pièce sont à l'écran
- * (styles/signature.css), et le pied de page lui réserve sa hauteur. Sur téléphone et tablette, il
+ * (styles/signature.css), et le pied de page lui réserve sa hauteur : pendant que ses colonnes passent
+ * dessous, il s'efface, et revient tout en bas (data-pied, 23/12). Sur téléphone et tablette, il
  * s'efface aussi pendant la lecture, quand la page descend, et revient dès qu'elle remonte et en bas
  * de la page (html[data-lecture], 06/12) ; tout en haut, elle laisse le premier écran libre (titre,
  * premier champ d'un formulaire, sommaire : visite du site du 08/12).
@@ -38,25 +39,31 @@ const assistanteMasquee = (pathname: string) => SANS_ASSISTANTE.test(stripLocale
  * Ton du verre selon ce qui passe sous la bulle, comme le verre liquide qui s'adapte à ce qu'il
  * recouvre : « sombre » au-dessus d'une section au texte ivoire (moment du soir, pied de page noir,
  * mode Nuit), « clair » sinon. On lit la couleur du texte de l'élément situé sous le centre de la
- * bulle ; la toile ramène toute couleur opaque à #rrggbb.
+ * bulle ; la toile ramène toute couleur opaque à #rrggbb. `pied` : la bulle est à la hauteur des
+ * liens, du copyright ou des moyens de paiement du pied de page.
  */
-function sousLaBulle(bulle: HTMLElement): { ton: "clair" | "sombre"; photo: boolean } {
+const PIED = [".site-footer__cols", ".site-footer__bas"];
+function sousLaBulle(bulle: HTMLElement): { ton: "clair" | "sombre"; photo: boolean; pied: boolean } {
   const r = bulle.getBoundingClientRect();
   const trouve = document.elementsFromPoint(r.left + r.width / 2, r.top + r.height / 2).find((e) => !bulle.contains(e) && !e.closest(".assistant"));
+  const pied = PIED.some((s) => {
+    const p = document.querySelector(s)?.getBoundingClientRect();
+    return p !== undefined && p.top < r.bottom && p.bottom > r.top;
+  });
   // sous un pied de page plus court que l'écran, son fond noir continue (styles/layout.css) : même ton
-  const pied = document.querySelector(".site-footer");
+  const bas = document.querySelector(".site-footer");
   const dessous = !trouve || trouve === document.body || trouve === document.documentElement;
-  const sous = (dessous ? pied && pied.getBoundingClientRect().bottom <= r.top + r.height / 2 && pied : trouve) || document.body;
+  const sous = (dessous ? bas && bas.getBoundingClientRect().bottom <= r.top + r.height / 2 && bas : trouve) || document.body;
   const photo = sous.matches("img, video, picture, canvas");
   const valeur = getComputedStyle(sous).getPropertyValue("--fg").trim();
   const ctx = document.createElement("canvas").getContext("2d");
-  if (!valeur || !ctx) return { ton: "clair", photo };
+  if (!valeur || !ctx) return { ton: "clair", photo, pied };
   ctx.fillStyle = "black";
   ctx.fillStyle = valeur;
   const m = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(String(ctx.fillStyle));
-  if (!m) return { ton: "clair", photo };
+  if (!m) return { ton: "clair", photo, pied };
   const [rouge, vert, bleu] = m.slice(1).map((h) => parseInt(h, 16));
-  return { ton: 0.2126 * rouge + 0.7152 * vert + 0.0722 * bleu > 128 ? "sombre" : "clair", photo };
+  return { ton: 0.2126 * rouge + 0.7152 * vert + 0.0722 * bleu > 128 ? "sombre" : "clair", photo, pied };
 }
 
 export function AssistantLauncher() {
@@ -92,9 +99,10 @@ export function AssistantLauncher() {
     const lire = () => {
       cancelAnimationFrame(image);
       image = requestAnimationFrame(() => {
-        const { ton, photo } = sousLaBulle(bulle);
+        const { ton, photo, pied } = sousLaBulle(bulle);
         bulle.dataset.ton = ton;
         bulle.dataset.photo = String(photo);
+        bulle.dataset.pied = String(pied);
       });
     };
     const apresGlissement = () => {

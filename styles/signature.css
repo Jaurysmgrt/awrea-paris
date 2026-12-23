@@ -721,8 +721,10 @@
   }
   /* il ne recouvre jamais le contenu (parcours UX du 23/11) : il s'efface pendant la saisie d'un
      champ (clavier du téléphone, fin des lignes), et sur la fiche tant que la colonne de la pièce
-     (taille, ajout au panier, partage) ou la barre d'achat sont à l'écran, et sur la FAQ tant que la
-     liste passe dessous (22/12) ; ouvert, il reste */
+     (taille, ajout au panier, partage) ou la barre d'achat sont à l'écran, sur la FAQ tant que la
+     liste passe dessous (22/12), et au pied de page tant que ses liens passent dessous (23/12, il
+     couvrait « Nous suivre ») ; ouvert ou au clavier, il reste */
+  .assistant-launcher[data-pied="true"]:not([data-open="true"], :focus-visible),
   body:has(:is(input, select, textarea):not(.assistant *):focus) .assistant-launcher:not([data-open="true"]),
   html:is([data-zone-achat="true"], [data-zone-questions="true"]) .assistant-launcher:not([data-open="true"]) {
     visibility: hidden;

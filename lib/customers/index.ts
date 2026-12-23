@@ -208,6 +208,8 @@ export async function ensureProfile(s: CustomerSession, init?: { termsVersion?: 
 
 export async function updateProfile(s: CustomerSession, patch: ProfilePatch): Promise<CustomerProfile> {
   const current = await getProfile(s);
+  // rien à changer (conditions acceptées seules) : la base refuse une mise à jour vide
+  if (current && !Object.values(patch).some((v) => v !== undefined)) return current;
   if (isSupabaseConfigured) {
     const db = await supabaseServer();
     const { data, error } = await db.from("customers").update(patchToRow(patch, current)).eq("id", s.id).select("*").single<CustomerRow>();

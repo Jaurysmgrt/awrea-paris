@@ -21,7 +21,9 @@
     "legende": "Taille",
     "unique": "Taille unique",
     "manquante": "Merci de choisir une taille.",
+    "choisirPourAjouter": "Choisissez votre taille : la pièce s’ajoute aussitôt à votre panier.",
     "choisie": "Taille {taille} : la pièce est confectionnée pour vous dans cette taille.",
+    "choisieCompte": "Taille {taille}, celle de votre compte : la pièce est confectionnée pour vous dans cette taille.",
     "trouver": "Trouver ma taille",
     "guideTitre": "Trouver ma taille",
     "fermerGuide": "Fermer le guide des tailles",
@@ -78,8 +80,6 @@
   },
   "achat": {
     "ajouter": "Ajouter au panier",
-    "choisirTaille": "Choisir ma taille",
-    "choisirUneTaille": "Choisir une taille",
     "annonceTaille": "{piece} en taille {taille} est dans votre panier.",
     "annonce": "{piece} est dans votre panier."
   },
@@ -92,6 +92,7 @@
   "silhouette": {
     "ajouter": "Ajouter la silhouette, {total}",
     "choisir": "Choisir une taille pour chaque pièce",
+    "choisirPourAjouter": "Choisissez la taille de chaque pièce : la silhouette s’ajoute aussitôt à votre panier.",
     "annonce": "Silhouette {titre} ajoutée au panier",
     "voir": "Voir {piece}",
     "fermer": "Fermer"

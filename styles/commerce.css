@@ -248,6 +248,29 @@
     outline: var(--border-width-hair) solid var(--fg);
     outline-offset: var(--spacing-3xs);
   }
+  /* taille oubliée (23/12) : « Ajouter au panier » appelle les tailles, qui s'allument l'une après
+     l'autre du même geste qu'au survol, une seule fois (components/commerce/useTaille.ts) ; la phrase
+     sous elles, en demi-gras, dit la suite. Animations apaisées : la phrase seule. */
+  @keyframes taille-appel {
+    50% {
+      background-size: 100% 100%;
+      color: var(--bg);
+    }
+  }
+  .size-picker[data-appel] .chip {
+    animation: taille-appel calc(var(--dur-vif) * 2) var(--ease) calc(var(--dur-stagger) * var(--rang, 0));
+  }
+  .size-picker .chip:nth-child(2) { --rang: 1; }
+  .size-picker .chip:nth-child(3) { --rang: 2; }
+  .size-picker .chip:nth-child(4) { --rang: 3; }
+  .size-picker .chip:nth-child(5) { --rang: 4; }
+  .size-picker .chip:nth-child(n + 6) { --rang: 5; }
+  html[data-motion="reduce"] .size-picker[data-appel] .chip {
+    animation: none;
+  }
+  .taille-oubliee {
+    font-weight: var(--font-weight-semibold);
+  }
 
   /* ============================================================== COULEURS
      Pastilles rondes sous les tailles (20/12) : la couleur du tissu, bordée d'un filet discret pour

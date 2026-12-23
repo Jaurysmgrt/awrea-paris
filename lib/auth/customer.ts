@@ -63,6 +63,8 @@ export async function startEmailLogin(email: string, opts: { create: boolean; te
     });
     if (error) {
       if (/signups not allowed|user not found/i.test(error.message)) return { ok: false, status: 404, error: "Aucun compte n’existe avec cette adresse. Vous pouvez en créer un." };
+      // sans nom de domaine, la base clientes n'écrit qu'aux adresses de la Maison
+      if (/not authorized/i.test(error.message)) return { ok: false, status: 400, error: "Le code par e-mail n’est pas encore disponible. Vous pouvez continuer avec Google." };
       return { ok: false, status: 400, error: "L’envoi du code a échoué. Merci de réessayer dans un instant." };
     }
     return { ok: true };

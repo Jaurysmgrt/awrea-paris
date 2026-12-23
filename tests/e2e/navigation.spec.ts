@@ -580,7 +580,7 @@ test.describe("Pied de page de la maquette et lettre de la Maison", () => {
     await email.fill(`lettre-${Date.now()}@exemple.fr`);
     await lettre.getByRole("checkbox", { name: /Oui je souhaite m’inscrire à la Newsletter/ }).check();
     await lettre.getByRole("button", { name: "M’inscrire" }).click();
-    await expect(lettre.getByRole("status")).toContainText("Merci.");
+    await expect(lettre.getByRole("status")).toContainText("Merci, votre demande est bien notée.");
   });
 
   test("API de la lettre : Nom, Prénom et E-mail obligatoires, Téléphone facultatif mais vérifié", async ({ request }) => {

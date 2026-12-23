@@ -217,6 +217,8 @@
     "titrePrenom": "Thank you, {prenom}",
     "texte": "Your order is confirmed. A summary email has just been sent to you.",
     "texteCommande": "Your order {commande} is confirmed. A summary email has just been sent to {email}.",
+    "texteSansEmail": "Your order is confirmed.",
+    "texteCommandeSansEmail": "Your order {commande} is confirmed. Keep this number: with your email address, it lets you follow your piece at any time.",
     "taille": "Size {taille}",
     "livraison": "Delivery · {mode}",
     "offerte": "Complimentary",

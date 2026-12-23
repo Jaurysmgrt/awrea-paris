@@ -22,7 +22,8 @@ export function WithdrawalForm() {
   const [draft, setDraft] = useState<Draft>({ name: "", email: "", order: "", pieces: "", receivedAt: "" });
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
-  const [ack, setAck] = useState<{ reference: string; at: string } | null>(null);
+  /** `envoi` : l'accusé de réception est parti par e-mail (dit par le serveur) */
+  const [ack, setAck] = useState<{ reference: string; at: string; envoi: boolean } | null>(null);
   const [token, setToken] = useState<string | null>(null);
   const [manque, setManque] = useState<Partial<Record<keyof Draft, boolean>>>({});
 
@@ -31,8 +32,10 @@ export function WithdrawalForm() {
       <div className="legal__box" role="status">
         <p className="t-label">Rétractation enregistrée</p>
         <p>
-          Votre demande de rétractation a bien été reçue le {new Date(ack.at).toLocaleString("fr-FR", { dateStyle: "long", timeStyle: "short", timeZone: "Europe/Paris" })} (référence {ack.reference}). Un
-          accusé de réception vient de vous être envoyé par e-mail ; l’atelier vous adresse ensuite le bordereau de retour.
+          Votre demande de rétractation a bien été reçue le {new Date(ack.at).toLocaleString("fr-FR", { dateStyle: "long", timeStyle: "short", timeZone: "Europe/Paris" })} (référence {ack.reference}).{" "}
+          {ack.envoi
+            ? "Un accusé de réception vient de vous être envoyé par e-mail ; l’atelier vous adresse ensuite le bordereau de retour."
+            : "Gardez cette référence, elle prouve votre demande : l’atelier vous écrit pour l’accusé de réception et le bordereau de retour."}
         </p>
       </div>
     );
@@ -89,7 +92,7 @@ export function WithdrawalForm() {
               const j = res ? await res.json().catch(() => ({})) : {};
               setBusy(false);
               if (!res?.ok) return setError(j.error ?? "La demande n’a pas pu être enregistrée. Écrivez-nous par e-mail.");
-              setAck({ reference: j.reference, at: j.at });
+              setAck({ reference: j.reference, at: j.at, envoi: j.envoi === true });
               setStep("done");
             }}
           >

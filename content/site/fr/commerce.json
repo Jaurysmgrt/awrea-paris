@@ -217,6 +217,8 @@
     "titrePrenom": "Merci, {prenom}",
     "texte": "Votre commande est confirmée. Un e-mail récapitulatif vient de vous être envoyé.",
     "texteCommande": "Votre commande {commande} est confirmée. Un e-mail récapitulatif vient de vous être envoyé à {email}.",
+    "texteSansEmail": "Votre commande est confirmée.",
+    "texteCommandeSansEmail": "Votre commande {commande} est confirmée. Gardez ce numéro : avec votre adresse e-mail, il ouvre le suivi de votre pièce à tout moment.",
     "taille": "Taille {taille}",
     "livraison": "Livraison · {mode}",
     "offerte": "Offerte",

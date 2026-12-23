@@ -52,6 +52,8 @@ export function FenetrePrivilege() {
   const merciRef = useRef<HTMLHeadingElement>(null);
   const [ouverte, setOuverte] = useState(false);
   const [etat, setEtat] = useState<"repos" | "envoi" | "merci">("repos");
+  /** l'e-mail de confirmation part vraiment (dit par le serveur, le même pour toutes les adresses) */
+  const [emailPart, setEmailPart] = useState(false);
   const [erreurs, setErreurs] = useState<Champ[]>([]);
   const [alerte, setAlerte] = useState("");
   // téléphone : conditions repliées (dès la tablette, toujours lisibles : le bouton est masqué)
@@ -136,10 +138,11 @@ export function FenetrePrivilege() {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ formule: "compacte", email, consent: true, source: "fenetre", langue: locale, turnstile: f.get("cf-turnstile-response") || undefined }),
     }).catch(() => null);
-    const j: { error?: string; champs?: string[] } = res ? await res.json().catch(() => ({})) : {};
+    const j: { envoi?: boolean; error?: string; champs?: string[] } = res ? await res.json().catch(() => ({})) : {};
     if (res?.ok) {
       track({ name: "newsletter" });
       noterInscription();
+      setEmailPart(j.envoi === true);
       setEtat("merci");
       requestAnimationFrame(() => merciRef.current?.focus());
       return;
@@ -189,7 +192,7 @@ export function FenetrePrivilege() {
                   {t.merci.titre}
                 </h2>
                 <p id={`${id}-texte`} className="t-body t-left">
-                  {t.merci.texte}
+                  {emailPart ? t.merci.texte : t.merci.sansEmail}
                 </p>
               </div>
             ) : (

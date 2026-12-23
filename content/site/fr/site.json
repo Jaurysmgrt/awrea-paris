@@ -67,7 +67,8 @@
     },
     "bouton": "M’inscrire",
     "envoi": "Un instant…",
-    "merci": "Merci. Si cette adresse n’est pas encore inscrite, un e-mail de la Maison est en route : cliquez sur son lien pour confirmer votre inscription.",
+    "merci": "Merci, votre demande est bien notée.",
+    "merciEmail": "Si cette adresse n’est pas encore inscrite, un e-mail de la Maison arrive : ouvrez son lien pour confirmer votre inscription.",
     "erreurs": {
       "nom": "Indiquez votre nom.",
       "prenom": "Indiquez votre prénom.",

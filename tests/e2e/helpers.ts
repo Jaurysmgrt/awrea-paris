@@ -45,8 +45,9 @@ export async function signUp(page: Page, email: string) {
   await page.getByRole("button", { name: "Recevoir mon code" }).click();
   const code = (await page.locator(".notice strong").textContent())!.trim();
   await page.getByLabel("Code reçu par e-mail").fill(code);
-  await page.getByRole("button", { name: "Valider" }).click();
-  await page.getByRole("heading", { name: /Bonjour/ }).waitFor();
+  await page.getByRole("button", { name: "Créer mon compte" }).click();
+  // le compte existe, dit en toutes lettres à la première ouverture (23/12)
+  await page.getByRole("heading", { name: "Votre compte est créé" }).waitFor();
 }
 
 /** Stockage du serveur de test (mode démonstration) : même fichier que lib/store (STORE_FILE). */

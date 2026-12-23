@@ -21,7 +21,9 @@
     "legende": "Size",
     "unique": "One size",
     "manquante": "Please choose a size.",
+    "choisirPourAjouter": "Choose your size and the piece goes straight into your bag.",
     "choisie": "Size {taille}: the piece is made for you in this size.",
+    "choisieCompte": "Size {taille}, the one in your account: the piece is made for you in this size.",
     "trouver": "Find my size",
     "guideTitre": "Find my size",
     "fermerGuide": "Close the size guide",
@@ -78,8 +80,6 @@
   },
   "achat": {
     "ajouter": "Add to bag",
-    "choisirTaille": "Choose my size",
-    "choisirUneTaille": "Choose a size",
     "annonceTaille": "{piece} in size {taille} is in your bag.",
     "annonce": "{piece} is in your bag."
   },
@@ -92,6 +92,7 @@
   "silhouette": {
     "ajouter": "Add the silhouette, {total}",
     "choisir": "Choose a size for each piece",
+    "choisirPourAjouter": "Choose a size for each piece and the silhouette goes straight into your bag.",
     "annonce": "Silhouette {titre} added to your bag",
     "voir": "See {piece}",
     "fermer": "Close"

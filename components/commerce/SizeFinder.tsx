@@ -7,34 +7,30 @@
 import { useEffect, useState } from "react";
 import { recommendSize, type FitAdvice, type Measures } from "@/lib/fit";
 import type { Product, Size } from "@/lib/commerce/types";
+import type { Sizes } from "@/lib/customers/types";
+import { oublierTaillesDuCompte, rubriqueTaille, taillesDuCompte } from "@/lib/commerce/tailles-compte";
 import { useTexts } from "@/components/content/Texts";
 import { fill, type CatalogueTexts } from "@/lib/commerce/texts";
 
 const FIELDS: (keyof Measures)[] = ["poitrine", "taille", "hanches"];
-
-const signedIn = () => typeof document !== "undefined" && /(?:^|; )awrea_signed_in=1/.test(document.cookie);
-const sizeSlot = (p: Product): "robe" | "haut" | "bas" | null => (p.category === "robe" ? "robe" : p.category === "jupe" ? "bas" : p.category === "accessoire" ? null : "haut");
 
 export function SizeFinder({ product, onPick }: { product: Product; onPick: (size: Size) => void }) {
   const t = useTexts<CatalogueTexts>("catalogue").mesures;
   const [measures, setMeasures] = useState<Measures>({});
   const [advice, setAdvice] = useState<FitAdvice | null>(null);
   const [save, setSave] = useState(false);
-  const [account, setAccount] = useState(false);
+  /** tailles du compte ouvert ; null sans compte */
+  const [compte, setCompte] = useState<Sizes | null>(null);
   const [saved, setSaved] = useState("");
 
   // cliente connectée : mesures retrouvées depuis son compte
   useEffect(() => {
-    if (!signedIn()) return;
     let alive = true;
-    fetch("/api/account", { cache: "no-store" })
-      .then((r) => r.json())
-      .then((j: { user?: unknown; profile?: { sizes?: { mesures?: Measures } } }) => {
-        if (!alive || !j.user) return;
-        setAccount(true);
-        if (j.profile?.sizes?.mesures) setMeasures((m) => ({ ...j.profile!.sizes!.mesures, ...m }));
-      })
-      .catch(() => {});
+    void taillesDuCompte().then((tailles) => {
+      if (!alive || !tailles) return;
+      setCompte(tailles);
+      if (tailles.mesures) setMeasures((m) => ({ ...tailles.mesures, ...m }));
+    });
     return () => {
       alive = false;
     };
@@ -48,13 +44,19 @@ export function SizeFinder({ product, onPick }: { product: Product; onPick: (siz
         const a = recommendSize(product, measures, t.conseils);
         setAdvice(a);
         setSaved("");
-        if (a && save && account) {
-          const slot = sizeSlot(product);
+        if (a && save && compte) {
+          // les tailles des autres pièces restent : le compte garde le tout, d'un seul bloc
+          const rubrique = rubriqueTaille(product);
+          const sizes: Sizes = { ...compte, mesures: { ...compte.mesures, ...measures }, ...(rubrique && a.offered ? { [rubrique]: a.size } : {}) };
           const res = await fetch("/api/account/profile", {
             method: "PATCH",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ sizes: { mesures: measures, ...(slot && a.offered ? { [slot]: a.size } : {}) } }),
+            body: JSON.stringify({ sizes }),
           }).catch(() => null);
+          if (res?.ok) {
+            setCompte(sizes);
+            oublierTaillesDuCompte();
+          }
           setSaved(res?.ok ? t.gardees : "");
         }
       }}
@@ -80,7 +82,7 @@ export function SizeFinder({ product, onPick }: { product: Product; onPick: (siz
           </div>
         ))}
       </div>
-      {account ? (
+      {compte ? (
         <label className="check t-note">
           <input type="checkbox" checked={save} onChange={(e) => setSave(e.target.checked)} />
           <span>{t.garder}</span>
