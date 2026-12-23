@@ -108,6 +108,13 @@ export interface AncienneInscrite {
   telephone?: string;
 }
 
+/** Où vit une cliente : la ville, le code postal et le pays (code à deux lettres) de son adresse. */
+export interface Lieu {
+  ville: string;
+  codePostal: string;
+  pays: string;
+}
+
 /** Compte cliente (Supabase ou démonstration). */
 export interface CompteSource {
   id: string;
@@ -115,6 +122,8 @@ export interface CompteSource {
   prenom: string | null;
   nom: string | null;
   telephone: string | null;
+  /** AAAA-MM-JJ, avec ou sans année connue (lib/customers/anniversaire.ts) */
+  anniversaire: string | null;
   creeLe: string;
   cercle: boolean;
   /** case « lettres » cochée dans son compte, et depuis quand si on le sait */
@@ -131,6 +140,7 @@ export interface CommandeSource {
   prenom?: string;
   nom?: string;
   telephone?: string;
+  lieu?: Lieu;
 }
 
 export interface RendezVousSource {
@@ -167,9 +177,12 @@ export interface EtatLettre {
 
 export type SegmentCRM = "clientes" | "prospects" | "abonnees" | "nouvelles-inscrites" | "desinscrites";
 
-/** Fiche fusionnée : les champs d'une cliente de l'Atelier, plus le téléphone, le compte et la lettre. */
+/** Fiche fusionnée : les champs d'une cliente de l'Atelier, plus ses coordonnées, le compte et la lettre. */
 export interface Contact extends CustomerStats {
   telephone: string | null;
+  anniversaire: string | null;
+  /** ville de sa dernière commande ; celle de son compte se lit à part (lieuxDesComptes) */
+  lieu: Lieu | null;
   /** un compte existe pour cette adresse */
   compte: boolean;
   /** le CRM garde des données pour elle (inscription, preuve, coordonnées, historique) */
@@ -459,6 +472,8 @@ export function fusionnerContacts(s: SourcesCRM, idDe: (email: string) => string
       lastOrderAt: derniere?.createdAt ?? null,
       segment: segmentOf(ordersCount, totalSpent),
       telephone,
+      anniversaire: b.compte?.anniversaire ?? null,
+      lieu: commandes.find((o) => o.lieu)?.lieu ?? null,
       compte: Boolean(b.compte),
       donneesLettre: Boolean(b.fiche || b.ancienne),
       lettre,
@@ -517,7 +532,8 @@ const formatEuros = (centimes: number) => `${(centimes / 100).toFixed(2).replace
 /** Histoire d'une fiche, la plus récente d'abord : ce que le CRM a noté, ses commandes et ses rendez-vous. */
 export function historique(s: { fiche?: FicheCRM | null; ancienne?: AncienneInscrite | null; compte?: Pick<CompteSource, "creeLe"> | null; commandes: CommandeSource[]; rendezVous: RendezVousSource[] }): MomentFiche[] {
   const out: MomentFiche[] = [];
-  for (const e of s.fiche?.historique ?? []) out.push({ at: e.at, type: e.type, texte: texteEvenement(e) });
+  // la création du compte se lit une seule fois, à la date du compte quand il existe encore
+  for (const e of s.fiche?.historique ?? []) if (!(s.compte && e.type === "compte")) out.push({ at: e.at, type: e.type, texte: texteEvenement(e) });
   if (s.ancienne?.date && !(s.fiche?.historique ?? []).some((e) => e.type === "inscription" || e.type === "confirmation")) out.push({ at: s.ancienne.date, type: "inscription", texte: `Inscription à la lettre (${libelleSource(s.ancienne.source ?? "lettre").toLowerCase()})` });
   if (s.compte) out.push({ at: s.compte.creeLe, type: "compte", texte: "Compte créé" });
   for (const o of s.commandes) out.push({ at: o.createdAt, type: "commande", texte: `Commande ${o.number}, ${formatEuros(o.total)}${estVente(o.status) ? "" : o.status === "pending" ? " (paiement non abouti)" : o.status === "refunded" ? " (remboursée)" : " (mise de côté)"}` });

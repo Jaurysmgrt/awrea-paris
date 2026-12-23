@@ -102,6 +102,25 @@ test.describe("Affichage du parcours", () => {
     await expect(bulle).toBeVisible();
   });
 
+  test("la lettre : après l'inscription, le remerciement est au milieu, comme le titre (23/12)", async ({ page }) => {
+    await acceptCookies(page);
+    for (const chemin of ["/contact", "/faq"]) {
+      await page.goto(chemin);
+      await waitForHydration(page);
+      const f = page.locator("form.newsletter").first();
+      await f.locator("input[type=email]").fill(`milieu.${Date.now().toString(36)}@exemple.fr`);
+      await f.locator("input[type=checkbox]").first().check();
+      await f.locator("button[type=submit]").click();
+      const ecart = await page.locator(".newsletter__merci p").first().evaluate((p) => {
+        const r = document.createRange();
+        r.selectNodeContents(p);
+        const b = r.getBoundingClientRect();
+        return Math.abs((b.left + b.right) / 2 - document.documentElement.clientWidth / 2);
+      });
+      expect(ecart, chemin).toBeLessThan(4);
+    }
+  });
+
   test("rétractation : un champ oublié est dit sous le champ, dans les mots du site", async ({ page }) => {
     await acceptCookies(page);
     await page.goto("/retractation");

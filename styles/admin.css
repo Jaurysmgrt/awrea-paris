@@ -21,29 +21,19 @@
     --bg: var(--color-pearl);
   }
 
-  /* l'Atelier garde ses filets (14/12) : la demande « plus de traits du tout » vise le site public ;
-     l'outil de la créatrice garde ses liens soulignés et ses tableaux à filets, plus faciles à
-     parcourir d'un coup d'œil */
-  :is(.admin, .admin-login-shell) :is(.link:not(.link--quiet), .link[aria-current="page"], .text-link, .btn--link) {
-    text-decoration-line: underline;
-    text-decoration-thickness: var(--border-width-hair);
-    text-underline-offset: 0.2em;
-  }
-  :is(.admin, .admin-login-shell) .text-link {
-    color: inherit;
-    font-weight: inherit; /* la demi-grasse des liens du site (21/12) ne vaut pas pour l'Atelier */
-  }
-  .admin .table :is(th, td) {
-    border-bottom: var(--border-width-hair) solid var(--line);
-  }
-  .admin .table tbody tr:nth-child(odd) {
-    background: transparent;
-  }
-  .admin .disclosure {
-    border-bottom: var(--border-width-hair) solid var(--line);
+  /* plus aucun soulignement ni filet dans l'Atelier (23/12 : « enlève de tout l'Atelier le côté où
+     c'est souligné et mets la même animation que les menus ») : comme sur le site, un lien se
+     reconnaît à sa demi-grasse et s'estompe au survol (styles/components.css), une ligne de tableau
+     sur deux est à peine teintée, une liste se lit par ses espaces. Restent le cadre des blocs et des
+     pastilles, la ligne des champs à remplir et les documents imprimés. Le geste des menus est en fin
+     de fichier. */
+  :is(.admin, .admin-login-shell) :is(.link:not(.link--quiet), .btn--link) {
+    font-weight: var(--font-weight-lien);
   }
   .admin .notice {
-    border-block: var(--border-width-hair) solid var(--line);
+    padding: var(--spacing-xs) var(--spacing-s);
+    border-radius: var(--radius-soft);
+    background: color-mix(in oklab, var(--fg) 5%, transparent);
   }
 
   /* ======================================== INTERFACE SIMPLE ET LISIBLE (09/11)
@@ -211,10 +201,9 @@
     min-width: 0;
   }
 
-  /* menu clair (brief du 07/11) : groupes en mots simples, entrées en romain
-     et non en capitales, l'entrée en cours sur un fond teinté et soulignée (le fond seul ne
-     contraste pas assez, WCAG 1.4.11), les sous-entrées en retrait dans leur rubrique ; sur
-     téléphone, replié derrière « Menu ». Couleurs du thème : le mode Nuit suit. */
+  /* menu clair (brief du 07/11) : groupes en mots simples, entrées en bas de casse, l'entrée en
+     cours en pastille pleine, les sous-entrées en retrait dans leur rubrique ; sur téléphone, replié
+     derrière « Menu ». Couleurs du thème : le mode Nuit suit. */
   .admin-nav {
     min-width: 0;
     display: grid;
@@ -272,20 +261,6 @@
     font-weight: var(--font-weight-regular);
     font-size: var(--text-step-0);
     white-space: nowrap;
-    transition:
-      background-color var(--dur) var(--ease),
-      color var(--dur) var(--ease);
-  }
-  .admin-nav__link:hover {
-    background: color-mix(in oklab, var(--fg) 5%, transparent);
-  }
-  .admin-nav__link[aria-current="page"] {
-    background: color-mix(in oklab, var(--fg) 9%, transparent);
-  }
-  .admin-nav__link[aria-current="page"] > span:first-child {
-    text-decoration: underline;
-    text-decoration-thickness: var(--border-width-hair);
-    text-underline-offset: var(--spacing-3xs);
   }
   .admin-nav__sous {
     display: grid;
@@ -317,8 +292,6 @@
     display: grid;
     gap: var(--spacing-s);
     justify-items: start;
-    padding-bottom: var(--spacing-m);
-    border-bottom: var(--border-width-hair) solid var(--line);
   }
   .admin-page__head .t-lead {
     max-width: var(--container-prose);
@@ -338,12 +311,10 @@
   /* accueil : ce qui attend aujourd'hui, dans l'ordre où le faire */
   .a-faire {
     display: grid;
-    border-top: var(--border-width-hair) solid var(--line);
     counter-reset: a-faire;
   }
   .a-faire > li {
     counter-increment: a-faire;
-    border-bottom: var(--border-width-hair) solid var(--line);
   }
   .a-faire__item {
     position: relative;
@@ -367,12 +338,6 @@
     font-size: var(--text-step-1);
     line-height: var(--lh-step-1);
   }
-  .a-faire__item:hover .a-faire__titre,
-  .a-faire__item:focus-visible .a-faire__titre {
-    text-decoration: underline;
-    text-decoration-thickness: var(--border-width-hair);
-    text-underline-offset: var(--spacing-3xs);
-  }
   /* lien d'aide sous un rappel (liste officielle des médiateurs) : aligné sur le titre */
   .a-faire__aide {
     margin: 0;
@@ -395,10 +360,6 @@
   /* « Que souhaitez-vous faire ? » : une liste de gestes, chacun sur sa ligne */
   .raccourcis {
     display: grid;
-    border-top: var(--border-width-hair) solid var(--line);
-  }
-  .raccourcis > li {
-    border-bottom: var(--border-width-hair) solid var(--line);
   }
   .raccourcis__lien {
     display: flex;
@@ -406,12 +367,6 @@
     min-height: var(--spacing-touch);
     padding: var(--spacing-2xs) 0;
     text-decoration: none;
-  }
-  .raccourcis__lien:hover,
-  .raccourcis__lien:focus-visible {
-    text-decoration: underline;
-    text-decoration-thickness: var(--border-width-hair);
-    text-underline-offset: var(--spacing-3xs);
   }
   /* Produits (refonte du 07/11) : la recherche et les filtres, puis une ligne par pièce (photo, nom
      et ce qui reste à faire, prix, statut) qui ouvre sa fiche */
@@ -425,7 +380,7 @@
       grid-template-columns: minmax(0, 1fr) auto;
     }
   }
-  /* fiche d'une commande : notes et historique, des lignes séparées d'un filet */
+  /* fiche d'une commande : notes et historique, une ligne par entrée */
   .commande-notes,
   .commande-historique {
     display: grid;
@@ -433,10 +388,6 @@
     list-style: none;
     padding: 0;
     margin: 0;
-  }
-  .commande-notes > li {
-    padding-bottom: var(--spacing-s);
-    border-bottom: var(--border-width-hair) solid var(--line);
   }
   .commande-historique > li {
     display: grid;
@@ -469,10 +420,6 @@
   }
   .produits {
     display: grid;
-    border-top: var(--border-width-hair) solid var(--line);
-  }
-  .produits > li {
-    border-bottom: var(--border-width-hair) solid var(--line);
   }
   .produits__ligne {
     display: grid;
@@ -513,12 +460,6 @@
   }
   .produits__photo--vide {
     display: block;
-  }
-  a.produits__ligne:hover .liste-simple__titre,
-  a.produits__ligne:focus-visible .liste-simple__titre {
-    text-decoration: underline;
-    text-decoration-thickness: var(--border-width-hair);
-    text-underline-offset: var(--spacing-3xs);
   }
   /* zones d'annonce gardées dans la page pour les lecteurs d'écran : vides, elles ne se voient pas */
   .admin :is([role="alert"], [role="status"]):empty {
@@ -599,8 +540,6 @@
     grid-template-columns: calc(var(--spacing-2xl) * 1.5) minmax(0, 1fr);
     gap: var(--spacing-s);
     align-items: start;
-    padding-bottom: var(--spacing-m);
-    border-bottom: var(--border-width-hair) solid var(--line);
   }
   .piece-photos-liste img {
     width: 100%;
@@ -614,14 +553,10 @@
      photos de la couleur, à cocher */
   .piece-couleurs {
     display: grid;
-    gap: var(--spacing-m);
+    gap: var(--spacing-l);
     list-style: none;
     padding: 0;
     margin: 0;
-  }
-  .piece-couleurs__couleur {
-    padding-bottom: var(--spacing-m);
-    border-bottom: var(--border-width-hair) solid var(--line);
   }
   .piece-couleurs__tete {
     display: flex;
@@ -717,10 +652,6 @@
   /* listes courtes : dernières commandes, rendez-vous, ventes, activité */
   .liste-simple {
     display: grid;
-    border-top: var(--border-width-hair) solid var(--line);
-  }
-  .liste-simple > li {
-    border-bottom: var(--border-width-hair) solid var(--line);
   }
   .liste-simple__ligne {
     display: grid;
@@ -738,17 +669,11 @@
     align-self: center;
     font-variant-numeric: tabular-nums;
   }
-  a.liste-simple__ligne:hover .liste-simple__titre,
-  a.liste-simple__ligne:focus-visible .liste-simple__titre {
-    text-decoration: underline;
-    text-decoration-thickness: var(--border-width-hair);
-    text-underline-offset: var(--spacing-3xs);
-  }
 
   .kpis {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    border-top: var(--border-width-hair) solid var(--line);
+    gap: var(--spacing-m) var(--spacing-s);
   }
   @media (min-width: 48rem) {
     .kpis {
@@ -758,8 +683,6 @@
   .kpis > div {
     display: grid;
     gap: var(--spacing-3xs);
-    padding: var(--spacing-s) var(--spacing-s) var(--spacing-s) 0;
-    border-bottom: var(--border-width-hair) solid var(--line);
   }
   .kpis__value {
     font-family: var(--font-display);
@@ -832,7 +755,8 @@
   .table--commandes :is(th, td) {
     vertical-align: top;
   }
-  .table--commandes :is(.table__date, .table__detail) {
+  .table--commandes :is(.table__date, .table__detail),
+  .table--clientes .table__detail {
     display: block;
   }
   .table--commandes .table__date,
@@ -854,7 +778,13 @@
   }
   @media (min-width: 48rem) {
     .table--clientes tr > :first-child {
-      width: 30%;
+      width: 26%;
+    }
+  }
+  /* sur un ordinateur, chaque information tient sur sa ligne */
+  @media (min-width: 90rem) {
+    .table--clientes td {
+      white-space: nowrap;
     }
   }
   /* sur téléphone, chaque commande devient une carte : plus de tableau qui défile de côté */
@@ -869,8 +799,8 @@
       display: block;
     }
     :is(.table--commandes, .table--clientes) tr {
-      padding-block: var(--spacing-s);
-      border-bottom: var(--border-width-hair) solid var(--line);
+      padding: var(--spacing-s);
+      border-radius: var(--radius-soft);
     }
     :is(.table--commandes, .table--clientes) :is(th, td) {
       padding: var(--spacing-3xs) 0;
@@ -921,6 +851,7 @@
   }
   .action-button {
     display: inline-grid;
+    justify-self: start;
     gap: var(--spacing-3xs);
   }
   .message__body {
@@ -954,8 +885,6 @@
     gap: var(--spacing-2xs);
     align-content: start;
     justify-items: start;
-    padding-top: var(--spacing-s);
-    border-top: var(--border-width-hair) solid var(--color-ink);
   }
   .team__last {
     border-left: var(--border-width-hair) solid var(--accent);
@@ -1038,12 +967,10 @@
     color: var(--fg-soft);
   }
   .agent-run__etape[data-statut="failed"] {
-    text-decoration: underline;
-    text-decoration-thickness: var(--border-width-hair);
+    font-weight: var(--font-weight-semibold);
   }
   .agent-run__fin {
-    padding-top: var(--spacing-xs);
-    border-top: var(--border-width-hair) solid var(--line);
+    padding-top: var(--spacing-3xs);
   }
   .agent-run__fermer {
     justify-self: start;
@@ -1094,7 +1021,6 @@
     gap: var(--spacing-3xs) var(--spacing-s);
     align-items: baseline;
     padding-block: var(--spacing-xs);
-    border-bottom: var(--border-width-hair) solid var(--line);
   }
   .log__meta {
     grid-column: 2;
@@ -1146,7 +1072,7 @@
     aspect-ratio: 2 / 3;
     object-fit: cover;
   }
-  /* nouvelle pièce : quatre étapes courtes, celle en cours soulignée, les précédentes en noir */
+  /* nouvelle pièce : quatre étapes courtes, celle en cours en demi-gras, les précédentes en noir */
   .nouvelle-etapes {
     display: flex;
     flex-wrap: wrap;
@@ -1166,9 +1092,7 @@
     color: var(--fg);
   }
   .nouvelle-etapes li[aria-current="step"] .nouvelle-etapes__nom {
-    text-decoration: underline;
-    text-decoration-thickness: var(--border-width-hair);
-    text-underline-offset: var(--spacing-3xs);
+    font-weight: var(--font-weight-semibold);
   }
   .nouvelle-etapes__num {
     display: inline-grid;
@@ -1386,8 +1310,7 @@
     gap: var(--spacing-s);
   }
   .admin-review {
-    padding-top: var(--spacing-m);
-    border-top: var(--border-width-hair) solid var(--line);
+    padding-top: var(--spacing-xs);
   }
 
   /* ======================================== COMMANDE : FICHE ET BON DE LIVRAISON */
@@ -1409,6 +1332,43 @@
   }
   .admin-facts dd {
     margin: 0;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .admin-facts__ligne {
+    display: block;
+  }
+  .admin-facts .admin-facts__ligne:is(a) {
+    width: fit-content;
+  }
+  /* fiche d'une cliente (23/12) : ses coordonnées et ses goûts côte à côte, avant ses commandes */
+  .fiche-cliente {
+    display: grid;
+    gap: var(--spacing-l);
+    align-items: stretch;
+  }
+  @media (min-width: 64rem) {
+    .fiche-cliente {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .fiche-cliente > .panel {
+    align-content: start;
+  }
+  /* liste des clientes : chaque rangée de filtres suit son nom de près */
+  .clientes-filtres {
+    display: grid;
+    gap: var(--spacing-2xs);
+  }
+  .clientes-filtres > nav + .t-label {
+    margin-top: var(--spacing-2xs);
+  }
+  /* document imprimé : il garde ses filets, un fond teinté ne s'imprime pas */
+  .slip .table :is(th, td) {
+    border-bottom: var(--border-width-hair) solid var(--line);
+  }
+  .slip .table tbody tr:nth-child(odd) {
+    background: transparent;
   }
   .slip {
     display: grid;
@@ -1483,16 +1443,13 @@
 @layer components {
   .autonomies {
     display: grid;
-    gap: 0;
+    gap: var(--spacing-l);
     padding: 0;
     list-style: none;
-    border-top: var(--border-width-hair) solid var(--line);
   }
   .autonomie {
     display: grid;
     gap: var(--spacing-s);
-    padding-block: var(--spacing-m);
-    border-bottom: var(--border-width-hair) solid var(--line);
   }
   @media (min-width: 48rem) {
     .autonomie {
@@ -1562,7 +1519,6 @@
   }
   .onglets .segmented__item[aria-current="page"] {
     color: var(--fg);
-    border-bottom-color: var(--accent);
   }
   .onglets .segmented__item:focus-visible {
     outline: var(--border-width-hair) solid var(--fg);
@@ -1592,10 +1548,6 @@
     display: grid;
     padding: 0;
     list-style: none;
-    border-top: var(--border-width-hair) solid var(--line);
-  }
-  .envoye {
-    border-bottom: var(--border-width-hair) solid var(--line);
   }
   .envoye summary {
     display: grid;
@@ -1638,7 +1590,7 @@
     outline: var(--border-width-focus) solid var(--fg);
     outline-offset: var(--spacing-3xs);
   }
-  .team__regles[open] summary {
+  .team__regles[open]:not([data-ferme]) summary {
     color: var(--fg);
   }
   .team__regles > p + p {
@@ -1676,12 +1628,6 @@
   .nouvelle-page > summary::-webkit-details-marker {
     display: none;
   }
-  .nouvelle-page > summary::after {
-    content: " +";
-  }
-  .nouvelle-page[open] > summary::after {
-    content: " −";
-  }
   .nouvelle-page > summary:focus-visible {
     outline: var(--border-width-focus) solid var(--fg);
     outline-offset: var(--spacing-3xs);
@@ -1708,18 +1654,30 @@
     color: var(--fg-soft);
     cursor: pointer;
   }
-  .replie > summary::after {
-    content: " +";
-    white-space: pre;
+  /* le signe des volets du site : le « + » perd sa barre pendant que le volet s'ouvre en douceur
+     (components/ui/VoletsDoux.tsx) */
+  :is(.replie, .nouvelle-page) > summary::after {
+    content: "";
+    display: inline-block;
+    flex: none;
+    width: var(--spacing-xs);
+    height: var(--spacing-xs);
+    margin-inline-start: var(--spacing-2xs);
+    background:
+      linear-gradient(currentColor, currentColor) center / 100% var(--border-width-hair) no-repeat,
+      linear-gradient(currentColor, currentColor) center / var(--border-width-hair) 100% no-repeat;
+    transition: background-size var(--dur-panneau) var(--ease);
   }
-  .replie[open] > summary::after {
-    content: " −";
+  :is(.replie, .nouvelle-page)[open]:not([data-ferme]) > summary::after {
+    background-size:
+      100% var(--border-width-hair),
+      var(--border-width-hair) 0;
   }
   .replie > summary:focus-visible {
     outline: var(--border-width-focus) solid var(--fg);
     outline-offset: var(--spacing-3xs);
   }
-  .replie[open] > summary {
+  .replie[open]:not([data-ferme]) > summary {
     color: var(--fg);
   }
 }
@@ -1730,15 +1688,13 @@
     display: grid;
     padding: 0;
     list-style: none;
-    border-top: var(--border-width-hair) solid var(--line);
   }
   .faceid-cle {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
     gap: var(--spacing-3xs) var(--spacing-m);
-    padding-block: var(--spacing-s);
-    border-bottom: var(--border-width-hair) solid var(--line);
+    padding-block: var(--spacing-xs);
   }
   .faceid-cle > .t-note {
     grid-column: 1;
@@ -1785,8 +1741,7 @@
   .paiement-histoire li {
     display: grid;
     gap: var(--spacing-3xs);
-    padding-block: var(--spacing-2xs);
-    border-top: var(--border-width-hair) solid var(--line);
+    padding-block: var(--spacing-3xs);
   }
   @media (min-width: 48rem) {
     .paiement-histoire li {
@@ -1833,12 +1788,6 @@
   }
   .admin-tabs__lien[aria-current="page"] {
     color: var(--fg);
-    background: color-mix(in oklab, var(--fg) 9%, transparent);
-  }
-  .admin-tabs__lien[aria-current="page"] > span:first-child {
-    text-decoration: underline;
-    text-decoration-thickness: var(--border-width-hair);
-    text-underline-offset: var(--spacing-3xs);
   }
   .admin-tabs__lien:focus-visible {
     outline: var(--border-width-hair) solid var(--fg);
@@ -1943,7 +1892,6 @@
     justify-content: space-between;
     gap: var(--spacing-s);
     padding-block: var(--spacing-xs);
-    border-top: var(--border-width-hair) solid var(--line);
   }
   .application-regles {
     display: grid;
@@ -2003,9 +1951,6 @@
     background: var(--fg);
     color: var(--bg);
   }
-  .admin .admin-nav__link[aria-current="page"] > span:first-child {
-    text-decoration: none;
-  }
   .admin .admin-nav__link[aria-current="page"] .admin-nav__count {
     background: var(--bg);
     color: var(--fg);
@@ -2034,11 +1979,7 @@
     line-height: var(--ui-leading);
   }
   .admin .admin-tabs__lien[aria-current="page"] {
-    background: none;
     font-weight: var(--font-weight-semibold);
-  }
-  .admin .admin-tabs__lien[aria-current="page"] > span {
-    text-decoration: none;
   }
   .admin .admin-tabs__icone {
     position: relative;
@@ -2201,7 +2142,6 @@
     display: grid;
     gap: var(--spacing-s);
     padding-block: var(--spacing-s);
-    border-bottom: var(--border-width-hair) solid var(--line);
   }
   @media (min-width: 48rem) {
     .parcours-modele {
@@ -2220,6 +2160,11 @@
 @layer components {
   .admin .panel {
     grid-template-columns: minmax(0, 1fr);
+  }
+  /* dans une carte, un seul écart entre deux éléments : celui de la grille (23/12 : il s'ajoutait à
+     celui de .stack, et laissait des vides de 48 px) */
+  .admin .panel:is(.stack, .stack-s, .stack-m) > * + * {
+    margin-top: 0;
   }
   .admin .panel > *,
   .admin .replie {
@@ -2244,13 +2189,11 @@
     margin: 0;
     padding: 0;
     list-style: none;
-    border-top: var(--border-width-hair) solid var(--line);
   }
   .connexion {
     display: grid;
     gap: var(--spacing-3xs);
     padding-block: var(--spacing-s);
-    border-bottom: var(--border-width-hair) solid var(--line);
   }
   .connexion__tete {
     display: flex;
@@ -2386,8 +2329,8 @@
         "pieces pieces"
         "gestes gestes";
       gap: var(--spacing-2xs) var(--spacing-s);
-      padding-block: var(--spacing-s);
-      border-bottom: var(--border-width-hair) solid var(--line);
+      padding: var(--spacing-s);
+      border-radius: var(--radius-soft);
     }
     .admin .table--commandes :is(th, td) {
       display: block;
@@ -2519,5 +2462,35 @@
   }
   :is(.admin, .admin-login-shell) .field__input[aria-invalid="true"]:focus {
     border-bottom-style: solid;
+  }
+}
+
+/* Le geste des menus du site, dans tout l'Atelier (23/12) : ce que l'on survole garde l'encre, ses
+   voisins s'estompent, puis tout revient en douceur ; rien ne bouge, rien ne se souligne. Menu,
+   rappels, raccourcis, produits, listes courtes, onglets, et les lignes des commandes et des clientes,
+   qui mènent chacune à une fiche. */
+@layer components {
+  .admin :is(.admin-nav__link, .segmented__item, :is(.a-faire, .raccourcis, .produits, .liste-simple) > li, :is(.table--commandes, .table--clientes) tbody tr) {
+    transition: color var(--dur-vif) var(--ease);
+  }
+  .admin :is(.replie, .team__regles) > summary {
+    transition: color var(--dur-vif) var(--ease);
+  }
+  /* le lien d'une ligne suit la couleur de sa ligne */
+  .admin :is(.table--commandes, .table--clientes, .liste-simple, .a-faire) .text-link {
+    color: inherit;
+    transition: none;
+  }
+  @media (hover: hover) {
+    .admin .admin-nav__link:not([aria-current="page"]):hover,
+    .admin :is(.replie, .team__regles) > summary:hover {
+      color: var(--fg);
+    }
+    .admin .admin-nav:has(.admin-nav__link:hover) .admin-nav__link:not(:hover, [aria-current="page"]),
+    .admin .onglets:has(.segmented__item:hover) .segmented__item:not(:hover),
+    .admin :is(.a-faire, .raccourcis, .produits, .liste-simple):has(a:hover) > li:not(:hover),
+    .admin :is(.table--commandes, .table--clientes) tbody:has(tr:hover) tr:not(:hover) {
+      color: var(--fg-estompe);
+    }
   }
 }

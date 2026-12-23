@@ -39,8 +39,7 @@
   background: var(--bg);
 }
 .section + .section {
-  padding-top: var(--spacing-xs);
-  border-top: var(--border-width-hair) solid var(--line);
+  padding-top: var(--spacing-s);
 }
 .sectionTitle,
 .cardTitle {
@@ -317,13 +316,11 @@
   margin: 0;
   padding: 0;
   list-style: none;
-  border-top: var(--border-width-hair) solid var(--line);
 }
 .layer {
   display: flex;
   align-items: center;
   gap: var(--spacing-3xs);
-  border-bottom: var(--border-width-hair) solid var(--line);
 }
 .layer[data-choisi] {
   background: var(--media-bg);
@@ -461,7 +458,6 @@
   justify-content: space-between;
   gap: var(--spacing-xs);
   padding-block: var(--spacing-2xs);
-  border-bottom: var(--border-width-hair) solid var(--line);
 }
 
 :global(html[data-motion="reduce"]) .editor * {

@@ -37,8 +37,8 @@ export function ConfirmationLettre({ jeton, type, t }: { jeton: string; type: "l
 
   if (etat.nom === "pret" || etat.nom === "attente")
     return (
-      <div className="stack-m">
-        <p className="t-lead t-left">{appareil ? ta.avant : t.avant}</p>
+      <div className="stack-m t-center">
+        <p className="t-lead">{appareil ? ta.avant : t.avant}</p>
         <div>
           <button type="button" className="btn" onClick={() => void envoyer()} aria-disabled={etat.nom === "attente" || undefined}>
             {etat.nom === "attente" ? (appareil ? ta.attente : t.attente) : appareil ? ta.bouton : t.confirmer}
@@ -49,7 +49,7 @@ export function ConfirmationLettre({ jeton, type, t }: { jeton: string; type: "l
   if (etat.nom === "invalide") {
     const ti = appareil ? ta.invalide : t.invalide;
     return (
-      <div className="stack-m" role="status">
+      <div className="stack-m t-center" role="status">
         <h2 ref={titre} tabIndex={-1} className="t-h3">
           {ti.titre}
         </h2>
@@ -59,7 +59,7 @@ export function ConfirmationLettre({ jeton, type, t }: { jeton: string; type: "l
   }
   if (etat.nom === "erreur")
     return (
-      <div className="stack-m">
+      <div className="stack-m t-center">
         <p ref={titre} tabIndex={-1} className="t-body" role="alert">
           {t.erreur}
         </p>
@@ -71,7 +71,7 @@ export function ConfirmationLettre({ jeton, type, t }: { jeton: string; type: "l
       </div>
     );
   return (
-    <div className="stack-m" role="status">
+    <div className="stack-m t-center" role="status">
       <h2 ref={titre} tabIndex={-1} className="t-h3">
         {appareil ? ta.titre : t.titre}
       </h2>

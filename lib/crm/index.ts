@@ -70,7 +70,7 @@ async function lireAnciennes(): Promise<AncienneInscrite[]> {
 }
 
 /**
- * Une commande vue par le CRM : prénom, nom et téléphone de son adresse ; sans adresse (anciennes
+ * Une commande vue par le CRM : prénom, nom, téléphone et ville de son adresse ; sans adresse (anciennes
  * commandes, démonstration), le prénom du nom affiché (« Inès M. » : le nom n'y est qu'en initiale).
  */
 const commandeSource = (o: Order): CommandeSource => {
@@ -81,7 +81,11 @@ const commandeSource = (o: Order): CommandeSource => {
     createdAt: o.createdAt,
     total: o.total,
     status: o.status,
-    ...(o.address ? { prenom: o.address.firstName, nom: o.address.lastName, ...(o.address.phone ? { telephone: o.address.phone } : {}) } : prenomAffiche ? { prenom: prenomAffiche } : {}),
+    ...(o.address
+      ? { prenom: o.address.firstName, nom: o.address.lastName, ...(o.address.phone ? { telephone: o.address.phone } : {}), lieu: { ville: o.address.city, codePostal: o.address.postalCode, pays: o.address.country } }
+      : prenomAffiche
+        ? { prenom: prenomAffiche }
+        : {}),
   };
 };
 

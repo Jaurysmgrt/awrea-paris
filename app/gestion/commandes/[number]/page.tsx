@@ -7,7 +7,6 @@ import { notFound } from "next/navigation";
 import Link from "@/components/ui/Link";
 import { getOrder, statusLabel, trackingUrl } from "@/lib/commerce/orders";
 import { formatDate, formatPrice } from "@/lib/format";
-import { shop } from "@/content/settings";
 import { identity } from "@/content/brand/identity";
 import { PrintButton } from "@/components/admin/PrintButton";
 import { Logo } from "@/components/brand/Logo";
@@ -22,13 +21,12 @@ import { OrderStageControl } from "../_components/OrderStageControl";
 import { NotesInternes } from "@/components/admin/NotesInternes";
 import { CommandeGestes } from "@/components/admin/CommandeGestes";
 import { gestesPossibles, historiqueDe, NOTE_MAX, notesDe } from "@/lib/admin/commandes-suivi";
+import { nomDuPays } from "@/lib/admin/clientes";
 import { boutiqueReelle, stripeConfigure } from "@/lib/config/boutique";
 import { PaiementCommande } from "@/components/admin/PaiementCommande";
 import { tailleEtCouleurFr } from "@/lib/commerce/couleurs";
 
 export const dynamic = "force-dynamic";
-
-const countryName = (code: string) => shop.countries.find((c) => c.code === code)?.name ?? code;
 
 export default async function CommandePage({ params }: { params: Promise<{ number: string }> }) {
   const found = await getOrder(decodeURIComponent((await params).number));
@@ -130,7 +128,7 @@ export default async function CommandePage({ params }: { params: Promise<{ numbe
               <dt className="t-label">Adresse</dt>
               <dd>
                 {a.firstName} {a.lastName}, {a.line1}
-                {a.line2 ? `, ${a.line2}` : ""}, {a.postalCode} {a.city}, {countryName(a.country)}
+                {a.line2 ? `, ${a.line2}` : ""}, {a.postalCode} {a.city}, {nomDuPays(a.country)}
                 {a.phone ? ` · ${a.phone}` : ""}
               </dd>
             </div>
@@ -268,7 +266,7 @@ export default async function CommandePage({ params }: { params: Promise<{ numbe
               <br />
               {a.postalCode} {a.city}
               <br />
-              {countryName(a.country)}
+              {nomDuPays(a.country)}
             </p>
           ) : (
             <p>{order.name}</p>

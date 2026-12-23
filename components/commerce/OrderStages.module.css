@@ -64,9 +64,10 @@
 
 @media (min-width: 48rem) {
   .list {
-    /* « Commande reçue », la plus longue, tient sur sa ligne (22/12) */
-    grid-template-columns: minmax(max-content, 1fr) repeat(4, minmax(0, 1fr));
-    column-gap: var(--spacing-2xs);
+    /* chaque étape a la largeur de ses mots, et l'espace se partage également entre elles : « Commande
+       reçue », la plus longue, ne touche plus « En confection » (22 et 23/12) */
+    grid-template-columns: repeat(5, auto);
+    column-gap: var(--spacing-s);
   }
   .step {
     grid-template-columns: minmax(0, 1fr);

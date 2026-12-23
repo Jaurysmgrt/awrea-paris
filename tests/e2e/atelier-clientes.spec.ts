@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { accepterConfirmation, adminLogin, ATELIER } from "./admin-auth";
-import { confirmerInscription, inscrire, outbox } from "./helpers";
+import { acceptCookies, confirmerInscription, inscrire, outbox, signUp, waitForHydration } from "./helpers";
 
 /**
  * Clientes de l'Atelier (lot 3 de la refonte) : recherche, catégories d'activité, fiche avec ses
@@ -113,4 +113,36 @@ test("clientes : une fiche inconnue n'existe pas, une visiteuse n'a accès à ri
   } finally {
     await visiteuse.close();
   }
+});
+
+test("clientes : anniversaire, adresse, tailles et envies d'un compte se lisent dans l'Atelier (23/12)", async ({ page }) => {
+  test.setTimeout(90_000);
+  const email = `complete.${Date.now().toString(36)}@exemple.fr`;
+  await acceptCookies(page);
+  await signUp(page, email);
+  const headers = { origin: new URL(page.url()).origin };
+  const profil = { firstName: "Jeanne", lastName: "Complète", phone: "06 12 34 56 78", birthday: "1904-09-17", sizes: { robe: "S", mesures: { taille: 66 } } };
+  expect((await page.request.patch("/api/account/profile", { headers, data: profil })).ok()).toBeTruthy();
+  const adresse = { label: "", firstName: "Jeanne", lastName: "Complète", line1: "4 quai des Brumes", line2: "", postalCode: "67000", city: "Strasbourg", country: "FR", phone: "", isDefault: true };
+  expect((await page.request.put("/api/account/addresses", { headers, data: adresse })).ok()).toBeTruthy();
+  expect((await page.request.put("/api/account/wishlist", { headers, data: { handles: ["robe-odessa"] } })).ok()).toBeTruthy();
+
+  await adminLogin(page);
+  await page.goto(`${ATELIER}/clientes?q=strasbourg`);
+  const ligne = page.getByRole("row", { name: /Jeanne Complète/ }).filter({ hasText: email.split("@")[0] });
+  await expect(ligne).toContainText("17 septembre");
+  await expect(ligne).not.toContainText("1904");
+  await expect(ligne).toContainText("67000 Strasbourg");
+  await expect(ligne).toContainText("06 12 34 56 78");
+  await ligne.getByRole("link", { name: "Jeanne Complète" }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "Jeanne Complète" })).toBeVisible();
+  const coordonnees = page.getByRole("region", { name: "Coordonnées" });
+  for (const t of ["17 septembre", "4 quai des Brumes", "67000 Strasbourg", "France"]) await expect(coordonnees).toContainText(t);
+  const gouts = page.getByRole("region", { name: "Tailles et envies" });
+  await expect(gouts).toContainText("taille 66 cm");
+  await expect(gouts.getByRole("link", { name: /Odessa/ })).toHaveAttribute("href", /\/catalogue\/robe-odessa$/);
+  // le geste des menus : rien n'est souligné, une fiche se lit sans trait
+  await waitForHydration(page);
+  const soulignes = await page.evaluate(() => [...document.querySelectorAll(".admin a, .admin button, .admin a *")].filter((e) => getComputedStyle(e).textDecorationLine.includes("underline")).length);
+  expect(soulignes).toBe(0);
 });

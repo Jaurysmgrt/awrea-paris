@@ -24,15 +24,19 @@ test.describe("Compte client", () => {
     await page.getByLabel("Prénom").fill("Claire");
     await page.getByLabel("Nom", { exact: true }).fill("Durand");
     const enregistrer = page.getByRole("button", { name: "Enregistrer", exact: true });
-    await page.getByLabel("Jour").selectOption("31");
+    // anniversaire : un seul champ, qui se met en forme et s'écrit en toutes lettres (23/12)
+    const anniversaire = page.getByLabel(/^Anniversaire/);
+    await anniversaire.pressSequentially("31");
     await enregistrer.click();
-    await expect(page.getByText("Choisissez le jour, le mois et l’année, ou laissez les trois vides.")).toBeVisible();
-    await expect(page.getByLabel("Mois")).toBeFocused();
-    await page.getByLabel("Mois").selectOption({ label: "avril" });
-    await page.getByLabel("Année").selectOption("1996");
-    await enregistrer.click();
+    await expect(page.getByText("Indiquez le jour et le mois, par exemple 17 / 09.")).toBeVisible();
+    await expect(anniversaire).toBeFocused();
+    await anniversaire.press("End");
+    await anniversaire.pressSequentially("04");
     await expect(page.getByText("Cette date n’existe pas. Vérifiez le jour et le mois.")).toBeVisible();
-    await page.getByLabel("Jour").selectOption("17");
+    await anniversaire.fill("");
+    await anniversaire.pressSequentially("1704");
+    await expect(anniversaire).toHaveValue("17 / 04");
+    await expect(page.locator(".anniversaire__jour")).toHaveText("17 avril");
     await enregistrer.click();
     await expect(page.getByText("C’est enregistré.")).toBeVisible();
     await expect(infos).toContainText("Adresse à ajouter");
@@ -63,7 +67,7 @@ test.describe("Compte client", () => {
     await expect(tailles).toContainText("Robe S");
     await infos.click();
     await expect(page.getByText("12 rue de la Paix")).toBeVisible();
-    await expect(page.getByLabel("Année")).toHaveValue("1996");
+    await expect(page.getByLabel(/^Anniversaire/)).toHaveValue("17 / 04");
 
     await page.getByRole("tab", { name: /Préférences et données/ }).click();
     await page.getByRole("switch", { name: "Le Cercle Awrea" }).check();
@@ -88,7 +92,7 @@ test.describe("Compte client", () => {
     const [dl] = await Promise.all([page.waitForEvent("download"), page.getByRole("link", { name: "Télécharger mes données" }).click()]);
     const data = JSON.parse(fs.readFileSync((await dl.path())!, "utf8"));
     expect(data.profile.email).toBe(email);
-    expect(data.profile.birthday).toBe("1996-04-17");
+    expect(data.profile.birthday).toBe("17 avril");
     expect(data.profile.sizes.robe).toBe("S");
     expect(data.profile.termsVersion).toBeTruthy();
     expect(data.addresses).toHaveLength(1);

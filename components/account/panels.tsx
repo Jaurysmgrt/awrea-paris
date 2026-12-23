@@ -23,9 +23,11 @@ import { deplier, replier } from "@/lib/deploi";
 import { delaiText, fill, type CatalogueTexts } from "@/lib/commerce/texts";
 import { tailleDuCertificat, tailleEtCouleur } from "@/lib/commerce/couleurs";
 import type { Order } from "@/lib/commerce/types";
+import { completerSaisie, isoAnniversaire, lireAnniversaire, lireSaisie, texteAnniversaire } from "@/lib/customers/anniversaire";
 import type { OrderTimeline } from "@/lib/customers/order-timeline";
 import type { Address, CustomerProfile, Sizes } from "@/lib/customers/types";
 import type { PublicCertificate } from "@/lib/certificates";
+import { ChampAnniversaire } from "./ChampAnniversaire";
 
 type CertificatTexts = typeof import("@/content/site/fr/certificat.json");
 
@@ -134,12 +136,10 @@ function Certificats({ certificates }: { certificates: PublicCertificate[] }) {
       <ul className="certificates">
         {certificates.map((c) => (
           <li key={c.serial} className="certificates__item">
-            <div className="stack-s">
-              <h4 className="t-body">{c.productTitle}</h4>
-              <p className="t-note">
-                {[c.creation ? fill(tc.creation, { numero: c.creation }) : null, c.size ? t.orders.size(tailleDuCertificat(c.size, catalogue.couleurs)) : null, formatDate(c.madeOn, locale)].filter(Boolean).join(" · ")}
-              </p>
-            </div>
+            <h4 className="t-body">{c.productTitle}</h4>
+            <p className="t-note certificates__note">
+              {[c.creation ? fill(tc.creation, { numero: c.creation }) : null, c.size ? t.orders.size(tailleDuCertificat(c.size, catalogue.couleurs)) : null, formatDate(c.madeOn, locale)].filter(Boolean).join(" · ")}
+            </p>
             <p className="t-label certificates__serial">{c.serial}</p>
             <Link href={`/certificat/${c.serial}`} className="link">
               {t.certificates.open}
@@ -162,48 +162,32 @@ export function InfosPanel({ profile, onSaved, addresses, onAddresses }: { profi
   );
 }
 
-const MOIS = Array.from({ length: 12 }, (_, i) => new Date(Date.UTC(2024, i, 1)).toLocaleDateString("fr-FR", { month: "long", timeZone: "UTC" }));
-const JOURS = Array.from({ length: 31 }, (_, i) => String(i + 1).padStart(2, "0"));
-/** Le compte est réservé aux personnes d'au moins quinze ans (conditions générales d'utilisation). */
-const anneesDe = (choisie?: string) => {
-  const derniere = new Date().getFullYear() - 15;
-  const annees = Array.from({ length: 90 }, (_, i) => String(derniere - i));
-  return choisie && !annees.includes(choisie) ? [choisie, ...annees] : annees;
-};
-
 function Coordonnees({ profile, onSaved }: { profile: CustomerProfile; onSaved: (p: CustomerProfile) => void }) {
   const [reponse, setReponse] = useState<Reponse>(null);
-  const [date, setDate] = useState<string | null>(null);
-  const [annee, mois, jour] = (profile.birthday ?? "").split("-");
-  const listes = [
-    { nom: "jour", label: t.profile.jour, auto: "bday-day", valeur: jour, options: JOURS.map((j) => [j, String(Number(j))]) },
-    { nom: "mois", label: t.profile.mois, auto: "bday-month", valeur: mois, options: MOIS.map((m, i) => [String(i + 1).padStart(2, "0"), m]) },
-    { nom: "annee", label: t.profile.annee, auto: "bday-year", valeur: annee, options: anneesDe(annee).map((a) => [a, a]) },
-  ];
+  const [maintenant] = useState(() => new Date());
+  const [anniversaire, setAnniversaire] = useState(() => texteAnniversaire(lireAnniversaire(profile.birthday)));
+  const [erreurDate, setErreurDate] = useState<string | null>(null);
 
   return (
     <form
       className="stack-m"
       noValidate
-      onChange={() => {
-        setReponse(null);
-        setDate(null);
-      }}
+      onChange={() => setReponse(null)}
       onSubmit={async (e) => {
         e.preventDefault();
         const form = e.currentTarget;
         const f = new FormData(form);
         const lu = (k: string) => String(f.get(k) ?? "").trim();
-        const [j, m, a] = [lu("jour"), lu("mois"), lu("annee")];
-        const remplis = [j, m, a].filter(Boolean).length;
-        const existe = remplis === 3 && new Date(Date.UTC(Number(a), Number(m) - 1, Number(j))).getUTCDate() === Number(j);
-        if (remplis && !existe) {
+        const saisie = completerSaisie(anniversaire, maintenant);
+        const date = lireSaisie(saisie, maintenant);
+        setAnniversaire(saisie);
+        if (date.etat !== "vide" && date.etat !== "bon") {
           setReponse(null);
-          setDate(remplis < 3 ? t.profile.birthdayErreur : t.profile.birthdayInexistante);
-          form.querySelector<HTMLSelectElement>(!j || remplis === 3 ? "#pf-jour" : !m ? "#pf-mois" : "#pf-annee")?.focus();
+          setErreurDate(t.profile.birthdayErreurs[date.etat]);
+          form.querySelector<HTMLInputElement>("#pf-anniversaire")?.focus();
           return;
         }
-        const r = await enregistrerProfil({ firstName: lu("firstName") || null, lastName: lu("lastName") || null, phone: lu("phone") || null, birthday: remplis ? `${a}-${m}-${j}` : null });
+        const r = await enregistrerProfil({ firstName: lu("firstName") || null, lastName: lu("lastName") || null, phone: lu("phone") || null, birthday: date.etat === "bon" ? isoAnniversaire(date.date) : null });
         setReponse({ ok: r.ok, texte: r.ok ? t.profile.saved : (r.data.error ?? t.profile.erreur) });
         if (r.ok) onSaved(r.data.profile);
       }}
@@ -229,40 +213,17 @@ function Coordonnees({ profile, onSaved }: { profile: CustomerProfile; onSaved: 
         </label>
         <input id="pf-phone" name="phone" className="field__input" type="tel" autoComplete="tel" defaultValue={profile.phone ?? ""} />
       </div>
-      {/* trois listes plutôt que le calendrier du navigateur : une année de naissance s'y trouve en deux gestes */}
-      <fieldset className="field anniversaire" aria-describedby="pf-date-aide">
-        <legend className="field__label">{t.profile.birthday}</legend>
-        <div className="anniversaire__listes">
-          {listes.map((l) => (
-            <select
-              key={l.nom}
-              id={`pf-${l.nom}`}
-              name={l.nom}
-              className="field__input"
-              aria-label={l.label}
-              autoComplete={l.auto}
-              defaultValue={l.valeur ?? ""}
-              aria-invalid={date ? true : undefined}
-              aria-describedby={date ? "pf-date-erreur" : undefined}
-            >
-              <option value="">{l.label}</option>
-              {l.options.map(([valeur, nom]) => (
-                <option key={valeur} value={valeur}>
-                  {nom}
-                </option>
-              ))}
-            </select>
-          ))}
-        </div>
-        {date ? (
-          <p id="pf-date-erreur" className="field__error" role="alert">
-            {date}
-          </p>
-        ) : null}
-        <p id="pf-date-aide" className="field__hint">
-          {t.profile.birthdayHint}
-        </p>
-      </fieldset>
+      <ChampAnniversaire
+        id="pf-anniversaire"
+        texte={anniversaire}
+        erreur={erreurDate}
+        maintenant={maintenant}
+        onTexte={(texte) => {
+          setAnniversaire(texte);
+          // une date impossible se dit dès qu'elle est entière ; le reste attend l'enregistrement
+          setErreurDate(lireSaisie(texte, maintenant).etat === "inexistant" ? t.profile.birthdayErreurs.inexistant : null);
+        }}
+      />
       <div className="account__actions">
         <button type="submit" className="btn">
           {t.profile.save}

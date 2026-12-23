@@ -13,13 +13,13 @@ export function UnsubscribeButton({ token, t }: { token: string; t: Texts }) {
   const [state, setState] = useState<"idle" | "busy" | "done" | "error">("idle");
   if (state === "done")
     return (
-      <div className="stack" role="status">
+      <div className="stack t-center" role="status">
         <h2 className="t-h3">{t.fait.titre}</h2>
         <p className="t-body">{t.fait.texte}</p>
       </div>
     );
   return (
-    <div className="stack">
+    <div className="stack t-center">
       <div>
         <button
           type="button"

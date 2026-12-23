@@ -1306,15 +1306,16 @@
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 0 var(--spacing-l);
+    gap: 0 var(--spacing-m);
   }
+  /* en petits titres sur téléphone : les deux tiennent sur une ligne et se lisent comme un choix */
   .account-login__mode {
     min-height: var(--spacing-touch);
     font-family: var(--font-display);
-    font-style: var(--font-style-title);
-    font-weight: var(--font-weight-title);
-    font-size: var(--text-step-2);
-    line-height: var(--lh-step-2);
+    font-style: var(--font-style-display);
+    font-weight: var(--font-weight-regular);
+    font-size: var(--text-step-1);
+    line-height: var(--lh-step-1);
     color: var(--fg-estompe);
     cursor: pointer;
     transition: color var(--dur-vif) var(--ease);
@@ -1325,6 +1326,18 @@
   @media (hover: hover) {
     .account-login__mode:hover {
       color: var(--fg);
+    }
+  }
+  @media (min-width: 48rem) {
+    .account-login__choix {
+      column-gap: var(--spacing-l);
+    }
+    .account-login__mode {
+      font-family: var(--font-display);
+      font-style: var(--font-style-title);
+      font-weight: var(--font-weight-title);
+      font-size: var(--text-step-2);
+      line-height: var(--lh-step-2);
     }
   }
   /* le code reçu par e-mail, au milieu comme le texte qui l'annonce */
@@ -1421,12 +1434,27 @@
     }
   }
 
-  /* date d'anniversaire en trois listes : le mois, écrit en toutes lettres, est le plus large */
-  .anniversaire__listes {
-    display: grid;
-    grid-template-columns: minmax(0, 3fr) minmax(0, 5fr) minmax(0, 4fr);
-    gap: var(--spacing-s);
-    align-items: start;
+  /* anniversaire (ChampAnniversaire) : le jour s'écrit en toutes lettres au bout de la ligne, en fondu,
+     dès que les quatre chiffres sont là */
+  .anniversaire {
+    position: relative;
+  }
+  .anniversaire__jour {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 0;
+    display: flex;
+    align-items: center;
+    font-family: var(--font-display);
+    font-style: var(--font-style-display);
+    font-size: var(--text-step-1);
+    line-height: var(--lh-step-1);
+    pointer-events: none;
+    opacity: 0;
+  }
+  .anniversaire__jour[data-la] {
+    opacity: 1;
+    transition: opacity var(--dur) var(--ease);
   }
 
   .addresses {
@@ -1481,17 +1509,21 @@
   }
   .certificates__item {
     display: grid;
-    gap: var(--spacing-xs) var(--spacing-m);
+    gap: var(--spacing-3xs) var(--spacing-m);
     align-items: baseline;
-    padding-block: var(--spacing-m);
+    padding-block: var(--spacing-s);
   }
   .certificates__serial {
     color: var(--accent);
     letter-spacing: var(--tracking-label-wide, 0.2em);
   }
   @media (min-width: 48rem) {
+    /* la pièce, son numéro et le lien sur une ligne ; sa création dessous, sur toute la largeur */
     .certificates__item {
       grid-template-columns: minmax(0, 1fr) auto auto;
+    }
+    .certificates__note {
+      grid-area: 2 / 1 / auto / -1;
     }
   }
 

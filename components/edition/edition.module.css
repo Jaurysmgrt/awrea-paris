@@ -80,8 +80,7 @@
 .btnQuiet {
   border-color: transparent;
   background: transparent;
-  text-decoration: underline;
-  text-underline-offset: var(--spacing-3xs);
+  font-weight: var(--font-weight-lien);
 }
 .btn:disabled,
 .btnSolid:disabled,
@@ -187,8 +186,7 @@
 }
 .notice {
   flex-basis: 100%;
-  padding-top: var(--spacing-2xs);
-  border-top: var(--border-width-hair) solid var(--ed-line);
+  padding-top: var(--spacing-3xs);
 }
 
 .more {
@@ -213,7 +211,6 @@
 .menu a {
   justify-content: flex-start;
   border: 0;
-  border-bottom: var(--border-width-hair) solid var(--ed-line);
 }
 
 /* ------------------------------------------------------------ panneau d'un texte */
@@ -286,7 +283,6 @@
   display: grid;
   gap: var(--spacing-3xs);
   padding-block: var(--spacing-2xs);
-  border-block: var(--border-width-hair) solid var(--ed-line);
 }
 .issue {
   padding-left: var(--spacing-2xs);
@@ -360,7 +356,6 @@
   margin: 0;
   padding: 0;
   list-style: none;
-  border-top: var(--border-width-hair) solid var(--ed-line);
 }
 .version {
   display: flex;
@@ -368,7 +363,6 @@
   justify-content: space-between;
   gap: var(--spacing-xs);
   padding-block: var(--spacing-2xs);
-  border-bottom: var(--border-width-hair) solid var(--ed-line);
 }
 .versionDate {
   font-weight: var(--font-weight-regular);
@@ -494,7 +488,6 @@
   margin: 0;
   padding: 0;
   list-style: none;
-  border-top: var(--border-width-hair) solid var(--ed-line);
 }
 .photoItem {
   display: grid;
@@ -502,7 +495,6 @@
   align-items: start;
   gap: var(--spacing-xs);
   padding-block: var(--spacing-2xs);
-  border-bottom: var(--border-width-hair) solid var(--ed-line);
 }
 .photoThumb {
   position: relative;

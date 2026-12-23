@@ -17,7 +17,8 @@ import type { LeadTime, Order, OrderStageDates, OrderStatus, Size } from "@/lib/
 import type { Teinte } from "@/lib/commerce/couleurs";
 import { segmentOf } from "./segments";
 import type { Address, BrowsingEvent, CustomerProfile, CustomerSession, CustomerStats, ProfilePatch, Sizes } from "./types";
-import type { CompteSource } from "@/lib/crm/regles";
+import type { CompteSource, Lieu } from "@/lib/crm/regles";
+import { anniversaireEnMots, lireAnniversaire } from "./anniversaire";
 
 export * from "./types";
 export { segmentOf, segmentLabel } from "./segments";
@@ -425,6 +426,9 @@ export async function saveCartSnapshot(s: CustomerSession, lines: { handle: stri
 }
 
 // ------------------------------------------------------------------ RGPD : export et suppression
+/** Dans un fichier remis à la cliente, son anniversaire s'écrit en toutes lettres (sans année, la base en garde une de convention). */
+const profilLisible = (p: CustomerProfile | null) => p && { ...p, birthday: anniversaireEnMots(lireAnniversaire(p.birthday)) || null };
+
 export async function exportData(s: CustomerSession) {
   const [profile, addresses, orders, wishlist, browsing, reviews] = await Promise.all([
     getProfile(s),
@@ -437,7 +441,7 @@ export async function exportData(s: CustomerSession) {
   return {
     exportedAt: new Date().toISOString(),
     controller: "Awrea Paris",
-    profile,
+    profile: profilLisible(profile),
     addresses,
     orders,
     wishlist,
@@ -486,6 +490,45 @@ export async function profilPourAtelier(id: string): Promise<CustomerProfile | n
   return kv.get<CustomerProfile>(demoKey(id));
 }
 
+type Lecture<T> = { data: T | null; error: { message: string } | null };
+/** Une lecture de l'Atelier qui échoue remonte : jamais une réponse vide prise pour une absence. */
+function lire<T>(r: Lecture<T>, quoi: string): T {
+  if (r.error) throw new Error(`Base clientes (${quoi}) : ${r.error.message}`);
+  return (r.data ?? []) as T;
+}
+
+/** Atelier : les adresses d'un compte (celle par défaut d'abord) et les pièces qu'il garde en envie. */
+export async function adressesEtEnvies(id: string): Promise<{ addresses: Address[]; wishlist: string[] }> {
+  if (isSupabaseConfigured) {
+    const admin = supabaseAdmin();
+    const [a, w] = await Promise.all([
+      admin.from("addresses").select("*").eq("customer_id", id).order("is_default", { ascending: false }).order("created_at"),
+      admin.from("wishlist_items").select("product_handle").eq("customer_id", id).order("added_at", { ascending: false }),
+    ]);
+    return { addresses: lire(a as Lecture<AddressRow[]>, "adresses").map(addressFromRow), wishlist: lire(w as Lecture<{ product_handle: string }[]>, "envies").map((r) => r.product_handle) };
+  }
+  const [addresses, wishlist] = await Promise.all([kv.get<Address[]>(demoKey(id, "addr")), kv.get<string[]>(demoKey(id, "wish"))]);
+  return { addresses: [...(addresses ?? [])].sort((x, y) => Number(y.isDefault) - Number(x.isDefault)), wishlist: wishlist ?? [] };
+}
+
+/**
+ * Atelier › Clientes : la ville de chaque compte (son adresse par défaut, sinon la première gardée).
+ * À part de comptesPourCRM : les envois d'e-mails n'en ont pas besoin et n'en dépendent donc pas.
+ */
+export async function lieuxDesComptes(): Promise<Record<string, Lieu>> {
+  const lieux: Record<string, Lieu> = {};
+  const noter = (id: string, a: Pick<Address, "city" | "postalCode" | "country">) => {
+    lieux[id] ??= { ville: a.city, codePostal: a.postalCode, pays: a.country };
+  };
+  if (isSupabaseConfigured) {
+    const r = await supabaseAdmin().from("addresses").select("customer_id, city, postal_code, country").order("is_default", { ascending: false }).order("created_at").limit(20_000);
+    for (const a of lire(r as Lecture<{ customer_id: string; city: string; postal_code: string; country: string }[]>, "adresses")) noter(a.customer_id, { city: a.city, postalCode: a.postal_code, country: a.country });
+    return lieux;
+  }
+  for (const id of (await kv.get<string[]>("customers:index")) ?? []) for (const a of (await adressesEtEnvies(id)).addresses) noter(id, a);
+  return lieux;
+}
+
 /**
  * Atelier : les données d'une cliente à lui remettre quand elle les demande (droit d'accès) :
  * profil, adresses, envies, navigation, inscriptions aux avant-premières, avis, toutes ses
@@ -497,42 +540,30 @@ export async function exportPourAtelier(c: { id: string; email: string }, notes:
   // comparaison sans casse, mais exacte : « _ » et « % » d'une adresse ne sont pas des jokers
   const motif = email.replace(/[\\%_]/g, (m) => `\\${m}`);
   const profile = await profilPourAtelier(c.id);
-  let addresses: Address[] = [];
-  let wishlist: string[] = [];
+  // sans compte (commande ou lettre seulement), son identifiant n'existe pas dans la base : rien à y chercher
+  const { addresses, wishlist } = profile ? await adressesEtEnvies(c.id) : { addresses: [], wishlist: [] };
   let browsing: BrowsingEvent[] = [];
   let drops: { drop: string; at: string }[] = [];
   let orders: unknown[];
   if (isSupabaseConfigured) {
     const admin = supabaseAdmin();
-    const lire = <T,>(r: { data: T | null; error: { message: string } | null }, quoi: string): T => {
-      if (r.error) throw new Error(`Base clientes (${quoi}) : ${r.error.message}`);
-      return (r.data ?? []) as T;
-    };
-    const [a, w, b, d, o] = await Promise.all([
-      admin.from("addresses").select("*").eq("customer_id", c.id),
-      admin.from("wishlist_items").select("product_handle").eq("customer_id", c.id),
-      admin.from("browsing_events").select("kind, product_handle, collection_handle, created_at").eq("customer_id", c.id).order("created_at", { ascending: false }),
+    const [b, d, o] = await Promise.all([
+      profile ? admin.from("browsing_events").select("kind, product_handle, collection_handle, created_at").eq("customer_id", c.id).order("created_at", { ascending: false }) : { data: [], error: null },
       admin.from("drop_signups").select("drop_slug, created_at").ilike("email", motif),
       admin.from("orders").select("*").ilike("email", motif).order("placed_at", { ascending: false }),
     ]);
-    addresses = lire(a as { data: AddressRow[] | null; error: { message: string } | null }, "adresses").map(addressFromRow);
-    wishlist = lire(w as { data: { product_handle: string }[] | null; error: { message: string } | null }, "envies").map((r) => r.product_handle);
-    browsing = lire(b as { data: { kind: BrowsingEvent["kind"]; product_handle: string | null; collection_handle: string | null; created_at: string }[] | null; error: { message: string } | null }, "navigation").map((r) => ({ kind: r.kind, handle: r.product_handle, collection: r.collection_handle, at: r.created_at }));
-    drops = lire(d as { data: { drop_slug: string; created_at: string }[] | null; error: { message: string } | null }, "avant-premières").map((r) => ({ drop: r.drop_slug, at: r.created_at }));
-    orders = lire(o as { data: unknown[] | null; error: { message: string } | null }, "commandes");
+    browsing = lire(b as Lecture<{ kind: BrowsingEvent["kind"]; product_handle: string | null; collection_handle: string | null; created_at: string }[]>, "navigation").map((r) => ({ kind: r.kind, handle: r.product_handle, collection: r.collection_handle, at: r.created_at }));
+    drops = lire(d as Lecture<{ drop_slug: string; created_at: string }[]>, "avant-premières").map((r) => ({ drop: r.drop_slug, at: r.created_at }));
+    orders = lire(o as Lecture<unknown[]>, "commandes");
   } else {
-    if (profile) {
-      addresses = (await kv.get<Address[]>(demoKey(c.id, "addr"))) ?? [];
-      wishlist = (await kv.get<string[]>(demoKey(c.id, "wish"))) ?? [];
-      browsing = await kv.list<BrowsingEvent>(demoKey(c.id, "seen"), SEEN_CAP);
-    }
+    if (profile) browsing = await kv.list<BrowsingEvent>(demoKey(c.id, "seen"), SEEN_CAP);
     orders = (await getOrders()).filter((o) => o.email.trim().toLowerCase() === email);
   }
   return {
     exportedAt: new Date().toISOString(),
     controller: "Awrea Paris",
     email: c.email,
-    profile,
+    profile: profilLisible(profile),
     addresses,
     wishlist,
     browsing,
@@ -626,13 +657,13 @@ export async function listCustomerStats(): Promise<CustomerStats[]> {
 export const customersMode = isSupabaseConfigured ? "supabase" : "demo";
 
 // ------------------------------------------------------------------ CRM (lib/crm) : comptes et case « lettres »
-type LigneCompteCRM = { id: string; email: string | null; first_name: string | null; last_name: string | null; phone: string | null; created_at: string; cercle_member: boolean; marketing_email: boolean; marketing_email_at: string | null };
-const COLONNES_CRM = "id, email, first_name, last_name, phone, created_at, cercle_member, marketing_email, marketing_email_at";
+type LigneCompteCRM = { id: string; email: string | null; first_name: string | null; last_name: string | null; phone: string | null; birthday: string | null; created_at: string; cercle_member: boolean; marketing_email: boolean; marketing_email_at: string | null };
+const COLONNES_CRM = "id, email, first_name, last_name, phone, birthday, created_at, cercle_member, marketing_email, marketing_email_at";
 
 const compteCRM = (r: LigneCompteCRM): CompteSource | null =>
-  r.email ? { id: r.id, email: r.email, prenom: r.first_name, nom: r.last_name, telephone: r.phone, creeLe: r.created_at, cercle: r.cercle_member, lettre: r.marketing_email, lettreLe: r.marketing_email_at } : null;
+  r.email ? { id: r.id, email: r.email, prenom: r.first_name, nom: r.last_name, telephone: r.phone, anniversaire: r.birthday, creeLe: r.created_at, cercle: r.cercle_member, lettre: r.marketing_email, lettreLe: r.marketing_email_at } : null;
 
-const compteDemoCRM = (p: CustomerProfile): CompteSource => ({ id: p.id, email: p.email, prenom: p.firstName, nom: p.lastName, telephone: p.phone, creeLe: p.createdAt, cercle: p.cercleMember, lettre: p.marketingEmail, lettreLe: null });
+const compteDemoCRM = (p: CustomerProfile): CompteSource => ({ id: p.id, email: p.email, prenom: p.firstName, nom: p.lastName, telephone: p.phone, anniversaire: p.birthday, creeLe: p.createdAt, cercle: p.cercleMember, lettre: p.marketingEmail, lettreLe: null });
 
 /** comparaison sans casse mais exacte : « _ » et « % » d'une adresse ne sont pas des jokers */
 const motifEmail = (email: string) => email.trim().toLowerCase().replace(/[\\%_]/g, (m) => `\\${m}`);
