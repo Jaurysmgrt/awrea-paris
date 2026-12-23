@@ -2,7 +2,8 @@
 import { useCallback, useEffect, useState } from "react";
 import { useAtelier } from "./AtelierContext";
 import { EVENEMENT_INVITE } from "./AppAtelier";
-import { abonnementIci, abonnerIci, appelAtelier, useEnvironnement, type Environnement } from "./notifications";
+import { GestesNotifications } from "./GestesNotifications";
+import { abonnementIci, abonnerIci, appelAtelier, RefusAppareil, useEnvironnement, type Environnement } from "./notifications";
 
 /**
  * Page « Application » de l'Atelier : installer l'application sur cet appareil, y recevoir les
@@ -102,6 +103,7 @@ export function ApplicationAtelier() {
   const [ici, setIci] = useState<string | null | undefined>(undefined);
   const [message, setMessage] = useState<{ texte: string; erreur?: boolean } | null>(null);
   const [occupe, setOccupe] = useState(false);
+  const [refus, setRefus] = useState(false);
   const route = atelier.api("/application/appareils");
 
   const charger = useCallback(async () => {
@@ -131,7 +133,8 @@ export function ApplicationAtelier() {
       const texte = await fn();
       if (texte) setMessage({ texte });
     } catch (e) {
-      setMessage({ texte: e instanceof Error ? e.message : "La demande n’a pas abouti. Réessayez.", erreur: true });
+      setRefus(e instanceof RefusAppareil);
+      if (!(e instanceof RefusAppareil)) setMessage({ texte: e instanceof Error ? e.message : "La demande n’a pas abouti. Réessayez.", erreur: true });
     } finally {
       setOccupe(false);
     }
@@ -181,8 +184,16 @@ export function ApplicationAtelier() {
       ) : (
         <p className="t-body">Ce navigateur ne reçoit pas les notifications. Ouvrez l’Atelier dans Safari, Chrome, Edge ou Firefox, à jour.</p>
       );
-    if (env.permission === "denied" && !moi)
-      return <p className="t-body">Les notifications sont refusées pour l’Atelier sur cet appareil. Autorisez-les dans les réglages du téléphone ou du navigateur, puis rechargez cette page.</p>;
+    if ((refus || env.permission === "denied") && !moi)
+      return (
+        <div className="stack-s">
+          <p className="t-body">Cet appareil bloque les notifications de l’Atelier. Pour les autoriser :</p>
+          <GestesNotifications plateforme={env.plateforme} installee={env.installee} />
+          <button type="button" className="btn" onClick={activer} disabled={occupe}>
+            Réessayer
+          </button>
+        </div>
+      );
     if (!moi)
       return (
         <div className="stack-s">

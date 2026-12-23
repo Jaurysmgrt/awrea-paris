@@ -470,66 +470,75 @@
     stroke-linecap: round;
   }
 
-  /* ===================================================== 8. ENVELOPPE */
+  /* ===================================================== 8. ENVELOPPE
+     Trois pans de dentelle (rabat, dos, devant) et la carte. Le cadre va de la pointe du rabat ouvert au
+     bas de l'enveloppe ; les images débordent de 70/1200 de chaque côté, la place des cils. Au repos, la
+     carte est posée devant l'enveloppe ouverte ; l'animation, jouée une fois, y mène. */
   .envelope {
-    --envelope-w: min(100%, var(--container-panel));
-    /* le rabat ouvert et la lettre montent au-dessus de l'enveloppe : leur place est gardée, sinon ils
-       passent sur le menu (22/12) ; 46 % de la hauteur de l'enveloppe, comme le rabat */
-    --envelope-ouverture: calc(var(--envelope-w) * 0.414);
-    width: var(--envelope-w);
-    margin: var(--envelope-ouverture) auto var(--spacing-l);
+    --envelope-duree: calc(var(--dur) * 5);
+    --envelope-attente: calc(var(--dur) * 0.75);
+    position: relative;
+    width: min(100%, var(--container-panel));
+    aspect-ratio: 1200 / 1580;
+    margin-inline: auto;
+    container-type: inline-size;
     perspective: calc(var(--container-panel) * 3);
   }
-  .envelope__body {
-    position: relative;
-    aspect-ratio: 10 / 9;
-  }
-  @media (min-width: 48rem) {
-    .envelope {
-      --envelope-ouverture: calc(var(--envelope-w) * 0.307);
-    }
-    .envelope__body {
-      aspect-ratio: 3 / 2;
-    }
-  }
-  .envelope__back,
-  .envelope__front,
-  .envelope__flap {
+  .envelope__dentelle {
     position: absolute;
-    inset: 0;
+    left: -5.833%;
+    width: 111.667%;
+    max-width: none;
+    height: auto;
+    pointer-events: none;
   }
-  /* l'enveloppe en noir et blanc (21/12) : papier blanc, arêtes au fil noir */
-  .envelope__back {
-    background: var(--color-ivory);
-    border: var(--border-width-hair) solid var(--color-ink);
+  .envelope__rabat {
+    top: -4%;
     z-index: 0;
+    transform-origin: 50% 90%;
+    animation: envelope-rabat var(--envelope-duree) var(--envelope-attente) both;
+  }
+  .envelope__dos {
+    top: 31.013%;
+    z-index: 1;
+  }
+  .envelope__devant {
+    top: 31.013%;
+    z-index: 3;
+  }
+  .envelope__ombre {
+    position: absolute;
+    inset: 36% 1% 1%;
+    z-index: 0;
+    box-shadow: 0 var(--spacing-xs) var(--spacing-m) color-mix(in oklab, var(--color-ink) 22%, transparent);
   }
   .envelope__letter {
     position: absolute;
-    left: 5%;
-    right: 5%;
-    top: 4%;
-    height: 92%;
-    z-index: 1;
+    left: 15%;
+    right: 15%;
+    top: 67%;
+    min-height: 40%;
+    translate: 0 -50%;
+    z-index: 5;
     display: grid;
     align-content: center;
     justify-items: center;
-    gap: var(--spacing-2xs);
+    gap: var(--spacing-xs);
     padding: var(--spacing-s);
     text-align: center;
-    background-color: var(--color-ivory);
-    background-image: url("/media/texture/paper.webp");
-    background-size: var(--size-paper-tile);
-    border: var(--border-width-hair) solid color-mix(in oklab, var(--color-ink) 14%, transparent);
+    background: var(--color-ivory);
     color: var(--color-ink);
-    will-change: transform;
+    box-shadow: 0 var(--spacing-2xs) var(--spacing-m) color-mix(in oklab, var(--color-ink) 34%, transparent);
+    animation: envelope-carte var(--envelope-duree) var(--envelope-attente) both;
   }
   .envelope__greeting {
     font-family: var(--font-display);
-    font-style: var(--font-style-display);
-    font-size: var(--text-step-2);
-    line-height: var(--lh-step-2);
+    font-style: normal;
+    font-weight: var(--font-weight-display);
+    font-size: calc(var(--text-step-2) * 1.25);
+    line-height: calc(var(--lh-step-2) * 1.25);
     text-align: center;
+    text-wrap: balance;
   }
   .envelope__note {
     font-family: var(--font-body);
@@ -537,83 +546,32 @@
     font-size: var(--text-step--1);
     line-height: var(--leading-note);
     text-align: center;
+    text-wrap: balance;
     hyphens: manual;
-    max-width: 30ch;
-  }
-  .envelope__ref {
-    font-family: var(--font-body);
-    font-style: normal;
-    font-weight: var(--font-weight-regular);
-    font-size: var(--text-step--2);
-    letter-spacing: var(--tracking-label);
-    text-transform: uppercase;
-    text-align: center;
   }
   .envelope__sign {
     font-family: var(--font-display);
     font-style: var(--font-style-display);
     font-size: var(--text-step-1);
-    color: var(--color-ink);
+    line-height: var(--lh-step-1);
     text-align: center;
   }
-  .envelope__front {
-    z-index: 2;
-    background: var(--color-ivory);
-    border: var(--border-width-hair) solid var(--color-ink);
-    clip-path: polygon(0 0, 50% 52%, 100% 0, 100% 100%, 0 100%);
+  .envelope__letter > * {
+    animation: envelope-mot var(--envelope-duree) var(--envelope-attente) both;
   }
-  .envelope__lines {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    fill: none;
-    stroke: var(--color-ink);
-    stroke-width: 1;
+  /* mode Nuit : la dentelle passe au blanc, la carte au noir */
+  html[data-mode="dark"] .envelope__dentelle {
+    filter: invert(1);
   }
-  .envelope__flap {
-    z-index: 3;
-    width: 100%;
-    height: 46%;
-    overflow: visible;
-    fill: var(--color-ivory);
-    stroke: var(--color-ink);
-    stroke-width: 1;
-    stroke-linejoin: round;
-    transform-origin: 50% 0;
-    backface-visibility: visible;
+  html[data-mode="dark"] .envelope__letter {
+    background: var(--color-ink);
+    color: var(--color-ivory);
   }
-  .envelope__seal {
-    position: absolute;
-    z-index: 4;
-    left: 50%;
-    top: 56%;
-    width: var(--spacing-xl);
-    height: var(--spacing-xl);
-    margin: calc(var(--spacing-xl) / -2) 0 0 calc(var(--spacing-xl) / -2);
-    display: grid;
-    place-items: center;
-    border-radius: var(--radius-full);
-    background: var(--accent);
-    color: var(--color-ink);
-    outline: var(--border-width-hair) solid color-mix(in oklab, var(--color-ink) 35%, transparent);
-    outline-offset: calc(-1 * var(--spacing-3xs));
+  html[data-mode="dark"] .envelope__ombre {
+    display: none;
   }
-  .envelope__seal-logo {
-    width: 64%;
-    height: auto;
-  }
-  .envelope[data-state="open"] .envelope__seal {
-    opacity: 0;
-    visibility: hidden;
-  }
-  .envelope[data-state="open"] .envelope__flap {
-    transform: rotateX(180deg);
-    z-index: 0;
-  }
-  .envelope[data-state="open"] .envelope__letter {
-    transform: translateY(-26%) scale(1.06);
-    z-index: 5;
+  html[data-motion="reduce"] :is(.envelope__rabat, .envelope__letter, .envelope__letter > *) {
+    animation: none;
   }
 
   /* =============================================== ASSISTANTE CLIENTES */
@@ -961,4 +919,63 @@
 }
 html[data-motion="reduce"] .look__dot::after {
   animation: none;
+}
+
+/* l'enveloppe s'ouvre : le rabat se lève vers soi, passe derrière, puis la carte sort, passe devant et se pose */
+@keyframes envelope-rabat {
+  0% {
+    transform: rotateX(-180deg);
+    z-index: 4;
+    animation-timing-function: var(--ease);
+  }
+  26% {
+    transform: rotateX(0deg);
+    z-index: 4;
+  }
+  26.1%,
+  100% {
+    transform: rotateX(0deg);
+    z-index: 0;
+  }
+}
+@keyframes envelope-carte {
+  0%,
+  22% {
+    transform: translateY(0) scale(0.96);
+    box-shadow: none;
+    z-index: 2;
+    animation-timing-function: var(--ease);
+  }
+  60% {
+    transform: translateY(calc(-50% - 34cqi)) scale(0.96);
+    box-shadow: none;
+    z-index: 2;
+  }
+  60.1% {
+    transform: translateY(calc(-50% - 34cqi)) scale(0.96);
+    z-index: 5;
+    animation-timing-function: var(--ease);
+  }
+  100% {
+    transform: none;
+    z-index: 5;
+  }
+}
+/* les mots ne se lisent qu'une fois le rabat levé */
+@keyframes envelope-mot {
+  0%,
+  8% {
+    opacity: 0;
+  }
+  24%,
+  100% {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .envelope__rabat,
+  .envelope__letter,
+  .envelope__letter > * {
+    animation: none;
+  }
 }

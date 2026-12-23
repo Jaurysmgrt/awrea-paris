@@ -212,17 +212,18 @@
       "title": "Thank you | Awrea Paris",
       "description": "Your Awrea Paris order is confirmed."
     },
-    "salutation": "Thank you.",
-    "salutationPrenom": "Thank you, {prenom}.",
-    "mot": "Your piece is now in the hands of the atelier. It is being made for you, to order, and we will write to you at each step, until it leaves.",
+    "mot": "Your piece is now in the hands of the atelier.",
     "signature": "The Designer",
-    "reference": "Order {commande}",
+    "titrePiece": "Your piece",
+    "titrePieces": "Your pieces",
+    "titreSuite": "The next steps",
     "titre": "Thank you for your order",
     "titrePrenom": "Thank you, {prenom}",
-    "texte": "Your order is confirmed. A summary email has just been sent to you.",
-    "texteCommande": "Your order {commande} is confirmed. A summary email has just been sent to {email}.",
-    "texteSansEmail": "Your order is confirmed.",
-    "texteCommandeSansEmail": "Your order {commande} is confirmed. Keep this number: with your email address, it lets you follow your piece at any time.",
+    "confirmee": "Your order is confirmed",
+    "confirmeeNumero": "Your order {commande} is confirmed",
+    "recapitulatif": "A summary email has just been sent to you.",
+    "recapitulatifA": "A summary email has just been sent to {email}.",
+    "numeroAGarder": "Keep this number: with your email address, it lets you follow your piece at any time.",
     "taille": "Size {taille}",
     "livraison": "Delivery · {mode}",
     "offerte": "Complimentary",
@@ -235,7 +236,7 @@
     "suivre": "Track my order",
     "facture": "Download the invoice",
     "continuer": "Continue browsing",
-    "echec": "The payment for this order did not go through: nothing was charged.",
+    "reprendre": "Return to payment",
     "attente": {
       "salutation": "Your payment is on its way.",
       "titre": "Your payment is being confirmed",
@@ -243,7 +244,7 @@
     },
     "nonAbouti": {
       "titre": "Your payment did not go through",
-      "texte": "Your order {commande} is not recorded as paid. Your pieces are waiting for you in your bag."
+      "texte": "Your order {commande} is not paid and nothing was charged. Your pieces are waiting for you in your bag."
     }
   }
 }

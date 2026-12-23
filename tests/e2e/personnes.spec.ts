@@ -53,7 +53,7 @@ test("ajouter un administrateur, son invitation à usage unique, ses droits, pui
 
   // la personne, sur son propre appareil : son code d'invitation à la place du mot de passe
   const ctx = await browser.newContext();
-  await ctx.addInitScript(() => localStorage.setItem("awrea-atelier-faceid", "1"));
+  await ctx.addInitScript(() => localStorage.setItem("awrea-atelier-faceid", String(Date.now())));
   const elle = await ctx.newPage();
   // le mot de passe d'installation ne lui ouvre rien
   await connexion(elle, email, "atelier-demo");

@@ -6,7 +6,7 @@
 import { useState, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
 import { browserSupportsWebAuthn, startAuthentication, startRegistration } from "@simplewebauthn/browser";
-import { GESTE_INCONNU, gesteDeLAppareil, type Geste } from "@/lib/auth/geste";
+import { ajoutImpossible, GESTE_INCONNU, gesteDeLAppareil, type Geste } from "@/lib/auth/geste";
 import { useAtelier } from "./AtelierContext";
 import { useConfirmation } from "./Confirmation";
 
@@ -97,7 +97,7 @@ export async function ajouterCetAppareil(api: (p: string) => string): Promise<st
       noterCleIci(true);
       return "Cet appareil ouvre déjà l’Atelier d’un geste.";
     }
-    return "L’ajout a été annulé.";
+    return ajoutImpossible(gesteDeLAppareil(navigator.userAgent));
   }
   const v = await post(api("/securite/passkey"), reponse);
   if (v.ok) noterCleIci(true);

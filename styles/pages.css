@@ -1668,17 +1668,84 @@
     line-height: var(--leading-line);
   }
 
-  /* ============================================================ CONFIRMATION */
+  /* ============================================================ CONFIRMATION
+     Refaite le 23/12 : l'enveloppe et son mot, le message et ses gestes ; la photo de la pièce à côté de la
+     commande et de ses étapes ; le numéro de création sur le noir. */
   .confirmation {
     padding-top: calc(var(--header-h) + var(--spacing-l));
     padding-bottom: var(--space-section);
     overflow: hidden;
   }
-  .confirmation__details {
-    margin-top: var(--spacing-xl);
+  .confirmation__accueil {
+    display: grid;
+    align-items: center;
+    gap: var(--spacing-l);
   }
-  .envelope + .confirmation__details {
-    margin-top: 0;
+  .confirmation__message {
+    display: grid;
+    justify-items: center;
+    gap: var(--spacing-s);
+    text-align: center;
+  }
+  .confirmation__message :is(h1, h2) {
+    text-align: center;
+  }
+  .confirmation__commande {
+    white-space: nowrap;
+  }
+  .confirmation__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-s) var(--spacing-m);
+    margin-top: var(--spacing-xs);
+  }
+  .confirmation__details {
+    display: grid;
+    gap: var(--space-block);
+    margin-top: calc(var(--space-section) * 2);
+  }
+  .confirmation__photos {
+    display: grid;
+    gap: var(--spacing-s);
+    align-content: start;
+  }
+  .confirmation__photos[data-nombre="2"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .confirmation__recap {
+    display: grid;
+    gap: var(--space-block);
+    align-content: center;
+  }
+  /* ordinateur : l'enveloppe puis la photo à gauche, les mots à droite, sur les mêmes colonnes */
+  @media (min-width: 64rem) {
+    .confirmation {
+      --confirmation-visuel: min(45%, calc(var(--container-panel) * 0.9));
+    }
+    .confirmation > .container {
+      max-width: var(--container-wide);
+    }
+    .confirmation__accueil:not(.confirmation__accueil--seul) {
+      grid-template-columns: var(--confirmation-visuel) minmax(0, 1fr);
+      column-gap: var(--spacing-xl);
+    }
+    .confirmation__accueil:not(.confirmation__accueil--seul) .confirmation__message {
+      justify-items: start;
+      text-align: left;
+    }
+    .confirmation__accueil:not(.confirmation__accueil--seul) .confirmation__message :is(h2, .t-body) {
+      text-align: left;
+      text-align-last: auto;
+    }
+    .confirmation__accueil:not(.confirmation__accueil--seul) .confirmation__actions {
+      justify-content: flex-start;
+    }
+    .confirmation__details[data-photo] {
+      grid-template-columns: var(--confirmation-visuel) minmax(0, 1fr);
+      column-gap: var(--spacing-xl);
+    }
   }
   .confirmation__line {
     display: grid;
@@ -1693,17 +1760,20 @@
     grid-column: 2;
     grid-row: 1;
   }
-  /* le numéro de création de chaque pièce, en titre, puis le lien de son certificat (14/12) */
+  .confirmation__certificates {
+    display: grid;
+    justify-items: center;
+    gap: var(--spacing-m);
+  }
+  .confirmation__creations {
+    display: grid;
+    gap: var(--spacing-l);
+  }
   .confirmation__creation {
     display: grid;
-    justify-items: start;
-    gap: var(--spacing-3xs);
-  }
-  .confirmation__actions {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
+    justify-items: center;
     gap: var(--spacing-s);
+    text-align: center;
   }
   /* ================================================= DANS L'ATELIER
      Un geste filmé accroché comme une photographie : grande marge, légende discrète,

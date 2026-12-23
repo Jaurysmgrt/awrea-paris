@@ -1,7 +1,8 @@
 /*
  * Frise des étapes d'une commande : un petit point par étape, plein quand l'étape est franchie ou
  * en cours, l'étape en cours à l'encre et les autres en gris taupe (sans filet depuis le 14/12).
- * Verticale sur téléphone (les libellés gardent leur largeur), en ligne dès 768 px. Couleurs du thème (--fg, --fg-soft, --line) : le mode Nuit suit seul. Aucune
+ * Verticale sur téléphone (les libellés gardent leur largeur), en ligne dès 768 px ; en colonne partout avec `data-colonne`
+ * (page après paiement, 23/12). Couleurs du thème (--fg, --fg-soft, --line) : le mode Nuit suit seul. Aucune
  * animation. Tokens seulement.
  */
 .stages {
@@ -63,23 +64,23 @@
 }
 
 @media (min-width: 48rem) {
-  .list {
+  .stages:not([data-colonne]) .list {
     /* chaque étape a la largeur de ses mots, et l'espace se partage également entre elles : « Commande
        reçue », la plus longue, ne touche plus « En confection » (22 et 23/12) */
     grid-template-columns: repeat(5, auto);
     column-gap: var(--spacing-s);
   }
-  .step {
+  .stages:not([data-colonne]) .step {
     grid-template-columns: minmax(0, 1fr);
     align-content: start;
     padding-block: var(--spacing-xs) 0;
   }
-  .mark {
+  .stages:not([data-colonne]) .mark {
     grid-row: auto;
     justify-self: start;
     margin-bottom: var(--spacing-2xs);
   }
-  .date {
+  .stages:not([data-colonne]) .date {
     grid-column: 1;
   }
 }

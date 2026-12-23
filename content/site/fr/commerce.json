@@ -212,17 +212,18 @@
       "title": "Merci | Awrea Paris",
       "description": "Votre commande Awrea Paris est confirmée."
     },
-    "salutation": "Merci.",
-    "salutationPrenom": "Merci, {prenom}.",
-    "mot": "Votre pièce est désormais entre les mains de l’atelier. Elle est créée pour vous, sur demande, et nous vous écrivons à chaque étape, jusqu’à son départ.",
+    "mot": "Votre pièce est désormais entre les mains de l’atelier.",
     "signature": "La Créatrice",
-    "reference": "Commande {commande}",
+    "titrePiece": "Votre pièce",
+    "titrePieces": "Vos pièces",
+    "titreSuite": "Les prochaines étapes",
     "titre": "Merci pour votre commande",
     "titrePrenom": "Merci, {prenom}",
-    "texte": "Votre commande est confirmée. Un e-mail récapitulatif vient de vous être envoyé.",
-    "texteCommande": "Votre commande {commande} est confirmée. Un e-mail récapitulatif vient de vous être envoyé à {email}.",
-    "texteSansEmail": "Votre commande est confirmée.",
-    "texteCommandeSansEmail": "Votre commande {commande} est confirmée. Gardez ce numéro : avec votre adresse e-mail, il ouvre le suivi de votre pièce à tout moment.",
+    "confirmee": "Votre commande est confirmée",
+    "confirmeeNumero": "Votre commande {commande} est confirmée",
+    "recapitulatif": "Un e-mail récapitulatif vient de vous être envoyé.",
+    "recapitulatifA": "Un e-mail récapitulatif vient de vous être envoyé à {email}.",
+    "numeroAGarder": "Gardez ce numéro : avec votre adresse e-mail, il ouvre le suivi de votre pièce à tout moment.",
     "taille": "Taille {taille}",
     "livraison": "Livraison · {mode}",
     "offerte": "Offerte",
@@ -235,7 +236,7 @@
     "suivre": "Suivre ma commande",
     "facture": "Télécharger la facture",
     "continuer": "Continuer la visite",
-    "echec": "Le paiement de cette commande n’a pas abouti : aucune somme n’a été prélevée.",
+    "reprendre": "Revenir au paiement",
     "attente": {
       "salutation": "Votre paiement est en cours.",
       "titre": "Votre paiement est en cours de confirmation",
@@ -243,7 +244,7 @@
     },
     "nonAbouti": {
       "titre": "Votre paiement n’a pas abouti",
-      "texte": "Votre commande {commande} n’est pas enregistrée comme payée. Vos pièces vous attendent dans votre panier."
+      "texte": "Votre commande {commande} n’est pas payée et aucune somme n’a été prélevée. Vos pièces vous attendent dans votre panier."
     }
   }
 }
