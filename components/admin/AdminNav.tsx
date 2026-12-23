@@ -22,7 +22,13 @@ import { deployer } from "@/lib/deploi";
  */
 type Entree = { href: string; label: string; icone?: NomIcone; compte?: string; sous?: Entree[] };
 const GROUPES: { titre?: string; liens: Entree[] }[] = [
-  { liens: [{ href: "/", label: "Vue d’ensemble", icone: "accueil" }] },
+  {
+    liens: [
+      { href: "/", label: "Vue d’ensemble", icone: "accueil" },
+      // tout en haut, visible sans faire défiler le menu (demande de la créatrice du 23/12)
+      { href: "/statistiques", label: "Statistiques", icone: "statistiques" },
+    ],
+  },
   {
     titre: "Ma boutique",
     liens: [
@@ -60,7 +66,6 @@ const GROUPES: { titre?: string; liens: Entree[] }[] = [
   {
     titre: "Mon activité",
     liens: [
-      { href: "/statistiques", label: "Statistiques", icone: "statistiques" },
       { href: "/rendez-vous", label: "Rendez-vous", icone: "rendezvous" },
       { href: "/messages", label: "Messages", icone: "messages", compte: "à traiter" },
       { href: "/rapports", label: "Rapports", icone: "rapports" },

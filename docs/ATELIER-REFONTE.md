@@ -73,7 +73,8 @@ simulation ; la boutique tourne en boutique réelle ou en démonstration (`lib/c
 - **Ma boutique** : Produits (Avant-premières, Certificats), Commandes (Retours, Factures),
   Clientes (Avis), Promotions.
 - **Mon site** : Pages, Contenus et visuels, Lettre et e-mails.
-- **Mon activité** : Statistiques, Rendez-vous, Messages.
+- **Statistiques** : juste sous la Vue d'ensemble depuis le 23/12.
+- **Mon activité** : Rendez-vous, Messages.
 - **Intelligence artificielle** : Mon assistant, À valider, Agents et journal.
 - **Paramètres** : Réglages.
 

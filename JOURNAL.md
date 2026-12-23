@@ -1524,7 +1524,7 @@ couverts par des tests (`tests/unit/rapprochement.test.ts`, règles du rapproche
     outil est branché, et le choix est redemandé ;
   - liste des cookies et politique de confidentialité mises au vrai ; politique « 2026-12 » : chaque cliente refait son
     choix une fois.
-- « Des stats avec des courbes, quelle pièce fonctionne le mieux » : page Statistiques de l'Atelier (`/statistiques`), une
+- « Des stats avec des courbes, quelle pièce fonctionne le mieux » : page Statistiques de l'Atelier (`/statistiques`, en haut du menu), une
   courbe, les pièces par vues, paniers ou ventes, la provenance, sur 7, 30 ou 90 jours, sur une année ou sur
   un de ses mois (« qu'on ait toujours accès même quand c'est passé »). Avant le premier jour compté, la
   courbe reste vide : jamais de faux zéro.

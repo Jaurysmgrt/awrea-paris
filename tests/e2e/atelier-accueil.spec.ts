@@ -77,16 +77,18 @@ test("menu clair : six rubriques, sous-entrées toujours visibles, titres identi
   await expect(nav.getByText(/Coulisses|Fichier clientes|Aujourd’hui/)).toHaveCount(0);
   // les sous-entrées se voient dès l'accueil : « Où sont mes factures ? » a sa réponse (23/11)
   for (const name of [/^Retours/, /^Factures/, /^Paiements/, /^Avant-premières/]) await expect(nav.getByRole("link", { name })).toBeVisible();
+  // les statistiques se voient sans faire défiler le menu (23/12)
+  await expect(nav.getByRole("link", { name: "Statistiques", exact: true })).toBeInViewport();
   // « Se déconnecter » reste à portée sans faire défiler la colonne
   await expect(nav.getByRole("button", { name: "Se déconnecter" })).toBeInViewport();
 
   // chaque entrée ouvre la page qui porte son nom
   for (const [name, titre] of [
+    ["Statistiques", "Statistiques"],
     ["Produits", "Produits"],
     ["Commandes", "Commandes"],
     ["Clientes", "Clientes"],
     ["Pages", "Pages"],
-    ["Statistiques", "Statistiques"],
     ["Rendez-vous", "Rendez-vous"],
     ["Messages", "Messages"],
     ["À valider", "À valider"],
