@@ -1,0 +1,65 @@
+{
+  "seo": {
+    "title": "Legal guarantee | Awrea Paris",
+    "description": "Every Awrea Paris piece is guaranteed for two years. Repair, replacement, refund, hidden defects, and how to make a claim."
+  },
+  "titre": "Legal guarantee",
+  "chapeau": "Your piece is guaranteed for two years. Here is what you can ask for, and how to do it.",
+  "misAJour": "2026-12-23",
+  "sections": [
+    {
+      "id": "deux-ans",
+      "titre": "Two years of guarantee",
+      "blocs": [
+        {
+          "texte": "Every piece bought on this site is covered by the legal guarantee of conformity for two years from its delivery, with nothing to pay and nothing to sign up for."
+        },
+        {
+          "texte": "It protects you if the piece does not match its description or your order, or if it has a defect. Showing the defect is enough; you do not have to prove how long it has been there."
+        }
+      ]
+    },
+    {
+      "id": "vos-droits",
+      "titre": "What you can ask for",
+      "blocs": [
+        {
+          "texte": "The piece is repaired or replaced at no cost, within thirty days of your request. A repaired piece gains six months of guarantee."
+        },
+        {
+          "texte": "If the House can neither repair nor replace it, if that time is exceeded or if the defect remains, the choice is yours. You keep the piece at a reduced price, or you return it and are refunded in full."
+        }
+      ]
+    },
+    {
+      "id": "defauts-caches",
+      "titre": "Hidden defects",
+      "blocs": [
+        {
+          "texte": "The guarantee against hidden defects comes on top of the first one. It covers a defect that could not be seen when you bought the piece and that prevents you from wearing it normally. You have two years from the day you discover it to ask for a price reduction, or for a full refund when you return the piece."
+        }
+      ]
+    },
+    {
+      "id": "demarche",
+      "titre": "Making a claim",
+      "blocs": [
+        {
+          "texte": "Write to the House at {{email}} or from the [Contact](/contact) page, with your order number and, if possible, a photograph of the defect. Your invoice is your proof of purchase, and you will find it when you [follow your order](/suivi)."
+        }
+      ]
+    },
+    {
+      "id": "textes-officiels",
+      "titre": "The official texts",
+      "blocs": [
+        {
+          "texte": "These guarantees are set out in full, with the articles of law, in [article 8 of the terms of sale](/cgv#garanties)."
+        },
+        {
+          "texte": "The European Union also publishes [its notice on the legal guarantee](/legal/garantie-legale-en.pdf), the same one for every seller, and [your rights in each country](https://europa.eu/youreurope/guarantees)."
+        }
+      ]
+    }
+  ]
+}

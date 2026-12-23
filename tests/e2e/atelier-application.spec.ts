@@ -11,8 +11,8 @@ test("manifeste et service worker : sous l'adresse secrète, sans donnée, le re
   expect(manifeste.status()).toBe(200);
   expect(manifeste.headers()["content-type"]).toContain("application/manifest+json");
   const m = await manifeste.json();
-  expect(m.scope).toBe(`${ATELIER}/`);
-  expect(m.start_url).toBe(`${ATELIER}/`);
+  expect(m.scope).toBe(ATELIER);
+  expect(m.start_url).toBe(ATELIER);
   expect(m.display).toBe("standalone");
 
   const sw = await request.get(`${ATELIER}/sw.js`);
@@ -33,6 +33,10 @@ test("manifeste et service worker : sous l'adresse secrète, sans donnée, le re
 
 test("page Application : installation expliquée, notifications pas encore branchées dites honnêtement", async ({ page }) => {
   await adminLogin(page);
+  // l'invitation de la Vue d'ensemble n'existe que si les notifications sont branchées
+  await page.goto(ATELIER);
+  await expect(page.getByRole("heading", { level: 1, name: "Bonjour." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Une notification à chaque commande" })).toHaveCount(0);
   await page.goto(`${ATELIER}/application`);
   await expect(page.getByRole("heading", { level: 1, name: "Application" })).toBeVisible();
   await expect(page.locator(`link[rel="manifest"][href="${ATELIER}/atelier.webmanifest"]`)).toHaveCount(1);

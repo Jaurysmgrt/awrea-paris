@@ -7,13 +7,12 @@
  * Aucune bibliothèque : le tracé est calculé par lib/analytics/periodes.ts.
  */
 import { useState, type KeyboardEvent, type PointerEvent } from "react";
-import { graduations, trace, type PointDeCourbe } from "@/lib/analytics/periodes";
+import { dateDe, graduations, trace, type PointDeCourbe } from "@/lib/analytics/periodes";
 
 const LARGEUR = 1000;
 const HAUTEUR = 100;
 const REPERES = 4;
 
-const dateDe = (jour: string, options: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat("fr-FR", { timeZone: "UTC", ...options }).format(new Date(`${jour}T12:00:00Z`));
 const FORMATS = {
   jour: { court: { day: "numeric", month: "short" }, long: { weekday: "long", day: "numeric", month: "long", year: "numeric" } },
   mois: { court: { month: "short" }, long: { month: "long", year: "numeric" } },
@@ -24,7 +23,7 @@ const visites = (n: number) => `${n.toLocaleString("fr-FR")}\u00a0visite${n > 1 
 export function CourbeVisites({ points, pas = "jour", aujourdhui, tableau }: { points: PointDeCourbe[]; pas?: "jour" | "mois"; aujourdhui?: boolean; tableau?: boolean }) {
   const [lu, setLu] = useState<number | null>(null);
   const mesures = points.flatMap((p, i) => (p.valeur === null ? [] : [{ ...p, valeur: p.valeur, i }]));
-  if (!mesures.length) return <p className="t-note">Aucune visite comptée ici. La courbe se dessine dès la première.</p>;
+  if (!mesures.length) return <p className="t-note">Aucune visite comptée sur cette période.</p>;
   const court = (jour: string) => dateDe(jour, FORMATS[pas].court);
   const long = (jour: string) => dateDe(jour, FORMATS[pas].long);
 

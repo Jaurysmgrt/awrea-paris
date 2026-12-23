@@ -1,11 +1,12 @@
 /**
  * Accueil d'un compte qui vient de s'ouvrir, une seule fois, quel que soit le chemin (code reçu par
  * e-mail, Google) : la fiche de cette adresse note le compte, la case « lettre » cochée à la création
- * abonne (l'adresse vient d'être vérifiée), et l'e-mail de bienvenue se prépare. Jusqu'au 23/12, un
+ * abonne (l'adresse vient d'être vérifiée), l'e-mail de bienvenue se prépare, et l'Atelier est prévenu. Jusqu'au 23/12, un
  * compte ouvert avec Google n'était pas accueilli.
  */
 import "server-only";
 import { accountCopy } from "@/content/fr/account";
+import { signaler } from "@/lib/admin/push";
 import { abonnerDepuisCompte, noterCompte } from "@/lib/crm";
 import { onCustomerCreated } from "@/lib/marketing/flows";
 import type { CustomerProfile } from "./types";
@@ -19,4 +20,6 @@ export async function accueillirCompte(profile: CustomerProfile): Promise<void> 
   if (!(await noterCompte(profile.email).catch((e) => (console.error("[compte] fiche", e), true)))) return;
   if (profile.marketingEmail) await abonnerDepuisCompte(profile.email, accountCopy.login.marketing).catch((e) => console.error("[compte] lettre", e));
   await onCustomerCreated(profile).catch((e) => console.error("[compte] bienvenue", e));
+  // ni nom ni adresse : la notification s'affiche sur l'écran verrouillé
+  await signaler({ type: "compte", titre: "Nouveau compte", texte: "Une cliente vient de créer son compte sur le site.", chemin: `/clientes/${encodeURIComponent(profile.id)}`, etiquette: `compte-${profile.id}` });
 }

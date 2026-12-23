@@ -126,16 +126,18 @@ export interface Priorite {
  * d'évaluation et de contrôle de la médiation de la consommation), publiée sur economie.gouv.fr.
  */
 export const LISTE_MEDIATEURS = "https://www.economie.gouv.fr/mediation-conso/mediateurs-references";
+/** Éco-organisme de la filière textile (inscription, déclaration annuelle, identifiant unique). */
+export const SITE_REFASHION = "https://pro.refashion.fr";
 
 /** Informations légales rappelées dans « À faire en priorité » tant qu'elles manquent (réponses de la créatrice du 12/11). */
-export type RappelLegal = "siege" | "mediateur";
+export type RappelLegal = "siege" | "mediateur" | "idTextile";
 
 /**
  * Lit le registre légal (content/legal/fields.ts) : un rappel n'existe que si son champ est vide,
  * et disparaît tout seul le jour où il est renseigné.
  */
 export function rappelsLegaux(fields: Record<RappelLegal, { value: string }>): RappelLegal[] {
-  return (["siege", "mediateur"] as const).filter((k) => !fields[k].value.trim());
+  return (["siege", "mediateur", "idTextile"] as const).filter((k) => !fields[k].value.trim());
 }
 
 export interface EtatDuJour {
@@ -164,7 +166,7 @@ export interface EtatDuJour {
  * (retards, rendez-vous du jour, messages, commandes), puis la boutique (retours, propositions,
  * avis), ce qui manque au catalogue, enfin les informations légales que la Maison doit encore
  * choisir. Rien n'est inventé : chaque ligne vient d'un compte réel ou d'un champ vide du registre.
- * Aucune page de l'Atelier ne remplit le registre légal : les deux rappels légaux mènent à la page
+ * Aucune page de l'Atelier ne remplit le registre légal : les rappels légaux mènent à la page
  * du site où l'information s'affichera, et l'information se transmet à la personne qui s'occupe du
  * site (GUIDE-CREATRICE.md, partie 15).
  */
@@ -189,6 +191,14 @@ export function priorites(e: EtatDuJour): Priorite[] {
       titre: "Choisir un médiateur de la consommation",
       detail: "Obligatoire pour vendre en ligne. Choisissez-le dans la liste officielle, puis envoyez son nom à la personne qui s’occupe du site.",
       aide: { href: LISTE_MEDIATEURS, label: "Liste officielle des médiateurs" },
+    });
+  if (e.legal?.includes("idTextile"))
+    out.push({
+      href: "/mentions-legales#editrice",
+      site: true,
+      titre: "S’inscrire chez Refashion et Citeo",
+      detail: "Obligatoire pour vendre des vêtements neufs en France et expédier des colis. Envoyez les deux identifiants reçus à la personne qui s’occupe du site.",
+      aide: { href: SITE_REFASHION, label: "Site de Refashion pour les marques" },
     });
   return out;
 }

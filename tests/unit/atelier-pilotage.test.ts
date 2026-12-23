@@ -5,7 +5,7 @@
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { activiteRecente, de, evolution, latestOrders, lienAction, LISTE_MEDIATEURS, monthRevenue, newCustomers, ordersToHandle, parisMonthKey, prenom, previousMonthKey, priorites, rappelsLegaux, topSold, type EtatDuJour } from "@/lib/admin/dashboard";
+import { activiteRecente, de, evolution, latestOrders, lienAction, LISTE_MEDIATEURS, monthRevenue, newCustomers, ordersToHandle, parisMonthKey, prenom, previousMonthKey, priorites, rappelsLegaux, SITE_REFASHION, topSold, type EtatDuJour } from "@/lib/admin/dashboard";
 import { legalFields } from "@/content/legal/fields";
 
 type O = { number: string; status: "pending" | "paid" | "in_production" | "ready" | "shipped" | "delivered" | "refunded" | "blocked" | "returned"; total: number; createdAt: string; name: string; lines: { handle: string; title: string; quantity: number }[] };
@@ -88,10 +88,10 @@ test("priorités : rien d'inventé quand tout est à jour, et l'ordre où les fa
 test("priorités : domiciliation et médiateur rappelés tant que le registre légal ne les a pas", () => {
   // rien de rappelé sans information manquante
   assert.deepEqual(priorites({ ...calme, legal: [] }), []);
-  const p = priorites({ ...calme, legal: ["siege", "mediateur"], messages: 1 });
+  const p = priorites({ ...calme, legal: ["siege", "mediateur", "idTextile"], messages: 1 });
   // ce qui fait attendre une cliente passe avant
   assert.equal(p[0].href, "/messages");
-  const [adresse, mediateur] = p.slice(1);
+  const [adresse, mediateur, filieres] = p.slice(1);
   assert.equal(adresse.titre, "Choisir l’adresse de la Maison");
   assert.equal(adresse.href, "/mentions-legales#editrice");
   assert.equal(adresse.site, true);
@@ -103,17 +103,21 @@ test("priorités : domiciliation et médiateur rappelés tant que le registre l�
   assert.deepEqual(mediateur.aide, { href: LISTE_MEDIATEURS, label: "Liste officielle des médiateurs" });
   assert.match(LISTE_MEDIATEURS, /^https:\/\/www\.economie\.gouv\.fr\/mediation-conso\//);
   // textes très courts
-  for (const r of [adresse, mediateur]) assert.ok(r.titre.length <= 40, r.titre);
+  // filières textile et emballages (23/12) : deux inscriptions que seule la Maison peut faire
+  assert.equal(filieres.titre, "S’inscrire chez Refashion et Citeo");
+  assert.equal(filieres.aide?.href, SITE_REFASHION);
+  for (const r of [adresse, mediateur, filieres]) assert.ok(r.titre.length <= 40, r.titre);
 });
 
 test("rappels légaux : lus dans le registre, ils disparaissent dès que le champ est renseigné", () => {
-  // registre réel : ni domiciliation ni médiateur au 12/11/2026
-  assert.deepEqual(rappelsLegaux(legalFields), ["siege", "mediateur"]);
-  assert.deepEqual(rappelsLegaux({ siege: { value: "" }, mediateur: { value: "  " } }), ["siege", "mediateur"]);
-  assert.deepEqual(rappelsLegaux({ siege: { value: "1 rue de l’Exemple, 75000 Paris" }, mediateur: { value: "" } }), ["mediateur"]);
-  assert.deepEqual(rappelsLegaux({ siege: { value: "1 rue de l’Exemple, 75000 Paris" }, mediateur: { value: "Médiateur de l’exemple" } }), []);
+  // registre réel : ni domiciliation, ni médiateur, ni identifiant Refashion au 23/12/2026
+  assert.deepEqual(rappelsLegaux(legalFields), ["siege", "mediateur", "idTextile"]);
+  const idTextile = { value: "FR000000_11EXEMPLE" };
+  assert.deepEqual(rappelsLegaux({ siege: { value: "" }, mediateur: { value: "  " }, idTextile }), ["siege", "mediateur"]);
+  assert.deepEqual(rappelsLegaux({ siege: { value: "1 rue de l’Exemple, 75000 Paris" }, mediateur: { value: "" }, idTextile }), ["mediateur"]);
+  assert.deepEqual(rappelsLegaux({ siege: { value: "1 rue de l’Exemple, 75000 Paris" }, mediateur: { value: "Médiateur de l’exemple" }, idTextile }), []);
   // le champ rempli, le rappel quitte la liste « À faire en priorité »
-  const titres = priorites({ ...calme, legal: rappelsLegaux({ siege: { value: "1 rue de l’Exemple, 75000 Paris" }, mediateur: { value: "" } }) }).map((x) => x.titre);
+  const titres = priorites({ ...calme, legal: rappelsLegaux({ siege: { value: "1 rue de l’Exemple, 75000 Paris" }, mediateur: { value: "" }, idTextile }) }).map((x) => x.titre);
   assert.deepEqual(titres, ["Choisir un médiateur de la consommation"]);
 });
 

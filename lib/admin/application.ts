@@ -15,6 +15,7 @@
 /** Ce qui peut prévenir la créatrice, réglable appareil par appareil (page « Application »). */
 export const NOTIFICATIONS = {
   commande: { titre: "Nouvelle commande", aide: "Une cliente vient de commander." },
+  compte: { titre: "Nouveau compte", aide: "Une cliente vient de créer son compte." },
   intervention: { titre: "Intervention requise", aide: "Commande à vérifier, retour demandé, message qu’un agent vous laisse." },
   validation: { titre: "Approbation demandée", aide: "Un agent propose une action qui attend votre accord." },
   anomalie: { titre: "Anomalie détectée", aide: "Confection en retard, paiement en attente." },
@@ -104,8 +105,9 @@ export function manifesteAtelier(base: string, couleurs: Couleurs) {
     description: "L’Atelier d’Awrea Paris, réservé à la Maison.",
     lang: "fr",
     dir: "ltr",
-    start_url: racine,
-    scope: racine,
+    // sans barre finale : la Vue d'ensemble vit à « /adresse », et sortait de l'application installée (23/12)
+    start_url: base,
+    scope: base,
     display: "standalone",
     background_color: couleurs.fond,
     theme_color: couleurs.theme,

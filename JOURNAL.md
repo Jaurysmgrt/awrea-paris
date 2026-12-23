@@ -1538,3 +1538,32 @@ couverts par des tests (`tests/unit/rapprochement.test.ts`, règles du rapproche
 - Descriptions d'Aura, Aria, Sienna, Gaïa et Kira : « sublimer » et « d'exception », signalés chaque nuit par la maintenance,
   remplacés à l'affichage (`lib/commerce/textes-propres.ts`, « Vas-y change ») ; la base n'est pas réécrite.
 - Page d'accueil : ni bouton sur le film, ni pièces juste après (« pour l'instant laisse comme c'est »).
+
+## Notifications en un geste, période des statistiques, âge, CGV vérifiées (23/12, demandes de la créatrice)
+
+- Contact : « Nous contacter » à la place de « Écrire ou appeler la Maison ».
+- « Des notifications qui arrivent directement, même quand l'Atelier est fermé, quand une cliente a fait un achat ou crée un
+  compte » : l'envoi existait depuis le 14/12 pour les commandes, mais il fallait trouver la page Application. La Vue
+  d'ensemble propose maintenant de les recevoir (`InvitationNotifications`), et un nouveau compte prévient aussi (type `compte`).
+  Essayé de bout en bout avec un faux service de notification : achat et compte reçus, sans nom de cliente.
+  Défaut trouvé à cette occasion : `navigator.serviceWorker.ready` n'aboutit jamais sur la Vue d'ensemble (« /adresse » est hors de la
+  portée « /adresse/ ») ; l'application installée sortait de sa portée pour la même raison (`start_url` et `scope` sans barre finale).
+- Statistiques : Semaine, Mois ou Année, flèches et listes, chiffres à jour aussitôt (`ChoixPeriode`, `lib/analytics/periodes.ts`). Les
+  périodes de 7, 30 et 90 jours disparaissent. Les visites n'étant comptées que depuis le 23/12, toutes les périodes se ressemblent
+  encore : la page le dit.
+- « Rajoute l'âge » : cinq tranches et une moyenne, tirées des années de naissance données dans les comptes (`agesDesClientes`) ; dit à la
+  cliente sous le champ et dans la politique de confidentialité.
+- « Est-ce que tout est correct dans les CGV et les mentions légales » : relues article par article. Corrigés : l'adresse du site
+  (« www.awreaparis.com », où le site n'est pas : champ `site`, qui suit `NEXT_PUBLIC_SITE_URL`), l'article de l'amende (L. 241-5) et le
+  décret (n° 2022-946) des garanties, le retard de livraison (articles L216-6 et L216-7, la condition de 7 jours et la force majeure
+  retirées), la rétractation en ligne (où la trouver, lien au pied de page, plus de condition d'emballage), l'article 9 (listes en
+  double, formules de modèle). CGV en version 2026-12. À faire par la Maison : adresse, médiateur, Refashion et Citeo
+  (rappelés dans l'Atelier), relecture par une ou un juriste.
+- Page « Garantie légale » (`/garantie-legale`), reliée au pied de page, à la fiche, au paiement, à l'e-mail de commande et à
+  l'article 8 des CGV. La notice européenne sur la garantie est obligatoire depuis le 27/09/2026 (règlement d'exécution (UE)
+  2025/1960) et manquait. Un premier essai montrait la notice bleue dans la page : refusé (« pas une photo bizarre, que ça reste dans la
+  DA »). Le texte est donc écrit par la Maison, au gabarit des mentions légales, et la notice officielle s'ouvre d'un clic
+  (`public/legal`, fichiers de la Commission, jamais modifiés). La Commission admet l'affichage au premier clic ; à faire
+  confirmer par la ou le juriste.
+- Vérifié sur europa.eu, commission.europa.eu et entreprendre.service-public.gouv.fr. Légifrance refuse les lectures automatiques :
+  les articles L216-6, L216-7 et L. 241-5 n'ont pas été relus dans leur texte officiel.

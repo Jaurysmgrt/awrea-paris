@@ -23,6 +23,8 @@ export interface LegalField {
   pages: string[];
   /** information sans objet pour la Maison : rien à publier, rien à compléter */
   sansObjet?: boolean;
+  /** la ligne n'apparaît sur le site qu'une fois remplie (à compléter quand même, rappelée dans l'Atelier) */
+  masqueSiVide?: boolean;
 }
 
 /** Source des informations déjà renseignées. */
@@ -129,6 +131,29 @@ export const legalFields = {
     value: "",
     source: "Convention signée avec un médiateur référencé par la CECMC (liste officielle sur economie.gouv.fr, lien dans l’Atelier)",
     pages: ["mentions-legales", "cgv"],
+  },
+  site: {
+    short: "adresse du site",
+    label: "adresse du site : elle suit la variable `NEXT_PUBLIC_SITE_URL`, et changera d’elle-même dans les CGV et les mentions légales le jour du nom de domaine",
+    value: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://www.awreaparis.com").host,
+    source: "Adresse de publication du site (variable d’environnement)",
+    pages: ["mentions-legales", "cgv"],
+  },
+  idTextile: {
+    short: "identifiant Refashion",
+    label: "identifiant unique (IDU) de la filière textile, donné par Refashion à l’inscription : obligatoire pour qui vend des vêtements neufs en France sous sa marque, à afficher sur le site et dans les CGV (article R541-173 du Code de l’environnement)",
+    value: "",
+    source: "Inscription de la Maison sur pro.refashion.fr (à faire par la Maison)",
+    pages: ["mentions-legales"],
+    masqueSiVide: true,
+  },
+  idEmballages: {
+    short: "identifiant Citeo",
+    label: "identifiant unique (IDU) de la filière des emballages ménagers, donné par Citeo à l’inscription : obligatoire pour qui expédie ses colis à des particuliers en France (article R541-173 du Code de l’environnement)",
+    value: "",
+    source: "Inscription de la Maison sur citeo.com (à faire par la Maison)",
+    pages: ["mentions-legales"],
+    masqueSiVide: true,
   },
   hebergeur: {
     short: "hébergeur du site",

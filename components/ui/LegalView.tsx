@@ -1,5 +1,6 @@
 import { Fragment } from "react";
 import { legalPages, type LegalSlug } from "@/content/fr/legal";
+import { ligneVisible } from "@/lib/legal/plain";
 import { categoriesActives, cookiesActifs } from "@/content/fr/cookies";
 import { getDoc } from "@/lib/edition/read";
 import { getLocale } from "@/lib/i18n/server";
@@ -127,7 +128,7 @@ function Block({ block, t }: { block: LegalBlock; t: JuridiqueTexts }) {
     // fiche : l'intitulé en petites capitales, sa valeur à côté (sur ordinateur) ou dessous (téléphone)
     return (
       <dl className="legal__fiche">
-        {block.dl.map((row, i) => (
+        {block.dl.filter((row) => ligneVisible(row.value)).map((row, i) => (
           <div key={i}>
             <dt className="t-label">
               <LegalText text={row.term} />

@@ -93,6 +93,12 @@
       "texte": "Nous vous écrivons à chaque étape, quand la pièce entre en confection, quand elle est prête, puis le jour de son départ. Vous pouvez [suivre votre commande]({suivi}) à tout moment."
     },
     {
+      "id": "b-cmdrecu12",
+      "type": "texte",
+      "texte": "Votre pièce est couverte pendant deux ans par la [garantie légale](/garantie-legale). Retrouvez aussi les [conditions générales de vente](/cgv), avec le formulaire de rétractation.",
+      "taille": "petite"
+    },
+    {
       "id": "b-cmdrecu07",
       "type": "signature",
       "texte": "À très vite,\nL’atelier Awrea Paris"

@@ -3,8 +3,10 @@ import { getProposals } from "@/lib/agents/perform";
 import { confectionAlerts } from "@/lib/agents/confection";
 import { getLog } from "@/lib/agents/log";
 import { statistiques } from "@/lib/agents/analytics";
-import { plageDe } from "@/lib/analytics/periodes";
+import { derniersJours } from "@/lib/analytics/periodes";
 import { CourbeVisites } from "@/components/admin/CourbeVisites";
+import { InvitationNotifications } from "@/components/admin/InvitationNotifications";
+import { pushConfig } from "@/lib/admin/push";
 import { getAllProducts } from "@/lib/commerce";
 import { getOrdersWithSource, statusLabel } from "@/lib/commerce/orders";
 import { withStages } from "@/lib/store/order-stages";
@@ -98,7 +100,7 @@ export default async function GestionHome() {
     listCustomerStats().catch(() => null),
     getLog(60),
     // compteurs injoignables : le chiffre est dit indisponible, jamais « 0 »
-    statistiques(plageDe({}, parisDay(new Date()).day)).catch(() => null),
+    statistiques(derniersJours(30, parisDay(new Date()).day)).catch(() => null),
   ]);
   // composant serveur dynamique : rendu une seule fois par requête, l'heure courante est voulue
   // eslint-disable-next-line react-hooks/purity
@@ -138,6 +140,7 @@ export default async function GestionHome() {
     // domiciliation et médiateur : rappelés tant que le registre légal ne les a pas
     legal: rappelsLegaux(legalFields),
   });
+  const { clePublique } = pushConfig();
   const activite = activiteRecente({ messages: inbox, actions: log });
   const greeting = new Intl.DateTimeFormat("fr-FR", {
     weekday: "long",
@@ -162,6 +165,8 @@ export default async function GestionHome() {
           <p className="t-note">Démonstration : des exemples, pas des ventes.</p>
         ) : null}
       </header>
+
+      {clePublique ? <InvitationNotifications clePublique={clePublique} /> : null}
 
       <div className="pilotage__haut">
         <section className="panel" aria-labelledby="todo-title">

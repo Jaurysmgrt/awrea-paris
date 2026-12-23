@@ -1700,6 +1700,132 @@
     outline: var(--border-width-hair) solid var(--fg);
     outline-offset: calc(-1 * var(--spacing-3xs));
   }
+  /* période des statistiques (23/12) : la semaine, le mois ou l'année dans une pilule, le choix en cours
+     en noir comme dans le menu ; dessous, deux flèches et des listes qui s'ouvrent au doigt */
+  .periode {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing-s) var(--spacing-m);
+    font-size: var(--text-step-0);
+  }
+  .periode__vues,
+  .periode__date {
+    display: flex;
+    align-items: center;
+    padding: var(--spacing-3xs);
+    border: var(--border-width-hair) solid var(--line);
+    border-radius: var(--radius-pill);
+    background: var(--bg);
+  }
+  .periode__vue {
+    flex: 1;
+    min-height: var(--spacing-touch);
+    padding-inline: var(--spacing-m);
+    border-radius: var(--radius-pill);
+    color: var(--fg-soft);
+    transition:
+      color var(--dur-vif) var(--ease),
+      background-color var(--dur-vif) var(--ease);
+  }
+  .periode__vue[aria-pressed="true"] {
+    background: var(--fg);
+    color: var(--bg);
+  }
+  @media (hover: hover) {
+    .periode__vue[aria-pressed="false"]:hover {
+      color: var(--fg);
+    }
+  }
+  .periode__fleche--avant .chevron {
+    rotate: 90deg;
+  }
+  .periode__fleche--apres .chevron {
+    rotate: -90deg;
+  }
+  .periode__fleche:disabled {
+    color: var(--fg-estompe);
+    opacity: 0.4;
+    cursor: default;
+  }
+  .periode__choix {
+    display: flex;
+    flex: 1;
+    justify-content: center;
+    gap: var(--spacing-2xs);
+    font-variant-numeric: tabular-nums;
+  }
+  .periode__texte {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--spacing-touch);
+    padding-inline: var(--spacing-xs);
+    text-align: center;
+  }
+  .periode__liste {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+  }
+  .periode__liste select {
+    min-height: var(--spacing-touch);
+    padding: 0 var(--spacing-l) 0 var(--spacing-xs);
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: transparent;
+    font: inherit;
+    font-size: var(--text-step-0);
+    color: var(--fg);
+    text-transform: capitalize;
+    appearance: none;
+    cursor: pointer;
+  }
+  .periode__liste option {
+    background: var(--bg);
+    color: var(--fg);
+  }
+  .periode__liste .chevron {
+    position: absolute;
+    inset-inline-end: var(--spacing-xs);
+    pointer-events: none;
+  }
+  .periode :is(button, select):focus-visible {
+    outline: var(--border-width-focus) solid var(--fg);
+    outline-offset: calc(-1 * var(--border-width-focus));
+  }
+  @media (max-width: 47.99rem) {
+    .periode__vues,
+    .periode__date {
+      width: 100%;
+    }
+    .periode__vue {
+      padding-inline: var(--spacing-2xs);
+    }
+  }
+  /* pendant la lecture d'une autre période, les chiffres s'estompent puis reviennent à jour */
+  .periode__chiffres {
+    transition: opacity var(--dur-vif) var(--ease);
+  }
+  .periode__chiffres[aria-busy="true"] {
+    opacity: 0.4;
+  }
+  /* d'où viennent les visites et l'âge des clientes : deux cartes de même hauteur */
+  .stats-moities {
+    display: grid;
+    gap: var(--spacing-l);
+  }
+  .stats-moities > .panel {
+    align-content: start;
+  }
+  @media (min-width: 64rem) {
+    .stats-moities {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .invitation__texte {
+    display: grid;
+    gap: var(--spacing-2xs);
+  }
   /* la lettre : l'aperçu à gauche, les gestes à droite */
   .lettre {
     display: grid;
@@ -2336,6 +2462,13 @@
 @layer components {
   .admin .panel {
     grid-template-columns: minmax(0, 1fr);
+  }
+  /* Vue d'ensemble : recevoir les notifications sur cet appareil, les gestes au bout de la phrase */
+  @media (min-width: 64rem) {
+    .admin .invitation:has(.admin-actions) {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+    }
   }
   /* dans une carte, un seul écart entre deux éléments : celui de la grille (23/12 : il s'ajoutait à
      celui de .stack, et laissait des vides de 48 px) */

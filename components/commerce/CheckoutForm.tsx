@@ -575,6 +575,13 @@ export function CheckoutForm({ paiement = "essai", stripeTest = false }: { paiem
                     : fill(t.payerAvec, { total: formatPrice(total, locale), moyen: t.moyens[pay].label })}
             </button>
             <p className="t-note t-center">{t.securite}</p>
+            {/* garantie légale : rappelée avant le paiement, avec le lien vers ses droits */}
+            <p className="t-note t-center">
+              {t.garantie.phrase}{" "}
+              <Link href="/garantie-legale" className="text-link" target="_blank" rel="noopener">
+                {t.garantie.lien}
+              </Link>
+            </p>
           </div>
         </fieldset>
       </form>

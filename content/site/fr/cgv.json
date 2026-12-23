@@ -5,23 +5,23 @@
   },
   "titre": "Conditions générales de vente",
   "chapeau": "Les conditions qui s’appliquent à chaque commande passée auprès de la Maison, article par article.",
-  "misAJour": "2026-11-12",
+  "misAJour": "2026-12-23",
   "sections": [
     {
       "id": "champ-application",
       "titre": "ARTICLE 1. Champ d’application",
       "blocs": [
         {
-          "texte": "Les présentes Conditions Générales de Vente (dites « CGV ») s’appliquent, sans restriction ni réserve à l’ensemble des ventes conclues par le Vendeur auprès d’acheteurs non professionnels (« Les Clients ou le Client »), désirant acquérir les produits proposés à la vente (« Les Produits ») par le Vendeur sur le site www.awreaparis.com."
+          "texte": "Les présentes Conditions Générales de Vente (dites « CGV ») s’appliquent, sans restriction ni réserve à l’ensemble des ventes conclues par le Vendeur auprès d’acheteurs non professionnels (« les Clients » ou « le Client »), désirant acquérir les produits proposés à la vente (« Les Produits ») par le Vendeur sur le site Awrea Paris, à l’adresse {{site}} (« le site »)."
         },
         {
           "texte": "Les Produits proposés à la vente sur le site sont les suivants : vêtements pour femmes adultes. Ce sont des modèles standards, proposés dans les tailles du guide des tailles. Ils ne sont ni fabriqués à l’avance ni tenus en stock : chaque Produit est fabriqué par des artisans français après la validation de la commande, dans le délai de fabrication indiqué sur sa fiche."
         },
         {
-          "texte": "Les caractéristiques principales des Produits et notamment les spécifications, illustrations et indications de dimensions ou de capacité des Produits, ainsi que leur délai de fabrication, sont présentées sur le site www.awreaparis.com ce dont le client est tenu de prendre connaissance avant de commander. Le choix et l’achat d’un Produit sont de la seule responsabilité du Client."
+          "texte": "Les caractéristiques principales des Produits, leurs dimensions, leurs matières et leur délai de fabrication sont présentés sur leur fiche, que le Client est invité à lire avant de commander. Le choix et l’achat d’un Produit sont de la seule responsabilité du Client."
         },
         {
-          "texte": "Ces CGV sont accessibles à tout moment sur le site www.awreaparis.com et prévaudront sur tout autre document. Le Client déclare avoir pris connaissance des présentes CGV et les avoir acceptées en cochant la case prévue à cet effet avant la mise en œuvre de la procédure de commande en ligne du site www.awreaparis.com. Sauf preuve contraire, les données enregistrées dans le système informatique du Vendeur constituent la preuve de l’ensemble des transactions conclues avec le Client."
+          "texte": "Ces CGV sont accessibles à tout moment sur le site et prévalent sur tout autre document. Le Client déclare avoir pris connaissance des présentes CGV et les avoir acceptées en cochant la case prévue à cet effet avant la mise en œuvre de la procédure de commande en ligne du site. Sauf preuve contraire, les données enregistrées dans le système informatique du Vendeur constituent la preuve de l’ensemble des transactions conclues avec le Client."
         },
         {
           "texte": "Les coordonnées du Vendeur sont les suivantes :"
@@ -32,7 +32,7 @@
             "Nom commercial : {{nomCommercial}}",
             "Adresse : {{siege}}",
             "Numéro SIRET : {{siret}}",
-            "Email : {{email}}",
+            "E-mail : {{email}}",
             "Téléphone : {{telephone}}"
           ]
         }
@@ -65,7 +65,7 @@
           "sommaire": false
         },
         {
-          "texte": "Il appartient au Client de sélectionner sur le site www.awreaparis.com les Produits qu’il désire commander, selon les modalités suivantes : Le Client sélectionne sur le site les produits qu’il souhaite commander et les ajoute à son panier. Avant toute validation, le Client peut vérifier le détail de sa commande, son prix total et corriger d’éventuelles erreurs."
+          "texte": "Il appartient au Client de sélectionner sur le site les Produits qu’il désire commander, selon les modalités suivantes : Le Client sélectionne sur le site les produits qu’il souhaite commander et les ajoute à son panier. Avant toute validation, le Client peut vérifier le détail de sa commande, son prix total et corriger d’éventuelles erreurs."
         },
         {
           "texte": "La commande est définitivement validée lorsque le Client confirme celle-ci en cliquant sur le bouton prévu à cet effet et accepte les présentes Conditions Générales de Vente. Cette validation vaut acceptation pleine et entière de la commande et forme le contrat de vente entre le Client et le Vendeur."
@@ -81,7 +81,7 @@
           "texte": "Les offres de Produits sont valables tant qu’elles sont visibles sur le site. Les Produits n’étant pas tenus en stock, chaque taille proposée peut être commandée : la commande effective lance la fabrication du Produit, dans le délai de fabrication indiqué sur sa fiche. La vente ne sera considérée comme valide qu’après paiement intégral du prix."
         },
         {
-          "texte": "Il appartient au Client de vérifier l’exactitude de la commande et de signaler immédiatement toute erreur. Toute commande passée sur le site www.awreaparis.com constitue la formation d’un contrat conclu à distance entre le Client et le Vendeur."
+          "texte": "Il appartient au Client de vérifier l’exactitude de la commande et de signaler immédiatement toute erreur. Toute commande passée sur le site constitue la formation d’un contrat conclu à distance entre le Client et le Vendeur."
         },
         {
           "texte": "Le Vendeur se réserve le droit d’annuler ou de refuser toute commande d’un Client avec lequel il existerait un litige relatif au paiement d’une commande antérieure."
@@ -112,7 +112,7 @@
           "texte": "Le prix est payable comptant par le Client, en totalité au jour de la passation de la commande."
         },
         {
-          "texte": "Les données de paiement sont échangées en mode crypté grâce au protocole défini par le prestataire de paiement agréé intervenant pour les transactions bancaires réalisées sur le site www.awreaparis.com."
+          "texte": "Les données de paiement sont chiffrées et traitées par le prestataire de paiement agréé chargé des transactions bancaires du site."
         },
         {
           "texte": "Les paiements effectués par le Client ne seront considérés comme définitifs qu’après encaissement effectif par le Vendeur des sommes dues. Le Vendeur ne sera pas tenu de procéder à la délivrance des Produits commandés par le Client si celui-ci ne lui en paye pas le prix en totalité dans les conditions ci-dessus indiquées."
@@ -141,7 +141,10 @@
           "sommaire": false
         },
         {
-          "texte": "Si les Produits commandés n’ont pas été livrés dans un délai de 7 jours après la date de livraison annoncée, pour toute autre cause que la force majeure ou le fait du Client, la vente pourra être résolue à la demande écrite du Client dans les conditions prévues aux articles L216-1 et suivants et L241-4 du Code de la consommation. Les sommes versées par le Client lui seront alors restituées au plus tard dans les quatorze jours qui suivent la date de dénonciation du contrat, sans aucune retenue."
+          "texte": "Si un Produit n’est pas livré à la date annoncée, le Client peut demander par écrit au Vendeur de le livrer dans un délai supplémentaire raisonnable. Si le Produit n’est toujours pas livré à la fin de ce délai, le Client peut mettre fin à la vente par écrit. Il peut y mettre fin aussitôt si le Vendeur refuse de livrer, ou si la date de livraison était pour lui une condition essentielle de la commande (article L216-6 du Code de la consommation)."
+        },
+        {
+          "texte": "Le Vendeur rembourse alors la totalité des sommes versées, sans aucune retenue, au plus tard dans les quatorze jours qui suivent la fin de la vente (article L216-7 du même code)."
         },
         {
           "intertitre": "Transport",
@@ -151,7 +154,7 @@
           "texte": "Les livraisons sont assurées par un transporteur indépendant, à l’adresse mentionnée par le Client lors de la commande et à laquelle le transporteur pourra facilement accéder."
         },
         {
-          "texte": "Lorsque le Client s’est lui-même chargé de faire appel à un transporteur qu’il choisit lui-même, la livraison est réputée effectuée dès la remise des Produits commandés par le Vendeur au transporteur qui les a acceptés sans réserves. Le Client reconnaît donc que c’est au transporteur qu’il appartient d’effectuer la livraison et ne dispose d’aucun recours en garantie contre le Vendeur en cas de défaut de livraison des marchandises transportées."
+          "texte": "Lorsque le Client s’est lui-même chargé de faire appel à un transporteur qu’il choisit lui-même, la livraison est réputée effectuée dès la remise des Produits commandés par le Vendeur au transporteur qui les a acceptés sans réserves. C’est alors à ce transporteur d’effectuer la livraison. Le Client garde envers le Vendeur toutes les garanties de l’article 8."
         },
         {
           "texte": "En cas de demande particulière du Client concernant les conditions d’emballage ou de transport des produits commandés, dûment acceptées par écrit par le Vendeur, les coûts y liés feront l’objet d’une facturation spécifique complémentaire, sur devis préalablement accepté par écrit par le Client."
@@ -209,17 +212,17 @@
           "sommaire": false
         },
         {
-          "texte": "Le droit de rétractation peut être exercé en ligne, à l’aide du formulaire de rétractation ci-joint et également disponible sur le site, ou de toute autre déclaration, dénuée d’ambiguïté, exprimant la volonté de se rétracter et notamment par courrier postal adressé au Vendeur aux coordonnées postales ou mail indiquées à l’ARTICLE 1 des CGV."
+          "texte": "Le droit de rétractation s’exerce en ligne, sur la page [Rétractation](/retractation), accessible à tout moment depuis le pied de page du site, avec le bouton « Se rétracter du contrat ici ». Il s’exerce aussi avec le formulaire type reproduit en annexe, ou par toute autre déclaration sans ambiguïté, envoyée par courrier électronique ou postal aux coordonnées de l’article 1."
         },
         {
-          "texte": "Une demande faite en ligne reçoit aussitôt un accusé de réception par courrier électronique."
+          "texte": "Une demande faite en ligne reçoit aussitôt un accusé de réception par courrier électronique, avec son contenu, sa date et son heure."
         },
         {
           "intertitre": "Retour des Produits",
           "sommaire": false
         },
         {
-          "texte": "Le Client renvoie les Produits sans retard excessif et au plus tard dans les quatorze jours qui suivent la communication de sa décision de se rétracter. Les retours sont à effectuer dans leur état d’origine et complets (emballage, accessoires, notice…), accompagnés de la facture d’achat."
+          "texte": "Le Client renvoie les Produits sans retard excessif et au plus tard dans les quatorze jours qui suivent la communication de sa décision de se rétracter. Ils reviennent dans leur état d’origine et complets, si possible dans leur emballage, avec leur certificat d’authenticité et la facture d’achat."
         },
         {
           "texte": "Le Client peut essayer le Produit comme il le ferait en boutique : sa responsabilité n’est engagée qu’en cas de dépréciation du Produit résultant de manipulations autres que celles nécessaires pour établir sa nature, ses caractéristiques et son bon fonctionnement, par exemple s’il a été porté, sali, endommagé ou s’il est incomplet. Le montant de cette dépréciation peut alors être déduit du remboursement."
@@ -260,7 +263,7 @@
           "id": "garanties-legales"
         },
         {
-          "texte": "Le Vendeur reproduit ci-dessous l’information sur les garanties légales prévue par le décret n° 2022-424 du 25 mars 2022 :"
+          "texte": "La page [Garantie légale](/garantie-legale) résume ces droits et donne la notice de l’Union européenne. Le Vendeur reproduit ci-dessous l’information sur les garanties légales prévue par le décret n° 2022-946 du 29 juin 2022 :"
         },
         {
           "encadre": {
@@ -273,7 +276,7 @@
               "Le consommateur a également droit à une réduction du prix du bien ou à la résolution du contrat lorsque le défaut de conformité est si grave qu’il justifie que la réduction du prix ou la résolution du contrat soit immédiate. Le consommateur n’est alors pas tenu de demander la réparation ou le remplacement du bien au préalable. Le consommateur n’a pas droit à la résolution de la vente si le défaut de conformité est mineur.",
               "Toute période d’immobilisation du bien en vue de sa réparation ou de son remplacement suspend la garantie qui restait à courir jusqu’à la délivrance du bien remis en état.",
               "Les droits mentionnés ci-dessus résultent de l’application des articles L. 217-1 à L. 217-32 du code de la consommation.",
-              "Le vendeur qui fait obstacle de mauvaise foi à la mise en œuvre de la garantie légale de conformité encourt une amende civile d’un montant maximal de 300 000 euros, qui peut être porté jusqu’à 10 % du chiffre d’affaires moyen annuel (article L. 242-18-1 du code de la consommation).",
+              "Le vendeur qui fait obstacle de mauvaise foi à la mise en œuvre de la garantie légale de conformité encourt une amende civile d’un montant maximal de 300 000 euros, qui peut être porté jusqu’à 10 % du chiffre d’affaires moyen annuel (article L. 241-5 du code de la consommation).",
               "Le consommateur bénéficie également de la garantie légale des vices cachés en application des articles 1641 à 1649 du code civil, pour une durée de deux ans à compter de la découverte du défaut. Cette garantie donne droit à une réduction de prix si le bien est conservé ou à un remboursement intégral contre restitution du bien."
             ]
           }
@@ -303,7 +306,7 @@
           "texte": "La responsabilité du Vendeur ne saurait être engagée dans les cas suivants :"
         },
         {
-          "texte": "Non-respect de la législation du pays dans lequel les produits sont livrés, qu’il appartient au Client de vérifier, en cas de mauvaise utilisation, d’utilisation à des fins professionnelles, négligence ou défaut d’entretien de la part du Client, comme en cas d’usure normale du Produit, d’accident ou de force majeure."
+          "texte": "Mauvaise utilisation du Produit, négligence ou défaut d’entretien de la part du Client, utilisation à des fins professionnelles, usure normale du Produit, accident ou force majeure."
         },
         {
           "texte": "Les visuels présentés sur le site illustrent les Produits ; certains sont provisoires, en attendant les photographies de la Maison."
@@ -328,7 +331,7 @@
           "id": "donnees-collecte"
         },
         {
-          "texte": "Les données à caractère personnel qui sont collectées sur le site www.awreaparis.com sont les suivantes :"
+          "texte": "Les données à caractère personnel qui sont collectées sur le site sont les suivantes :"
         },
         {
           "sousTitre": "Commande de Produits"
@@ -340,19 +343,20 @@
           "sousTitre": "Paiement"
         },
         {
-          "texte": "Dans le cadre du paiement des Produits proposés sur le site www.awreaparis.com, les données de paiement sont saisies sur la page sécurisée du prestataire de paiement Stripe, qui les traite. Le Vendeur n’y a jamais accès et n’enregistre aucune donnée relative au compte bancaire ou à la carte de crédit du Client / utilisateur."
+          "texte": "Dans le cadre du paiement des Produits proposés sur le site, les données de paiement sont saisies sur la page sécurisée du prestataire de paiement Stripe, qui les traite. Le Vendeur n’y a jamais accès et n’enregistre aucune donnée relative au compte bancaire ou à la carte de crédit du Client / utilisateur."
         },
         {
           "intertitre": "9.2 Destinataires des données à caractère personnel",
           "id": "donnees-destinataires"
         },
         {
-          "texte": "Les données à caractère personnel sont utilisées par le Vendeur et ses co-contractants pour l’exécution du contrat et pour assurer l’efficacité de la prestation de vente et de délivrance des Produits. La ou les catégorie(s) de co-contractant(s) est (sont) :"
+          "texte": "Les données à caractère personnel sont utilisées par le Vendeur et ses co-contractants pour l’exécution du contrat et pour assurer l’efficacité de la prestation de vente et de délivrance des Produits. Ces destinataires sont :"
         },
         {
           "liste": [
             "Les prestataires de transport",
-            "Les prestataires établissements de paiement"
+            "Le prestataire de paiement",
+            "Les prestataires techniques du site (hébergement, base clientes, envoi des e-mails), nommés dans la [politique de confidentialité](/confidentialite#destinataires)"
           ]
         },
         {
@@ -384,25 +388,29 @@
           "texte": "Le Vendeur met en œuvre des mesures organisationnelles, techniques, logicielles et physiques en matière de sécurité du numérique pour protéger les données personnelles contre les altérations, destructions et accès non autorisés."
         },
         {
-          "texte": "Toutefois il est à signaler qu’Internet n’est pas un environnement complètement sécurisé et le Vendeur ne peut garantir la sécurité de la transmission ou du stockage des informations sur Internet."
+          "texte": "Aucune transmission par Internet n’étant totalement sûre, le Client signale au Vendeur toute anomalie constatée sur son compte ou ses commandes."
         },
         {
           "intertitre": "9.7 Mise en œuvre des droits des Clients et utilisateurs",
           "id": "donnees-droits"
         },
         {
-          "texte": "En application de la règlementation applicable aux données à caractère personnel, les Clients et utilisateurs du site www.awreaparis.com disposent des droits suivants :"
+          "texte": "Conformément à la réglementation sur les données personnelles, les Clients et les utilisateurs du site peuvent :"
         },
         {
           "liste": [
-            "Ils peuvent mettre à jour ou supprimer les données qui les concernent de la manière suivante : Le Client peut demander la suppression de ses données personnelles en contactant le Vendeur par : courrier électronique : awrea.contact@gmail.com. La demande doit préciser le nom du Client et, si possible, le numéro de commande ou toute information permettant d’identifier les données à supprimer. Le Vendeur s’engage à traiter la demande dans les meilleurs délais et à confirmer la suppression des données au Client.",
-            "Ils peuvent supprimer leur compte en écrivant à l’adresse électronique indiquée à l’article 9.3 « Responsable de traitement »",
-            "Ils peuvent exercer leur droit d’accès pour connaître les données personnelles les concernant en écrivant à l’adresse indiquée à l’article 9.3 « Responsable de traitement »",
-            "Si les données à caractère personnel détenues par le Vendeur sont inexactes, ils peuvent demander la mise à jour des informations en écrivant à l’adresse indiquée à l’article 9.3 « Responsable de traitement »",
-            "Ils peuvent demander la suppression de leurs données à caractère personnel, conformément aux lois applicables en matière de protection des données en écrivant à l’adresse indiquée à l’article 9.3 « Responsable de traitement »",
-            "Ils peuvent également solliciter la portabilité des données détenues par le Vendeur vers un autre prestataire",
-            "Enfin, ils peuvent s’opposer au traitement de leurs données par le Vendeur. Ces droits, dès lors qu’ils ne s’opposent pas à la finalité du traitement, peuvent être exercés en adressant une demande par courrier ou par E-mail au Responsable de traitement dont les coordonnées sont indiquées ci-dessus. Le responsable de traitement doit apporter une réponse dans un délai maximum d’un mois. En cas de refus de faire droit à la demande du Client, celui-ci doit être motivé. Le Client est informé qu’en cas de refus, il peut introduire une réclamation auprès de la CNIL (3 place de Fontenoy, 75007 PARIS) ou saisir une autorité judiciaire. Le Client peut être invité à cocher une case au titre de laquelle il accepte de recevoir des mails à caractère informatif et publicitaire de la part du Vendeur. Il aura toujours la possibilité de retirer son accord à tout moment en contactant le Vendeur (coordonnées ci-dessus) ou en suivant le lien de désabonnement."
+            "Accéder aux données qui les concernent et en recevoir une copie",
+            "Faire corriger ou compléter des données inexactes",
+            "Faire supprimer leurs données ou leur compte, sauf ce que la loi oblige à garder, comme les factures",
+            "Recevoir leurs données dans un format réutilisable, ou les faire transmettre à un autre prestataire",
+            "S’opposer au traitement de leurs données ou le faire limiter"
           ]
+        },
+        {
+          "texte": "Il suffit d’écrire à {{email}} ou à l’adresse postale de l’article 1, en indiquant son nom et, si possible, un numéro de commande. Le Vendeur répond dans un délai d’un mois au plus et explique tout refus. Le Client peut aussi adresser une réclamation à la CNIL, 3 place de Fontenoy, TSA 80715, 75334 Paris Cedex 07 (cnil.fr)."
+        },
+        {
+          "texte": "Le Client ne reçoit des e-mails d’information ou de publicité que s’il l’a accepté en cochant la case prévue. Il retire son accord quand il le souhaite, avec le lien de désinscription présent dans chaque e-mail ou en écrivant au Vendeur."
         }
       ]
     },
@@ -411,7 +419,7 @@
       "titre": "ARTICLE 10. Propriété intellectuelle",
       "blocs": [
         {
-          "texte": "Le contenu du site www.awreaparis.com est la propriété du Vendeur et de ses partenaires et est protégé par les lois françaises et internationales relatives à la propriété intellectuelle. Toute reproduction totale ou partielle de ce contenu est strictement interdite et est susceptible de constituer un délit de contrefaçon."
+          "texte": "Le contenu du site est la propriété du Vendeur et de ses partenaires et est protégé par les lois françaises et internationales relatives à la propriété intellectuelle. Toute reproduction totale ou partielle de ce contenu est strictement interdite et est susceptible de constituer un délit de contrefaçon."
         }
       ]
     },

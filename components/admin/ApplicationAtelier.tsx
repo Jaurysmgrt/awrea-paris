@@ -1,7 +1,8 @@
 "use client";
-import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useAtelier } from "./AtelierContext";
 import { EVENEMENT_INVITE } from "./AppAtelier";
+import { abonnementIci, abonnerIci, appelAtelier, useEnvironnement, type Environnement } from "./notifications";
 
 /**
  * Page « Application » de l'Atelier : installer l'application sur cet appareil, y recevoir les
@@ -12,29 +13,6 @@ import { EVENEMENT_INVITE } from "./AppAtelier";
 type Types = Record<string, { titre: string; aide: string }>;
 type Appareil = { id: string; nom: string; types: string[]; ajouteLe: string; dernierEnvoi?: string; dernierEchec?: string; finPoint: string };
 type Etat = { config: { actif: boolean; clePublique: string | null }; types: Types; appareils: Appareil[] };
-
-type Plateforme = "serveur" | "ios" | "android" | "ordinateur";
-type Environnement = { plateforme: Plateforme; installee: boolean; push: boolean; permission: NotificationPermission | "absente" };
-
-function lireEnvironnement(): string {
-  const ua = navigator.userAgent;
-  const ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
-  const plateforme: Plateforme = ios ? "ios" : /Android/.test(ua) ? "android" : "ordinateur";
-  const installee = window.matchMedia("(display-mode: standalone)").matches || (navigator as Navigator & { standalone?: boolean }).standalone === true;
-  const push = "serviceWorker" in navigator && "PushManager" in window && "Notification" in window && window.isSecureContext;
-  const permission = "Notification" in window ? Notification.permission : "absente";
-  return JSON.stringify({ plateforme, installee, push, permission });
-}
-const SERVEUR = JSON.stringify({ plateforme: "serveur", installee: false, push: false, permission: "absente" });
-const aucunAbonnement = () => () => {};
-
-function versOctets(base64: string): Uint8Array<ArrayBuffer> {
-  const b = (base64 + "=".repeat((4 - (base64.length % 4)) % 4)).replace(/-/g, "+").replace(/_/g, "/");
-  const brut = atob(b);
-  const sortie = new Uint8Array(new ArrayBuffer(brut.length));
-  for (let i = 0; i < brut.length; i++) sortie[i] = brut.charCodeAt(i);
-  return sortie;
-}
 
 const date = (iso?: string) => (iso ? new Intl.DateTimeFormat("fr-FR", { dateStyle: "long", timeStyle: "short", timeZone: "Europe/Paris" }).format(new Date(iso)) : "");
 
@@ -119,7 +97,7 @@ function Installation({ env }: { env: Environnement }) {
 
 export function ApplicationAtelier() {
   const atelier = useAtelier();
-  const env = JSON.parse(useSyncExternalStore(aucunAbonnement, lireEnvironnement, () => SERVEUR)) as Environnement;
+  const env = useEnvironnement();
   const [etat, setEtat] = useState<Etat | null>(null);
   const [ici, setIci] = useState<string | null | undefined>(undefined);
   const [message, setMessage] = useState<{ texte: string; erreur?: boolean } | null>(null);
@@ -136,9 +114,7 @@ export function ApplicationAtelier() {
     let vivant = true;
     (async () => {
       await charger().catch(() => vivant && setMessage({ texte: "La liste des appareils n’a pas pu se charger. Rechargez la page.", erreur: true }));
-      if (!("serviceWorker" in navigator) || !("PushManager" in window)) return vivant && setIci(null);
-      const reg = await navigator.serviceWorker.getRegistration(`${atelier.base}/`).catch(() => undefined);
-      const sub = await reg?.pushManager.getSubscription().catch(() => null);
+      const sub = await abonnementIci(atelier.base);
       if (vivant) setIci(sub?.endpoint ?? null);
     })();
     return () => {
@@ -146,12 +122,7 @@ export function ApplicationAtelier() {
     };
   }, [charger, atelier.base]);
 
-  const appel = async (methode: string, corps: unknown, url = route) => {
-    const r = await fetch(url, { method: methode, headers: { "Content-Type": "application/json" }, body: JSON.stringify(corps) });
-    const d = (await r.json().catch(() => ({}))) as { error?: string; message?: string };
-    if (!r.ok) throw new Error(d.error ?? "La demande n’a pas abouti. Réessayez.");
-    return d;
-  };
+  const appel = (methode: string, corps: unknown, url = route) => appelAtelier(url, methode, corps);
 
   const geste = async (fn: () => Promise<string | void>) => {
     setOccupe(true);
@@ -168,14 +139,7 @@ export function ApplicationAtelier() {
 
   const activer = () =>
     geste(async () => {
-      if (!etat?.config.clePublique) throw new Error("Les notifications ne sont pas encore branchées.");
-      const permission = await Notification.requestPermission();
-      if (permission !== "granted") throw new Error("Les notifications n’ont pas été autorisées sur cet appareil. Vous pourrez les autoriser plus tard dans les réglages du téléphone.");
-      const reg = (await navigator.serviceWorker.getRegistration(`${atelier.base}/`)) ?? (await navigator.serviceWorker.register(`${atelier.base}/sw.js`, { scope: `${atelier.base}/`, updateViaCache: "none" }));
-      await navigator.serviceWorker.ready;
-      const sub = (await reg.pushManager.getSubscription()) ?? (await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: versOctets(etat.config.clePublique) }));
-      await appel("POST", { abonnement: sub.toJSON() });
-      setIci(sub.endpoint);
+      setIci(await abonnerIci(atelier, etat?.config.clePublique ?? null));
       await charger();
       return "Cet appareil reçoit désormais les notifications de l’Atelier.";
     });
@@ -183,8 +147,7 @@ export function ApplicationAtelier() {
   const couper = (a: Appareil) =>
     geste(async () => {
       if (a.finPoint === ici) {
-        const reg = await navigator.serviceWorker.getRegistration(`${atelier.base}/`);
-        await (await reg?.pushManager.getSubscription())?.unsubscribe();
+        await (await abonnementIci(atelier.base))?.unsubscribe();
         setIci(null);
       }
       await appel("DELETE", { id: a.id });

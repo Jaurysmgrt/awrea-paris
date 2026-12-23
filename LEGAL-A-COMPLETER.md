@@ -5,7 +5,7 @@
 > Pour compléter : renseigner la valeur dans `content/legal/fields.ts`, puis relancer `npm run legal:todo`.
 > Les informations déjà renseignées viennent des informations communiquées par la Maison (cahier du 10/11/2026), de ses premières mentions légales et de ses CGV officielles (`ressources-awrea/`).
 
-**5 information(s) à fournir** sur 18.
+**7 information(s) à fournir** sur 21.
 
 ## Informations de l’entreprise
 
@@ -13,6 +13,8 @@
 |---|---|---|---|
 | `siege` | adresse postale de l’entreprise : domiciliation professionnelle pas encore choisie au 12/11/2026 ; l’ancienne adresse n’est plus affichée nulle part sur le site. Rappelée dans l’Atelier, liste « À faire en priorité », tant que le champ est vide. Une fois le contrat de domiciliation signé : déclarer le transfert de l’adresse sur le guichet unique (formalites.entreprises.gouv.fr), puis renseigner ici l’adresse exacte | Contrat de domiciliation, puis avis de situation au répertoire SIRENE (avis-situation-sirene.insee.fr) à la nouvelle adresse | Mentions légales (`/mentions-legales`), CGV (`/cgv`), CGU (`/cgu`), Confidentialité (`/confidentialite`), Rétractation (`/retractation`) |
 | `mediateur` | médiateur de la consommation : nom, adresse postale et site internet (adhésion obligatoire, articles L612-1 et suivants du Code de la consommation ; pas encore choisi au 12/11/2026 : adhérer à un médiateur référencé par la CECMC avant la mise en ligne publique, LEGAL-A-COMPLETER.md). Rappelé dans l’Atelier, liste « À faire en priorité », tant que le champ est vide | Convention signée avec un médiateur référencé par la CECMC (liste officielle sur economie.gouv.fr, lien dans l’Atelier) | Mentions légales (`/mentions-legales`), CGV (`/cgv`) |
+| `idTextile` | identifiant unique (IDU) de la filière textile, donné par Refashion à l’inscription : obligatoire pour qui vend des vêtements neufs en France sous sa marque, à afficher sur le site et dans les CGV (article R541-173 du Code de l’environnement) | Inscription de la Maison sur pro.refashion.fr (à faire par la Maison) | Mentions légales (`/mentions-legales`) |
+| `idEmballages` | identifiant unique (IDU) de la filière des emballages ménagers, donné par Citeo à l’inscription : obligatoire pour qui expédie ses colis à des particuliers en France (article R541-173 du Code de l’environnement) | Inscription de la Maison sur citeo.com (à faire par la Maison) | Mentions légales (`/mentions-legales`) |
 | `regionsPrestataires` | régions d’hébergement retenues pour Upstash (stockage technique) et Sentry (suivi des erreurs), de préférence dans l’Union européenne | Réglages des comptes Upstash et Sentry | Confidentialité (`/confidentialite`) |
 | `outilEmails` | outil d’e-mails marketing retenu : Brevo (France) ou Klaviyo (États-Unis) | Choix de la maison | Confidentialité (`/confidentialite`) |
 | `delaiConservationDevis` | durée de conservation des demandes de rendez-vous et de sur-mesure sans suite (proposé : 3 ans après le dernier échange) | Décision de la maison (à valider) | Confidentialité (`/confidentialite`) |
@@ -29,6 +31,7 @@
 - `directricePublication` — nom et prénom de la directrice de la publication : Léane Soubrier
 - `email` — adresse e-mail de contact : awrea.contact@gmail.com
 - `telephone` — numéro de téléphone : 06 99 55 74 43
+- `site` — adresse du site : elle suit la variable `NEXT_PUBLIC_SITE_URL`, et changera d’elle-même dans les CGV et les mentions légales le jour du nom de domaine : www.awreaparis.com
 - `hebergeur` — hébergeur du site : dénomination et adresse (le site est déployé sur Vercel ; adresse donnée par la politique de confidentialité de Vercel). Aucun numéro de téléphone public trouvé : le site vercel.com est donné comme moyen de contact : Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis
 - `marque` — numéro de la marque « Awrea Paris », déposée à l’INPI (communiqué par la créatrice le 12/11/2026 ; la date de dépôt n’a pas été communiquée et n’est pas publiée) : 5225836
 - `regionBase` — région d’hébergement du projet Supabase (base clientes), de préférence dans l’Union européenne (Francfort ou Paris) : projet créé à Paris (eu-west-3), relevé le 22/12/2026 : Union européenne (Paris, France)
@@ -240,9 +243,11 @@ renvoie, comme aux pages Livraison et retours, Rétractation, Confidentialité e
 
 ## Avant la mise en ligne
 
-- [ ] Faire relire par la créatrice les CGV corrigées le 12/11/2026 (version 2026-11, tableau plus haut), puis l’ensemble des pages légales (CGV, CGU, confidentialité, cookies, mentions légales, propriété intellectuelle, notice de l’assistante IA) par une ou un juriste.
+- [ ] Faire relire par la créatrice les CGV corrigées le 12/11/2026 (tableau plus haut), puis le 23/12/2026 (version 2026-12 : adresse du site tirée de son réglage, retard de livraison, rétractation en ligne et lien au pied de page, références exactes des garanties légales, article 9 raccourci), puis l’ensemble des pages légales (CGV, CGU, confidentialité, cookies, mentions légales, propriété intellectuelle, notice de l’assistante IA) par une ou un juriste.
 - [ ] Les CGV et les mentions légales se modifient dans l’éditeur « Édition » (documents « Conditions générales de vente » et « Mentions légales ») ; toute modification substantielle des CGV fait monter leur version dans `content/legal-versions.ts`.
 - [ ] Signer la convention avec un médiateur de la consommation référencé par la CECMC et renseigner le champ `mediateur`.
+- [ ] S’inscrire chez Refashion (textiles) et Citeo (emballages), puis renseigner les champs `idTextile` et `idEmballages` : les deux lignes paraissent alors dans les mentions légales, et un paragraphe est à ajouter à l’article 1 des CGV. Ventes de l’année à déclarer à Refashion entre janvier et fin février.
+- [ ] Mention de TVA : « article 293 B du Code général des impôts » reste admise jusqu’au 31/12/2027 ; passer ensuite à l’article L. 223-3 du Code des impositions sur les biens et services (CGV, mentions légales, factures, e-mails).
 - [ ] Renseigner l’adresse de domiciliation (champ `siege`) avant de prendre des commandes payées : elle figure sur chaque facture.
 - [x] Franchise en base de TVA et code APE 7410Z : confirmés par la créatrice le 12/11/2026. Seuil de 85 000 € toujours surveillé par l’agent de comptabilité.
 - [ ] Vérifier dans le compte Stripe de la Maison les moyens de paiement activés (article 4 des CGV), sans paiement en plusieurs fois, et les zones de livraison du site (article 5, `content/settings.ts`).
