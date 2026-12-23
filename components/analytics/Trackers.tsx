@@ -5,14 +5,16 @@
  *    Microsoft Clarity (cartes de chaleur, enregistrements de visite masqués) en complément ;
  *  - publicité : Meta Pixel (Instagram, Facebook), pixel TikTok et balise Google Ads.
  * Sans identifiant configuré, rien n'est chargé. Les pages vues suivent la navigation.
- * Avec le même accord, sans outil extérieur : compteurs de la Maison (visites, ajouts au panier,
- * paiements commencés), lus par le rapport du lundi (lib/agents/analytics.ts).
+ * Sans outil extérieur : compteurs anonymes de la Maison (visites et leur provenance, pièces vues,
+ * ajouts au panier, paiements commencés), pour toutes les visites et sans rien déposer ; lus par
+ * l'Atelier et le rapport du lundi (lib/agents/analytics.ts).
  */
 import { useEffect, useRef } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useConsent } from "@/components/consent/ConsentProvider";
-import { captureSource } from "./source";
+import { canalDeLaVisite, captureSource } from "./source";
 import { adresseMesuree } from "@/lib/analytics/adresse";
+import { provenanceDe } from "@/lib/analytics/mesure";
 import { compter } from "@/lib/analytics/track";
 
 const PLAUSIBLE_DOMAIN = process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN;
@@ -29,7 +31,6 @@ type Queue = ((...args: unknown[]) => void) & { q?: unknown[] };
 type TikTok = unknown[] & Record<string, unknown> & { page?: () => void; track?: (...a: unknown[]) => void };
 
 type W = Window & {
-  __awreaMesure?: boolean;
   dataLayer?: unknown[];
   gtag?: (...args: unknown[]) => void;
   plausible?: ((...args: unknown[]) => void) & { q?: unknown[] };
@@ -62,6 +63,16 @@ function ensureGtag(id: string) {
   inject(`https://www.googletagmanager.com/gtag/js?id=${id}`);
 }
 
+/** une visite se compte une fois, à l'arrivée ; la navigation d'une page à l'autre n'en ouvre pas d'autre */
+let arriveeComptee = false;
+function compterArrivee() {
+  if (arriveeComptee) return;
+  arriveeComptee = true;
+  const [entree] = performance.getEntriesByType("navigation") as PerformanceNavigationTiming[];
+  const canal = canalDeLaVisite(new URL(window.location.href), document.referrer, entree?.type);
+  if (canal) compter({ etape: "visite", provenance: provenanceDe(canal) });
+}
+
 export function Trackers() {
   const { has } = useConsent();
   const analytics = has("analytics");
@@ -70,12 +81,11 @@ export function Trackers() {
   const search = useSearchParams();
   const loaded = useRef({ plausible: false, ga: false, meta: false, ads: false, clarity: false, tiktok: false });
 
+  useEffect(compterArrivee, []);
+
   useEffect(() => {
     const w = window as W;
-    // compteurs de la Maison (visites, paniers, paiements commencés), sans outil extérieur
-    w.__awreaMesure = analytics;
     if (analytics) {
-      compter("visite");
       captureSource();
       if (PLAUSIBLE_DOMAIN && !loaded.current.plausible) {
         loaded.current.plausible = true;

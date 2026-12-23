@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { adminLogin, ATELIER } from "./admin-auth";
+import { acceptCookies, test_base, waitForHydration } from "./helpers";
 
 /**
  * Vue d'ensemble de l'Atelier et menu clair (brief de la créatrice du 03/11 et du 07/11) : ce qui attend, les gestes courants, quatre chiffres réels, les dernières
@@ -85,6 +86,7 @@ test("menu clair : six rubriques, sous-entrées toujours visibles, titres identi
     ["Commandes", "Commandes"],
     ["Clientes", "Clientes"],
     ["Pages", "Pages"],
+    ["Statistiques", "Statistiques"],
     ["Rendez-vous", "Rendez-vous"],
     ["Messages", "Messages"],
     ["À valider", "À valider"],
@@ -143,4 +145,82 @@ test("Réglages › Connexions : aucun débordement, des mots simples, le techni
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     expect(overflow, `${width}`).toBeLessThanOrEqual(0);
   }
+});
+
+/**
+ * Visites du site (23/12, « Fait en sorte que ça fonctionne ») : tout le monde est compté, sans accord
+ * ni trace sur l'appareil ; ni les robots, ni les visites depuis un appareil où l'Atelier est ouvert.
+ */
+test("Visites du site : comptées pour tout le monde, sans rien poser sur l'appareil", async ({ page, browser }) => {
+  await adminLogin(page);
+  const lire = async () => {
+    await page.goto(`${ATELIER}/statistiques?periode=7`);
+    const chiffre = async (nom: string) => Number(await page.locator(".kpis > div").filter({ has: page.getByText(nom, { exact: true }) }).locator("dd").first().textContent());
+    const instagram = page.getByRole("region", { name: "D’où viennent les visites" }).locator("li").filter({ hasText: "Instagram" }).locator(".liste-simple__montant");
+    const aria = page.getByRole("region", { name: "Les pièces qui plaisent" }).getByRole("row").filter({ hasText: "La robe Aria" }).getByRole("cell");
+    return { visites: await chiffre("Visites"), vues: await chiffre("Pièces regardées"), paniers: await chiffre("Ajouts au panier"), aria: (await aria.allTextContents()).map(Number), instagram: (await instagram.count()) ? Number(await instagram.textContent()) : 0 };
+  };
+  const avant = await lire();
+
+  const visite = await browser.newContext({ baseURL: test_base() });
+  const cliente = await visite.newPage();
+  await acceptCookies(cliente); // tout refusé
+  const envoi = () => cliente.waitForResponse((r) => r.url().endsWith("/api/track"));
+  let recu = envoi();
+  await cliente.goto("/boutique", { referer: "https://l.instagram.com/" });
+  expect((await recu).status()).toBeLessThan(300);
+  recu = envoi();
+  await cliente.locator('main a[href="/boutique/robe-aria"]').first().click();
+  await recu;
+  await cliente.waitForURL("**/boutique/robe-aria");
+  await waitForHydration(cliente);
+  const taille = cliente.locator("main").getByRole("radio").first();
+  await taille.check({ force: true });
+  recu = envoi();
+  await cliente.locator("main").getByRole("button", { name: /^Ajouter au panier/ }).first().click();
+  await recu;
+  const traces = await cliente.evaluate(() => [...Object.keys(sessionStorage), ...Object.keys(localStorage)].filter((k) => /visite|view|src|seen/.test(k)));
+  expect(traces).toEqual([]);
+  await visite.close();
+
+  await expect.poll(async () => (await lire()).vues).toBeGreaterThan(avant.vues);
+  const apres = await lire();
+  expect(apres.visites).toBeGreaterThan(avant.visites);
+  expect(apres.instagram).toBeGreaterThan(avant.instagram);
+  expect(apres.paniers).toBeGreaterThan(avant.paniers);
+  // la pièce, dans le classement : une vue et un ajout au panier de plus
+  expect(apres.aria[0]).toBeGreaterThan(avant.aria[0]);
+  expect(apres.aria[1]).toBeGreaterThan(avant.aria[1]);
+
+  // la courbe : le dernier jour se lit au clavier, et tous les nombres dans le tableau
+  const courbe = page.getByRole("group", { name: /^Visites par jour/ });
+  await courbe.focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(courbe.getByRole("status")).toContainText(new RegExp(`${apres.visites}\\svisites?`));
+  // un clic sur une colonne range les pièces par ce nombre
+  const pieces = page.getByRole("region", { name: "Les pièces qui plaisent" });
+  await pieces.getByRole("button", { name: "Vues" }).click();
+  const vues = (await pieces.locator("tbody tr td:nth-child(2)").allTextContents()).map(Number);
+  expect(vues).toEqual([...vues].sort((a, b) => b - a));
+  // une année entière, puis un de ses mois
+  const annee = String(new Date().getFullYear());
+  await page.getByRole("navigation", { name: "Période" }).getByRole("link", { name: annee }).click();
+  await expect(page.getByRole("heading", { name: "Visites par mois" })).toBeVisible();
+  await page.getByRole("navigation", { name: `Mois de ${annee}` }).getByRole("link").last().click();
+  await expect(page.getByRole("heading", { name: "Visites par jour" })).toBeVisible();
+  expect(Number(await page.locator(".kpis dd").first().textContent())).toBe(apres.visites);
+  // la vue d'ensemble y mène
+  await page.goto(ATELIER);
+  await page.getByRole("link", { name: "Toutes les statistiques" }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "Statistiques" })).toBeVisible();
+
+  const visiteuse = await browser.newContext({ baseURL: test_base() });
+  // un robot n'est pas compté ; l'adresse d'une pièce inconnue non plus
+  const robot = await browser.newContext({ baseURL: test_base(), userAgent: "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)" });
+  const stable = await lire();
+  await robot.request.post("/api/track", { data: { handle: "robe-aria" }, headers: { origin: test_base() } });
+  await visiteuse.request.post("/api/track", { data: { handle: "piece-inconnue" }, headers: { origin: test_base() } });
+  expect((await lire()).vues).toBe(stable.vues);
+  await visiteuse.close();
+  await robot.close();
 });

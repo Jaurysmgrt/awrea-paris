@@ -1,7 +1,8 @@
 "use client";
 /**
  * Bandeau cookies : un filet noir très fin, du papier blanc cassé, une typographie fine.
- * Il apparaît en fondu au bas de l'écran ; tant qu'aucun choix n'est fait, il est une fenêtre
+ * Il est là dès la première image de la page (23/12 : « faut qu'ils arrivent directement quand tu
+ * arrives »), et vient en fondu seulement quand on le rouvre. Tant qu'aucun choix n'est fait, il est une fenêtre
  * (blocking : voile sur la page, ConsentProvider) dont il faut sortir par un choix ;
  * « Tout refuser » et « Tout accepter » ont exactement le même poids visuel, « Personnaliser » est un
  * bouton à part entière (cahier du 10/11 : trois choix également accessibles). Seules les catégories
@@ -19,6 +20,8 @@ type Props = {
   /** choix obligatoire : fenêtre au-dessus d'une page voilée */
   blocking: boolean;
   details: boolean;
+  /** rouvert depuis « Gérer mes cookies » */
+  rouvert: boolean;
   current: ConsentChoices;
   onDetails: () => void;
   onAcceptAll: () => void;
@@ -26,7 +29,7 @@ type Props = {
   onSave: (choices: ConsentChoices) => void;
 };
 
-export function CookieBanner({ blocking, details, current, onDetails, onAcceptAll, onRefuseAll, onSave }: Props) {
+export function CookieBanner({ blocking, details, rouvert, current, onDetails, onAcceptAll, onRefuseAll, onSave }: Props) {
   const [draft, setDraft] = useState<ConsentChoices>(current);
   const [synced, setSynced] = useState(current);
   if (current !== synced) {
@@ -51,6 +54,7 @@ export function CookieBanner({ blocking, details, current, onDetails, onAcceptAl
     <section
       className="consent"
       data-details={details}
+      data-rouvert={rouvert}
       role={blocking ? "dialog" : undefined}
       aria-modal={blocking || undefined}
       aria-labelledby="consent-title"
@@ -102,10 +106,10 @@ export function CookieBanner({ blocking, details, current, onDetails, onAcceptAl
 
         <div className="consent__actions">
           {/* refuser et accepter : toujours le même bouton au filet, de même taille (CNIL) */}
-          <button type="button" className="btn btn--outline consent__btn" onClick={onRefuseAll}>
+          <button type="button" className="btn btn--outline consent__btn" data-choix="refuser" onClick={onRefuseAll}>
             {t.refuser}
           </button>
-          <button type="button" className="btn btn--outline consent__btn" onClick={onAcceptAll}>
+          <button type="button" className="btn btn--outline consent__btn" data-choix="accepter" onClick={onAcceptAll}>
             {t.accepter}
           </button>
           {details ? (
@@ -116,6 +120,7 @@ export function CookieBanner({ blocking, details, current, onDetails, onAcceptAl
             <button
               type="button"
               className="btn btn--link consent__btn consent__more"
+              data-choix="personnaliser"
               aria-expanded="false"
               onClick={() => {
                 demande.current = true;

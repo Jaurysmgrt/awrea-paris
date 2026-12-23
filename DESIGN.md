@@ -204,7 +204,7 @@ par la mannequin (`product.model`, donnée par la Maison) s'affiche sous le choi
 | Case « Je souhaite m'inscrire » | `.check` | rond au filet de 20 px, comme les cases de l'Atelier (demande du 08/12 : plus de carré, la maquette montrait un carré coché) ; cochée, le rond se remplit d'encre et porte une coche fine à la couleur du fond ; bouton radio (`.check`, `.option`) : le même rond et son point ; anneau de focus de 2 px autour du rond ; la case prend la hauteur d'une ligne de son libellé, le rond tombe au milieu de la première ligne (06/12) |
 | Bouton « Fermer » | `BoutonFermer`, `.fermer` | panier, assistante, guide des tailles, recherche et fenêtre d'offre : le mot puis une croix au fil, 16 px, souligné au survol ; le nom accessible commence par le mot visible (« Fermer le panier ») ; les croix posées sur une photo restent des icônes seules (06/12) |
 | Interrupteur | `.switch` | pilule au filet de 40 × 24 px et pastille ronde qui glisse ; ouvert, la pilule se remplit d'encre (06/12, à la place du losange) |
-| Bandeau cookies | `CookieBanner`, `.consent` | « carte discrète » choisie par la créatrice le 06/12 après la veille des maisons : sur ordinateur, une carte au filet en bas à gauche, « Tout refuser » et « Tout accepter » en deux pilules au filet identiques l'une sous l'autre, « Personnaliser » souligné ; le détail élargit la carte en deux colonnes, « Enregistrer mes choix » seule pilule pleine ; sur téléphone, le même contenu en panneau bas ; titre « Cookies » en petit titre |
+| Bandeau cookies | `CookieBanner`, `.consent` | « carte discrète » choisie par la créatrice le 06/12 après la veille des maisons : sur ordinateur, une carte au filet en bas à gauche, « Tout refuser » et « Tout accepter » en deux pilules au filet identiques l'une sous l'autre, « Personnaliser » souligné ; le détail élargit la carte en deux colonnes, « Enregistrer mes choix » seule pilule pleine ; sur téléphone, le même contenu en panneau bas ; titre « Cookies » en petit titre ; là dès la première image de la page depuis le 23/12 (« faut qu'ils arrivent directement »), en fondu seulement quand on le rouvre |
 | Pastille « Nouveau » | `.badge` | noire en pilule, texte blanc cassé 16 px ; `.badge--outline` filet seul |
 | Logo du pied de page | `.site-footer__mark` | le logo simplifié « AW » (monogramme officiel, 27/10/2026), sans filet dessous depuis le 14/12/2026 (`.rule`, `.rule--ink` et `.rule--center` retirés) |
 | Liens du pied de page | `.link.link--quiet` | sans soulignement ; au survol, le lien garde sa couleur et les autres s'estompent (`--fg-estompe`), sans filet (14/12/2026, « la 2 ») |
@@ -286,6 +286,11 @@ Page À propos (22/12, « la typo est trop grosse ») : la devise prend la taill
   Garamond et Mulish préchargées, jamais Fraunces ni Avenir.
 
 ## Atelier : interface d'outil (09/11)
+
+Statistiques (23/12, « des stats avec des courbes, pas sur tout ») : une seule courbe, les visites, à
+l'encre sur des graduations discrètes (`CourbeVisites`, sans bibliothèque), un repère au survol, au doigt ou
+au clavier, et tous les nombres dans un tableau replié. Les pièces se rangent par vues, paniers ou ventes
+(`ClassementPieces`), avec une barre fine (`.barre`) pour le nombre choisi. La Vue d'ensemble reprend la courbe seule.
 
 Depuis le 23/12 (demande de la créatrice), l'Atelier n'a plus de soulignement ni de filet entre les lignes :
 liens en demi-gras, une ligne de tableau sur deux à peine teintée, 24 px entre deux éléments d'une carte. Au survol,

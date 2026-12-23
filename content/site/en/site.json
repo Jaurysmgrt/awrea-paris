@@ -6,6 +6,9 @@
     "panierCourt": "Bag",
     "rechercher": "Search",
     "compte": "Account",
+    "compteDe": "Hello, {prenom}, your account",
+    "compteOuvert": "Your account, you are signed in",
+    "bonjour": "Hello, {prenom}",
     "envies": "Wishlist",
     "compteur": "{libelle}: {nombre}",
     "pieces": {

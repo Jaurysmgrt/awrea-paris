@@ -1,7 +1,8 @@
 /**
- * Évènements de mesure, côté navigateur. Ils ne partent que vers les outils déjà chargés,
- * c'est-à-dire acceptés par la cliente (voir components/analytics/Trackers.tsx) :
- * Plausible ou GA4 pour l'audience, Meta Pixel, TikTok et Google Ads pour la publicité.
+ * Évènements de mesure, côté navigateur. Vers un outil extérieur, ils ne partent que si cet outil est
+ * déjà chargé, c'est-à-dire accepté par la cliente (voir components/analytics/Trackers.tsx) :
+ * Plausible ou GA4 pour l'audience, Meta Pixel, TikTok et Google Ads pour la publicité. Les
+ * compteurs de la Maison, eux, comptent toutes les visites, anonymement (compter, ci-dessous).
  */
 export type TrackEvent =
   | { name: "view_item"; handle: string; title: string; price: number }
@@ -11,11 +12,9 @@ export type TrackEvent =
   | { name: "sign_up" }
   | { name: "newsletter" };
 
-import type { Etape } from "./mesure";
+import type { Mesure } from "./mesure";
 
 type W = Window & {
-  /** accord de mesure d'audience donné (posé par components/analytics/Trackers.tsx) */
-  __awreaMesure?: boolean;
   plausible?: (event: string, opts?: { props?: Record<string, string | number>; revenue?: { currency: string; amount: number } }) => void;
   gtag?: (...args: unknown[]) => void;
   fbq?: (...args: unknown[]) => void;
@@ -26,29 +25,27 @@ type W = Window & {
 const euros = (cents: number) => Math.round(cents) / 100;
 
 /**
- * Compteur de la Maison (lib/agents/analytics.ts) : une étape du parcours, sans cookie ni
- * identifiant, seulement après l'accord de mesure d'audience. La visite n'est comptée qu'une fois
- * par onglet.
+ * Compteurs de la Maison (lib/agents/analytics.ts), pour toutes les visites : un simple « plus un »,
+ * sans cookie, sans identifiant et sans rien garder dans le navigateur.
  */
-export function compter(etape: Etape) {
-  if (typeof window === "undefined" || !(window as W).__awreaMesure) return;
-  if (etape === "visite") {
-    try {
-      if (sessionStorage.getItem("awrea_visite")) return;
-      sessionStorage.setItem("awrea_visite", "1");
-    } catch {
-      /* stockage indisponible : la visite est comptée */
-    }
-  }
-  navigator.sendBeacon?.("/api/track", new Blob([JSON.stringify({ etape })], { type: "application/json" }));
+export function compter(mesure: Mesure) {
+  if (typeof window !== "undefined") navigator.sendBeacon?.("/api/track", new Blob([JSON.stringify(mesure)], { type: "application/json" }));
+}
+
+/** pièces déjà comptées depuis l'arrivée sur le site (mémoire de la page, jamais enregistrée) */
+const vues = new Set<string>();
+export function compterVue(handle: string) {
+  if (vues.has(handle)) return;
+  vues.add(handle);
+  compter({ handle });
 }
 
 export function track(e: TrackEvent) {
   if (typeof window === "undefined") return;
   const w = window as W;
   const value = "value" in e ? euros(e.value) : "price" in e ? euros(e.price) : undefined;
-  if (e.name === "add_to_cart") compter("panier");
-  if (e.name === "begin_checkout") compter("paiement");
+  if (e.name === "add_to_cart") compter({ etape: "panier", handle: e.handle });
+  if (e.name === "begin_checkout") compter({ etape: "paiement" });
   // audience (Plausible ou GA4)
   if (w.plausible) {
     const props: Record<string, string | number> = {};

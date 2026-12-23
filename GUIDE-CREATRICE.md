@@ -207,6 +207,7 @@ Le menu de gauche est rangé comme une journée de la Maison (sur téléphone, i
 | *Le site* : **Pages** | Toutes les pages du site, pour les modifier |
 | **Photos** | Toutes les photos du site, avec la page où chacune paraît, et les photos provisoires à remplacer |
 | **E-mails** | La lettre à écrire et envoyer, les inscrites, les e-mails partis, les e-mails automatiques, les parcours |
+| **Statistiques** | La courbe des visites, les pièces les plus regardées, mises au panier et vendues, et d’où viennent les visites, sur 7, 30 ou 90 jours, une année ou un mois, même passés. Vos propres visites ne comptent pas depuis un appareil où l’Atelier est ouvert |
 | *Gestion* : **À valider** | Accepter ou refuser ce que les agents proposent (argent, gestes définitifs) |
 | **Factures** | Les factures, les avoirs et l’export du mois |
 | **Réglages** | Ce que les agents font seuls, les délais, les services branchés, le lien privé du site, la sécurité |

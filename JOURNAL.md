@@ -1508,3 +1508,23 @@ couverts par des tests (`tests/unit/rapprochement.test.ts`, règles du rapproche
 - Atelier : plus aucun soulignement ni filet entre les lignes, geste des menus au survol, volets en douceur.
 - Quand la Maison aura son nom de domaine : régler aussi le serveur d'envoi (SMTP) de Supabase, sinon le code de
   connexion par e-mail n'arrive pas aux clientes ; d'ici là, seule la connexion Google fonctionne pour elles.
+
+## Cookies dès l'arrivée, cliente connectée visible, statistiques (23/12, demandes de la créatrice)
+
+- « On s'en rend pas compte qu'on est connecté » : l'icône de compte se remplit et le prénom s'écrit à côté (1440 px et
+  plus) ; le menu du téléphone dit « Bonjour, Claire ». Un premier essai avec l'initiale dans un rond a été refusé.
+- « Les cookies, faut qu'ils arrivent directement » : la fenêtre attendait 0,8 s puis venait en fondu. Elle est là avec la
+  première image de la page, et un choix fait avant que la page soit prête compte (`CHOIX_TOT`, `lib/consent`).
+- « Fais en sorte que ça fonctionne » (publicité, pièces regardées, statistiques) :
+  - les visites sont comptées pour tout le monde, en totaux anonymes par jour, sans rien poser sur l'appareil
+    (`lib/agents/analytics.ts`, clés `jour:<date>:…`, jamais effacées) ; ni les robots, ni un appareil où l'Atelier est ouvert ;
+  - « Vos dernières pièces regardées » au bas des fiches et de la liste d'envies, avec l'accord « personnalisation » ;
+  - publicité : tout est prêt pour un numéro Meta, TikTok ou Google Ads (essayé avec un faux numéro). Une pièce regardée ne
+    partait jamais vers ces outils, chargés trop tard : corrigé. La version de la politique change d'elle-même le jour où un
+    outil est branché, et le choix est redemandé ;
+  - liste des cookies et politique de confidentialité mises au vrai ; politique « 2026-12 » : chaque cliente refait son
+    choix une fois.
+- « Des stats avec des courbes, quelle pièce fonctionne le mieux » : page Statistiques de l'Atelier (`/statistiques`), une
+  courbe, les pièces par vues, paniers ou ventes, la provenance, sur 7, 30 ou 90 jours, sur une année ou sur
+  un de ses mois (« qu'on ait toujours accès même quand c'est passé »). Avant le premier jour compté, la
+  courbe reste vide : jamais de faux zéro.

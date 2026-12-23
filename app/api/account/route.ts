@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { getCustomerSession, authMode, fournisseursActifs } from "@/lib/auth/customer";
+import { accorderIndice, getCustomerSession, authMode, fournisseursActifs } from "@/lib/auth/customer";
 import { getProfile, listAddresses, listOrders, getWishlist } from "@/lib/customers";
 import { orderTimeline } from "@/lib/customers/order-timeline";
 import { statusLabel, trackingUrl } from "@/lib/commerce/orders";
@@ -14,6 +14,7 @@ export const dynamic = "force-dynamic";
 /** Tout ce dont l'espace « Mon compte » a besoin, en un seul appel. */
 export async function GET() {
   const session = await getCustomerSession();
+  await accorderIndice(Boolean(session));
   // `codeParEmail` : le code de connexion arrive vraiment chez une cliente (sans nom de domaine, la base
   // clientes n'écrit qu'aux adresses de la Maison) ; sinon l'entrée ne propose que Google
   if (!session) return NextResponse.json({ user: null, mode: authMode, fournisseurs: await fournisseursActifs(), codeParEmail: authMode === "demo" || envoiBranche() });

@@ -16,6 +16,7 @@ import { ProductForm } from "@/components/commerce/ProductForm";
 import { QuickAdd } from "@/components/commerce/QuickAdd";
 import { ProductCard } from "@/components/commerce/ProductCard";
 import { ViewTracker } from "@/components/commerce/ViewTracker";
+import { DernieresPieces } from "@/components/commerce/DernieresPieces";
 import { shop } from "@/content/settings";
 import { getDoc } from "@/lib/edition/read";
 import { delaiText, fill, type CatalogueTexts } from "@/lib/commerce/texts";
@@ -276,6 +277,8 @@ export default async function ProductPage({ params }: { params: Promise<{ handle
           </div>
         </Section>
       ) : null}
+
+      <DernieresPieces titre={t.regardees.titre} sauf={[product, ...(look.length ? look : voisines)].map((p) => p.handle)} />
     </>
   );
 }

@@ -13,11 +13,12 @@
  *   bandeau et son voile s'effacent ensemble et la page reste vivante : la créatrice touche ses
  *   textes. Le choix reste à faire (aucun traceur tant qu'il manque) et revient en quittant l'édition.
  */
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { createContext, useCallback, useContext, useEffect, useEffectEvent, useMemo, useState, useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
 import { stripLocale } from "@/lib/i18n/routing";
 import {
   ALL_CHOICES,
+  CHOIX_TOT,
   CONSENT_COOKIE,
   CONSENT_MAX_AGE_DAYS,
   CONSENT_OPEN_EVENT,
@@ -27,6 +28,7 @@ import {
   encodeConsent,
   newConsentId,
   parseConsent,
+  type ChoixTot,
   type Consent,
   type ConsentChoices,
   type OptionalCategory,
@@ -98,14 +100,15 @@ function clearCategory(category: OptionalCategory) {
   const domains = ["", host, `.${host}`, `.${host.split(".").slice(-2).join(".")}`];
   const names = document.cookie.split("; ").map((c) => c.split("=")[0]);
   for (const entry of cookieInventory.filter((e) => e.category === category)) {
-    if (entry.clearPrefix) {
+    if (entry.clearPrefix && entry.kind === "cookie") {
       for (const name of names.filter((n) => n.startsWith(entry.clearPrefix!))) {
         for (const d of domains) document.cookie = `${name}=; Max-Age=0; Path=/${d ? `; Domain=${d}` : ""}`;
       }
     }
     if (entry.kind !== "cookie") {
       try {
-        localStorage.removeItem(entry.name);
+        const reserve = entry.kind === "stockage local" ? localStorage : sessionStorage;
+        for (const cle of Object.keys(reserve)) if (cle === entry.name || (entry.clearPrefix && cle.startsWith(entry.clearPrefix))) reserve.removeItem(cle);
       } catch {
         /* stockage indisponible */
       }
@@ -144,7 +147,8 @@ export function ConsentProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     // choix expiré (13 mois) ou nouvelle politique : le bandeau redevient visible
-    if (!readConsent()) delete document.documentElement.dataset.consent;
+    const tot = (window as unknown as Record<string, ChoixTot | undefined>)[CHOIX_TOT];
+    if (!readConsent() && !tot?.choix) delete document.documentElement.dataset.consent;
     const reopen = () => {
       delete document.documentElement.dataset.consent;
       setReopened(true);
@@ -178,6 +182,19 @@ export function ConsentProvider({ children }: { children: React.ReactNode }) {
     [consent],
   );
 
+  // choix fait pendant que la page finissait de charger (script de <head>, lib/consent) : enregistré ici
+  const enregistrer = useEffectEvent((choix: ChoixTot["choix"]) => {
+    if (choix === "personnaliser") setDetails(true);
+    else if (choix) save(choix === "accepter" ? ALL_CHOICES : NO_CHOICE, "banner");
+  });
+  useEffect(() => {
+    const tot = (window as unknown as Record<string, ChoixTot | undefined>)[CHOIX_TOT];
+    if (!tot) return;
+    tot.pret = true;
+    const choix = tot.choix;
+    if (choix) queueMicrotask(() => enregistrer(choix));
+  }, []);
+
   const value = useMemo<Ctx>(
     () => ({
       consent,
@@ -194,6 +211,7 @@ export function ConsentProvider({ children }: { children: React.ReactNode }) {
         <CookieBanner
           blocking={blocking}
           details={details}
+          rouvert={reopened}
           current={consent ?? NO_CHOICE}
           onDetails={() => setDetails(true)}
           onAcceptAll={() => save(ALL_CHOICES, details ? "settings" : "banner")}

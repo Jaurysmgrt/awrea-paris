@@ -1,0 +1,31 @@
+/* une à trois pièces : titre et cartes au milieu, pour que la rangée tienne aussi avec une seule ; la
+   même largeur de carte que « Pour l'accompagner » ; sur téléphone, les deux dernières */
+.titre {
+  margin-bottom: var(--spacing-xl);
+  text-align: center;
+}
+.pieces {
+  display: flex;
+  justify-content: center;
+  gap: var(--spacing-s);
+  padding: 0;
+  list-style: none;
+}
+.pieces > li {
+  flex: 0 1 50%;
+  min-width: 0;
+}
+.pieces > li:nth-child(n + 3) {
+  display: none;
+}
+@media (min-width: 48rem) {
+  .pieces {
+    gap: var(--spacing-gutter);
+  }
+  .pieces > li {
+    flex-basis: 33.333%;
+  }
+  .pieces > li:nth-child(n + 3) {
+    display: block;
+  }
+}

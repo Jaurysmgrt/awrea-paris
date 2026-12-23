@@ -13,7 +13,7 @@ import { deployer } from "@/lib/deploi";
  * sous Clientes…) restent toujours visibles, en petit sous leur rubrique : « Où sont mes factures ? »
  * a sa réponse depuis l'accueil (parcours UX du 23/11). « Se déconnecter » reste au bas de la colonne,
  * toujours à portée, même quand le menu défile.
- * Aucune entrée sans page : Promotions, Statistiques et l'assistant arrivent avec leurs pages.
+ * Aucune entrée sans page : Promotions et l'assistant arrivent avec leurs pages.
  * Chaque pièce est créée sur demande, sans stock : rien ici ne parle de stock.
  * `compte` : ce que dit le nombre affiché à côté de l'entrée (lu par les lecteurs d'écran).
  * Sur téléphone, le menu se replie derrière un bouton ; il s'ouvre et se referme en douceur (23/12).
@@ -60,6 +60,7 @@ const GROUPES: { titre?: string; liens: Entree[] }[] = [
   {
     titre: "Mon activité",
     liens: [
+      { href: "/statistiques", label: "Statistiques", icone: "statistiques" },
       { href: "/rendez-vous", label: "Rendez-vous", icone: "rendezvous" },
       { href: "/messages", label: "Messages", icone: "messages", compte: "à traiter" },
       { href: "/rapports", label: "Rapports", icone: "rapports" },

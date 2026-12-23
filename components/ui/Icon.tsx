@@ -7,18 +7,18 @@
  * livraison, contact), jamais une icône par ligne. Taille : classe `.icone` (20 px) ou `.icone--l`
  * (24 px), styles/components.css.
  * Décorative par défaut (aria-hidden) : le texte voisin porte le sens ; `title` en fait une image
- * nommée, quand l'icône est seule.
+ * nommée, quand l'icône est seule. `plein` : le dessin rempli, pour un état actif (compte ouvert).
  */
 import { paths, ROUND, type IconName } from "./icones";
 
 export { isIconName, type IconName } from "./icones";
 
-export function Icon({ name, className, title }: { name: IconName; className?: string; title?: string }) {
+export function Icon({ name, className, title, plein }: { name: IconName; className?: string; title?: string; plein?: boolean }) {
   const round = ROUND.has(name);
   return (
     <svg
       viewBox="0 0 24 24"
-      fill="none"
+      fill={plein ? "currentColor" : "none"}
       stroke="currentColor"
       strokeWidth="1"
       strokeLinecap={round ? "round" : "square"}

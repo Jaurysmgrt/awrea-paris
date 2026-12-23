@@ -71,6 +71,9 @@ base, compilation et parcours Playwright doivent être verts.
   tout ») : aucun filet ni soulignement sur le site public, hors champs à remplir, tableau des délais du Savoir-faire (21/12, « le A ») et liste des Questions fréquentes (22/12, « des lignes fines entre chaque question ») ; la page en cours,
   le choix en cours et le survol à l'encre, les autres entrées estompées (`--fg-estompe`, 21/12 : « je
   préfère le truc d'avant pour savoir où l'on est ») ; les liens d'une phrase à l'encre en demi-gras, sans trait. L'Atelier suit depuis le 23/12 (« enlève de tout l'Atelier le côté où c'est souligné ») : ni soulignement ni filet entre les lignes, et le geste des menus au survol. Jamais de chiffres romains (23/12, « c'est pas lisible »).
+- Cliente connectée (23/12) : icône de compte remplie et prénom à côté dans l'en-tête, « Bonjour, Claire » dans le
+  menu du téléphone (jamais d'initiale dans un rond, refusée). Fenêtre des cookies là dès la première image, sans
+  attente ni fondu.
 - Textes officiels de la créatrice (À propos, collection, teasing) repris mot pour mot, marqués
   `officiel` : le contrôle d'écriture ne s'y applique pas. Mentions légales (réécrites le 11/11) et
   CGV (corrigées le 12/11, version 2026-11) : textes de la Maison à la demande de la créatrice,
@@ -130,6 +133,9 @@ vert du chef de projet, puis une réunion de synthèse dans `JOURNAL.md`.
 - Boutique entièrement à la Maison, sans aucune plateforme de commerce extérieure (décision de la
   créatrice du 08/11 : aucune connexion à Shopify, même optionnelle) ; boutique réelle ou
   démonstration : `lib/config/boutique.ts`, jamais d'exemple ni d'accès d'essai sur la boutique réelle.
+- Statistiques (23/12) : totaux anonymes par jour, jamais effacés, pour toutes les visites (`lib/agents/analytics.ts`), sans rien
+  déposer ni garder d'adresse ; tout autre traceur seulement avec accord. Un nouvel outil ou un nouveau traceur
+  s'ajoute à `content/fr/cookies.ts` et change `CONSENT_POLICY_VERSION`.
 - Aucune donnée bancaire sur le site : le paiement passe par Stripe Checkout (`lib/paiement`), clés
   `STRIPE_SECRET_KEY` et `STRIPE_WEBHOOK_SECRET` en variables d'environnement, webhook signé,
   idempotence de chaque opération d'argent.

@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import type { Page } from "@playwright/test";
-import { CONSENT_COOKIE, encodeConsent } from "../../lib/consent";
+import { CONSENT_COOKIE, CONSENT_POLICY_VERSION, encodeConsent } from "../../lib/consent";
 
 /**
  * Pose le cookie de consentement (tout refusé) pour que le bandeau ne gêne pas les tests (il est testé à
@@ -10,7 +10,7 @@ import { CONSENT_COOKIE, encodeConsent } from "../../lib/consent";
  */
 export async function acceptCookies(page: Page, o: { privilege?: boolean } = {}) {
   const base = test_base();
-  const value = encodeConsent({ id: "e2etests01", analytics: false, personalization: false, advertising: false, date: Date.now(), policy: "2026-10" });
+  const value = encodeConsent({ id: "e2etests01", analytics: false, personalization: false, advertising: false, date: Date.now(), policy: CONSENT_POLICY_VERSION });
   await page.context().addCookies([{ name: CONSENT_COOKIE, value, url: base }]);
   if (!o.privilege)
     await page.addInitScript(() => {

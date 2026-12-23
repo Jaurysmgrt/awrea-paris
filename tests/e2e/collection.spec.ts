@@ -9,7 +9,8 @@
  * vérifications portent sur les pièces de la collection, jamais sur un total exact.
  */
 import { expect, test, type Page } from "@playwright/test";
-import { acceptCookies, waitForHydration } from "./helpers";
+import { CONSENT_COOKIE, CONSENT_POLICY_VERSION, encodeConsent } from "../../lib/consent";
+import { acceptCookies, test_base, waitForHydration } from "./helpers";
 import boutique from "../../content/site/fr/boutique.json";
 import collectionsTexts from "../../content/site/fr/collections.json";
 import catalogue from "../../content/site/fr/catalogue.json";
@@ -458,5 +459,50 @@ test.describe("Photo manquée, photo redemandée", () => {
     await page.evaluate(() => window.dispatchEvent(new Event("online")));
     await expect.poll(() => chargees(page), { timeout: 10_000 }).toBe(3);
     await expect(page.locator("main img[data-panne]")).toHaveCount(0);
+  });
+});
+
+test.describe("Vos dernières pièces regardées (23/12)", () => {
+  const titre = catalogue.regardees.titre;
+  const voir = async (page: Page, handles: string[]) => {
+    for (const h of handles) {
+      await page.goto(`/boutique/${h}`);
+      await waitForHydration(page);
+      // la pièce est retenue une fois la page prête : jamais avant l'accord
+      await page.waitForTimeout(300);
+    }
+  };
+
+  test("avec l’accord « personnalisation » : trois au plus, jamais la pièce ouverte ni celles déjà proposées ; oubliées au retrait", async ({ page }) => {
+    await acceptCookies(page);
+    const value = encodeConsent({ id: "e2etests02", analytics: false, personalization: true, advertising: false, date: Date.now(), policy: CONSENT_POLICY_VERSION });
+    await page.context().addCookies([{ name: CONSENT_COOKIE, value, url: test_base() }]);
+    await voir(page, ["robe-odessa", "body-aura", "robe-aria", "robe-sienna"]);
+    const rangee = page.getByRole("region", { name: titre });
+    await rangee.scrollIntoViewIfNeeded();
+    const liens = await rangee.locator("li h3 a, li a").evaluateAll((as) => [...new Set(as.map((a) => a.getAttribute("href")!.split("/").pop()))]);
+    expect(liens.length).toBeGreaterThan(0);
+    expect(liens.length).toBeLessThanOrEqual(3);
+    expect(liens).not.toContain("robe-sienna");
+    const proposees = await page.locator('section[aria-labelledby="look-title"] li a').evaluateAll((as) => as.map((a) => a.getAttribute("href")!.split("/").pop()));
+    expect(liens.filter((h) => proposees.includes(h))).toEqual([]);
+    // « Mes envies » : de la dernière regardée à la plus ancienne
+    await page.goto("/liste-envies");
+    const premiere = page.getByRole("region", { name: titre }).locator("li").first();
+    await expect(premiere.locator('a[href="/boutique/robe-sienna"]').first()).toBeVisible();
+    // l'accord retiré : la rangée part, et ce que l'appareil retenait aussi
+    await page.locator("footer").getByRole("button", { name: "Gérer mes cookies" }).click();
+    await page.getByRole("region", { name: "Cookies" }).getByRole("button", { name: "Tout refuser" }).click();
+    await expect(page.getByRole("region", { name: titre })).toHaveCount(0);
+    expect(await page.evaluate(() => localStorage.getItem("awrea_seen"))).toBeNull();
+  });
+
+  test("sans accord : rien n’est retenu ni montré", async ({ page }) => {
+    await acceptCookies(page);
+    await voir(page, ["robe-odessa", "robe-sienna"]);
+    expect(await page.evaluate(() => localStorage.getItem("awrea_seen"))).toBeNull();
+    await page.goto("/liste-envies");
+    await waitForHydration(page);
+    await expect(page.getByRole("region", { name: titre })).toHaveCount(0);
   });
 });

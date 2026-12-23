@@ -1,7 +1,9 @@
 /**
- * Canal d'origine d'une visite (pour le tableau « ventes par source » de l'Atelier).
- * N'est enregistré qu'avec le consentement « mesure d'audience », pour la durée de la visite
- * (stockage de session), puis joint à la commande.
+ * Canal d'origine d'une visite.
+ *  - Joint à la commande (tableau « ventes par source » de l'Atelier) : enregistré seulement avec
+ *    l'accord « mesure d'audience », pour la durée de la visite (stockage de session).
+ *  - Compté pour toutes les visites (Atelier, « Visites du site ») : sa famille seulement, sans rien
+ *    enregistrer (canalDeLaVisite, lib/analytics/mesure.ts).
  */
 const KEY = "awrea_src";
 
@@ -57,4 +59,22 @@ export function readSource(): string | null {
   } catch {
     return null;
   }
+}
+
+/** retours vers le site au milieu d'une visite : paiement chez Stripe, connexion avec Google */
+const RETOURS = /(^|\.)(stripe\.com|supabase\.co|accounts\.google\.[a-z.]+)$/;
+
+/**
+ * Le canal d'une nouvelle visite, ou `null` si la page n'en ouvre pas une : page rechargée, retour en
+ * arrière, page du site ouverte depuis le site, retour du paiement ou de la connexion.
+ */
+export function canalDeLaVisite(url: URL, referrer: string, navigation?: string): string | null {
+  if (navigation === "reload" || navigation === "back_forward") return null;
+  try {
+    const hote = new URL(referrer).hostname;
+    if (hote === url.hostname || RETOURS.test(hote)) return null;
+  } catch {
+    /* aucune page d'origine : adresse tapée, favori, application */
+  }
+  return classifySource(url, referrer);
 }
