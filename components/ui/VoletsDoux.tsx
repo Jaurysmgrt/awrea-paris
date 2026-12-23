@@ -1,7 +1,8 @@
 "use client";
 /**
- * Volets du site (<details class="disclosure"> : fiche d'une pièce, FAQ, filtres, codes du panier) :
- * ils s'ouvrent et se referment en douceur dans tous les navigateurs (lib/deploi.ts). Un seul
+ * Volets du site (<details class="disclosure"> : fiche d'une pièce, FAQ, filtres, codes du panier) et
+ * tous ceux de l'Atelier (23/12) : ils s'ouvrent et se referment en douceur dans tous les navigateurs
+ * (lib/deploi.ts). Un seul
  * écouteur pour toute la page ; clavier compris, un appui sur Entrée ou Espace étant un clic.
  * Pendant la fermeture, data-ferme donne tout de suite au signe sa forme « + ».
  */
@@ -43,7 +44,7 @@ export function VoletsDoux() {
     const clic = (e: MouseEvent) => {
       if (e.defaultPrevented || prefersReducedMotion() || !(e.target instanceof Element)) return;
       const volet = e.target.closest("summary")?.parentElement;
-      if (!(volet instanceof HTMLDetailsElement) || !volet.classList.contains("disclosure")) return;
+      if (!(volet instanceof HTMLDetailsElement) || !volet.matches(".disclosure, .admin details")) return;
       e.preventDefault();
       basculer(volet);
     };

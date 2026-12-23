@@ -43,8 +43,8 @@ test("adresse normalisée : minuscules, aucun espace, ni insécable ni invisible
 
 test("une fiche par adresse : compte, commande, ancienne inscription, rendez-vous et CRM réunis", () => {
   const s = vide();
-  s.comptes.push({ id: "uuid-1", email: "Camille@Exemple.fr", prenom: "Camille", nom: null, telephone: null, creeLe: "2026-10-05T00:00:00Z", cercle: false, lettre: false, lettreLe: null });
-  s.commandes.push({ number: "AW-1", email: " camille@exemple.fr", createdAt: "2026-10-10T00:00:00Z", total: 26000, status: "paid", prenom: "Camille", nom: "Durand" });
+  s.comptes.push({ id: "uuid-1", email: "Camille@Exemple.fr", prenom: "Camille", nom: null, telephone: null, anniversaire: "1998-09-17", creeLe: "2026-10-05T00:00:00Z", cercle: false, lettre: false, lettreLe: null });
+  s.commandes.push({ number: "AW-1", email: " camille@exemple.fr", createdAt: "2026-10-10T00:00:00Z", total: 26000, status: "paid", prenom: "Camille", nom: "Durand", lieu: { ville: "Paris", codePostal: "75002", pays: "FR" } });
   s.commandes.push({ number: "AW-2", email: "CAMILLE@EXEMPLE.FR", createdAt: "2026-10-12T00:00:00Z", total: 10000, status: "pending" });
   s.anciennes.push({ email: "camille@exemple.fr", date: "2026-09-01T00:00:00Z", source: "footer" });
   s.rendezVous.push({ email: "camille@exemple.fr", name: "Camille Durand", start: "2026-11-20T10:00:00Z", createdAt: "2026-11-02T00:00:00Z", status: "confirme", type: "visio" });
@@ -60,12 +60,16 @@ test("une fiche par adresse : compte, commande, ancienne inscription, rendez-vou
   assert.equal(c.totalSpent, 26000);
   assert.equal(c.lastName, "Durand", "nom repris de la commande à défaut d'autre");
   assert.equal(c.telephone, "06 00 00 00 00", "les coordonnées du CRM priment");
+  assert.equal(c.anniversaire, "1998-09-17", "l'anniversaire vient du compte");
+  assert.deepEqual(c.lieu, { ville: "Paris", codePostal: "75002", pays: "FR" }, "la ville vient de sa dernière commande payée");
   assert.equal(c.createdAt, "2026-09-01T00:00:00Z", "la première trace donne la date d'inscription");
   assert.equal(c.lettre.statut, "abonnee");
   assert.deepEqual(c.segments, ["clientes", "abonnees"]);
   const lea = liste.find((x) => x.email === "lea@exemple.fr")!;
   assert.equal(lea.id, idDe("lea@exemple.fr"));
   assert.equal(lea.compte, false);
+  assert.equal(lea.anniversaire, null);
+  assert.equal(lea.lieu, null);
   assert.ok(lea.segments.includes("prospects"));
 });
 
@@ -236,4 +240,12 @@ test("historique : inscription, confirmation, commandes et rendez-vous, du plus 
   );
   assert.equal(h[0].texte, "Commande AW-9, 123,45 €");
   assert.match(h[1].texte, /fenêtre de bienvenue/);
+});
+
+test("histoire d'une cliente : la création du compte se lit une seule fois (23/12)", () => {
+  const fiche: FicheCRM = { ...nouvelleFiche("a@b.fr", T0), historique: [{ at: T1.toISOString(), type: "compte" }] };
+  const textes = (compte: { creeLe: string } | null) => historique({ fiche, compte, commandes: [], rendezVous: [] });
+  assert.deepEqual(textes({ creeLe: T0.toISOString() }), [{ at: T0.toISOString(), type: "compte", texte: "Compte créé" }]);
+  // compte supprimé depuis : ce que la fiche a noté reste
+  assert.deepEqual(textes(null).map((m) => m.texte), ["Compte créé"]);
 });

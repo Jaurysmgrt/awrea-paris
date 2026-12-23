@@ -30,7 +30,7 @@ export default async function CommandePage({ searchParams }: { searchParams: Pro
       <Section theme="ivory" className="section section--flush-top">
         <div className="container">
           {annule && ouvertes ? (
-            <p className="notice t-body" role="status">
+            <p className="notice t-body t-center" role="status">
               {t.annule}
             </p>
           ) : null}

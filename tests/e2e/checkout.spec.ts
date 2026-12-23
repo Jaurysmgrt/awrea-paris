@@ -18,12 +18,10 @@ test.describe("Parcours d’achat complet (mode test)", () => {
     // les boutons principaux de la fiche (la barre d'achat du téléphone en reprend les libellés)
     const actions = page.locator(".product-form__actions");
     await actions.getByRole("button", { name: "Ajouter au panier" }).click();
-    await expect(page.getByText("Merci de choisir une taille.")).toBeVisible();
+    await expect(page.locator(".product-form__status")).toContainText(/Choisissez votre taille\s: la pièce s’ajoute aussitôt à votre panier\./);
 
-    // toutes les tailles se commandent : aucune n'est épuisée
+    // toutes les tailles se commandent : aucune n'est épuisée ; la taille touchée ajoute la pièce (23/12)
     await page.locator(".product-form .chip").first().click();
-    await expect(page.locator(".product-form__status")).toContainText("confectionnée pour vous");
-    await actions.getByRole("button", { name: "Ajouter au panier" }).click();
 
     const drawer = page.locator("dialog.drawer");
     await expect(drawer).toBeVisible();

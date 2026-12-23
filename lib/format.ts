@@ -33,6 +33,9 @@ export function formatPrice(cents: number, locale: Locale = DEFAULT_LOCALE, { ce
 const dateLong = memo((l) => new Intl.DateTimeFormat(intlOf(l), { day: "numeric", month: "long", year: "numeric" }));
 const dateMonth = memo((l) => new Intl.DateTimeFormat(intlOf(l), { month: "long", year: "numeric" }));
 
+/** « 22 déc. 2026 » : dates serrées dans un tableau de l'Atelier. */
+export const formatDateCourte = (iso: string): string => new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "short", year: "numeric", timeZone: "Europe/Paris" }).format(new Date(iso));
+
 export function formatDate(iso: string, locale: Locale = DEFAULT_LOCALE): string {
   return dateLong(locale).format(new Date(iso));
 }
@@ -54,16 +57,6 @@ export function formatDateRange(fromIso: string, toIso: string): string {
 
 export function formatMonth(iso: string, locale: Locale = DEFAULT_LOCALE): string {
   return dateMonth(locale).format(new Date(iso.length === 7 ? `${iso}-01` : iso));
-}
-
-/** Chiffres romains pour les numéros d'étapes et d'édition éventuels */
-export function roman(n: number): string {
-  const map: [number, string][] = [
-    [10, "X"], [9, "IX"], [5, "V"], [4, "IV"], [1, "I"],
-  ];
-  let out = "";
-  for (const [v, s] of map) while (n >= v) { out += s; n -= v; }
-  return out;
 }
 
 export function slugify(s: string): string {

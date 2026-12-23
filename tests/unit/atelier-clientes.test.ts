@@ -1,10 +1,10 @@
 /**
- * Clientes de l'Atelier (lot 3) : catégories d'activité tirées des seules commandes réelles, et
- * recherche sans accents.
+ * Clientes de l'Atelier (lot 3) : catégories d'activité tirées des seules commandes réelles,
+ * recherche sans accents (nom, ville, téléphone), anniversaires et villes en toutes lettres.
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { categorieActivite, compterParCategorie, filtrerClientes } from "@/lib/admin/clientes";
+import { annonceAnniversaire, categorieActivite, compterParCategorie, filtrerClientes, joursAvantAnniversaire, lieuEnMots } from "@/lib/admin/clientes";
 
 const maintenant = new Date("2026-11-08T10:00:00Z");
 const cliente = (prenom: string, ordersCount: number, lastOrderAt: string | null) => ({ email: `${prenom.toLowerCase()}@exemple.fr`, firstName: prenom, lastName: "Durand", ordersCount, lastOrderAt });
@@ -31,4 +31,35 @@ test("recherche et filtres des clientes", () => {
   assert.equal(n.fidele, 1);
   assert.equal(n.inactive, 1);
   assert.equal(n.reguliere, 0);
+});
+
+test("recherche par ville, code postal ou téléphone, écrit comme on veut", () => {
+  const ailleurs = { ...cliente("Léa", 1, null), telephone: "06 12 34 56 78", lieu: { ville: "Saint-Étienne", codePostal: "42000", pays: "FR" } };
+  const etranger = { ...cliente("Mia", 1, null), telephone: "+33 7 00 00 00 01", lieu: null };
+  const liste = [ailleurs, etranger, cliente("Inès", 1, null)];
+  const trouve = (q: string) => filtrerClientes(liste, { q }, maintenant).map((c) => c.firstName);
+  for (const q of ["saint-etienne", "42000", "0612345678", "06 12 34 56 78", "+33612345678", "+33 6 12"]) assert.deepEqual(trouve(q), ["Léa"], q);
+  for (const q of ["0700000001", "+33 7 00 00 00 01"]) assert.deepEqual(trouve(q), ["Mia"], q);
+  assert.equal(trouve("durand").length, 3);
+});
+
+test("anniversaire : jours restants au calendrier de Paris, annoncé trente jours avant", () => {
+  const le = (iso: string, jour: string) => joursAvantAnniversaire(iso, new Date(jour));
+  assert.equal(le("1998-09-17", "2026-09-10T10:00:00Z"), 7);
+  assert.equal(le("1904-09-17", "2026-09-17T10:00:00Z"), 0, "sans année connue");
+  assert.equal(le("1998-01-02", "2026-12-31T10:00:00Z"), 2, "l'année suivante");
+  assert.equal(le("1998-09-17", "2026-09-16T22:30:00Z"), 0, "déjà le 17 à Paris");
+  assert.equal(le("1996-02-29", "2027-02-27T10:00:00Z"), 1, "le 28 une année ordinaire");
+  assert.equal(le("1996-02-29", "2028-02-27T10:00:00Z"), 2, "le 29 une année bissextile");
+  assert.equal(joursAvantAnniversaire(null, maintenant), null);
+  const annonce = (iso: string) => annonceAnniversaire(iso, new Date("2026-12-23T10:00:00Z"));
+  assert.equal(annonce("1998-12-23"), "aujourd’hui");
+  assert.equal(annonce("1998-12-24"), "demain");
+  assert.equal(annonce("1998-01-22"), "dans 30 jours");
+  assert.equal(annonce("1998-01-23"), null);
+});
+
+test("ville : code postal d'abord, le pays seulement hors de France", () => {
+  assert.equal(lieuEnMots({ ville: "Paris", codePostal: "75002", pays: "FR" }), "75002 Paris");
+  assert.equal(lieuEnMots({ ville: "Bruxelles", codePostal: "1000", pays: "BE" }), "1000 Bruxelles, BE");
 });

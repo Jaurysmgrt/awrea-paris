@@ -66,7 +66,9 @@ test.describe("Certificats d’authenticité", () => {
     await expect(page.locator(".certificate-actions").getByRole("status")).toContainText("fait partie de votre collection");
 
     await page.goto("/compte#certificats");
-    await expect(page.getByRole("tab", { name: /Certificats/ })).toHaveAttribute("aria-selected", "true");
+    // le lien mène à la rubrique des commandes, à l'écran des certificats
+    await expect(page.getByRole("tab", { name: /Mes commandes/ })).toHaveAttribute("aria-selected", "true");
+    await expect(page.getByRole("heading", { name: "Certificats d’authenticité" })).toBeInViewport();
     await expect(page.getByText(serial)).toBeVisible();
     await page.getByRole("link", { name: "Voir le certificat" }).first().click();
     await expect(page).toHaveURL(new RegExp(`/certificat/${serial}$`));

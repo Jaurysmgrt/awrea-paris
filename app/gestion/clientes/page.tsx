@@ -1,4 +1,5 @@
-import { customersMode } from "@/lib/customers";
+import { customersMode, lieuxDesComptes } from "@/lib/customers";
+import { anniversaireEnMots, lireAnniversaire } from "@/lib/customers/anniversaire";
 import { compterParSegment, estSegmentCRM, libelleLettre, listerContacts, SEGMENTS_CRM, type SegmentCRM } from "@/lib/crm";
 import { consentStats } from "@/lib/consent/store";
 import { flowCatalog } from "@/lib/marketing/flows";
@@ -6,12 +7,12 @@ import { marketingProvider } from "@/lib/marketing/provider";
 import { salesBySource } from "@/lib/analytics/sales";
 import { segments as rules } from "@/content/settings";
 import { kv } from "@/lib/store";
-import { formatPrice } from "@/lib/format";
+import { formatDateCourte, formatPrice } from "@/lib/format";
 import { When } from "@/components/admin/Status";
 import { ActionButton } from "@/components/admin/ActionButton";
 import { atelierHref, atelierApi } from "@/lib/admin/path";
 import Link from "@/components/ui/Link";
-import { categorieActivite, CATEGORIES, compterParCategorie, estCategorie, filtrerClientes, LIBELLE_CATEGORIE, type CategorieActivite } from "@/lib/admin/clientes";
+import { annonceAnniversaire, categorieActivite, CATEGORIES, compterParCategorie, estCategorie, filtrerClientes, LIBELLE_CATEGORIE, lieuEnMots, type CategorieActivite } from "@/lib/admin/clientes";
 
 export const dynamic = "force-dynamic";
 
@@ -20,8 +21,9 @@ const AFFICHEES = 200;
 /**
  * Clientes de l'Atelier : chercher une personne, la retrouver par catégorie d'activité (nouvelle,
  * régulière, fidèle, inactive) ou par segment du CRM (clientes, prospects, abonnées, nouvelles
- * inscrites, désinscrites), ouvrir sa fiche ; consentements, ventes par source, e-mails automatiques
- * et registre RGPD. Une fiche par adresse e-mail : comptes, commandes, inscrites à la lettre et
+ * inscrites, désinscrites), lire d'un coup d'œil son téléphone, son anniversaire et sa ville (23/12 :
+ * « on voit pas les dates d'anniv, le lieu de domiciliation »), ouvrir sa fiche ; consentements, ventes
+ * par source, e-mails automatiques et registre RGPD. Une fiche par adresse e-mail : comptes, commandes, inscrites à la lettre et
  * rendez-vous réunis (lib/crm).
  */
 export default async function ClientesPage({ searchParams }: { searchParams: Promise<{ q?: string | string[]; categorie?: string | string[]; segment?: string | string[] }> }) {
@@ -30,13 +32,19 @@ export default async function ClientesPage({ searchParams }: { searchParams: Pro
   const q = (typeof sp.q === "string" ? sp.q : "").slice(0, 80);
   const categorie: CategorieActivite | "toutes" = estCategorie(sp.categorie) ? sp.categorie : "toutes";
   const segment: SegmentCRM | null = estSegmentCRM(sp.segment) ? sp.segment : null;
-  const [customers, consent, sources, sent, rgpd] = await Promise.all([
+  const [fiches, lieux, consent, sources, sent, rgpd] = await Promise.all([
     listerContacts(),
+    // les villes en plus : si la base ne les rend pas, la liste s'ouvre quand même et le dit
+    lieuxDesComptes().catch((e) => {
+      console.error("[clientes] villes", e);
+      return null;
+    }),
     consentStats(),
     salesBySource(90),
     kv.list<{ to: string; subject: string; flow: string; date: string; provider: string }>("marketing:sent", 12),
     kv.list<{ kind: string; at: string }>("rgpd:requests", 10),
   ]);
+  const customers = fiches.map((c) => ({ ...c, lieu: lieux?.[c.id] ?? c.lieu }));
   const maintenant = new Date();
   const cherchees = filtrerClientes(customers, { q }, maintenant);
   const parSegment = segment ? cherchees.filter((c) => c.segments.includes(segment)) : cherchees;
@@ -54,7 +62,7 @@ export default async function ClientesPage({ searchParams }: { searchParams: Pro
     <div className="admin-page stack-l">
       <header className="admin-page__head">
         <h1 className="t-h1">Clientes</h1>
-        <p className="t-lead">Chaque cliente et chaque inscrite à la lettre, ses commandes et vos notes{customersMode === "supabase" ? "" : " (mode démonstration)"}.</p>
+        <p className="t-lead">Vos clientes et vos inscrites à la lettre. Ouvrez une fiche pour tout voir{customersMode === "supabase" ? "" : " (mode démonstration)"}.</p>
       </header>
 
       <section className="panel stack-m" aria-labelledby="customers-title">
@@ -67,7 +75,7 @@ export default async function ClientesPage({ searchParams }: { searchParams: Pro
             <label className="field__label" htmlFor="clientes-q">
               Chercher une cliente
             </label>
-            <input id="clientes-q" name="q" type="search" className="field__input" defaultValue={q} placeholder="Prénom, nom ou adresse" autoComplete="off" />
+            <input id="clientes-q" name="q" type="search" className="field__input" defaultValue={q} placeholder="Nom, ville, téléphone ou e-mail" autoComplete="off" />
           </div>
           {categorie !== "toutes" ? <input type="hidden" name="categorie" value={categorie} /> : null}
           {segment ? <input type="hidden" name="segment" value={segment} /> : null}
@@ -75,32 +83,34 @@ export default async function ClientesPage({ searchParams }: { searchParams: Pro
             Chercher
           </button>
         </form>
-        <p className="t-label" aria-hidden="true">
-          Lettre
-        </p>
-        <nav className="produits__filtres" aria-label="Lettre et commandes">
-          <Link href={lien(categorie, null)} className="chip" aria-current={!segment ? "true" : undefined}>
-            Tout le monde ({cherchees.length})
-          </Link>
-          {SEGMENTS_CRM.map((s) => (
-            <Link key={s.id} href={lien(categorie, s.id)} className="chip" aria-current={segment === s.id ? "true" : undefined}>
-              {s.label} ({countsSegments[s.id]})
+        <div className="clientes-filtres">
+          <p className="t-label" aria-hidden="true">
+            Lettre
+          </p>
+          <nav className="produits__filtres" aria-label="Lettre et commandes">
+            <Link href={lien(categorie, null)} className="chip" aria-current={!segment ? "true" : undefined}>
+              Tout le monde ({cherchees.length})
             </Link>
-          ))}
-        </nav>
-        <p className="t-label" aria-hidden="true">
-          Achats
-        </p>
-        <nav className="produits__filtres" aria-label="Catégories de clientes">
-          <Link href={lien("toutes")} className="chip" aria-current={categorie === "toutes" ? "true" : undefined}>
-            Toutes ({parSegment.length})
-          </Link>
-          {CATEGORIES.map((c) => (
-            <Link key={c.id} href={lien(c.id)} className="chip" aria-current={categorie === c.id ? "true" : undefined}>
-              {c.label} ({counts[c.id]})
+            {SEGMENTS_CRM.map((s) => (
+              <Link key={s.id} href={lien(categorie, s.id)} className="chip" aria-current={segment === s.id ? "true" : undefined}>
+                {s.label} ({countsSegments[s.id]})
+              </Link>
+            ))}
+          </nav>
+          <p className="t-label" aria-hidden="true">
+            Achats
+          </p>
+          <nav className="produits__filtres" aria-label="Catégories de clientes">
+            <Link href={lien("toutes")} className="chip" aria-current={categorie === "toutes" ? "true" : undefined}>
+              Toutes ({parSegment.length})
             </Link>
-          ))}
-        </nav>
+            {CATEGORIES.map((c) => (
+              <Link key={c.id} href={lien(c.id)} className="chip" aria-current={categorie === c.id ? "true" : undefined}>
+                {c.label} ({counts[c.id]})
+              </Link>
+            ))}
+          </nav>
+        </div>
         <details className="replie">
           <summary className="t-label">Ce que veut dire chaque filtre</summary>
           <ul className="stack-s">
@@ -129,50 +139,59 @@ export default async function ClientesPage({ searchParams }: { searchParams: Pro
               <thead role="rowgroup">
                 <tr role="row">
                   <th scope="col" role="columnheader">Cliente</th>
+                  <th scope="col" role="columnheader">Anniversaire</th>
+                  <th scope="col" role="columnheader">Ville</th>
                   <th scope="col" role="columnheader">Catégorie</th>
-                  <th scope="col" role="columnheader" className="table__nombre">Commandes</th>
-                  <th scope="col" role="columnheader" className="table__nombre">Montant</th>
-                  <th scope="col" role="columnheader">Dernière commande</th>
+                  <th scope="col" role="columnheader">Achats</th>
                   <th scope="col" role="columnheader">Lettre</th>
                 </tr>
               </thead>
               <tbody role="rowgroup">
-                {shown.slice(0, AFFICHEES).map((c) => (
-                  <tr role="row" key={c.id}>
-                    <th scope="row" role="rowheader">
-                      <Link href={atelierHref(`/clientes/${encodeURIComponent(c.id)}`)} className="text-link">
-                        {[c.firstName, c.lastName].filter(Boolean).join(" ") || "Nom inconnu"}
-                      </Link>
-                      <br />
-                      <span className="t-note table__mail">{c.email.split("@")[0]}<wbr />@{c.email.split("@").slice(1).join("@")}</span>
-                    </th>
-                    <td role="cell" data-titre="Catégorie">
-                      <span className="status status--info">{LIBELLE_CATEGORIE[categorieActivite(c, maintenant)]}</span>
-                      {c.segment === "vip" ? <> <span className="status status--done">VIP</span></> : null}
-                      {c.cercleMember ? <span className="t-note table__detail">Membre du Cercle</span> : null}
-                    </td>
-                    <td role="cell" className="table__nombre" data-titre="Commandes">{c.ordersCount}</td>
-                    <td role="cell" className="table__nombre" data-titre="Montant">{formatPrice(c.totalSpent)}</td>
-                    <td role="cell" className="table__date" data-titre="Dernière commande">{c.lastOrderAt ? <When iso={c.lastOrderAt} /> : "Aucune"}</td>
-                    <td role="cell" data-titre="Lettre">{libelleLettre(c.lettre)}</td>
-                  </tr>
-                ))}
+                {shown.slice(0, AFFICHEES).map((c) => {
+                  const annonce = annonceAnniversaire(c.anniversaire, maintenant);
+                  return (
+                    <tr role="row" key={c.id}>
+                      <th scope="row" role="rowheader">
+                        <Link href={atelierHref(`/clientes/${encodeURIComponent(c.id)}`)} className="text-link">
+                          {[c.firstName, c.lastName].filter(Boolean).join(" ") || "Nom inconnu"}
+                        </Link>
+                        <span className="t-note table__detail table__mail">{c.email.split("@")[0]}<wbr />@{c.email.split("@").slice(1).join("@")}</span>
+                        {c.telephone ? <span className="t-note table__detail">{c.telephone}</span> : null}
+                      </th>
+                      <td role="cell" data-titre="Anniversaire">
+                        {c.anniversaire ? anniversaireEnMots(lireAnniversaire(c.anniversaire)) : <span className="t-note">Non renseigné</span>}
+                        {annonce ? <span className="table__detail">{annonce}</span> : null}
+                      </td>
+                      <td role="cell" data-titre="Ville">{c.lieu ? lieuEnMots(c.lieu) : <span className="t-note">Non renseignée</span>}</td>
+                      <td role="cell" data-titre="Catégorie">
+                        <span className={c.ordersCount ? "status status--info" : "t-note"}>{LIBELLE_CATEGORIE[categorieActivite(c, maintenant)]}</span>
+                        {c.segment === "vip" ? <> <span className="status status--done">VIP</span></> : null}
+                      </td>
+                      <td role="cell" data-titre="Achats">
+                        {c.ordersCount ? `${c.ordersCount} commande${c.ordersCount > 1 ? "s" : ""}, ${formatPrice(c.totalSpent)}` : <span className="t-note">Aucun</span>}
+                        {c.lastOrderAt ? <span className="t-note table__detail">dernière le {formatDateCourte(c.lastOrderAt).replace(/ /g, "\u00a0")}</span> : null}
+                      </td>
+                      <td role="cell" data-titre="Lettre">
+                        {libelleLettre(c.lettre)}
+                        {c.cercleMember ? <span className="t-note table__detail">Membre du Cercle</span> : null}
+                      </td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           </div>
         )}
+        {lieux ? null : <p className="t-note">Les villes ne sont pas toutes affichées : la base clientes n’a pas répondu. Rechargez la page dans un instant.</p>}
         {shown.length > AFFICHEES ? <p className="t-note">Les {AFFICHEES} premières sont affichées : affinez la recherche pour trouver les autres.</p> : null}
       </section>
 
-      <dl className="kpis">
-        <div>
-          <dt className="t-label">Consentements</dt>
-          <dd className="kpis__value kpis__value--small">{consent.total} choix</dd>
-          <dd className="t-note">
-            Audience {consent.analytics} % · Personnalisation {consent.personalization} % · Publicité {consent.advertising} %
-          </dd>
-        </div>
-      </dl>
+      <section className="panel" aria-labelledby="consentements-title">
+        <h2 id="consentements-title" className="t-h3">Consentements</h2>
+        <p className="t-body">
+          {consent.total} choix : audience {consent.analytics} %, personnalisation {consent.personalization} %, publicité {consent.advertising} %
+        </p>
+      </section>
 
       <section className="panel" aria-labelledby="sources-title">
         <h2 id="sources-title" className="t-h3">Ventes par source · 90 jours</h2>

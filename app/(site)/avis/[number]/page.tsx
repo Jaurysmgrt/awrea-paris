@@ -26,7 +26,7 @@ export default async function AvisPage({ params, searchParams }: { params: Promi
       <Section theme="paper" className="section">
         <div className="container-text stack-l">
           {!order ? (
-            <p className="t-body">
+            <p className="t-body t-center">
               <Link href={t.ecrire.href} className="text-link">
                 {t.ecrire.label}
               </Link>
@@ -34,7 +34,7 @@ export default async function AvisPage({ params, searchParams }: { params: Promi
           ) : pieces.length ? (
             pieces.map((l) => <ReviewForm key={l.handle} number={order.number} token={token ?? ""} handle={l.handle} title={l.title} size={l.size} />)
           ) : (
-            <p className="t-body">{t.dejaDonne}</p>
+            <p className="t-body t-center">{t.dejaDonne}</p>
           )}
         </div>
       </Section>

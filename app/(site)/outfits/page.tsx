@@ -1,14 +1,12 @@
 import type { Metadata } from "next";
 import Link from "@/components/ui/Link";
 import { getDoc } from "@/lib/edition/read";
-import { fill } from "@/lib/edition/fill";
 import { getLooks, getProductsByHandles } from "@/lib/commerce";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Section } from "@/components/ui/Section";
 import { ShopTheLook } from "@/components/signature/ShopTheLook";
 import { OutfitAdd } from "@/components/commerce/OutfitAdd";
-import { roman } from "@/lib/format";
 
 type Outfits = typeof import("@/content/site/fr/outfits.json");
 
@@ -38,7 +36,6 @@ export default async function OutfitsPage() {
                 <ShopTheLook look={look} products={products} priority={i === 0} />
               </div>
               <div className="silhouette__text stack-m">
-                <p className="eyebrow">{fill(t.silhouette, { numero: roman(i + 1) })}</p>
                 <h2 id={`look-${look.handle}`} className="t-h2">
                   {look.title}
                 </h2>

@@ -1491,3 +1491,20 @@ couverts par des tests (`tests/unit/rapprochement.test.ts`, règles du rapproche
   le disait trois lignes plus haut, au-dessus de « Recevoir mon code ». Il part maintenant toujours et affiche
   « Ouverture de Google… » pendant le départ. Sans la case cochée, l'espace cliente demande les conditions au retour,
   avant de s'ouvrir : la preuve d'acceptation est gardée comme avant.
+
+## Compte, panier, Clientes et Atelier sans trait (23/12, demandes de la créatrice)
+
+- « On voit pas les dates d'anniv, le lieu de domiciliation » : la liste des clientes montre téléphone, anniversaire et
+  ville, et se cherche par ville ou téléphone ; la fiche s'ouvre sur les coordonnées, les tailles, les mesures et les
+  envies. Au passage, « Télécharger ses données » ne cherche plus dans la base une personne sans compte.
+- « Le panier fonctionne pas sur tous les modèles » : sans taille choisie, le bouton ne disait presque rien. Il ouvre
+  maintenant le choix, et toucher une taille ajoute la pièce ; la taille habituelle du compte est présélectionnée.
+- Compte : « Votre compte est créé » se dit en toutes lettres, cinq rubriques en mots simples ; les choix de langue et
+  de devise, sans effet, sont retirés. Anniversaire en un seul champ (`lib/customers/anniversaire.ts`) : le jour et le
+  mois suffisent ; sans année, la base garde 1904, jamais affichée. Aucune migration.
+- Plus de chiffres romains, sauf l'article « 262 I » du Code général des impôts sur les factures hors de l'Union.
+- Lettre : remerciement au milieu, sans promettre un e-mail qui ne part pas encore ; même alignement vérifié sur
+  43 pages et une vingtaine de messages. « Une question ? » s'efface devant le pied de page.
+- Atelier : plus aucun soulignement ni filet entre les lignes, geste des menus au survol, volets en douceur.
+- Quand la Maison aura son nom de domaine : régler aussi le serveur d'envoi (SMTP) de Supabase, sinon le code de
+  connexion par e-mail n'arrive pas aux clientes ; d'ici là, seule la connexion Google fonctionne pour elles.

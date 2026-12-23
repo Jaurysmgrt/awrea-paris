@@ -1,7 +1,8 @@
 /**
- * Fiche d'une cliente dans l'Atelier (lot 3) : coordonnées, catégorie d'activité, total de ses
- * achats, ses commandes, vos notes internes, et ses droits RGPD (remettre ses données, effacer son
- * compte à sa demande). Données lues côté serveur, jamais exposées hors de l'Atelier.
+ * Fiche d'une cliente dans l'Atelier (lot 3) : ses coordonnées en premier (téléphone, anniversaire,
+ * adresse), ses tailles et ses envies (23/12 : « on voit pas les dates d'anniv, le lieu de
+ * domiciliation »), ses commandes, vos notes internes, et ses droits RGPD (remettre ses données,
+ * effacer son compte à sa demande). Données lues côté serveur, jamais exposées hors de l'Atelier.
  * CRM (cahier du 10/11) : la même fiche sert aux inscrites sans commande ; statut de la lettre et
  * preuve du consentement, désinscription (jamais d'inscription par l'atelier), coordonnées à
  * corriger, et son histoire (inscription, confirmation, désinscription, commandes, rendez-vous).
@@ -9,8 +10,10 @@
 import { notFound } from "next/navigation";
 import Link from "@/components/ui/Link";
 import { getOrders, statusLabel } from "@/lib/commerce/orders";
-import { profilPourAtelier } from "@/lib/customers";
-import { categorieActivite, LIBELLE_CATEGORIE } from "@/lib/admin/clientes";
+import { getProductsByHandles } from "@/lib/commerce";
+import { adressesEtEnvies, profilPourAtelier, type Address, type Sizes } from "@/lib/customers";
+import { anniversaireEnMots, lireAnniversaire } from "@/lib/customers/anniversaire";
+import { annonceAnniversaire, categorieActivite, LIBELLE_CATEGORIE, nomDuPays } from "@/lib/admin/clientes";
 import { NOTE_CLIENTE_MAX, notesCliente, trouverCliente } from "@/lib/admin/clientes-suivi";
 import { formatPrice } from "@/lib/format";
 import { atelierApi, atelierHref } from "@/lib/admin/path";
@@ -23,6 +26,29 @@ import { tailleEtCouleurFr } from "@/lib/commerce/couleurs";
 
 export const dynamic = "force-dynamic";
 
+const TAILLES = { haut: "Hauts et bodys", bas: "Jupes et pantalons", robe: "Robes" } as const;
+const MESURES = { poitrine: "poitrine", taille: "taille", hanches: "hanches", stature: "stature" } as const;
+
+const tailles = (s: Sizes | undefined) => (Object.keys(TAILLES) as (keyof typeof TAILLES)[]).flatMap((k) => (s?.[k] ? [{ nom: TAILLES[k], valeur: s[k] }] : []));
+const mesures = (s: Sizes | undefined) =>
+  (Object.keys(MESURES) as (keyof typeof MESURES)[])
+    .flatMap((k) => (s?.mesures?.[k] ? [`${MESURES[k]} ${s.mesures[k]} cm`] : []))
+    .join(", ");
+
+/** Une adresse comme sur un colis : une information par ligne. */
+function AdressePostale({ a }: { a: Pick<Address, "firstName" | "lastName" | "line1" | "postalCode" | "city" | "country"> & { line2?: string | null } }) {
+  return [`${a.firstName} ${a.lastName}`, a.line1, a.line2, `${a.postalCode} ${a.city}`, nomDuPays(a.country)]
+    .filter(Boolean)
+    .map((ligne, i) => (
+      <span key={i} className="admin-facts__ligne">
+        {ligne}
+      </span>
+    ));
+}
+
+/** Une information que la cliente n'a pas donnée se dit, plutôt que de laisser croire à un oubli de l'Atelier. */
+const Absent = ({ children = "Pas encore renseigné" }: { children?: string }) => <span className="t-note">{children}</span>;
+
 export default async function ClientePage({ params }: { params: Promise<{ id: string }> }) {
   let id: string;
   try {
@@ -33,13 +59,26 @@ export default async function ClientePage({ params }: { params: Promise<{ id: st
   const c = await trouverCliente(id);
   if (!c) notFound();
   // une base qui ne répond pas n'est jamais prise pour une cliente sans compte
-  const [profil, toutes, notes, detail] = await Promise.all([profilPourAtelier(c.id).catch(() => undefined), getOrders(), notesCliente(c.id), ficheDetaillee(c.id)]);
+  const [profil, gardes, toutes, notes, detail] = await Promise.all([
+    profilPourAtelier(c.id).catch(() => undefined),
+    c.compte ? adressesEtEnvies(c.id).catch(() => undefined) : null,
+    getOrders(),
+    notesCliente(c.id),
+    ficheDetaillee(c.id),
+  ]);
+  const envies = await getProductsByHandles(gardes?.wishlist ?? [], { includeUpcoming: true });
   const histoire = detail?.historique ?? [];
   const l = c.lettre;
   const email = c.email.trim().toLowerCase();
   const commandes = toutes.filter((o) => o.email.trim().toLowerCase() === email).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
   const nom = [c.firstName, c.lastName].filter(Boolean).join(" ") || "Nom inconnu";
-  const categorie = categorieActivite(c, new Date());
+  const maintenant = new Date();
+  const categorie = categorieActivite(c, maintenant);
+  const annonce = annonceAnniversaire(c.anniversaire, maintenant);
+  const adresses = gardes?.addresses ?? [];
+  // sans adresse dans son compte, celle de sa dernière commande
+  const livraison = adresses.length ? null : commandes.find((o) => o.address)?.address;
+  const baseMuette = profil === undefined || gardes === undefined;
 
   return (
     <div className="admin-page stack-l">
@@ -55,6 +94,112 @@ export default async function ClientePage({ params }: { params: Promise<{ id: st
           {c.segment === "vip" ? <> <span className="status status--done">VIP</span></> : null}
         </p>
       </header>
+
+      <div className="fiche-cliente">
+        <section className="panel stack-m" aria-labelledby="coordonnees-title">
+          <h2 id="coordonnees-title" className="t-h3">
+            Coordonnées
+          </h2>
+          <dl className="admin-facts">
+            <div>
+              <dt className="t-label">E-mail</dt>
+              <dd>
+                <a href={`mailto:${c.email}`} className="text-link">
+                  {c.email}
+                </a>
+              </dd>
+            </div>
+            <div>
+              <dt className="t-label">Téléphone</dt>
+              <dd>
+                {c.telephone ? (
+                  <a href={`tel:${c.telephone.replace(/[^\d+]/g, "")}`} className="text-link">
+                    {c.telephone}
+                  </a>
+                ) : (
+                  <Absent />
+                )}
+              </dd>
+            </div>
+            <div>
+              <dt className="t-label">Anniversaire</dt>
+              <dd>
+                {c.anniversaire ? anniversaireEnMots(lireAnniversaire(c.anniversaire)) : <Absent />}
+                {annonce ? `, ${annonce}` : null}
+              </dd>
+            </div>
+            {adresses.map((a, i) => (
+              <div key={a.id}>
+                <dt className="t-label">{a.label || (i ? "Autre adresse" : "Adresse")}</dt>
+                <dd>
+                  <AdressePostale a={a} />
+                  {a.phone && a.phone !== c.telephone ? <span className="admin-facts__ligne">{a.phone}</span> : null}
+                </dd>
+              </div>
+            ))}
+            {adresses.length ? null : (
+              <div>
+                <dt className="t-label">Adresse</dt>
+                <dd>
+                  {livraison ? (
+                    <>
+                      <AdressePostale a={livraison} />
+                      <span className="t-note admin-facts__ligne">Celle de sa dernière commande.</span>
+                    </>
+                  ) : (
+                    <Absent />
+                  )}
+                </dd>
+              </div>
+            )}
+          </dl>
+          {baseMuette ? <p className="t-note">La base clientes ne répond pas : certaines informations manquent. Rechargez la page dans un instant.</p> : null}
+        </section>
+
+        <section className="panel stack-m" aria-labelledby="gouts-title">
+          <h2 id="gouts-title" className="t-h3">
+            Tailles et envies
+          </h2>
+          {c.compte ? (
+            <dl className="admin-facts">
+              {tailles(profil?.sizes).map((t) => (
+                <div key={t.nom}>
+                  <dt className="t-label">{t.nom}</dt>
+                  <dd>{t.valeur}</dd>
+                </div>
+              ))}
+              {tailles(profil?.sizes).length ? null : (
+                <div>
+                  <dt className="t-label">Tailles</dt>
+                  <dd>
+                    <Absent />
+                  </dd>
+                </div>
+              )}
+              <div>
+                <dt className="t-label">Mesures</dt>
+                <dd>{mesures(profil?.sizes) || <Absent />}</dd>
+              </div>
+              <div>
+                <dt className="t-label">Envies</dt>
+                <dd>
+                  {envies.length ? (
+                    envies.map((p) => (
+                      <Link key={p.handle} href={atelierHref(`/catalogue/${p.handle}`)} className="text-link admin-facts__ligne">
+                        {p.title}
+                      </Link>
+                    ))
+                  ) : (
+                    <Absent>Aucune pièce gardée</Absent>
+                  )}
+                </dd>
+              </div>
+            </dl>
+          ) : (
+            <p className="t-body">Elle n’a pas de compte : ses tailles, ses mesures et ses envies apparaîtront ici dès qu’elle en créera un.</p>
+          )}
+        </section>
+      </div>
 
       <section className="panel stack-m" aria-labelledby="commandes-title">
         <h2 id="commandes-title" className="t-h3">
@@ -81,21 +226,11 @@ export default async function ClientePage({ params }: { params: Promise<{ id: st
         )}
       </section>
 
-      <section className="panel" aria-labelledby="coordonnees-title">
-        <h2 id="coordonnees-title" className="t-h3">
-          Coordonnées et préférences
+      <section className="panel stack-m" aria-labelledby="compte-title">
+        <h2 id="compte-title" className="t-h3">
+          Compte et préférences
         </h2>
         <dl className="admin-facts">
-          <div>
-            <dt className="t-label">Adresse e-mail</dt>
-            <dd>{c.email}</dd>
-          </div>
-          {c.telephone ? (
-            <div>
-              <dt className="t-label">Téléphone</dt>
-              <dd>{c.telephone}</dd>
-            </div>
-          ) : null}
           <div>
             <dt className="t-label">Fiche</dt>
             <dd>

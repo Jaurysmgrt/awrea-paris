@@ -90,7 +90,7 @@ test.describe("Affichage du parcours", () => {
     }
   });
 
-  test("FAQ : la bulle « Une question ? » ne couvre pas les questions", async ({ page }) => {
+  test("FAQ : la bulle « Une question ? » ne couvre ni les questions, ni le pied de page (23/12)", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 789 });
     await acceptCookies(page);
     await page.goto("/faq");
@@ -98,8 +98,44 @@ test.describe("Affichage du parcours", () => {
     const bulle = page.locator(".assistant-launcher");
     await expect(bulle).toBeHidden();
     await page.getByRole("link", { name: "Écrire à la Maison" }).scrollIntoViewIfNeeded();
-    await page.mouse.wheel(0, 600);
-    await expect(bulle).toBeVisible();
+    // le long du pied de page : effacée au passage des liens, puis revenue tout en bas sans rien toucher
+    const touches = new Set<string>();
+    for (let i = 0; i < 12; i++) {
+      await page.mouse.wheel(0, 120);
+      await page.waitForTimeout(500);
+      for (const t of await page.evaluate(() => {
+        const b = document.querySelector<HTMLElement>(".assistant-launcher")!;
+        if (getComputedStyle(b).visibility === "hidden") return [];
+        const r = b.getBoundingClientRect();
+        return [...document.querySelectorAll(".site-footer :is(a, h2, h3, p, li, svg, img)")]
+          .filter((e) => {
+            const q = e.getBoundingClientRect();
+            return q.width > 0 && q.left < r.right && q.right > r.left && q.top < r.bottom && q.bottom > r.top;
+          })
+          .map((e) => `${e.tagName} ${e.textContent?.trim().slice(0, 30)}`);
+      }))
+        touches.add(t);
+    }
+    expect([...touches], "texte du pied de page sous la bulle").toEqual([]);
+  });
+
+  test("la lettre : après l'inscription, le remerciement est au milieu, comme le titre (23/12)", async ({ page }) => {
+    await acceptCookies(page);
+    for (const chemin of ["/contact", "/faq"]) {
+      await page.goto(chemin);
+      await waitForHydration(page);
+      const f = page.locator("form.newsletter").first();
+      await f.locator("input[type=email]").fill(`milieu.${Date.now().toString(36)}@exemple.fr`);
+      await f.locator("input[type=checkbox]").first().check();
+      await f.locator("button[type=submit]").click();
+      const ecart = await page.locator(".newsletter__merci p").first().evaluate((p) => {
+        const r = document.createRange();
+        r.selectNodeContents(p);
+        const b = r.getBoundingClientRect();
+        return Math.abs((b.left + b.right) / 2 - document.documentElement.clientWidth / 2);
+      });
+      expect(ecart, chemin).toBeLessThan(4);
+    }
   });
 
   test("rétractation : un champ oublié est dit sous le champ, dans les mots du site", async ({ page }) => {

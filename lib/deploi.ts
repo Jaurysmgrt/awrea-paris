@@ -63,6 +63,13 @@ export function deplier(bloc: HTMLElement | null) {
   glisser(bloc, ferme(bloc), ouvert(bloc), { ouvre: true, contenu: [bloc], opacites: [0] });
 }
 
+/** Un bloc qui va disparaître se replie d'abord ; `retirer` l'enlève une fois replié. */
+export function replier(bloc: HTMLElement | null, retirer: () => void) {
+  if (!bloc || prefersReducedMotion()) return retirer();
+  const { opacites } = mesurer(bloc, [bloc]);
+  glisser(bloc, ouvert(bloc), ferme(bloc), { ouvre: false, contenu: [bloc], opacites, fin: () => flushSync(retirer) });
+}
+
 /** Un bloc dont le texte s'allonge ou se raccourcit sur place : sa hauteur glisse, ce qui y entre (`apparu`) se pose en fondu. */
 export function etirer(bloc: HTMLElement | null, changer: () => void, apparu: () => Element | null) {
   if (!bloc || prefersReducedMotion()) return changer();

@@ -124,7 +124,7 @@ export const legalPages = {
         id: "creations",
         title: "Les créations",
         blocks: [
-          "Les modèles, patronages, broderies, associations de matières et dessins des pièces Awrea Paris sont des créations originales de {{raisonSociale}}, protégées par le droit d’auteur (livre I du Code de la propriété intellectuelle) et, le cas échéant, par le droit des dessins et modèles (livre V).",
+          "Les modèles, patronages, broderies, associations de matières et dessins des pièces Awrea Paris sont des créations originales de {{raisonSociale}}, protégées par le droit d’auteur (livre premier du Code de la propriété intellectuelle) et, le cas échéant, par le droit des dessins et modèles (livre cinquième du même code).",
           "Toute reproduction, imitation ou commercialisation d’une copie, totale ou partielle, constitue une contrefaçon sanctionnée notamment par les articles L335-2 et L521-1 du Code de la propriété intellectuelle. L’article 10 des [conditions générales de vente](/cgv#propriete-intellectuelle) et les [mentions légales](/mentions-legales#propriete-intellectuelle) le rappellent.",
         ],
       },
@@ -209,7 +209,7 @@ export const legalPages = {
         id: "fermeture",
         title: "4. Fermeture du compte",
         blocks: [
-          "La titulaire peut supprimer son compte à tout moment, depuis la rubrique « Mes données ». La Maison peut suspendre ou fermer un compte en cas d’utilisation frauduleuse ou de manquement grave aux présentes conditions, après en avoir informé la titulaire, sauf urgence. Un compte resté inactif pendant trois ans est supprimé après un message de prévenance.",
+          "La titulaire peut supprimer son compte à tout moment, depuis la rubrique « Préférences et données ». La Maison peut suspendre ou fermer un compte en cas d’utilisation frauduleuse ou de manquement grave aux présentes conditions, après en avoir informé la titulaire, sauf urgence. Un compte resté inactif pendant trois ans est supprimé après un message de prévenance.",
         ],
       },
       {
@@ -328,6 +328,7 @@ export const legalPages = {
                 ["{{outilEmails}}", "E-mails de la Maison (lettres et scénarios automatiques)", "Selon l’outil retenu"],
                 ["Resend", "E-mails techniques (codes de connexion, confirmations)", "États-Unis"],
                 ["Anthropic PBC", "Assistante IA (modèle Claude) ; données non utilisées pour l’entraînement", "États-Unis"],
+                ["Google Ireland Limited (connexion avec Google)", "Ouverture de votre compte, seulement si vous choisissez ce chemin : Google nous transmet votre nom, votre adresse e-mail et votre photo de profil, jamais votre mot de passe", "Union européenne et États-Unis"],
                 ["Google Ireland Limited (Google Agenda)", "Agenda de la Maison : vos rendez-vous (nom, coordonnées, notes), seulement si la Maison y relie son agenda", "Union européenne et États-Unis"],
                 ["Cloudflare, Inc.", "Protection des formulaires contre les robots (Turnstile)", "États-Unis et réseau mondial"],
                 ["Sentry (Functional Software, Inc.)", "Suivi des erreurs techniques", "{{regionsPrestataires}}"],

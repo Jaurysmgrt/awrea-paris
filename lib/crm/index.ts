@@ -70,7 +70,7 @@ async function lireAnciennes(): Promise<AncienneInscrite[]> {
 }
 
 /**
- * Une commande vue par le CRM : prénom, nom et téléphone de son adresse ; sans adresse (anciennes
+ * Une commande vue par le CRM : prénom, nom, téléphone et ville de son adresse ; sans adresse (anciennes
  * commandes, démonstration), le prénom du nom affiché (« Inès M. » : le nom n'y est qu'en initiale).
  */
 const commandeSource = (o: Order): CommandeSource => {
@@ -81,7 +81,11 @@ const commandeSource = (o: Order): CommandeSource => {
     createdAt: o.createdAt,
     total: o.total,
     status: o.status,
-    ...(o.address ? { prenom: o.address.firstName, nom: o.address.lastName, ...(o.address.phone ? { telephone: o.address.phone } : {}) } : prenomAffiche ? { prenom: prenomAffiche } : {}),
+    ...(o.address
+      ? { prenom: o.address.firstName, nom: o.address.lastName, ...(o.address.phone ? { telephone: o.address.phone } : {}), lieu: { ville: o.address.city, codePostal: o.address.postalCode, pays: o.address.country } }
+      : prenomAffiche
+        ? { prenom: prenomAffiche }
+        : {}),
   };
 };
 
@@ -241,8 +245,18 @@ export async function corrigerFiche(email: string, patch: { prenom?: string | nu
 }
 
 /** Un moment de l'histoire d'une fiche (privilège ouvert, utilisé…). */
-export async function noterEvenement(email: string, type: "privilege" | "compte", detail?: string): Promise<void> {
+export async function noterEvenement(email: string, type: "privilege", detail?: string): Promise<void> {
   await changerFiche(email, (f) => avecEvenement(f, { at: new Date().toISOString(), type, ...(detail ? { detail } : {}) }));
+}
+
+/** L'ouverture du compte, notée une seule fois dans la fiche ; faux si elle l'était déjà. */
+export async function noterCompte(email: string): Promise<boolean> {
+  let nouveau = false;
+  await changerFiche(email, (f) => {
+    nouveau = !f.historique.some((e) => e.type === "compte");
+    return nouveau ? avecEvenement(f, { at: new Date().toISOString(), type: "compte" }) : f;
+  });
+  return nouveau;
 }
 
 /**

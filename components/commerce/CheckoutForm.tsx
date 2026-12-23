@@ -2,7 +2,7 @@
 /**
  * Tunnel de commande court, sans compte obligatoire — MODE TEST.
  * Trois étapes sur une seule page : coordonnées, livraison, paiement. Les moyens de paiement ne
- * s'offrent qu'une fois, à l'étape III (le « Paiement express » en tête faisait doublon, parcours UX
+ * s'offrent qu'une fois, à l'étape du paiement (le « Paiement express » en tête faisait doublon, parcours UX
  * du 23/11). Champs obligatoires dits par la Maison sous chaque champ, jamais par les bulles du
  * navigateur (useChampsManquants).
  * Suggestions d'adresses, points relais, retrait à l'atelier, droits et taxes calculés à l'avance
@@ -333,7 +333,6 @@ export function CheckoutForm({ paiement = "essai", stripeTest = false }: { paiem
 
         <fieldset className="checkout-step">
           <legend className="checkout-step__title">
-            <span className="step__num">I</span>
             <span className="t-h3">{t.etapes.coordonnees}</span>
           </legend>
           <div className="stack-m">
@@ -355,7 +354,6 @@ export function CheckoutForm({ paiement = "essai", stripeTest = false }: { paiem
 
         <fieldset className="checkout-step">
           <legend className="checkout-step__title">
-            <span className="step__num">II</span>
             <span className="t-h3">{t.etapes.livraison}</span>
           </legend>
           <div className="stack-m">
@@ -505,7 +503,6 @@ export function CheckoutForm({ paiement = "essai", stripeTest = false }: { paiem
 
         <fieldset className="checkout-step">
           <legend className="checkout-step__title">
-            <span className="step__num">III</span>
             <span className="t-h3">{t.etapes.paiement}</span>
           </legend>
           <div className="stack-m">

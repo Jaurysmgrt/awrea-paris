@@ -160,7 +160,8 @@ test.describe("Fenêtre « Profitez de votre privilège »", () => {
     await f.getByRole("button", { name: "Recevoir mon privilège" }).click();
     // le même nom de fenêtre après l'envoi, et un texte qui ne dit rien de l'adresse
     await expect(f.getByRole("heading", { name: "Merci" })).toBeVisible();
-    await expect(f.getByText(/Si cette adresse n’est pas encore inscrite/)).toBeVisible();
+    // (sans envoi branché, la fenêtre n'annonce pas d'e-mail, 23/12)
+    await expect(f.getByText("Votre demande est bien notée.")).toBeVisible();
     await f.getByRole("button", { name: "Fermer la fenêtre" }).click();
 
     // avant le clic : aucune lettre, aucun privilège ; ouvrir la page ne confirme rien (antivirus)

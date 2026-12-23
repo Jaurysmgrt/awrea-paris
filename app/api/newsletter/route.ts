@@ -4,6 +4,7 @@ import { rateLimit } from "@/lib/security/rate-limit";
 import { verifyTurnstile } from "@/lib/security/turnstile";
 import { CrmError } from "@/lib/crm";
 import { inscrireALaLettre } from "@/lib/crm/lettre";
+import { envoiBranche } from "@/lib/email/send";
 import {
   EMAIL_MAX,
   NOM_MAX,
@@ -19,7 +20,9 @@ import {
  * (formule « compacte ») ne demande que l'e-mail et le consentement, comme la fenêtre « Profitez de
  * votre privilège » (source « fenetre »). Contrôle d'origine (proxy.ts), limitation de débit,
  * Turnstile, validation Zod ; consentement gardé avec l’inscription, confirmée par un e-mail.
- * Réponses : { ok: true } ou { error: code, champs? } ; les messages lisibles vivent dans
+ * Réponses : { ok: true, envoi } ou { error: code, champs? } ; `envoi` dit si les e-mails de la Maison
+ * partent vraiment (faux tant qu'elle n'a pas de nom de domaine) : la même réponse pour toutes les
+ * adresses, le formulaire n'annonce un e-mail que s'il arrive. Les messages lisibles vivent dans
  * content/site/fr/site.json (lettre.erreurs), affichés par le formulaire.
  */
 const Nom = z.string().trim().min(1).max(NOM_MAX).refine(nomValide);
@@ -117,5 +120,5 @@ export async function POST(req: Request) {
     console.error("[newsletter]", e);
     return NextResponse.json({ error: "generale" }, { status: 502 });
   }
-  return NextResponse.json({ ok: true });
+  return NextResponse.json({ ok: true, envoi: envoiBranche() });
 }

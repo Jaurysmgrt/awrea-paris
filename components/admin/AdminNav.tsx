@@ -1,9 +1,10 @@
 "use client";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Link from "@/components/ui/Link";
 import { usePathname, useRouter } from "next/navigation";
 import { useAtelier } from "./AtelierContext";
 import { AtelierIcone, type NomIcone } from "./AtelierIcone";
+import { deployer } from "@/lib/deploi";
 
 /**
  * Menu de l'Atelier, simple et clair (brief de la créatrice du 03/11 et du 07/11) :
@@ -15,7 +16,7 @@ import { AtelierIcone, type NomIcone } from "./AtelierIcone";
  * Aucune entrée sans page : Promotions, Statistiques et l'assistant arrivent avec leurs pages.
  * Chaque pièce est créée sur demande, sans stock : rien ici ne parle de stock.
  * `compte` : ce que dit le nombre affiché à côté de l'entrée (lu par les lecteurs d'écran).
- * Sur téléphone, le menu se replie derrière un bouton.
+ * Sur téléphone, le menu se replie derrière un bouton ; il s'ouvre et se referme en douceur (23/12).
  * Retour du 09/11 (« inverser la graisse, que ce soit intuitif ») : intitulés de groupe discrets, entrées
  * en medium avec leur icône, la page en cours en noir plein.
  */
@@ -79,6 +80,8 @@ export function AdminNav({ counts }: { counts: Record<string, number> }) {
   const router = useRouter();
   const atelier = useAtelier();
   const [ouvert, setOuvert] = useState(false);
+  const groupes = useRef<HTMLDivElement>(null);
+  const compte = useRef<HTMLDivElement>(null);
   const actif = (href: string) => {
     const full = atelier.href(href);
     if (href === "/") return pathname === full;
@@ -111,11 +114,11 @@ export function AdminNav({ counts }: { counts: Record<string, number> }) {
 
   return (
     <nav className="admin-nav" aria-label="Menu de l’Atelier" data-open={ouvert}>
-      <button type="button" className="admin-nav__toggle" aria-expanded={ouvert} aria-controls="admin-nav-groupes" aria-label={ouvert ? "Fermer le menu" : undefined} onClick={() => setOuvert((o) => !o)}>
+      <button type="button" className="admin-nav__toggle" aria-expanded={ouvert} aria-controls="admin-nav-groupes" aria-label={ouvert ? "Fermer le menu" : undefined} onClick={() => deployer([groupes, compte].map((r) => ({ bloc: r.current, ouvre: !ouvert })), () => setOuvert(!ouvert))}>
         <AtelierIcone nom={ouvert ? "fermer" : "menu"} />
         <span>{ouvert ? "Fermer" : "Menu"}</span>
       </button>
-      <div id="admin-nav-groupes" className="admin-nav__groupes">
+      <div ref={groupes} id="admin-nav-groupes" className="admin-nav__groupes">
         {GROUPES.map((g) => (
           <div key={g.titre ?? "accueil"} className="admin-nav__groupe">
             {g.titre ? <p className="admin-nav__titre">{g.titre}</p> : null}
@@ -123,7 +126,7 @@ export function AdminNav({ counts }: { counts: Record<string, number> }) {
           </div>
         ))}
       </div>
-      <div className="admin-nav__compte">
+      <div ref={compte} className="admin-nav__compte">
         <button
           type="button"
           className="btn btn--link admin-nav__logout"

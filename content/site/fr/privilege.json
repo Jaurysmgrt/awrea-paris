@@ -25,7 +25,8 @@
     },
     "merci": {
       "titre": "Merci",
-      "texte": "Si cette adresse n’est pas encore inscrite, un e-mail de la Maison est en route : cliquez sur son lien pour confirmer votre inscription et ouvrir votre privilège, valable 14 jours pour une première commande."
+      "texte": "Si cette adresse n’est pas encore inscrite, un e-mail de la Maison est en route : cliquez sur son lien pour confirmer votre inscription et ouvrir votre privilège, valable 14 jours pour une première commande.",
+      "sansEmail": "Votre demande est bien notée."
     },
     "erreurs": {
       "email": "Indiquez une adresse e-mail complète, par exemple prenom@exemple.fr.",

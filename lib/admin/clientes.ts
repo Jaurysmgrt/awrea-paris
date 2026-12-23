@@ -1,9 +1,12 @@
 /**
- * Clientes de l'Atelier (lot 3 de la refonte) : catégorie d'activité et recherche, en règles pures
- * partagées par les pages Clientes et les tests unitaires. La catégorie vient des seules commandes
- * réelles : rien n'est deviné.
+ * Clientes de l'Atelier (lot 3 de la refonte) : catégorie d'activité, recherche, anniversaires et
+ * villes, en règles pures partagées par les pages Clientes et les tests unitaires. La catégorie vient
+ * des seules commandes réelles : rien n'est deviné.
  */
-import { sansAccents } from "@/lib/admin/commandes";
+import { jourDeParis, sansAccents } from "@/lib/admin/commandes";
+import { lireAnniversaire } from "@/lib/customers/anniversaire";
+import type { Lieu } from "@/lib/crm/regles";
+import { shop } from "@/content/settings";
 
 export type CategorieActivite = "sans-commande" | "nouvelle" | "reguliere" | "fidele" | "inactive";
 
@@ -42,14 +45,22 @@ interface ClienteCherchable {
   lastName: string | null;
   ordersCount: number;
   lastOrderAt: string | null;
+  telephone?: string | null;
+  lieu?: Lieu | null;
 }
 
+/** Un téléphone se trouve avec ou sans espaces, écrit en 06 comme en +33. */
+const numeros = (telephone: string | null | undefined) => {
+  const n = (telephone ?? "").replace(/\D/g, "").replace(/^33(?=\d{9}$)/, "0");
+  return /^0\d{9}$/.test(n) ? `${n} 33${n.slice(1)}` : n;
+};
+
 export function filtrerClientes<C extends ClienteCherchable>(clientes: readonly C[], f: { q?: string; categorie?: CategorieActivite | "toutes" }, maintenant: Date): C[] {
-  const q = sansAccents(f.q ?? "");
+  const q = sansAccents(f.q ?? "").replace(/(^|\s)\+(?=\d)/g, "$1");
   return clientes.filter((c) => {
     if (f.categorie && f.categorie !== "toutes" && categorieActivite(c, maintenant) !== f.categorie) return false;
     if (!q) return true;
-    const champs = [c.email, c.firstName ?? "", c.lastName ?? ""].map(sansAccents).join(" ");
+    const champs = [c.email, c.firstName ?? "", c.lastName ?? "", c.lieu?.ville ?? "", c.lieu?.codePostal ?? "", numeros(c.telephone)].map(sansAccents).join(" ");
     return q.split(/\s+/).every((mot) => champs.includes(mot));
   });
 }
@@ -59,3 +70,32 @@ export function compterParCategorie<C extends { ordersCount: number; lastOrderAt
   for (const c of clientes) n[categorieActivite(c, maintenant)]++;
   return n;
 }
+
+// ------------------------------------------------------------------ anniversaire et ville
+
+/** Un anniversaire s'annonce trente jours avant : le temps d'écrire un mot. */
+const JOURS_ANNONCE = 30;
+
+/** Jours avant son prochain anniversaire, au calendrier de Paris (0 : aujourd'hui) ; null sans date. */
+export function joursAvantAnniversaire(iso: string | null | undefined, maintenant: Date): number | null {
+  const a = lireAnniversaire(iso);
+  if (!a) return null;
+  const [annee, mois, jour] = jourDeParis(maintenant).split("-").map(Number);
+  const aujourdhui = Date.UTC(annee, mois - 1, jour);
+  // née un 29 février : le 28 les années ordinaires
+  const en = (an: number) => Date.UTC(an, a.mois - 1, Math.min(a.jour, new Date(Date.UTC(an, a.mois, 0)).getUTCDate()));
+  const prochain = en(annee) >= aujourdhui ? en(annee) : en(annee + 1);
+  return Math.round((prochain - aujourdhui) / 86_400_000);
+}
+
+/** « aujourd’hui », « demain », « dans 12 jours » ; null s'il est encore loin. */
+export function annonceAnniversaire(iso: string | null | undefined, maintenant: Date): string | null {
+  const n = joursAvantAnniversaire(iso, maintenant);
+  if (n === null || n > JOURS_ANNONCE) return null;
+  return n === 0 ? "aujourd’hui" : n === 1 ? "demain" : `dans ${n} jours`;
+}
+
+export const nomDuPays = (code: string): string => shop.countries.find((c) => c.code === code)?.name ?? code;
+
+/** « 75002 Paris », le pays en plus quand ce n'est pas la France. */
+export const lieuEnMots = (l: Lieu): string => `${l.codePostal} ${l.ville}${l.pays && l.pays !== "FR" ? `, ${nomDuPays(l.pays)}` : ""}`.trim();

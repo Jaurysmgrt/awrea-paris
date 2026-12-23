@@ -1,7 +1,8 @@
 import { NextResponse, after } from "next/server";
 import { z } from "zod";
 import { requireCustomer } from "@/lib/auth/require-customer";
-import { acceptTerms, clearBrowsing, updateProfile } from "@/lib/customers";
+import { acceptTerms, clearBrowsing, getProfile, updateProfile } from "@/lib/customers";
+import { accueillirCompte } from "@/lib/customers/accueil";
 import { upsertContact } from "@/lib/marketing/provider";
 import { legalVersions } from "@/content/legal-versions";
 import { accountCopy } from "@/content/fr/account";
@@ -15,7 +16,7 @@ const Patch = z
     firstName: z.string().trim().max(80).nullable(),
     lastName: z.string().trim().max(80).nullable(),
     phone: z.string().trim().max(30).nullable(),
-    birthday: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).nullable(),
+    birthday: z.iso.date().nullable(),
     locale: z.enum(["fr", "en"]),
     currency: z.enum(["EUR", "GBP", "USD", "CHF"]),
     sizes: z.object({ haut: size.optional(), bas: size.optional(), robe: size.optional(), mesures: z.object({ poitrine: cm.optional(), taille: cm.optional(), hanches: cm.optional(), stature: cm.optional() }).optional() }),
@@ -33,11 +34,14 @@ export async function PATCH(req: Request) {
   const parsed = Patch.safeParse(await req.json().catch(() => null));
   if (!parsed.success) return NextResponse.json({ error: "Certaines informations ne sont pas valides." }, { status: 400 });
   const { acceptTerms: terms, ...patch } = parsed.data;
+  // premières conditions acceptées : c'est ici qu'un compte ouvert avec Google est créé pour la Maison
+  const creation = Boolean(terms) && !(await getProfile(session))?.termsAcceptedAt;
   if (terms) await acceptTerms(session, legalVersions.cgu);
   const profile = await updateProfile(session, patch);
   // retrait de la personnalisation : les données de navigation sont effacées aussitôt
   if (patch.personalization === false) await clearBrowsing(session);
   after(async () => {
+    if (creation) await accueillirCompte(profile);
     // CRM : la case « lettres » de son compte abonne (adresse vérifiée par la connexion) ou désinscrit,
     // et la désinscription vaut partout
     if (patch.marketingEmail === true) await abonnerDepuisCompte(profile.email, `${accountCopy.profile.marketing} : ${accountCopy.profile.marketingHint}`).catch((e) => console.error("[profil] lettre", e));

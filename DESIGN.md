@@ -287,6 +287,11 @@ Page À propos (22/12, « la typo est trop grosse ») : la devise prend la taill
 
 ## Atelier : interface d'outil (09/11)
 
+Depuis le 23/12 (demande de la créatrice), l'Atelier n'a plus de soulignement ni de filet entre les lignes :
+liens en demi-gras, une ligne de tableau sur deux à peine teintée, 24 px entre deux éléments d'une carte. Au survol,
+le geste des menus du site (l'entrée survolée à l'encre, les autres estompées) ; tous les volets s'ouvrent en douceur
+(`VoletsDoux`). Restent le cadre des cartes et des pastilles, la ligne des champs et les documents imprimés.
+
 Demande de la créatrice : l'Atelier « trop compliqué, trop de texte, brouillon », « une bonne typo
 bien lisible, du Arial, je parle que pour l'Atelier ». Le site public ne change pas. Dans l'Atelier
 seulement (`.admin` et `.admin-login-shell`, bloc « INTERFACE SIMPLE ET LISIBLE » en tête de

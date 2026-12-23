@@ -10,6 +10,7 @@ import { commandeEnLangue } from "@/lib/commerce/langue";
 import { pieceTitle } from "@/lib/commerce/translations";
 import { formatPrice } from "@/lib/format";
 import { getDoc } from "@/lib/edition/read";
+import { envoiBranche } from "@/lib/email/send";
 import { getLocale } from "@/lib/i18n/server";
 import { delaiText, fill, type CatalogueTexts, type CommerceTexts } from "@/lib/commerce/texts";
 import { timelineOf } from "@/lib/store/order-stages";
@@ -47,6 +48,8 @@ export default async function ConfirmationPage({
   // ses remerciements ; un paiement en attente ou refusé le dit, sans rien annoncer de plus
   const paye = Boolean(order && order.status !== "pending");
   const first = order?.name.split(" ")[0];
+  // l'e-mail récapitulatif n'est annoncé que s'il part (la Maison attend son nom de domaine)
+  const emailPart = envoiBranche();
   const certificates = order ? await certificatesOfOrder(order).catch(() => []) : [];
   // la suite de la commande : frise de la confection, délai et fin prévue, e-mails à chaque étape ;
   // la commande se lit dans la langue de la page (noms des pièces, livraison, remise)
@@ -89,7 +92,7 @@ export default async function ConfirmationPage({
               {enAttente ? t.attente.titre : echec ? t.nonAbouti.titre : first ? fill(t.titrePrenom, { prenom: first }) : t.titre}
             </h1>
             <p className="t-body t-center" role={enAttente ? "status" : undefined}>
-              {!order ? t.texte : enAttente ? fill(t.attente.texte, { commande: order.number, email: order.email }) : echec ? fill(t.nonAbouti.texte, { commande: order.number }) : fill(t.texteCommande, { commande: order.number, email: order.email })}
+              {!order ? (emailPart ? t.texte : t.texteSansEmail) : enAttente ? fill(t.attente.texte, { commande: order.number, email: order.email }) : echec ? fill(t.nonAbouti.texte, { commande: order.number }) : fill(emailPart ? t.texteCommande : t.texteCommandeSansEmail, { commande: order.number, email: order.email })}
             </p>
             {echec ? (
               <p className="notice t-body" role="status">

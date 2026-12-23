@@ -2,7 +2,7 @@ import { NextResponse, after } from "next/server";
 import { z } from "zod";
 import { randomBytes } from "node:crypto";
 import { addInbox } from "@/lib/inbox";
-import { sendEmail } from "@/lib/email/send";
+import { envoiBranche, sendEmail } from "@/lib/email/send";
 import { brandEmail } from "@/lib/email/templates";
 import { getOrder } from "@/lib/commerce/orders";
 import { kv } from "@/lib/store";
@@ -63,5 +63,7 @@ export async function POST(req: Request) {
   });
   await sendEmail({ to: d.email, subject: `Rétractation enregistrée pour la commande ${d.order}`, ...mail, tag: "retractation" }).catch((e) => console.error("[rétractation] e-mail", e));
   after(() => runServiceClientAgent("evenement").catch((e) => console.error("[agent service-client]", e)));
-  return NextResponse.json({ ok: true, reference, at });
+  // `envoi` : l'accusé de réception part vraiment par e-mail (faux tant que la Maison n'a pas de nom de
+  // domaine) ; la page ne l'annonce que dans ce cas, et la demande attend la créatrice dans l'Atelier
+  return NextResponse.json({ ok: true, reference, at, envoi: envoiBranche() });
 }
