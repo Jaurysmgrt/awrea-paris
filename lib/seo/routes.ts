@@ -26,6 +26,7 @@ export const STATIC_ROUTES: { path: string; priority: number; changeFrequency: "
   { path: "/propriete-intellectuelle", priority: 0.1, changeFrequency: "yearly" },
   { path: "/assistant-ia", priority: 0.2, changeFrequency: "yearly" },
   { path: "/retractation", priority: 0.2, changeFrequency: "yearly" },
+  { path: "/garantie-legale", priority: 0.2, changeFrequency: "yearly" },
 ];
 
 export async function allPublicPaths(): Promise<{ path: string; lastModified?: string; priority: number; changeFrequency: "daily" | "weekly" | "monthly" | "yearly" }[]> {

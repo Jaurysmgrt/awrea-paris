@@ -153,7 +153,7 @@ export const accountCopy = {
     phone: "Téléphone (facultatif)",
     birthday: "Anniversaire (facultatif)",
     birthdayFormat: "JJ / MM",
-    birthdayHint: "Le jour et le mois suffisent, pour un mot de l’atelier ce jour-là.",
+    birthdayHint: "Le jour et le mois suffisent, pour un mot de l’atelier ce jour-là. L’année, si vous la donnez, nous aide à connaître l’âge de nos clientes.",
     birthdayErreurs: {
       incomplet: "Indiquez le jour et le mois, par exemple 17 / 09.",
       inexistant: "Cette date n’existe pas. Vérifiez le jour et le mois.",

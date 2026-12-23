@@ -93,6 +93,12 @@
       "texte": "We will write to you at each step: when the piece goes into the making, when it is ready, then on the day it leaves. You can [follow your order]({suivi}) at any time."
     },
     {
+      "id": "b-cmdrecu12",
+      "type": "texte",
+      "texte": "Your piece is covered for two years by the [legal guarantee](/en/garantie-legale). You will also find the [terms of sale](/en/cgv), with the withdrawal form.",
+      "taille": "petite"
+    },
+    {
       "id": "b-cmdrecu07",
       "type": "signature",
       "texte": "Until very soon,\nThe Awrea Paris atelier"

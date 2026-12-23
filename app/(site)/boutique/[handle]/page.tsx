@@ -230,6 +230,9 @@ export default async function ProductPage({ params }: { params: Promise<{ handle
                       <p>
                         {fill(tf.retours, { jours: shop.returnDays })} <Link href="/livraison-retours">{tf.conditions}</Link>.
                       </p>
+                      <p>
+                        {tf.garantie.phrase} <Link href="/garantie-legale">{tf.garantie.lien}</Link>.
+                      </p>
                     </div>
                   </details>
                 </div>

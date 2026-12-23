@@ -55,6 +55,14 @@ export function LegalText({ text }: { text: string }) {
           return value ? <Fragment key={i}>{value}</Fragment> : <Todo key={i} field={field} />;
         }
         const link = part.match(/^\[([^\]]+)\]\(([^)\s]+)\)$/);
+        // site officiel ou document (PDF) : un vrai lien, dans un nouvel onglet, sans préfixe de langue
+        if (link && /^https:|\.pdf$/.test(link[2])) {
+          return (
+            <a key={i} href={link[2]} className="text-link" target="_blank" rel="noopener noreferrer">
+              {link[1]}
+            </a>
+          );
+        }
         if (link) {
           return (
             <Link key={i} href={link[2]} className="text-link">

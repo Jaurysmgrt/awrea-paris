@@ -37,8 +37,9 @@ test("envoi : seulement vers les services de notification des navigateurs", () =
 
 test("manifeste : portée limitée à l'adresse secrète de l'Atelier", () => {
   const m = manifesteAtelier(BASE, { fond: "#F7F6F3", theme: "#F7F6F3" });
-  assert.equal(m.scope, `${BASE}/`);
-  assert.equal(m.start_url, `${BASE}/`);
+  // la première page est dans la portée ; l'identité de l'application, elle, ne change pas
+  assert.equal(m.scope, BASE);
+  assert.equal(m.start_url, BASE);
   assert.equal(m.id, `${BASE}/`);
   assert.equal(m.display, "standalone");
   assert.ok(m.shortcuts.every((s) => s.url.startsWith(`${BASE}/`)));

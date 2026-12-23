@@ -5,11 +5,11 @@
   },
   "titre": "Mentions légales",
   "chapeau": "Qui édite ce site, qui l’héberge, et où trouver les règles de vos achats.",
-  "misAJour": "2026-11-12",
+  "misAJour": "2026-12-23",
   "preambule": {
     "blocs": [
       {
-        "texte": "Le site www.awreaparis.com est édité par Léane Soubrier, créatrice et fondatrice de la Maison Awrea Paris, qu’elle exploite en entreprise individuelle. Les informations ci-dessous sont publiées en application de la loi n° 2004-575 du 21 juin 2004 pour la confiance dans l’économie numérique."
+        "texte": "Le site Awrea Paris, à l’adresse {{site}}, est édité par Léane Soubrier, créatrice et fondatrice de la Maison Awrea Paris, qu’elle exploite en entreprise individuelle. Les informations ci-dessous sont publiées en application de la loi n° 2004-575 du 21 juin 2004 pour la confiance dans l’économie numérique."
       }
     ]
   },
@@ -59,6 +59,14 @@
             {
               "libelle": "Téléphone",
               "valeur": "{{telephone}}"
+            },
+            {
+              "libelle": "Identifiant unique, textiles (Refashion)",
+              "valeur": "{{idTextile}}"
+            },
+            {
+              "libelle": "Identifiant unique, emballages (Citeo)",
+              "valeur": "{{idEmballages}}"
             }
           ]
         }

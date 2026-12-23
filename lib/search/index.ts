@@ -29,6 +29,7 @@ const PAGE_DOCS: { doc: string; href: string; title: string; extra: string }[] =
   { doc: "outfits", href: "/outfits", title: "Outfits", extra: "look tenue complete silhouette outfit" },
   { doc: "contact", href: "/contact", title: "Contact", extra: "contact ecrire message question conseil rendez vous creatrice taille" },
   { doc: "presse", href: "/presse", title: "Presse", extra: "dossier de presse journaliste contact presse" },
+  { doc: "garantie-legale", href: "/garantie-legale", title: "Garantie légale", extra: "garantie legale conformite deux ans defaut reparation remplacement remboursement" },
 ];
 
 /** Pages de service, sans document de contenu propre. */

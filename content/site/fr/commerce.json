@@ -138,6 +138,10 @@
     "payerAvec": "Payer {total} avec {moyen}",
     "payerPaypal": "Régler {total} sur PayPal",
     "securite": "Paiement sécurisé. Vos données bancaires ne transitent jamais par nos serveurs.",
+    "garantie": {
+      "phrase": "Chaque pièce est couverte pendant deux ans par la garantie légale.",
+      "lien": "Voir vos droits"
+    },
     "moyens": {
       "card": {
         "label": "Carte bancaire",

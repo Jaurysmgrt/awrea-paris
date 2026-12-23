@@ -291,6 +291,9 @@ Statistiques (23/12, « des stats avec des courbes, pas sur tout ») : une seule
 l'encre sur des graduations discrètes (`CourbeVisites`, sans bibliothèque), un repère au survol, au doigt ou
 au clavier, et tous les nombres dans un tableau replié. Les pièces se rangent par vues, paniers ou ventes
 (`ClassementPieces`), avec une barre fine (`.barre`) pour le nombre choisi. La Vue d'ensemble reprend la courbe seule.
+Période (23/12, « je le trouve pas intuitif, il manque un truc pour changer l'année ») : Semaine, Mois ou Année dans une
+pilule, le choix en noir comme dans le menu ; à côté, deux flèches et des listes du navigateur (`ChoixPeriode`). Le choix
+change sous le doigt, les anciens chiffres s'estompent, les nouveaux arrivent. Dessous, provenance et âge côte à côte.
 
 Depuis le 23/12 (demande de la créatrice), l'Atelier n'a plus de soulignement ni de filet entre les lignes :
 liens en demi-gras, une ligne de tableau sur deux à peine teintée, 24 px entre deux éléments d'une carte. Au survol,

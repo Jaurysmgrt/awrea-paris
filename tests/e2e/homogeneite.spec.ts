@@ -16,7 +16,7 @@ import { auditInPage, type DesignAudit } from "./design-audit";
 const PAGES = [
   "/", "/collections", "/collections/hypnotic-lace", "/boutique", "/boutique/robe-odessa", "/boutique/body-aura", "/outfits",
   "/la-maison", "/atelier", "/sur-commande", "/guide-des-tailles", "/journal", "/journal/dentelle-drapes-et-dorure", "/presse", "/contact", "/faq", "/livraison-retours",
-  "/cgv", "/cgu", "/mentions-legales", "/propriete-intellectuelle", "/confidentialite", "/cookies", "/assistant-ia", "/retractation",
+  "/cgv", "/cgu", "/mentions-legales", "/propriete-intellectuelle", "/confidentialite", "/cookies", "/assistant-ia", "/retractation", "/garantie-legale",
   "/compte", "/liste-envies", "/recherche", "/page-inexistante",
 ];
 const SIZES = [

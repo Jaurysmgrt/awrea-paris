@@ -46,6 +46,8 @@
       "liens": [
         { "label": "Mentions légales", "href": "/mentions-legales" },
         { "label": "CGV", "href": "/cgv" },
+        { "label": "Rétractation", "href": "/retractation" },
+        { "label": "Garantie légale", "href": "/garantie-legale" },
         { "label": "Confidentialité", "href": "/confidentialite" },
         { "label": "Gérer mes cookies", "type": "cookies" }
       ]

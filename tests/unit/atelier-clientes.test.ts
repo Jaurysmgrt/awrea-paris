@@ -4,7 +4,7 @@
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { annonceAnniversaire, categorieActivite, compterParCategorie, filtrerClientes, joursAvantAnniversaire, lieuEnMots } from "@/lib/admin/clientes";
+import { ageDe, agesDesClientes, annonceAnniversaire, categorieActivite, compterParCategorie, filtrerClientes, joursAvantAnniversaire, lieuEnMots } from "@/lib/admin/clientes";
 
 const maintenant = new Date("2026-11-08T10:00:00Z");
 const cliente = (prenom: string, ordersCount: number, lastOrderAt: string | null) => ({ email: `${prenom.toLowerCase()}@exemple.fr`, firstName: prenom, lastName: "Durand", ordersCount, lastOrderAt });
@@ -62,4 +62,15 @@ test("anniversaire : jours restants au calendrier de Paris, annoncé trente jour
 test("ville : code postal d'abord, le pays seulement hors de France", () => {
   assert.equal(lieuEnMots({ ville: "Paris", codePostal: "75002", pays: "FR" }), "75002 Paris");
   assert.equal(lieuEnMots({ ville: "Bruxelles", codePostal: "1000", pays: "BE" }), "1000 Bruxelles, BE");
+});
+
+test("âge : compté au jour près, inconnu sans année, rangé par tranche avec une moyenne", () => {
+  assert.equal(ageDe("1998-11-08", maintenant), 28, "le jour même de son anniversaire");
+  assert.equal(ageDe("1998-11-09", maintenant), 27, "la veille");
+  assert.equal(ageDe("1904-11-08", maintenant), null, "année non donnée");
+  assert.equal(ageDe(null, maintenant), null);
+  const a = agesDesClientes(["2006-01-01", "2001-11-08", "1991-11-09", "1966-05-05", "1904-02-29", null], maintenant);
+  assert.deepEqual([a.total, a.connus, a.moyen], [6, 4, 35]);
+  assert.deepEqual(a.tranches.map((t) => t.nombre), [1, 2, 0, 0, 1]);
+  assert.deepEqual(agesDesClientes([null], maintenant).moyen, null);
 });

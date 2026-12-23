@@ -45,10 +45,10 @@ test.describe("Pages légales", () => {
     // plus aucun passage officiel : la créatrice a demandé la correction, le contrôle d'écriture s'applique
     await expect(page.locator("main .legal__body [data-officiel]")).toHaveCount(0);
     // version acceptée à la commande
-    await expect(page.locator("main")).toContainText("version 2026-11");
+    await expect(page.locator("main")).toContainText("version 2026-12");
     // listes en vraies listes (article 8 : deux garanties ; article 9 : destinataires et droits)
     await expect(page.locator("#garanties ul > li")).toHaveCount(2);
-    await expect(page.locator("#donnees ul > li")).toHaveCount(9);
+    await expect(page.locator("#donnees ul > li")).toHaveCount(8); // trois destinataires, cinq droits (23/12)
     // coordonnées de la Maison (article 1), tirées du registre légal ; adresse en attente de domiciliation
     const art1 = page.locator("#champ-application");
     await expect(art1).toContainText("awrea.contact@gmail.com");
@@ -72,6 +72,22 @@ test.describe("Pages légales", () => {
     // annexe de la Maison : formulaire type adressé à l'entreprise
     await expect(page.getByText("Formulaire de rétractation", { exact: true })).toBeVisible();
     await expect(page.locator(".legal__model")).toContainText("Léane Soubrier");
+  });
+
+  test("garantie légale : à un clic du pied de page, écrite comme les autres pages légales, notice européenne en lien", async ({ page, request }) => {
+    await acceptCookies(page);
+    await page.goto("/cgv");
+    await page.locator('footer a[href="/garantie-legale"]').click();
+    await expect(page).toHaveURL(/\/garantie-legale$/);
+    await expect(page.locator("main .legal__body h2")).toHaveText(["Deux ans de garantie", "Ce que vous pouvez demander", "Les défauts cachés", "Faire une demande", "Les textes officiels"]);
+    // « pas une photo bizarre » (23/12) : aucune image dans le texte
+    await expect(page.locator("main .legal__body img, main .legal__body svg")).toHaveCount(0);
+    const notice = page.locator('main a[href="/legal/garantie-legale-fr.pdf"]');
+    await expect(notice).toHaveAttribute("target", "_blank");
+    const fichier = await request.get("/legal/garantie-legale-fr.pdf");
+    expect(fichier.status()).toBe(200);
+    expect(fichier.headers()["content-type"]).toContain("application/pdf");
+    await expect(page.locator('main a[href="https://europa.eu/youreurope/garanties"]')).toBeVisible();
   });
 
   test("CGV : l’ancre de l’article 7 citée par les pages Livraison et Rétractation", async ({ page }) => {

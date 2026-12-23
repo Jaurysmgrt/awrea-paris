@@ -46,6 +46,8 @@
       "liens": [
         { "label": "Legal notice", "href": "/mentions-legales" },
         { "label": "Terms of sale", "href": "/cgv" },
+        { "label": "Withdrawal", "href": "/retractation" },
+        { "label": "Legal guarantee", "href": "/garantie-legale" },
         { "label": "Privacy", "href": "/confidentialite" },
         { "label": "Manage cookies", "type": "cookies" }
       ]

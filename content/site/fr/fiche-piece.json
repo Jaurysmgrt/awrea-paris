@@ -44,6 +44,10 @@
   "livraison": "Livraison en France métropolitaine ; les frais d’expédition sont indiqués avant la validation de votre commande.",
   "retours": "Retours sous {jours} jours, pièce non portée et dans son état d’origine.",
   "conditions": "Toutes les conditions",
+  "garantie": {
+    "phrase": "Chaque pièce est couverte pendant deux ans par la garantie légale.",
+    "lien": "Voir vos droits"
+  },
   "categories": {
     "robe": "Robe",
     "body": "Body",

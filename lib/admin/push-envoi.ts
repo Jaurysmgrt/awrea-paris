@@ -16,8 +16,8 @@ export type Vapid = { subject: string; publicKey: string; privateKey: string };
 export type Resultat = "envoye" | "oublier" | "echec";
 
 /** Une alerte de sécurité ou une intervention passe avant le reste, et reste valable moins longtemps. */
-const URGENCE: Record<TypeNotification, "high" | "normal" | "low"> = { securite: "high", intervention: "high", commande: "high", validation: "normal", anomalie: "normal", erreur: "normal", taches: "low" };
-const DUREE: Record<TypeNotification, number> = { securite: 6 * 3600, intervention: 24 * 3600, commande: 24 * 3600, validation: 48 * 3600, anomalie: 24 * 3600, erreur: 24 * 3600, taches: 12 * 3600 };
+const URGENCE: Record<TypeNotification, "high" | "normal" | "low"> = { securite: "high", intervention: "high", commande: "high", compte: "normal", validation: "normal", anomalie: "normal", erreur: "normal", taches: "low" };
+const DUREE: Record<TypeNotification, number> = { securite: 6 * 3600, intervention: 24 * 3600, commande: 24 * 3600, compte: 24 * 3600, validation: 48 * 3600, anomalie: 24 * 3600, erreur: 24 * 3600, taches: 12 * 3600 };
 
 export async function envoyerA(
   abonnement: Abonnement,

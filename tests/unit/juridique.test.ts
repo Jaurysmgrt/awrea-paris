@@ -9,6 +9,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { legalFields } from "@/content/legal/fields";
 import { legalPages } from "@/content/fr/legal";
 import { identity } from "@/content/brand/identity";
+import { ligneVisible } from "@/lib/legal/plain";
 import { anchorsOf, fromDoc, fromPage, withToc, type LegalDocContent } from "@/lib/legal/doc";
 
 const doc = (name: string, lang = "fr") => JSON.parse(readFileSync(new URL(`../../content/site/${lang}/${name}.json`, import.meta.url), "utf8")) as LegalDocContent;
@@ -70,9 +71,18 @@ test("CGV : plus aucune contradiction avec le fonctionnement de la Maison", () =
   assert.match(r, /à compter du jour où il est informé de la décision du Client de se rétracter/);
   assert.match(r, /Les frais de retour restent à la charge du Client\./);
   assert.doesNotMatch(r, /ne sont pas repris/);
-  // article 8 : encadré des garanties légales (décret du 25 mars 2022), aucune limitation des droits
+  // rétractation en ligne : où la trouver (obligatoire depuis le 19/06/2026), sans condition d'emballage
+  assert.match(r, /\]\(\/retractation\), accessible à tout moment depuis le pied de page/);
+  assert.match(r, /si possible dans leur emballage/);
+  // retard de livraison : délai supplémentaire, puis fin de la vente (articles L216-6 et L216-7)
+  assert.match(article("livraison"), /délai supplémentaire raisonnable/);
+  assert.match(article("livraison"), /L216-6[\s\S]*L216-7/);
+  assert.doesNotMatch(article("livraison"), /force majeure/);
+  // article 8 : encadré des garanties légales (décret du 29 juin 2022), aucune limitation des droits
   const garanties = cgv.sections.find((s) => s.id === "garanties")!;
   assert.ok(garanties.blocs.some((b) => "encadre" in b && b.encadre.paragraphes.length >= 8));
+  assert.match(article("garanties"), /décret n° 2022-946 du 29 juin 2022/);
+  assert.match(article("garanties"), /article L\. 241-5 du code de la consommation/);
   assert.match(article("garanties"), /L217-3 et suivants/);
   assert.doesNotMatch(article("garanties"), /L217-12|L217-16|limitée au remplacement/);
   // article 11 : médiateur à compléter, jamais inventé
@@ -81,11 +91,19 @@ test("CGV : plus aucune contradiction avec le fonctionnement de la Maison", () =
   assert.match(article("droit"), /\{\{mediateur\}\}/);
 });
 
+test("CGV et mentions légales : l’adresse du site vient de son réglage, jamais écrite en dur", () => {
+  for (const d of [cgv, cgvEn, ml, mlEn]) {
+    assert.doesNotMatch(texts(d).join("\n"), /awreaparis\.com|vercel\.app/);
+    assert.ok(texts(d).join("\n").includes("{{site}}"));
+  }
+  assert.match(legalFields.site.value, /^[a-z0-9.-]+$/);
+});
+
 test("CGV : listes en vraies listes, aucune puce tapée dans le texte", () => {
   const listes = cgv.sections.flatMap((s) => s.blocs.filter((b): b is { liste: string[] } => "liste" in b));
   assert.deepEqual(
     listes.map((l) => l.liste.length),
-    [2, 2, 7],
+    [2, 3, 5],
   );
   for (const t of texts(cgv.sections)) assert.doesNotMatch(t, /^\s*[-–—•]\s/, t);
 });
@@ -142,7 +160,12 @@ test("mentions légales : fiche de l’éditrice tirée du registre légal, adre
     "Activité déclarée": "{{activite}}",
     "E-mail": "{{email}}",
     Téléphone: "{{telephone}}",
+    "Identifiant unique, textiles (Refashion)": "{{idTextile}}",
+    "Identifiant unique, emballages (Citeo)": "{{idEmballages}}",
   });
+  // identifiants des filières : une ligne seulement le jour où la Maison les a reçus
+  assert.equal(ligneVisible("{{idTextile}}"), Boolean(legalFields.idTextile.value));
+  assert.equal(ligneVisible("{{siege}}"), true);
   // l'adresse attend la domiciliation, le médiateur n'est pas encore désigné : repères bien visibles
   assert.equal(legalFields.siege.value, "");
   assert.equal(legalFields.siege.short, "adresse de domiciliation");
@@ -242,4 +265,31 @@ test("pages légales de la Maison : création sur demande, sans stock limité ni
   assert.ok(texts(tarifs).every((t) => !/Union européenne|international/i.test(t)));
   // les frais de retour suivent l'article 7 des CGV officielles
   assert.match(texts(legalPages.retractation).join(" "), /Les frais de retour restent à votre charge/);
+});
+
+test("garantie légale : écrite par la Maison, avec la notice officielle de l'Union européenne telle quelle", async () => {
+  const { createHash } = await import("node:crypto");
+  // fichiers de la Commission européenne (commission.europa.eu, téléchargés le 23/12/2026) : interdiction d'y toucher
+  const officiels = {
+    fr: "06decd01eb6388788e941b376477b9343a5e500036a07b955cb0b6180c68e89e",
+    en: "757f1c81e6a576d59d9dbca821e729cec4683e1601104c240d2011a16d3c6162",
+  };
+  const adresses = { fr: "https://europa.eu/youreurope/garanties", en: "https://europa.eu/youreurope/guarantees" };
+  const formes: string[][] = [];
+  for (const l of ["fr", "en"] as const) {
+    const lire = (d: string) => readFileSync(new URL(`../../content/site/${l}/${d}.json`, import.meta.url), "utf8");
+    const page = fromDoc(JSON.parse(lire("garantie-legale")) as LegalDocContent, "/garantie-legale");
+    formes.push(page.sections.map((s) => s.id));
+    const texte = texts(page).join(" ");
+    assert.ok(texte.includes(`](/legal/garantie-legale-${l}.pdf)`), "notice à un clic");
+    assert.ok(texte.includes(`](${adresses[l]})`), "même destination que le code QR de la notice");
+    // jamais d'image de la notice dans une page du site (demande du 23/12)
+    assert.doesNotMatch(texte, /\.(svg|png|jpe?g|webp|avif)/);
+    assert.equal(createHash("sha256").update(readFileSync(new URL(`../../public/legal/garantie-legale-${l}.pdf`, import.meta.url))).digest("hex"), officiels[l], `notice ${l} modifiée`);
+    // rappelée depuis chaque page (pied), la fiche, le paiement et l'e-mail de commande
+    assert.match(lire("navigation"), /"href": "\/garantie-legale"/);
+    assert.match(lire("email-commande-recue"), /\]\((\/en)?\/garantie-legale\)/);
+    for (const d of ["commerce", "fiche-piece"]) assert.match(lire(d), /"garantie": \{/);
+  }
+  assert.deepEqual(formes[0], formes[1]);
 });

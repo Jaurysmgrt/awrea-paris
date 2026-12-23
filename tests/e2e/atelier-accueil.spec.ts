@@ -156,7 +156,7 @@ test("Réglages › Connexions : aucun débordement, des mots simples, le techni
 test("Visites du site : comptées pour tout le monde, sans rien poser sur l'appareil", async ({ page, browser }) => {
   await adminLogin(page);
   const lire = async () => {
-    await page.goto(`${ATELIER}/statistiques?periode=7`);
+    await page.goto(`${ATELIER}/statistiques?vue=semaine`);
     const chiffre = async (nom: string) => Number(await page.locator(".kpis > div").filter({ has: page.getByText(nom, { exact: true }) }).locator("dd").first().textContent());
     const instagram = page.getByRole("region", { name: "D’où viennent les visites" }).locator("li").filter({ hasText: "Instagram" }).locator(".liste-simple__montant");
     const aria = page.getByRole("region", { name: "Les pièces qui plaisent" }).getByRole("row").filter({ hasText: "La robe Aria" }).getByRole("cell");
@@ -208,13 +208,35 @@ test("Visites du site : comptées pour tout le monde, sans rien poser sur l'appa
   await pieces.getByRole("button", { name: "Vues" }).click();
   const vues = (await pieces.locator("tbody tr td:nth-child(2)").allTextContents()).map(Number);
   expect(vues).toEqual([...vues].sort((a, b) => b - a));
-  // une année entière, puis un de ses mois
-  const annee = String(new Date().getFullYear());
-  await page.getByRole("navigation", { name: "Période" }).getByRole("link", { name: annee }).click();
+  // l'année, un mois, la semaine : le choix change sous le doigt et les chiffres suivent (23/12)
+  const choix = page.getByRole("group", { name: "Regarder par" });
+  const periode = page.getByRole("group", { name: "Période" });
+  const total = page.locator(".kpis dd").first();
+  const maintenant = new Date();
+  const annee = String(maintenant.getFullYear());
+  await choix.getByRole("button", { name: "Année" }).click();
   await expect(page.getByRole("heading", { name: "Visites par mois" })).toBeVisible();
-  await page.getByRole("navigation", { name: `Mois de ${annee}` }).getByRole("link").last().click();
+  await expect(periode.getByLabel("Année").locator("option:checked")).toHaveText(annee);
+  await expect(total).toHaveText(String(apres.visites));
+  await choix.getByRole("button", { name: "Mois" }).click();
+  await expect(choix.getByRole("button", { name: "Mois" })).toHaveAttribute("aria-pressed", "true");
   await expect(page.getByRole("heading", { name: "Visites par jour" })).toBeVisible();
-  expect(Number(await page.locator(".kpis dd").first().textContent())).toBe(apres.visites);
+  await expect(page.locator(".periode__chiffres")).toHaveAttribute("aria-busy", "false");
+  if (maintenant.getMonth() > 0) {
+    // un mois sans visite : les nombres retombent à zéro, puis reviennent avec le mois en cours
+    const actuel = await periode.getByLabel("Mois").inputValue();
+    await periode.getByLabel("Mois").selectOption({ label: "janvier" });
+    await expect(page).toHaveURL(new RegExp(`vue=mois&le=${annee}-01-01`));
+    await expect(total).toHaveText("0");
+    await expect(page.getByText("Aucune visite comptée sur cette période.")).toBeVisible();
+    await periode.getByRole("button", { name: /^Avancer : février/ }).click();
+    await expect(periode.getByLabel("Mois").locator("option:checked")).toHaveText("février");
+    await page.getByRole("button", { name: "Revenir à ce mois-ci" }).click();
+    await expect(periode.getByLabel("Mois")).toHaveValue(actuel);
+    await expect(total).not.toHaveText("0");
+    await expect(page.getByRole("button", { name: "Revenir à ce mois-ci" })).toHaveCount(0);
+  }
+  await expect(periode.getByRole("button", { name: "Rien après" })).toBeDisabled();
   // la vue d'ensemble y mène
   await page.goto(ATELIER);
   await page.getByRole("link", { name: "Toutes les statistiques" }).click();

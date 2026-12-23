@@ -1,6 +1,6 @@
 /**
- * Clientes de l'Atelier (lot 3 de la refonte) : catégorie d'activité, recherche, anniversaires et
- * villes, en règles pures partagées par les pages Clientes et les tests unitaires. La catégorie vient
+ * Clientes de l'Atelier (lot 3 de la refonte) : catégorie d'activité, recherche, anniversaires,
+ * âges et villes, en règles pures partagées par les pages Clientes et Statistiques et les tests unitaires. La catégorie vient
  * des seules commandes réelles : rien n'est deviné.
  */
 import { jourDeParis, sansAccents } from "@/lib/admin/commandes";
@@ -93,6 +93,35 @@ export function annonceAnniversaire(iso: string | null | undefined, maintenant: 
   const n = joursAvantAnniversaire(iso, maintenant);
   if (n === null || n > JOURS_ANNONCE) return null;
   return n === 0 ? "aujourd’hui" : n === 1 ? "demain" : `dans ${n} jours`;
+}
+
+// ------------------------------------------------------------------ âge
+
+/** Âge aujourd'hui, au calendrier de Paris ; null quand l'année n'a pas été donnée. */
+export function ageDe(iso: string | null | undefined, maintenant: Date): number | null {
+  const a = lireAnniversaire(iso);
+  if (!a?.annee) return null;
+  const [annee, mois, jour] = jourDeParis(maintenant).split("-").map(Number);
+  return annee - a.annee - (mois < a.mois || (mois === a.mois && jour < a.jour) ? 1 : 0);
+}
+
+const TRANCHES_AGE = [
+  { label: "Moins de 25 ans", avant: 25 },
+  { label: "25 à 34 ans", avant: 35 },
+  { label: "35 à 44 ans", avant: 45 },
+  { label: "45 à 54 ans", avant: 55 },
+  { label: "55 ans et plus", avant: Infinity },
+] as const;
+
+/** Statistiques : combien de clientes par tranche d'âge, et leur âge moyen ; seulement celles qui ont donné leur année. */
+export function agesDesClientes(anniversaires: readonly (string | null)[], maintenant: Date) {
+  const ages = anniversaires.map((iso) => ageDe(iso, maintenant)).filter((n): n is number => n !== null);
+  return {
+    total: anniversaires.length,
+    connus: ages.length,
+    moyen: ages.length ? Math.round(ages.reduce((n, age) => n + age, 0) / ages.length) : null,
+    tranches: TRANCHES_AGE.map(({ label, avant }, i) => ({ label, nombre: ages.filter((age) => age < avant && age >= (TRANCHES_AGE[i - 1]?.avant ?? 0)).length })),
+  };
 }
 
 export const nomDuPays = (code: string): string => shop.countries.find((c) => c.code === code)?.name ?? code;

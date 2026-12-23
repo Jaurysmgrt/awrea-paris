@@ -138,6 +138,10 @@
     "payerAvec": "Pay {total} with {moyen}",
     "payerPaypal": "Pay {total} with PayPal",
     "securite": "Secure payment. Your card details never pass through our servers.",
+    "garantie": {
+      "phrase": "Every piece is covered by the legal guarantee for two years.",
+      "lien": "See your rights"
+    },
     "moyens": {
       "card": {
         "label": "Debit or credit card",

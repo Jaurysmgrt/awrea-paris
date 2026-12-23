@@ -44,6 +44,10 @@
   "livraison": "Delivery within metropolitan France; shipping costs are shown before you confirm your order.",
   "retours": "Returns within {jours} days, for a piece unworn and in its original condition.",
   "conditions": "All the terms",
+  "garantie": {
+    "phrase": "Every piece is covered by the legal guarantee for two years.",
+    "lien": "See your rights"
+  },
   "categories": {
     "robe": "Dress",
     "body": "Bodysuit",

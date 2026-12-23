@@ -1,0 +1,65 @@
+{
+  "seo": {
+    "title": "Garantie légale | Awrea Paris",
+    "description": "Chaque pièce Awrea Paris est garantie deux ans. Réparation, remplacement, remboursement, défauts cachés, et la marche à suivre pour en faire la demande."
+  },
+  "titre": "Garantie légale",
+  "chapeau": "Votre pièce est garantie deux ans. Voici ce que vous pouvez demander, et comment le faire.",
+  "misAJour": "2026-12-23",
+  "sections": [
+    {
+      "id": "deux-ans",
+      "titre": "Deux ans de garantie",
+      "blocs": [
+        {
+          "texte": "Chaque pièce achetée sur ce site est couverte par la garantie légale de conformité pendant deux ans à compter de sa livraison, sans rien à payer ni à souscrire."
+        },
+        {
+          "texte": "Elle vous protège si la pièce ne correspond pas à sa description ou à votre commande, ou si elle présente un défaut. Il suffit de montrer ce défaut ; vous n’avez pas à prouver depuis quand il existe."
+        }
+      ]
+    },
+    {
+      "id": "vos-droits",
+      "titre": "Ce que vous pouvez demander",
+      "blocs": [
+        {
+          "texte": "La pièce est réparée ou remplacée sans aucun frais, dans les trente jours qui suivent votre demande. Une pièce réparée gagne six mois de garantie."
+        },
+        {
+          "texte": "Si la Maison ne peut ni la réparer ni la remplacer, si ce délai est dépassé ou si le défaut persiste, vous choisissez. Vous gardez la pièce avec une réduction de prix, ou vous la rendez et vous êtes remboursée en entier."
+        }
+      ]
+    },
+    {
+      "id": "defauts-caches",
+      "titre": "Les défauts cachés",
+      "blocs": [
+        {
+          "texte": "La garantie des vices cachés s’ajoute à la première. Elle concerne un défaut qui ne se voyait pas à l’achat et qui empêche de porter la pièce normalement. Vous avez deux ans à compter du jour où vous le découvrez pour demander une réduction de prix, ou un remboursement complet contre le retour de la pièce."
+        }
+      ]
+    },
+    {
+      "id": "demarche",
+      "titre": "Faire une demande",
+      "blocs": [
+        {
+          "texte": "Écrivez à la Maison à {{email}} ou depuis la page [Contact](/contact), avec le numéro de votre commande et, si possible, une photographie du défaut. Votre facture sert de preuve d’achat, vous la retrouvez dans [le suivi de votre commande](/suivi)."
+        }
+      ]
+    },
+    {
+      "id": "textes-officiels",
+      "titre": "Les textes officiels",
+      "blocs": [
+        {
+          "texte": "Ces garanties sont détaillées, avec les articles de loi, à l’[article 8 des conditions générales de vente](/cgv#garanties)."
+        },
+        {
+          "texte": "L’Union européenne publie aussi [sa notice sur la garantie légale](/legal/garantie-legale-fr.pdf), la même chez tous les vendeurs, et [vos droits dans chaque pays](https://europa.eu/youreurope/garanties)."
+        }
+      ]
+    }
+  ]
+}

@@ -1,12 +1,23 @@
 /**
- * Calculs des statistiques de l'Atelier, sans stockage : la plage choisie (derniers jours, une année,
- * un mois), ses totaux comparés à la plage d'avant, graduations et tracé de la courbe. Les jours
+ * Calculs des statistiques de l'Atelier, sans stockage : la plage choisie (une semaine, un mois, une
+ * année), ses totaux comparés à la plage d'avant, graduations et tracé de la courbe. Les jours
  * d'avant le premier comptage ne valent pas zéro : ils n'ont pas été mesurés, et la courbe commence
  * après eux. Une année passée se relit toujours : les compteurs ne sont jamais effacés.
  */
-export const PERIODES = [7, 30, 90] as const;
+export const VUES = [
+  { id: "semaine", label: "Semaine", maintenant: "Revenir à cette semaine" },
+  { id: "mois", label: "Mois", maintenant: "Revenir à ce mois-ci" },
+  { id: "annee", label: "Année", maintenant: "Revenir à cette année" },
+] as const;
+export type Vue = (typeof VUES)[number]["id"];
 /** les visites de tout le monde sont comptées depuis ce jour (mise en ligne du 23/12) */
 export const DEBUT_COMPTAGE = "2026-12-23";
+/** on remonte jusqu'au début de cette année-là : les ventes d'avant s'y lisent aussi */
+const PREMIER_JOUR = `${DEBUT_COMPTAGE.slice(0, 4)}-01-01`;
+
+/** Un jour en français (« 1er janvier 2027 », « déc. ») : les jours sont déjà ceux de Paris. */
+export const dateDe = (jour: string, options: Intl.DateTimeFormatOptions) =>
+  new Intl.DateTimeFormat("fr-FR", { timeZone: "UTC", ...options }).format(new Date(`${jour}T12:00:00Z`)).replace(/^1(?=\s)/, "1er");
 
 export const somme = (l: number[]) => l.reduce((n, v) => n + v, 0);
 
@@ -26,18 +37,16 @@ function joursDe(prefixe: string): string[] {
   return jours;
 }
 
-export const deuxChiffres = (n: number) => String(n).padStart(2, "0");
 /** Années à relire, de la plus récente à la première. */
 export function anneesComptees(aujourdhui: string): number[] {
-  const [premiere, derniere] = [DEBUT_COMPTAGE, aujourdhui].map((j) => Number(j.slice(0, 4)));
+  const [premiere, derniere] = [PREMIER_JOUR, aujourdhui].map((j) => Number(j.slice(0, 4)));
   return Array.from({ length: Math.max(1, derniere - premiere + 1) }, (_, i) => Math.max(derniere, premiere) - i);
 }
 
+/** Premiers jours des mois à relire dans l'année de `jour`. */
+export const moisDe = (jour: string, aujourdhui: string) => Array.from({ length: 12 }, (_, i) => `${jour.slice(0, 4)}-${String(i + 1).padStart(2, "0")}-01`).filter((j) => j <= aujourdhui);
+
 export interface Plage {
-  /** 7, 30 ou 90 derniers jours ; sinon l'année, et peut-être le mois */
-  periode?: (typeof PERIODES)[number];
-  annee?: number;
-  mois?: number;
   /** tous les jours de la plage, ceux qui ne sont pas encore venus compris */
   jours: string[];
   /** la plage d'avant, à la même date quand celle-ci n'est pas finie */
@@ -47,20 +56,43 @@ export interface Plage {
   aujourdhui: string;
 }
 
-/** La plage demandée dans l'adresse (?periode=7, ?annee=2026, ?annee=2026&mois=12) ; trente jours sinon. */
-export function plageDe(q: { periode?: string; annee?: string; mois?: string }, aujourdhui: string): Plage {
-  const annee = anneesComptees(aujourdhui).find((a) => String(a) === q.annee);
-  if (!annee) {
-    const periode = PERIODES.find((p) => String(p) === q.periode) ?? 30;
-    const jours = suiteDeJours(aujourdhui, periode * 2);
-    return { periode, jours: jours.slice(periode), avant: jours.slice(0, periode), pas: "jour", aujourdhui };
-  }
-  const mois = Number(q.mois);
-  const unMois = Number.isInteger(mois) && mois >= 1 && mois <= 12 && `${annee}-${deuxChiffres(mois)}` <= aujourdhui.slice(0, 7);
-  const jours = joursDe(unMois ? `${annee}-${deuxChiffres(mois)}` : String(annee));
-  const precedent = joursDe(unMois ? joursApres(jours[0], -1).slice(0, 7) : String(annee - 1));
+/** Les `n` derniers jours, comparés aux `n` d'avant (Vue d'ensemble). */
+export function derniersJours(n: number, aujourdhui: string): Plage {
+  const jours = suiteDeJours(aujourdhui, n * 2);
+  return { jours: jours.slice(n), avant: jours.slice(0, n), pas: "jour", aujourdhui };
+}
+
+/** La semaine (du lundi au dimanche), le mois ou l'année où tombe `jour`. */
+function joursAutour(vue: Vue, jour: string): string[] {
+  if (vue !== "semaine") return joursDe(jour.slice(0, vue === "mois" ? 7 : 4));
+  const depuisLundi = (new Date(`${jour}T12:00:00Z`).getUTCDay() + 6) % 7;
+  return suiteDeJours(joursApres(jour, 6 - depuisLundi), 7);
+}
+
+/** La plage de l'adresse (?vue=annee&le=2026-12-23) : celle où tombe ce jour, le mois en cours sinon. */
+export function plageDe(q: { vue?: string; le?: string }, aujourdhui: string): Plage & { vue: Vue } {
+  const vue = VUES.find((v) => v.id === q.vue)?.id ?? "mois";
+  const demande = /^\d{4}-\d{2}-\d{2}$/.test(q.le ?? "") && !Number.isNaN(Date.parse(q.le!)) ? q.le! : aujourdhui;
+  const jours = joursAutour(vue, demande > aujourdhui ? aujourdhui : demande < PREMIER_JOUR ? PREMIER_JOUR : demande);
+  const precedent = joursAutour(vue, joursApres(jours[0], -1));
   const finie = jours.at(-1)! <= aujourdhui;
-  return { annee, ...(unMois ? { mois } : {}), jours, avant: finie ? precedent : precedent.slice(0, jours.filter((j) => j <= aujourdhui).length), pas: unMois ? "jour" : "mois", aujourdhui };
+  return { vue, jours, avant: finie ? precedent : precedent.slice(0, jours.filter((j) => j <= aujourdhui).length), pas: vue === "annee" ? "mois" : "jour", aujourdhui };
+}
+
+/** Où mènent les deux flèches ; null au bout : rien avant la première année, rien après aujourd'hui. */
+export function voisines({ jours, aujourdhui }: Pick<Plage, "jours" | "aujourdhui">) {
+  const [veille, lendemain] = [joursApres(jours[0], -1), joursApres(jours.at(-1)!, 1)];
+  return { avant: veille >= PREMIER_JOUR ? veille : null, apres: lendemain <= aujourdhui ? lendemain : null };
+}
+
+/** « 21 au 27 décembre 2026 », « décembre 2026 », « 2026 ». */
+export function plageEnMots({ vue, jours }: { vue: Vue; jours: string[] }): string {
+  const [debut, fin] = [jours[0], jours.at(-1)!];
+  if (vue === "annee") return debut.slice(0, 4);
+  if (vue === "mois") return dateDe(debut, { month: "long", year: "numeric" });
+  const memeAnnee = debut.slice(0, 4) === fin.slice(0, 4);
+  const premier = dateDe(debut, { day: "numeric", ...(debut.slice(0, 7) === fin.slice(0, 7) ? {} : { month: "long" }), ...(memeAnnee ? {} : { year: "numeric" }) });
+  return `${premier === "1" ? "1er" : premier} au ${dateDe(fin, { day: "numeric", month: "long", year: "numeric" })}`;
 }
 
 export type Totaux = { visites: number; vues: number; paniers: number };

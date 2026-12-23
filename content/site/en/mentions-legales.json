@@ -5,11 +5,11 @@
   },
   "titre": "Legal notice",
   "chapeau": "This English translation is given for information. Only the French version of the legal notice is legally binding.",
-  "misAJour": "2026-11-12",
+  "misAJour": "2026-12-23",
   "preambule": {
     "blocs": [
       {
-        "texte": "The website www.awreaparis.com is published by Léane Soubrier, designer and founder of the Maison Awrea Paris, which she runs as a sole proprietorship. The information below is published in accordance with French Law No. 2004-575 of 21 June 2004 on confidence in the digital economy."
+        "texte": "The Awrea Paris website, at {{site}}, is published by Léane Soubrier, designer and founder of the Maison Awrea Paris, which she runs as a sole proprietorship. The information below is published in accordance with French Law No. 2004-575 of 21 June 2004 on confidence in the digital economy."
       }
     ]
   },
@@ -59,6 +59,14 @@
             {
               "libelle": "Telephone",
               "valeur": "{{telephone}}"
+            },
+            {
+              "libelle": "Unique identifier, textiles (Refashion)",
+              "valeur": "{{idTextile}}"
+            },
+            {
+              "libelle": "Unique identifier, packaging (Citeo)",
+              "valeur": "{{idEmballages}}"
             }
           ]
         }

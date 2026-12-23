@@ -4,7 +4,7 @@ import { acceptCookies, VIEWPORTS } from "./helpers";
 const PAGES = [
   "/", "/collections", "/collections/hypnotic-lace", "/boutique", "/boutique?categorie=body", "/boutique/robe-odessa", "/boutique/top-evina",
   "/outfits", "/la-maison", "/atelier", "/sur-commande", "/guide-des-tailles", "/journal", "/journal/dentelle-drapes-et-dorure", "/presse", "/contact", "/faq",
-  "/livraison-retours", "/cgv", "/cgu", "/mentions-legales", "/propriete-intellectuelle", "/confidentialite", "/cookies", "/assistant-ia", "/retractation", "/compte", "/liste-envies", "/commande", "/page-inexistante",
+  "/livraison-retours", "/cgv", "/cgu", "/mentions-legales", "/propriete-intellectuelle", "/confidentialite", "/cookies", "/assistant-ia", "/retractation", "/garantie-legale", "/compte", "/liste-envies", "/commande", "/page-inexistante",
 ];
 
 for (const vp of VIEWPORTS) {

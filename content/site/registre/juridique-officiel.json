@@ -9,6 +9,11 @@
     "kind": "legal",
     "chemin": "/mentions-legales"
   },
+  "garantie-legale": {
+    "label": "Garantie légale (texte de la Maison, avec le lien vers la notice de l’Union européenne)",
+    "kind": "legal",
+    "chemin": "/garantie-legale"
+  },
   "juridique": {
     "label": "Textes communs des pages légales (sommaire, formulaire de rétractation, tableau des cookies)",
     "kind": "textes",

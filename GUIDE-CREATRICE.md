@@ -183,7 +183,10 @@ Pour sortir : **Se déconnecter**, en bas du menu.
 ### L’Atelier sur votre téléphone
 
 L’Atelier s’installe sur l’iPhone ou l’Android comme une application, avec ses notifications
-(nouvelle commande, action à valider, alerte de sécurité) : **Réglages › Application**. La marche à
+(nouvelle commande, nouveau compte, action à valider, alerte de sécurité). Elles arrivent comme un
+message, même quand l’Atelier est fermé. Le plus simple : ouvrez l’Atelier sur l’appareil à prévenir et touchez
+**Recevoir les notifications** sur la Vue d’ensemble ; sur iPhone, ajoutez d’abord l’Atelier à l’écran
+d’accueil. Les réglages sont dans **Réglages › Application**. La marche à
 suivre complète est dans `docs/APPLICATION.md`. Si un téléphone est perdu, **Réglages › Sécurité ›
 Déconnecter tous les appareils** ferme toutes les sessions et coupe ses notifications.
 
@@ -207,7 +210,7 @@ Le menu de gauche est rangé comme une journée de la Maison (sur téléphone, i
 | *Le site* : **Pages** | Toutes les pages du site, pour les modifier |
 | **Photos** | Toutes les photos du site, avec la page où chacune paraît, et les photos provisoires à remplacer |
 | **E-mails** | La lettre à écrire et envoyer, les inscrites, les e-mails partis, les e-mails automatiques, les parcours |
-| **Statistiques** | La courbe des visites, les pièces les plus regardées, mises au panier et vendues, et d’où viennent les visites, sur 7, 30 ou 90 jours, une année ou un mois, même passés. Vos propres visites ne comptent pas depuis un appareil où l’Atelier est ouvert |
+| **Statistiques** | La courbe des visites, les pièces les plus regardées, mises au panier et vendues, d’où viennent les visites et l’âge de vos clientes. En haut, choisissez Semaine, Mois ou Année, puis la date avec les flèches ou les listes : les chiffres changent aussitôt, même pour une année passée. Vos propres visites ne comptent pas depuis un appareil où l’Atelier est ouvert |
 | *Gestion* : **À valider** | Accepter ou refuser ce que les agents proposent (argent, gestes définitifs) |
 | **Factures** | Les factures, les avoirs et l’export du mois |
 | **Réglages** | Ce que les agents font seuls, les délais, les services branchés, le lien privé du site, la sécurité |
