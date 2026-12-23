@@ -2139,6 +2139,7 @@
     display: grid;
     gap: var(--spacing-3xs);
     margin: 0;
+    list-style: decimal;
     padding-left: var(--spacing-m);
   }
   .application-autres > summary {

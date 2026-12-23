@@ -13,18 +13,23 @@ import { ajouterCetAppareil, entrerAvecFaceId, useCleIci, useFaceIdPossible, use
 
 type Step = "password" | "setup" | "totp" | "enroll" | "recovery" | "faceid";
 
-/** « Plus tard » ou déjà fait : cet appareil ne se voit plus proposer Face ID après le code. */
+/**
+ * « Plus tard » vaut une semaine : ensuite, tant que cet appareil entre par le code, l'Atelier repropose
+ * Face ID ou l'empreinte. Avant le 23/12, un seul « Plus tard » les cachait pour toujours, et la
+ * créatrice tapait son code à chaque fois.
+ */
 const PROPOSE = "awrea-atelier-faceid";
-const dejaPropose = () => {
+const SEMAINE = 7 * 24 * 3600_000;
+const remisAPlusTard = () => {
   try {
-    return localStorage.getItem(PROPOSE) === "1";
+    return Date.now() - Number(localStorage.getItem(PROPOSE)) < SEMAINE;
   } catch {
     return true;
   }
 };
-const noterPropose = () => {
+const noterPlusTard = () => {
   try {
-    localStorage.setItem(PROPOSE, "1");
+    localStorage.setItem(PROPOSE, String(Date.now()));
   } catch {
     /* navigation privée : rien à retenir */
   }
@@ -56,6 +61,7 @@ export function LoginForm({ next }: { next: string }) {
   const cleIci = useCleIci();
   // Face ID sur iPhone, l'empreinte sur Android (lib/auth/geste.ts)
   const geste = useGeste();
+  const aProposer = () => faceIdPossible && !cleIci && !remisAPlusTard();
 
   const startEnroll = async () => {
     const res = await fetch(api("/login/enroll")).catch(() => null);
@@ -80,7 +86,7 @@ export function LoginForm({ next }: { next: string }) {
             </li>
           ))}
         </ul>
-        <button type="button" className="btn btn--block" onClick={() => (faceIdPossible && !dejaPropose() ? setStep("faceid") : (window.location.href = next))}>
+        <button type="button" className="btn btn--block" onClick={() => (aProposer() ? setStep("faceid") : (window.location.href = next))}>
           J’ai noté mes codes, entrer
         </button>
       </div>
@@ -200,7 +206,6 @@ export function LoginForm({ next }: { next: string }) {
             const erreur = await ajouterCetAppareil(api);
             setBusy(false);
             if (erreur) return setError(erreur);
-            noterPropose();
             window.location.href = next;
           }}
         >
@@ -210,7 +215,7 @@ export function LoginForm({ next }: { next: string }) {
           type="button"
           className="btn btn--link"
           onClick={() => {
-            noterPropose();
+            noterPlusTard();
             window.location.href = next;
           }}
         >
@@ -231,7 +236,7 @@ export function LoginForm({ next }: { next: string }) {
           setError("");
           const { ok, json } = await post(api("/login/totp"), { code: new FormData(e.currentTarget).get("code") });
           setBusy(false);
-          if (ok && faceIdPossible && !dejaPropose()) setStep("faceid");
+          if (ok && aProposer()) setStep("faceid");
           else if (ok) window.location.href = next;
           else {
             setError(json.error ?? "Code incorrect.");

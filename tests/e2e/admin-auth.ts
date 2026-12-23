@@ -82,7 +82,7 @@ export async function adminLogin(page: Page, opts: { faceId?: "ajouter" | "plus-
   if (!opts.faceId)
     await page.addInitScript(() => {
       try {
-        localStorage.setItem("awrea-atelier-faceid", "1");
+        localStorage.setItem("awrea-atelier-faceid", String(Date.now()));
       } catch {
         /* rien */
       }
