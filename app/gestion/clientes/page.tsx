@@ -164,12 +164,12 @@ export default async function ClientesPage({ searchParams }: { searchParams: Pro
                       </td>
                       <td role="cell" data-titre="Ville">{c.lieu ? lieuEnMots(c.lieu) : <span className="t-note">Non renseignée</span>}</td>
                       <td role="cell" data-titre="Catégorie">
-                        <span className="status status--info">{LIBELLE_CATEGORIE[categorieActivite(c, maintenant)]}</span>
+                        <span className={c.ordersCount ? "status status--info" : "t-note"}>{LIBELLE_CATEGORIE[categorieActivite(c, maintenant)]}</span>
                         {c.segment === "vip" ? <> <span className="status status--done">VIP</span></> : null}
                       </td>
                       <td role="cell" data-titre="Achats">
                         {c.ordersCount ? `${c.ordersCount} commande${c.ordersCount > 1 ? "s" : ""}, ${formatPrice(c.totalSpent)}` : <span className="t-note">Aucun</span>}
-                        {c.lastOrderAt ? <span className="t-note table__detail">dernière le {formatDateCourte(c.lastOrderAt)}</span> : null}
+                        {c.lastOrderAt ? <span className="t-note table__detail">dernière le {formatDateCourte(c.lastOrderAt).replace(/ /g, "\u00a0")}</span> : null}
                       </td>
                       <td role="cell" data-titre="Lettre">
                         {libelleLettre(c.lettre)}
