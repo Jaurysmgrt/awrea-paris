@@ -218,7 +218,7 @@ flux Google et Meta, et se remplace dès que la vraie photo existe. Depuis le 19
 Le langage des maquettes officielles (`ressources-awrea/DA PRÉSENTATION` : EN-TÊTE DU SITE, BAS DE
 PAGE, PAGE PRODUIT, FORMULAIRE CONTACT, NEWSLETTER) est étendu à tout le site : titres très grands en
 italique, filets noirs très fins, champs sans cadre soulignés d'un filet, boutons noirs en pilule,
-pastille « Nouveau » (sur la fiche). Depuis le 06/12, photos aux angles droits et pied de page noir
+pastille « Nouveau » (sur la fiche) ; sous le prix, « Réalisée à l’unité, rien que pour vous » (23/12). Depuis le 06/12, photos aux angles droits et pied de page noir
 (choix de la créatrice, `docs/DIRECTION-ARTISTIQUE-LUXE.md`). Primitives et classes : `DESIGN.md`.
 
 ### Couleurs — quatre, aucune autre

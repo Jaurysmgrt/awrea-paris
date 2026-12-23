@@ -1,5 +1,9 @@
 {
   "nouveau": "Nouveau",
+  "unite": {
+    "feminin": "Réalisée à l’unité, rien que pour vous",
+    "masculin": "Réalisé à l’unité, rien que pour vous"
+  },
   "delai": {
     "plage": "{min} à {max} semaines",
     "fixe": "{n} semaines",

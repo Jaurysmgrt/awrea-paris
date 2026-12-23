@@ -25,7 +25,7 @@ test("fiches : ponctuation, majuscules et points oubliés, sans toucher au reste
     ["Fente milieu dos fermé par un bouton doré, Fermeture à l'entrejambe par des boutons pressions, finitions fines et détaillées.", "Fente milieu dos fermée par un bouton doré, fermeture à l’entrejambe par des boutons-pression, finitions fines et détaillées."],
     ["Découpes dentelles asymétriques", "Découpes de dentelle asymétriques"],
     ["Robe longue moulante sans manches, Pour choisir votre taille", "Robe longue moulante sans manches. Pour choisir votre taille"],
-    ["sublimée par des fronces au milieu devant épouse les courbes du corps", "sublimée par des fronces au milieu devant, épouse les courbes du corps"],
+    ["Sa jupe ajustée, sublimée par des fronces au milieu devant épouse les courbes du corps", "Sa jupe ajustée, froncée au milieu devant, épouse les courbes du corps"],
     ["par boutons pressions. Finitions fines et détaillées", "par boutons-pression. Finitions fines et détaillées."],
     ["parfaite pour une tenue de soirée chic et intemporel", "parfaite pour une tenue de soirée chic et intemporelle."],
     // un détail de la liste n'a pas de point
@@ -50,6 +50,21 @@ test("fiches : les textes pour Google, sans tiret et avec leurs espaces", () => 
     assert.equal(textePropre(avant), apres);
     assert.equal(textePropre(apres), apres);
     assert.deepEqual(errorsOf(checkText(apres, { lang: "fr" })), []);
+  }
+});
+
+test("fiches : les mots que la Maison évite sont remplacés, le reste de la phrase intact (23/12)", () => {
+  const t = [
+    ["La dentelle guipure aux reflets dorés apporte éclat et caractère à ce body d'exception, pour une allure précieuse et sophistiquée.", "La dentelle guipure aux reflets dorés apporte éclat et caractère à ce body drapé, pour une allure précieuse et sophistiquée."],
+    ["Pensée pour sublimer la silhouette avec raffinement. Ses finitions délicates, ses matières soigneusement sélectionnées et son tombé élégant en font une pièce d’exception.", "Pensée pour dessiner la silhouette avec raffinement. Ses finitions délicates, ses matières soigneusement sélectionnées et son tombé élégant en font une pièce à part."],
+    ["Une coupe asymétrique audacieuse sublimée par la finesse de la dentelle, pour une silhouette sculptée et une allure résolument élégante.", "Une coupe asymétrique audacieuse, adoucie par la finesse de la dentelle, pour une silhouette sculptée et une allure résolument élégante."],
+    ["ce top étole sublime la silhouette par son élégance et son mouvement.", "ce top étole souligne la silhouette par son élégance et son mouvement."],
+    ["Sa jupe ajustée, sublimée par des fronces au milieu devant, épouse les courbes du corps.", "Sa jupe ajustée, froncée au milieu devant, épouse les courbes du corps."],
+  ];
+  for (const [avant, apres] of t) {
+    assert.equal(textePropre(avant), apres);
+    assert.equal(textePropre(apres), apres);
+    assert.deepEqual(errorsOf(checkText(apres, { lang: "fr", prose: true })), []);
   }
 });
 

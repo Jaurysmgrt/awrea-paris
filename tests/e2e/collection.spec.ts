@@ -3,7 +3,7 @@
  * centré, texte officiel de la collection (data-officiel), colonne « Filtrer par » (Catégorie, Prix,
  * Taille, Collection) dont les choix vivent dans l'adresse, cartes des pièces ; sur téléphone, le
  * panneau des filtres s'ouvre avec le bouton « Filtrer ». Fiche : nom dans la police des textes, prix, pastille
- * « Nouveau », bloc « Créée pour vous » (délai de confection, lien vers les étapes), guide des tailles.
+ * « Nouveau », « Réalisé à l'unité, rien que pour vous », bloc « Créée pour vous » (délai de confection, lien vers les étapes), guide des tailles.
  *
  * L'agent Catalogue peut publier une pièce d'essai pendant les tests (gestion.spec.ts) : les
  * vérifications portent sur les pièces de la collection, jamais sur un total exact.
@@ -366,7 +366,7 @@ test.describe("Fiche d'une pièce", () => {
     await ctx.close();
   });
 
-  test("nom dans la police des textes, prix, pastille, délai, commande sur demande, guide des tailles, sans série ni stock", async ({ page }) => {
+  test("nom dans la police des textes, prix, pastille, pièce faite à l'unité, délai, commande sur demande, guide des tailles, sans série ni stock", async ({ page }) => {
     await open(page, "/boutique/body-aura");
     const h1 = page.getByRole("heading", { level: 1, name: "Le body Aura" });
     await expect(h1).toBeVisible();
@@ -376,6 +376,8 @@ test.describe("Fiche d'une pièce", () => {
     const main = page.locator("main");
     await expect(main.locator(".product__price")).toHaveText(/^70\s€$/);
     await expect(main.locator(".badge", { hasText: catalogue.nouveau }).first()).toBeVisible();
+    // faite à l'unité, dit sous le prix et accordé au nom (23/12)
+    await expect(main.locator("[data-unite]")).toHaveText(catalogue.unite.masculin);
     // fiche allégée (retour du 01/11 : « trop de texte, brouillon ») : la taille et le bouton, puis le
     // bloc « Créée pour vous » (cahier du 23/11) où le délai de confection est dit une seule fois,
     // jamais comme un délai total ; tout le reste dans des rubriques fermées

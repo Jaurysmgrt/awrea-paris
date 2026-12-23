@@ -1529,3 +1529,12 @@ couverts par des tests (`tests/unit/rapprochement.test.ts`, règles du rapproche
   courbe, les pièces par vues, paniers ou ventes, la provenance, sur 7, 30 ou 90 jours, sur une année ou sur
   un de ses mois (« qu'on ait toujours accès même quand c'est passé »). Avant le premier jour compté, la
   courbe reste vide : jamais de faux zéro.
+
+## Fiches : « Réalisée à l'unité, rien que pour vous », des mots plus justes (23/12, demandes de la créatrice)
+
+- « On s'en rend pas forcément compte que c'est des pièces uniques » : la phrase est sous le prix de chaque fiche ; la
+  pastille « Nouveau » reste, à sa demande (« numérotée » refusé ; « pièce unique » écarté à côté d'un prix, un modèle pouvant être commandé
+  par plusieurs clientes). Elle s'accorde au nom de la pièce (`lib/commerce/accord.ts`).
+- Descriptions d'Aura, Aria, Sienna, Gaïa et Kira : « sublimer » et « d'exception », signalés chaque nuit par la maintenance,
+  remplacés à l'affichage (`lib/commerce/textes-propres.ts`, « Vas-y change ») ; la base n'est pas réécrite.
+- Page d'accueil : ni bouton sur le film, ni pièces juste après (« pour l'instant laisse comme c'est »).

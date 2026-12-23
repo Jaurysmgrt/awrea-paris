@@ -1,5 +1,9 @@
 {
   "nouveau": "New",
+  "unite": {
+    "feminin": "Made one at a time, just for you",
+    "masculin": "Made one at a time, just for you"
+  },
   "delai": {
     "plage": "{min} to {max} weeks",
     "fixe": "{n} weeks",
