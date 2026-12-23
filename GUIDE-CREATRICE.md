@@ -153,7 +153,8 @@ ordinateur), faites-le une fois sur chacun :
 2. entrez avec votre adresse, votre mot de passe et le code à six chiffres ;
 3. acceptez **Ajouter votre empreinte** ou **Ajouter Face ID**.
 
-Si vous aviez touché « Plus tard », le même bouton vous attend dans Atelier › **Réglages** ›
+Si vous aviez touché « Plus tard », l’Atelier vous le repropose une semaine après, et le même
+bouton vous attend dans Atelier › **Réglages** ›
 **Face ID et empreinte**. Un iPad ou un Mac liés au même compte Apple que votre iPhone, avec le
 trousseau iCloud activé, reçoivent votre clé tout seuls : touchez directement **Entrer avec Face ID
 ou l’empreinte**. De même entre appareils Android liés au même compte Google.
@@ -186,7 +187,7 @@ L’Atelier s’installe sur l’iPhone ou l’Android comme une application, av
 (nouvelle commande, nouveau compte, action à valider, alerte de sécurité). Elles arrivent comme un
 message, même quand l’Atelier est fermé. Le plus simple : ouvrez l’Atelier sur l’appareil à prévenir et touchez
 **Recevoir les notifications** sur la Vue d’ensemble ; sur iPhone, ajoutez d’abord l’Atelier à l’écran
-d’accueil. Les réglages sont dans **Réglages › Application**. La marche à
+d’accueil. Si l’appareil les bloque, l’Atelier dit où les autoriser. Les réglages sont dans **Réglages › Application**. La marche à
 suivre complète est dans `docs/APPLICATION.md`. Si un téléphone est perdu, **Réglages › Sécurité ›
 Déconnecter tous les appareils** ferme toutes les sessions et coupe ses notifications.
 

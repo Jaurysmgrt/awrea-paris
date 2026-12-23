@@ -72,7 +72,10 @@ test.describe("sur un téléphone Android", () => {
     await page.goto(ATELIER);
     await expect(page.getByRole("button", { name: "Entrer avec votre empreinte" })).toBeVisible();
     await expect(page.getByRole("button", { name: /Face ID/ })).toHaveCount(0);
-    await adminLogin(page);
+    // un « Plus tard » d'il y a longtemps ne cache plus l'empreinte ; un nouveau vaut une semaine
+    await page.evaluate(() => localStorage.setItem("awrea-atelier-faceid", "1"));
+    await adminLogin(page, { faceId: "plus-tard" });
+    expect(await page.evaluate(() => Date.now() - Number(localStorage.getItem("awrea-atelier-faceid")))).toBeLessThan(60_000);
     await page.goto(`${ATELIER}/reglages`);
     const section = page.locator("#face-id");
     await expect(section.getByRole("heading", { level: 2, name: "Face ID et empreinte" })).toBeVisible();

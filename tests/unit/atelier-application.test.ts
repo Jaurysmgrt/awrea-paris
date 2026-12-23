@@ -10,6 +10,7 @@ import { createECDH, randomBytes } from "node:crypto";
 import webpush from "web-push";
 import { cheminSur, contenuNotification, manifesteAtelier, nomAppareil, pageHorsLigne, scriptServiceWorker, serviceAutorise, texteDiscret, TEXTE_MAX, TYPES_NOTIFICATION, NOTIFICATIONS } from "@/lib/admin/application";
 import { envoyerA, type Abonnement } from "@/lib/admin/push-envoi";
+import { gestesPourAutoriser } from "@/lib/admin/autoriser";
 
 const BASE = "/prive-abc123";
 
@@ -58,6 +59,19 @@ test("service worker : aucune réponse gardée, navigation limitée à l'Atelier
   assert.match(sw, /req\.mode !== "navigate"/);
   // un clic sur une notification n'ouvre qu'une page de l'Atelier
   assert.match(sw, /cible\.origin !== self\.location\.origin \|\| !cible\.pathname\.startsWith\(CFG\.portee\)/);
+});
+
+test("notifications bloquées : les gestes de l'appareil, puis le bouton qui s'affichera", () => {
+  for (const [plateforme, installee] of [["android", true], ["android", false], ["ios", true], ["ordinateur", false]] as const) {
+    const g = gestesPourAutoriser(plateforme, installee);
+    assert.equal(g.length, 3, plateforme);
+    // l'Atelier rouvert ou rechargé montre de nouveau « Recevoir les notifications » ; sur iPhone, la page est restée ouverte
+    assert.match(g[2], plateforme === "ios" ? /«\sRéessayer\s»/ : /«\sRecevoir les notifications\s»/);
+  }
+  // l'application installée a ses propres réglages ; dans le navigateur, ce sont ceux de Chrome
+  assert.match(gestesPourAutoriser("android", true)[0], /icône de l’Atelier/);
+  assert.match(gestesPourAutoriser("android", false)[0], /Chrome/);
+  assert.match(gestesPourAutoriser("ios", true)[0], /iPhone/);
 });
 
 test("nom de l'appareil, lisible et sans détail", () => {

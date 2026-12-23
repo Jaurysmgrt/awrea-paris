@@ -1568,6 +1568,16 @@ couverts par des tests (`tests/unit/rapprochement.test.ts`, règles du rapproche
 - Vérifié sur europa.eu, commission.europa.eu et entreprendre.service-public.gouv.fr. Légifrance refuse les lectures automatiques :
   les articles L216-6, L216-7 et L. 241-5 n'ont pas été relus dans leur texte officiel.
 
+## L'Atelier sur le téléphone Android de la créatrice (23/12)
+
+- Son Redmi Note 14 Pro refusait les notifications, et l'Atelier répondait seulement « vous pourrez les autoriser plus tard dans ses
+  réglages », puis cachait l'invitation. Il montre maintenant les gestes à faire, avec les mots de l'appareil
+  (`lib/admin/autoriser.ts`, `GestesNotifications`), et un bouton « Réessayer », sur la Vue d'ensemble comme dans Application.
+- « Elle a toujours besoin du code » : un seul « Plus tard » cachait l'ajout de l'empreinte pour toujours, et la session dure
+  12 heures. « Plus tard » vaut maintenant une semaine ; un appareil déjà ajouté n'est plus sollicité. La double authentification
+  reste obligatoire (l'empreinte réunit les deux facteurs, `lib/auth/passkeys.ts`).
+- Ajout impossible : le message dit quoi vérifier (empreinte et compte Google sur Android, Face ID et trousseau iCloud sur iPhone).
+
 ## Page après paiement : l'enveloppe en dentelle (23/12, demandes de la Maison)
 
 - « Je la trouve bizarre, l'enveloppe est pas forcément belle » : l'enveloppe au trait laisse la place à une enveloppe en dentelle

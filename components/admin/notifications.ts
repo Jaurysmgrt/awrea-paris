@@ -4,8 +4,8 @@
  * abonnement. Partagé par la page « Application » et par l'invitation de la Vue d'ensemble.
  */
 import { useSyncExternalStore } from "react";
+import type { Plateforme } from "@/lib/admin/autoriser";
 
-export type Plateforme = "serveur" | "ios" | "android" | "ordinateur";
 export type Environnement = { plateforme: Plateforme; installee: boolean; push: boolean; permission: NotificationPermission | "absente" };
 
 function lireEnvironnement(): string {
@@ -60,14 +60,23 @@ function enService(reg: ServiceWorkerRegistration): Promise<void> {
   });
 }
 
+/** L'appareil a dit non : l'écran montre alors les gestes pour autoriser (lib/admin/autoriser.ts). */
+export class RefusAppareil extends Error {}
+
 /** Demande l'autorisation, abonne cet appareil et l'enregistre dans l'Atelier ; rend son adresse technique. */
 export async function abonnerIci(atelier: { base: string; api: (path: string) => string }, clePublique: string | null): Promise<string> {
   if (!clePublique) throw new Error("Les notifications ne sont pas encore branchées.");
   const permission = await Notification.requestPermission();
-  if (permission !== "granted") throw new Error("Les notifications n’ont pas été autorisées sur cet appareil. Vous pourrez les autoriser plus tard dans ses réglages.");
-  const reg = (await navigator.serviceWorker.getRegistration(`${atelier.base}/`)) ?? (await navigator.serviceWorker.register(`${atelier.base}/sw.js`, { scope: `${atelier.base}/`, updateViaCache: "none" }));
-  await enService(reg);
-  const sub = (await reg.pushManager.getSubscription()) ?? (await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: versOctets(clePublique) }));
+  if (permission !== "granted") throw new RefusAppareil("Cet appareil bloque les notifications de l’Atelier.");
+  let sub: PushSubscription;
+  try {
+    const reg = (await navigator.serviceWorker.getRegistration(`${atelier.base}/`)) ?? (await navigator.serviceWorker.register(`${atelier.base}/sw.js`, { scope: `${atelier.base}/`, updateViaCache: "none" }));
+    await enService(reg);
+    sub = (await reg.pushManager.getSubscription()) ?? (await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: versOctets(clePublique) }));
+  } catch {
+    // le message du navigateur est en anglais, et ne dit pas quoi faire
+    throw new Error("Cet appareil n’a pas pu s’inscrire aux notifications. Vérifiez sa connexion à internet, puis réessayez.");
+  }
   await appelAtelier(atelier.api("/application/appareils"), "POST", { abonnement: sub.toJSON() });
   return sub.endpoint;
 }

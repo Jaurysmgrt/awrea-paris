@@ -47,6 +47,11 @@ Vous choisissez ensuite, pour chaque téléphone, ce qui vous prévient :
 | Alerte de sécurité | Connexion à l'Atelier, Face ID ou empreinte ajouté, compte bloqué |
 | Passage des agents terminé | Chaque agent a fini son tour planifié (non coché d'emblée) |
 
+Si l'appareil bloque les notifications, l'Atelier affiche les gestes pour les autoriser, puis **Réessayer**.
+Les Xiaomi, Redmi et Poco coupent souvent les applications fermées : dans les paramètres du téléphone,
+Applications, mettez la batterie sur « Aucune restriction » et activez le démarrage automatique, pour
+l'Atelier et pour Chrome.
+
 **Envoyer une notification d'essai** vérifie que tout fonctionne. Toucher une notification ouvre la
 bonne page de l'Atelier (la commande, les validations, les réglages).
 

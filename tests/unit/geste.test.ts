@@ -4,7 +4,7 @@
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { GESTE_INCONNU, gesteDeLAppareil } from "@/lib/auth/geste";
+import { ajoutImpossible, GESTE_INCONNU, gesteDeLAppareil } from "@/lib/auth/geste";
 
 const UA = {
   android: "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36",
@@ -27,4 +27,10 @@ test("Face ID sur iPhone, dans Safari comme dans Chrome", () => {
 
 test("les deux sur une tablette, un Mac ou un ordinateur, et sans signature connue", () => {
   for (const ua of [UA.ipad, UA.windows, ""]) assert.equal(gesteDeLAppareil(ua), GESTE_INCONNU);
+});
+
+test("ajout impossible : le message dit quoi vérifier sur cet appareil", () => {
+  assert.match(ajoutImpossible("votre empreinte"), /empreinte et qu’un compte Google/);
+  assert.match(ajoutImpossible("Face ID"), /trousseau iCloud/);
+  assert.doesNotMatch(ajoutImpossible(GESTE_INCONNU), /Google|iCloud/);
 });
