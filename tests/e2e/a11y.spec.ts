@@ -49,9 +49,12 @@ test.describe("Accessibilité WCAG 2.1 AA (axe-core)", () => {
   test("bandeau cookies : là dès l’arrivée, et un choix fait avant que la page soit prête compte (23/12)", async ({ page }) => {
     // les scripts de la page arrivent en retard, comme sur un téléphone au réseau lent
     let ouvrir = () => {};
-    const retenus = new Promise<void>((r) => (ouvrir = r));
-    await page.route("**/_next/static/chunks/**/*.js", async (route) => {
-      await retenus;
+    let retenus = 0;
+    const feuVert = new Promise<void>((r) => (ouvrir = r));
+    // une expression exacte : avec baseURL, le motif « **/chunks/**/*.js » ne retient rien
+    await page.route(/\/_next\/static\/chunks\/[^?]*\.js/, async (route) => {
+      retenus += 1;
+      await feuVert;
       await route.continue();
     });
     await page.goto("/", { waitUntil: "commit" });
@@ -59,6 +62,7 @@ test.describe("Accessibilité WCAG 2.1 AA (axe-core)", () => {
     await expect(banner).toBeVisible();
     expect(await banner.evaluate((e) => [getComputedStyle(e).opacity, e.getAnimations().length])).toEqual(["1", 0]);
     expect(await page.evaluate(() => document.documentElement.dataset.hydrated)).toBeUndefined();
+    expect(retenus, "les scripts sont bien retenus").toBeGreaterThan(0);
     await banner.getByRole("button", { name: "Tout refuser", exact: true }).click();
     await expect(banner).toBeHidden();
     ouvrir();
