@@ -329,6 +329,13 @@ seulement (`.admin` et `.admin-login-shell`, bloc « INTERFACE SIMPLE ET LISIBLE
 - textes d'aide coupés au plus court, détails repliés (« Les autres rôles » des agents, protections,
   journal des connexions).
 
+**Codes promo** (28/12, `components/admin/CodesPromo.tsx`, `.promo*`) : un seul bouton, « Créer un code »,
+puis la liste en trois cartes, « Actifs », « À venir », « Terminés ou arrêtés ». Chaque code se lit de gauche à
+droite : la réduction en grand, le code en demi-gras, ses conditions en une phrase, ce qu'il a donné, puis les
+gestes en mots. Pas de pastille « Actif », le titre de la carte le dit déjà. La fiche remplace le bouton, dans une
+carte, avec l'exemple en vraies pièces sous la réduction ; le reste est replié sous « Plus de réglages ». Sur le
+site public, rien ne change d'aspect : ni bannière, ni prix barré, seulement la ligne du code dans le panier.
+
 Les classes de texte du site (`.t-h1`, `.t-label`…) lisent les variables redéfinies : aucun
 composant n'a sa propre police. `tests/e2e/homogeneite.spec.ts` ne contrôle que le site public.
 
