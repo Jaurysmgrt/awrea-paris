@@ -34,12 +34,17 @@ type Props = {
    * qu'un chargement différé laisserait en case grise tant qu'on ne les a pas fait défiler
    */
   eager?: boolean;
+  /**
+   * photo déjà en cache au moment où elle entre dans la page (menu déroulant) : décodée avec le reste de
+   * l'image, sans case vide un instant (28/12) ; de même pour la seconde vue d'une carte
+   */
+  dejaLa?: boolean;
 };
 
 const BLANK = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
 
 // ecriture-ok : requête média, sans espace avant les deux-points (une espace insécable la rendrait invalide)
-export function Media({ image, sizes = "(min-width: 64rem) 50vw, 100vw", priority, className, imgClassName, ratio = "portrait", alt, decorative, hoverOnly, eager }: Props) {
+export function Media({ image, sizes = "(min-width: 64rem) 50vw, 100vw", priority, className, imgClassName, ratio = "portrait", alt, decorative, hoverOnly, eager, dejaLa }: Props) {
   const { src, srcSet: set } = srcSet(image.src, image.width);
   const img = (
     // eslint-disable-next-line @next/next/no-img-element
@@ -52,7 +57,7 @@ export function Media({ image, sizes = "(min-width: 64rem) 50vw, 100vw", priorit
       alt={decorative ? "" : (alt ?? image.alt)}
       loading={priority || eager ? "eager" : "lazy"}
       fetchPriority={priority ? "high" : undefined}
-      decoding="async"
+      decoding={dejaLa || hoverOnly ? "sync" : "async"}
       className={imgClassName}
       style={image.focal ? { objectPosition: `${image.focal.x}% ${image.focal.y}%` } : undefined}
     />

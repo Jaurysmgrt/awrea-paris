@@ -9,10 +9,12 @@
  * première image). En passant d'une page à l'autre, les photos de la page qui arrive se fondent
  * quand le voile du fondu se lève (PageTransition, VOILE_LEVE) : le changement de page se voit sur
  * les photos. Les textes ne bougent jamais ; la seconde photo d'une carte (survol) et les photos
- * hors de l'écran sur le côté (galerie du téléphone) ne sont pas concernées. Rien en animations
+ * hors de l'écran sur le côté (galerie du téléphone) ne sont pas concernées. En revenant en arrière
+ * (bouton du navigateur), les photos déjà vues sont là tout de suite, sans fondu ni case vide (28/12 :
+ * la page s'affichait un instant sans ses photos). Rien en animations
  * apaisées. Styles : styles/signature.css (.media[data-apparition]).
  */
-import { useEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { VOILE_LEVE } from "@/lib/motion";
 
@@ -24,12 +26,35 @@ export function ApparitionPhotos({ active = true }: { active?: boolean }) {
   // page d'arrivée sur le site, et passage à une autre page depuis
   const depart = useRef<string | null>(null);
   const parti = useRef(false);
+  // page retrouvée par « Précédent » ou « Suivant » du navigateur
+  const retour = useRef(false);
 
   useEffect(() => {
+    const revenir = () => {
+      retour.current = true;
+    };
+    window.addEventListener("popstate", revenir);
+    return () => window.removeEventListener("popstate", revenir);
+  }, []);
+
+  // page retrouvée : ses photos sont en cache, elles se peignent avec elle
+  useLayoutEffect(() => {
+    if (!retour.current) return;
+    for (const img of document.querySelectorAll<HTMLImageElement>("main .media:not([data-survol]) img")) {
+      const r = img.getBoundingClientRect();
+      if (r.bottom < -window.innerHeight || r.top > 2 * window.innerHeight) continue;
+      img.decoding = "sync";
+      img.loading = "eager";
+    }
+  }, [pathname]);
+
+  useEffect(() => {
+    const retrouvee = retour.current;
+    retour.current = false;
     if (depart.current === null) depart.current = pathname;
     else if (pathname !== depart.current) parti.current = true;
     const arrivee = !parti.current;
-    if (!active) return;
+    if (!active || retrouvee) return;
     const html = document.documentElement;
     if (html.dataset.motion === "reduce" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 

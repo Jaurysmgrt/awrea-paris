@@ -257,6 +257,15 @@ Au survol d'une pièce, la seconde photo se pose et la photo s'approche
 lentement (6 % en 1,6 s). Les textes ne bougent jamais ; rien en animations apaisées ; le
 menu (« La vitrine », fondu d'ensemble) ne change pas.
 
+Jamais de clignotement (28/12, « quand on passe vite, des fois ça clignote ») : une photo ou un lien ne pâlit
+pas puis ne se rallume pas quand la souris traverse un intervalle. Trois règles à garder (contrôlées par
+`tests/e2e/clignotement.spec.ts`) : les zones de survol voisines se touchent (`::after` à cheval sur
+l'intervalle) ; un survol attend `--attente` (0,1 s) avant de changer le reste, et `--attente-retour` (0,2 s)
+avant de revenir ; ce qui couvre l'écran est une vraie boîte à sa taille, jamais une bordure peinte
+hors d'une boîte vide (Safari ne la montre qu'à la fin du fondu). Au clic sur une pièce, le menu reste en place
+jusqu'à ce que le voile couvre tout (`VOILE_PLEIN`). La seconde photo d'une carte n'arrive que chargée
+(`components/ui/PhotosPretes.tsx`). En revenant en arrière, les photos déjà vues sont là aussitôt, sans fondu.
+
 Fiche d'une pièce (22/12, « alterne le noir et blanc en fond quand on défile la page ») : le fond est
 blanc pour la pièce, passe au noir quand « Créée pour vous » arrive au milieu de l'écran, revient au
 blanc pour « Pour l'accompagner » et finit dans le noir du pied de page ; tout s'inverse en mode Nuit. Le
@@ -319,6 +328,13 @@ seulement (`.admin` et `.admin-login-shell`, bloc « INTERFACE SIMPLE ET LISIBLE
   cartouches aux coins arrondis (les pilules restent aux boutons, qu'on touche) ;
 - textes d'aide coupés au plus court, détails repliés (« Les autres rôles » des agents, protections,
   journal des connexions).
+
+**Codes promo** (28/12, `components/admin/CodesPromo.tsx`, `.promo*`) : un seul bouton, « Créer un code »,
+puis la liste en trois cartes, « Actifs », « À venir », « Terminés ou arrêtés ». Chaque code se lit de gauche à
+droite : la réduction en grand, le code en demi-gras, ses conditions en une phrase, ce qu'il a donné, puis les
+gestes en mots. Pas de pastille « Actif », le titre de la carte le dit déjà. La fiche remplace le bouton, dans une
+carte, avec l'exemple en vraies pièces sous la réduction ; le reste est replié sous « Plus de réglages ». Sur le
+site public, rien ne change d'aspect : ni bannière, ni prix barré, seulement la ligne du code dans le panier.
 
 Les classes de texte du site (`.t-h1`, `.t-label`…) lisent les variables redéfinies : aucun
 composant n'a sa propre police. `tests/e2e/homogeneite.spec.ts` ne contrôle que le site public.

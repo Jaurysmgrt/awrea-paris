@@ -14,7 +14,7 @@ import { createHash } from "node:crypto";
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import { z } from "zod";
-import { CART_COOKIE, noterCommandeOuverte, readCart } from "@/lib/commerce/cart";
+import { CART_COOKIE, noterCommandeOuverte, oublierCode, readCart } from "@/lib/commerce/cart";
 import { assertCanBuy } from "@/lib/drops";
 import { getAllProducts } from "@/lib/commerce";
 import { fill, type CatalogueTexts, type CommerceTexts } from "@/lib/commerce/texts";
@@ -35,6 +35,7 @@ import { ouvrirPaiement, paiementNonOuvert } from "@/lib/paiement/suivi";
 import { prendreVerrou, rendreVerrou } from "@/lib/store/verrou";
 import { CODE_PRIVILEGE, libererPrivilege, partCarteCadeau, privilegePourPanier, reserverPrivilege } from "@/lib/privilege";
 import { adressePossedee } from "@/lib/privilege/preuve";
+import { prendreCode } from "@/lib/promo";
 import { clientStripe } from "@/lib/paiement/stripe";
 import { expirerSession } from "@/lib/paiement/stripe-api";
 import { rateLimit } from "@/lib/security/rate-limit";
@@ -68,6 +69,9 @@ const Body = z.object({
   // privilège de bienvenue affiché dans le récapitulatif (centimes) : la commande ne passe que si la
   // cliente a vu la remise qui sera retirée
   privilegeAffiche: z.number().int().min(0).max(10_000_000).optional(),
+  // réduction du code promo affichée dans le récapitulatif (centimes) : même règle, un code arrêté ou
+  // changé entre-temps se dit avant le paiement, jamais sur la page de Stripe
+  remiseAffichee: z.number().int().min(0).max(10_000_000).optional(),
   // langue de la page de commande : e-mails qui suivent (confirmation de la lettre), page de Stripe
   langue: z.enum(["fr", "en"]).optional(),
 });
@@ -123,6 +127,13 @@ export async function POST(req: Request) {
   if (!rate) return NextResponse.json({ error: tr.livraisonPays }, { status: 400 });
   const relay = rate.relay ? findRelay(d.relayId ?? "", d.zip, d.country) : null;
   if (rate.relay && !relay) return NextResponse.json({ error: tPage.commande.relaisManquant }, { status: 400 });
+  const tCode = tPage.commande.code;
+  if (d.remiseAffichee !== undefined && d.remiseAffichee !== (cart.discount?.amount ?? 0)) {
+    // code arrêté, terminé ou épuisé : il quitte le panier, le récapitulatif se relit
+    const perdu = !cart.discount && cart.codeSansEffet?.raison !== "minimum";
+    if (perdu) await oublierCode();
+    return NextResponse.json({ error: perdu ? tCode.fini : tCode.misAJour, panier: "change" }, { status: 409 });
+  }
   const merchandise = cart.subtotal - (cart.discount?.amount ?? 0);
   const shippingPrice = priceOf(rate, merchandise);
   // privilège de bienvenue (lib/privilege) : 10 % sur une unité de la pièce la plus chère, retirés
@@ -180,11 +191,12 @@ export async function POST(req: Request) {
     const id = `o-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
     // privilège réservé pour cette commande avant tout : deux paiements ne l'utilisent jamais tous
     // les deux (une page de paiement plus ancienne encore ouverte est fermée chez Stripe)
+    const fermerPage = async (autre: Order) => {
+      const client = clientStripe();
+      return Boolean(client && autre.payment?.session && (await expirerSession(client, autre.payment.session)));
+    };
     if (privilege) {
-      const r = await reserverPrivilege(d.email, id, async (autre) => {
-        const client = clientStripe();
-        return Boolean(client && autre.payment?.session && (await expirerSession(client, autre.payment.session)));
-      });
+      const r = await reserverPrivilege(d.email, id, fermerPage);
       if (!r.ok) return NextResponse.json({ error: r.raison === "occupe" ? tp.occupe : r.raison === "utilise" ? tp.change : r.raison === "expire" ? tp.expire : tp.retire, privilege: "change" }, { status: 409 });
     }
     // numéro de commande unique, même pour deux commandes passées au même instant
@@ -230,8 +242,18 @@ export async function POST(req: Request) {
     };
     const token = sign({ n: order.number }, 60 * 60 * 24 * 7);
 
+    // code promo (lib/promo) : la commande s'enregistre en prenant une utilisation, jugée à cet instant
+    // (limite du code, une fois par adresse e-mail) ; refusé, il quitte le panier et la cliente le sait
+    if (order.discount?.promo) {
+      const r = await prendreCode(order.discount.code, d.email, fermerPage, () => saveOrder(order));
+      if (!r.ok) {
+        const garde = r.raison === "occupe";
+        if (!garde) await oublierCode();
+        return NextResponse.json({ error: garde ? tCode.occupe : r.raison === "dejaServi" ? tCode.dejaServi : tCode.fini, panier: "change" }, { status: 409 });
+      }
+    } else if (stripe) await saveOrder(order);
+
     if (stripe) {
-      await saveOrder(order);
       await noterCommandeOuverte(order.id);
       const origine = origineDuSite(req);
       // lignes de la page de Stripe : vues par la cliente, dans la langue de sa page

@@ -10,6 +10,8 @@ import { fill, type CommerceTexts } from "@/lib/commerce/texts";
 import { INTL_LOCALE, type Locale } from "@/lib/i18n/routing";
 import { panierEnLangue } from "@/lib/commerce/langue";
 import { trouverVariante } from "@/lib/commerce/couleurs";
+import { formatPrice } from "@/lib/format";
+import { rateLimit } from "@/lib/security/rate-limit";
 
 export const dynamic = "force-dynamic";
 
@@ -54,6 +56,11 @@ export async function POST(req: Request) {
     const blocked = await assertCanBuy(handles);
     if (blocked) return NextResponse.json({ error: blocked, cart: await lu() }, { status: 403 });
   }
+  // un code ne se devine pas à force d'essais
+  if (action.type === "discount" && action.code.trim()) {
+    const limite = await rateLimit(req, "code-promo", { limit: 15, windowSeconds: 600 }, t.refus.codeEssais);
+    if (limite) return limite;
+  }
   try {
     const cart = await applyCartAction(parsed.data);
     // cliente connectée ayant accepté la personnalisation : panier mémorisé pour une éventuelle relance
@@ -80,5 +87,6 @@ function refus(t: CommerceTexts["panier"], e: CartError, locale: Locale): string
   if (e.cle === "dateTot" && typeof valeurs.date === "string") {
     valeurs.date = new Date(valeurs.date).toLocaleDateString(INTL_LOCALE[locale], { day: "numeric", month: "long", timeZone: "UTC" });
   }
+  if (typeof valeurs.minimum === "number") valeurs.minimum = formatPrice(valeurs.minimum, locale);
   return fill(t.refus[e.cle], valeurs);
 }

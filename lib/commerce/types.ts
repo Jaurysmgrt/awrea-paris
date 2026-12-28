@@ -203,11 +203,22 @@ export interface OrderTaxes {
   export?: { exVat: number; duty: number; dutyRate: number; importVat: number; importVatRate: number };
 }
 
+/** Remise d'un panier ou d'une commande (code de la Maison, ou privilège de bienvenue). */
+export interface Remise {
+  code: string;
+  label: string;
+  amount: number;
+  /** code promo créé dans l'Atelier (lib/promo) : son pourcentage, ou null pour un montant en euros */
+  promo?: { taux: number | null };
+}
+
 export interface Cart {
   id: string;
   lines: CartLine[];
   subtotal: number;
-  discount: { code: string; amount: number; label: string } | null;
+  discount: Remise | null;
+  /** code saisi qui ne s'applique plus, ou pas encore (achat minimum) : le panier dit pourquoi */
+  codeSansEffet?: { code: string; raison: "fini" } | { code: string; raison: "minimum"; minimum: number };
   giftCard: { code: string; amount: number } | null;
   gift: GiftOptions;
   giftWrapPrice: number;
@@ -285,7 +296,7 @@ export interface Order {
   /** adresse de livraison et de facturation */
   address?: Address;
   /** remise appliquée (code avantage, ou privilège de bienvenue) */
-  discount?: { code: string; label: string; amount: number };
+  discount?: Remise;
   /**
    * privilège de bienvenue (inscription confirmée à la lettre) : 10 % sur une unité de la pièce la
    * plus chère ; la remise est aussi dans `discount` (facture, paiement, remboursements)

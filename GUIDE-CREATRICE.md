@@ -200,6 +200,7 @@ Le menu de gauche est rangé comme une journée de la Maison (sur téléphone, i
 | --- | --- |
 | **Aujourd’hui** | Ce qui vous attend, dans l’ordre où le faire, quelques chiffres, vos pièces en photo et les gestes courants |
 | *Clientes* : **Commandes** | Les commandes et leurs étapes, de « Commande reçue » à « Livrée » |
+| **Codes promo** | Créer un code de réduction, voir ceux qui sont actifs et ce qu’ils ont donné |
 | **Rendez-vous** | Les rendez-vous à venir et vos disponibilités |
 | **Messages** | Les messages des clientes, avec une réponse préparée |
 | **Fichier clientes** | Les comptes des clientes |
@@ -565,6 +566,22 @@ Atelier › **Factures**. Chaque paiement donne sa facture, chaque remboursement
 dans l’ordre et conservés dix ans. Un bouton par mois télécharge l’export pour la comptabilité ;
 l’export du mois part aussi tout seul le 1er. La facture d’une commande s’ouvre aussi depuis sa fiche,
 bouton **Facture**.
+
+### Les codes promo
+
+Atelier › **Codes promo**, puis **Créer un code**. Écrivez le code de votre choix, ou touchez **Générer
+un code** pour qu’il soit proposé. Choisissez la réduction, en pour cent ou en euros : deux exemples
+avec vos pièces montrent tout de suite ce que la cliente paiera. Les dates sont facultatives. Dans
+**Plus de réglages** : un achat minimum, un nombre de commandes au plus et une note pour vous.
+
+La liste range les codes en **Actifs**, **À venir** et **Terminés ou arrêtés**, avec leur réduction, le
+nombre de commandes, les ventes et la réduction accordée. **Arrêter** coupe un code aussitôt, même dans
+les paniers déjà remplis ; **Remettre en route** le relance. Un code qui a servi ne se supprime plus,
+il s’arrête : ses commandes et leurs factures le citent.
+
+La cliente saisit son code dans son panier. La réduction porte sur les pièces, jamais sur la livraison
+ni sur l’emballage, et ne s’ajoute pas au privilège de bienvenue. Rien ne s’affiche sur le site : c’est
+vous qui donnez le code, dans un message, une carte ou une publication.
 
 ## 11. Les avant-premières
 

@@ -283,6 +283,12 @@ export function CartDrawer() {
                     <dd>{cart?.shippingEstimate === 0 ? t.offerte : t.calculee}</dd>
                   </div>
                 </dl>
+                {/* code gardé mais sans effet (panier passé sous l'achat minimum, code terminé) : dit près du total */}
+                {cart?.codeSansEffet ? (
+                  <p className="t-note t-left">
+                    {cart.codeSansEffet.raison === "minimum" ? fill(t.codeSansEffet.minimum, { code: cart.codeSansEffet.code, minimum: formatPrice(cart.codeSansEffet.minimum, locale) }) : fill(t.codeSansEffet.fini, { code: cart.codeSansEffet.code })}
+                  </p>
+                ) : null}
                 {longest ? <p className="t-note t-left">{fill(t.surDemande, { delai: delaiText(tc, longest) })}</p> : null}
                 <p className="t-note t-soft drawer__pay">{t.moyens}</p>
               </section>

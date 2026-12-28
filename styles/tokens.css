@@ -234,6 +234,12 @@
   --dur-vif: calc(var(--dur) * 0.4); /* survols, menus, recherche : la réponse d'un geste, 0,32 s */
   --dur-panneau: calc(var(--dur) * 0.6); /* panier, recherche : un panneau qui s'ouvre, 0,48 s ; il se referme en --dur-vif (13/12) */
   --dur-ambiance: calc(var(--dur) * 1.25); /* glissement du fond d'une ambiance à l'autre, 1 s */
+  /* survols qui changent aussi les éléments voisins (28/12, « quand on passe vite des fois ça
+     clignote ») : une réponse n'attend que le temps d'une intention, une souris qui ne fait que passer
+     n'allume rien ; le retour au repos attend deux fois plus, un petit écart entre deux éléments ne
+     rallume jamais tout le groupe */
+  --attente: 0.1s;
+  --attente-retour: calc(var(--attente) * 2);
 
   /* VERRE LIQUIDE, en calque d'atelier (demandes de la créatrice du 06/12 : « liquid glass » sur
      quelques boutons, « sans que ça fasse site qui vend des téléphones ») : réservé à la bulle

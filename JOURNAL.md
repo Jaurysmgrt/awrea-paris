@@ -1593,3 +1593,26 @@ couverts par des tests (`tests/unit/rapprochement.test.ts`, règles du rapproche
 - La page : le message et ses gestes à côté de l'enveloppe, la photo de la pièce à côté du prix et des étapes, le numéro de création
   sur le noir. « Merci » n'est plus écrit deux fois.
 - Paiement refusé : un seul message et un bouton « Revenir au paiement », à la place de deux phrases qui disaient la même chose.
+
+## Animations : plus de clignotement (28/12, vidéo de la Maison)
+
+- « Quand on passe vite, des fois ça clignote, même quand on passe lentement. » Vidéo d'un Mac (Safari, mode Nuit) relue image par
+  image : six causes, toutes corrigées.
+  1. Menu qui s'ouvre : la page derrière restait claire puis s'assombrissait d'un coup.
+  2. D'une photo du menu à l'autre : toutes les photos se rallumaient dans l'intervalle.
+  3. D'un menu à l'autre : une feuille vide pendant un instant.
+  4. Clic sur une pièce : le menu disparaissait avant que l'écran soit couvert.
+  5. Cartes des pièces : la première photo grisait avant que la seconde soit prête.
+  6. Retour en arrière : la page revenait un instant sans ses photos.
+- Six tests neufs (`tests/e2e/clignotement.spec.ts`), qui échouent sur l'ancienne version et passent sur la nouvelle.
+- Non vérifié : le vrai Safari, absent de la machine de travail (essais faits dans Chromium).
+
+## Atelier : les codes promo (28/12, demande de la Maison)
+
+- « Rajouter dans l'Atelier un générateur de code promo, et voir lesquels sont actifs avec la réduction. » Nouvelle page
+  « Codes promo » dans « Ma boutique » : créer ou générer un code, en % ou en €, avec des dates, une seule fois par cliente, un achat
+  minimum ou un nombre de commandes au plus ; la liste dit ce qui est actif et ce que chaque code a donné.
+- Le panier, le paiement Stripe, la facture, les e-mails et les remboursements suivent la réduction (`lib/promo`). Les utilisations se
+  lisent dans les commandes : aucun compteur ne peut se décaler. Si le total change entre le panier et le paiement, la cliente
+  est prévenue avant de payer.
+- Aucune annonce sur le site : ni bannière ni prix barré. Le privilège de bienvenue reste à part et ne s'ajoute pas à un code.

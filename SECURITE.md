@@ -300,6 +300,11 @@ Contrôlé par `tests/unit/google-agenda.test.ts` et `tests/e2e/google-agenda.sp
   Checkout, la carte étant saisie chez Stripe, prestataire certifié PCI-DSS.** Tant qu'il n'est pas branché, la boutique réelle ne prend aucune commande payée et
   aucun remboursement ne part de l'Atelier. Même le paiement d'essai de la démonstration ne
   transmet jamais de numéro de carte au serveur (seule l'issue simulée est envoyée).
+- **Codes promo** (`lib/promo`) : créés seulement par une personne connectée à l'Atelier, jamais par un
+  agent ; réduction, dates et limites calculées sur le serveur ; quinze essais de code au plus en dix
+  minutes par adresse ; un code pas encore ouvert répond comme un code inconnu ; la dernière
+  utilisation est prise sous verrou, et la page de paiement précédente de la même cliente est fermée
+  chez Stripe. Chaque geste est inscrit au journal.
 - **Commandes** : gardées dans le stockage du site (Upstash) et copiées dans la table `orders` de
   la base clientes (colonne `reference`), protégée par la sécurité par ligne. Retours, factures,
   avoirs et certificats vivent dans le stockage du site ; les deux sont couverts par la sauvegarde

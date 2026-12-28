@@ -141,7 +141,10 @@
   /* survol (14/12) : la ligne sous la souris garde l'encre, les autres s'estompent ; plus de filet */
   @media (hover: hover) {
     .home-collection__item {
-      transition: color var(--dur-vif) var(--ease);
+      transition: color var(--dur-vif) var(--ease) var(--attente-retour);
+    }
+    .home-collection__list:has(.home-collection__item:hover) .home-collection__item {
+      transition-delay: initial;
     }
     .home-collection__list:has(.home-collection__item:hover) .home-collection__item:not(:hover) {
       color: var(--fg-estompe);
@@ -844,7 +847,10 @@
   }
   @media (hover: hover) {
     .journal-more__link {
-      transition: color var(--dur-vif) var(--ease);
+      transition: color var(--dur-vif) var(--ease) var(--attente-retour);
+    }
+    .journal-more:has(.journal-more__link:hover) .journal-more__link {
+      transition-delay: initial;
     }
     .journal-more:has(.journal-more__link:hover) .journal-more__link:not(:hover) {
       color: var(--fg-estompe);
@@ -1069,7 +1075,10 @@
   /* survol du sommaire (14/12) : le lien sous la souris à l'encre, les autres en gris taupe */
   @media (hover: hover) {
     .legal__toc a {
-      transition: color var(--dur-vif) var(--ease);
+      transition: color var(--dur-vif) var(--ease) var(--attente-retour);
+    }
+    .legal__toc:has(a:hover) a {
+      transition-delay: initial;
     }
     .legal__toc a:hover {
       color: var(--fg);

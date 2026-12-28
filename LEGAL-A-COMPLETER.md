@@ -155,6 +155,11 @@ relire par la créatrice avant publication ». Le texte d’origine reste dans l
 - [ ] **Médiateur** (article 11) et **adresse** (article 1) : `[À COMPLÉTER]`, rappelés dans
   l’Atelier (liste « À faire en priorité ») tant que le registre légal ne les a pas.
 
+- [ ] **Codes promo** (Atelier › Codes promo, 28/12) : le site n’en annonce aucun, la créatrice les
+  donne elle-même. Un code annoncé à toutes (Instagram, lettre) peut relever des règles sur les
+  annonces de réduction de prix : à faire confirmer par la ou le juriste. Non vérifié ici sur une
+  source officielle.
+
 ### Ce que les CGV ne disent pas encore
 
 - Le certificat d’authenticité et son numéro de création.

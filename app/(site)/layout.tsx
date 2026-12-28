@@ -17,6 +17,7 @@ import { Justification } from "@/components/ui/Justification";
 import { Ambiance } from "@/components/signature/Ambiance";
 import { CouleurNavigateur } from "@/components/signature/CouleurNavigateur";
 import { ApparitionPhotos } from "@/components/signature/ApparitionPhotos";
+import { PhotosPretes } from "@/components/ui/PhotosPretes";
 
 type SiteTexts = typeof import("@/content/site/fr/site.json");
 
@@ -50,6 +51,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
               <Ambiance active={!editing} />
               <CouleurNavigateur />
               <ApparitionPhotos active={!editing} />
+              <PhotosPretes />
               <Suspense fallback={null}>
                 {/* mode Édition et aperçu des brouillons : aucune mesure d'audience (pièces non dévoilées) */}
                 {editing ? null : <Trackers />}
