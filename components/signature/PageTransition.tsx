@@ -12,7 +12,7 @@
  */
 import { createContext, useCallback, useContext, useEffect, useRef } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { prefersReducedMotion, dur, VOILE_LEVE } from "@/lib/motion";
+import { prefersReducedMotion, dur, VOILE_LEVE, VOILE_PLEIN } from "@/lib/motion";
 import { useLocale } from "@/components/providers/LocaleProvider";
 import { localizePath, stripLocale } from "@/lib/i18n/routing";
 
@@ -76,6 +76,8 @@ export function PageTransition({ children }: { children: React.ReactNode }) {
       const covered = fade("cover");
       router.push(url.pathname + url.search + url.hash, { scroll: false });
       await Promise.all([covered, shown]);
+      document.documentElement.dataset.voile = "plein";
+      window.dispatchEvent(new Event(VOILE_PLEIN));
       const lenis = (window as unknown as { __lenis?: { scrollTo: (y: number, o: object) => void } }).__lenis;
       if (url.hash) document.querySelector(url.hash)?.scrollIntoView();
       else if (lenis) lenis.scrollTo(0, { immediate: true, force: true });

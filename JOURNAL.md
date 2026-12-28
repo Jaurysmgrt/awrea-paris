@@ -1592,3 +1592,16 @@ couverts par des tests (`tests/unit/rapprochement.test.ts`, règles du rapproche
 - La page : le message et ses gestes à côté de l'enveloppe, la photo de la pièce à côté du prix et des étapes, le numéro de création
   sur le noir. « Merci » n'est plus écrit deux fois.
 - Paiement refusé : un seul message et un bouton « Revenir au paiement », à la place de deux phrases qui disaient la même chose.
+
+## Animations : plus de clignotement (28/12, vidéo de la Maison)
+
+- « Quand on passe vite, des fois ça clignote, même quand on passe lentement. » Vidéo d'un Mac (Safari, mode Nuit) relue image par
+  image : six causes, toutes corrigées.
+  1. Menu qui s'ouvre : la page derrière restait claire puis s'assombrissait d'un coup.
+  2. D'une photo du menu à l'autre : toutes les photos se rallumaient dans l'intervalle.
+  3. D'un menu à l'autre : une feuille vide pendant un instant.
+  4. Clic sur une pièce : le menu disparaissait avant que l'écran soit couvert.
+  5. Cartes des pièces : la première photo grisait avant que la seconde soit prête.
+  6. Retour en arrière : la page revenait un instant sans ses photos.
+- Six tests neufs (`tests/e2e/clignotement.spec.ts`), qui échouent sur l'ancienne version et passent sur la nouvelle.
+- Non vérifié : le vrai Safari, absent de la machine de travail (essais faits dans Chromium).

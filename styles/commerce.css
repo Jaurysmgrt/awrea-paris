@@ -19,9 +19,12 @@
     overflow: hidden;
     border-radius: var(--radius-photo);
   }
+  /* la seconde photo n'a pas de fond : tant qu'elle n'est pas prête, la première reste nette. Son fond
+     sombre grisait la carte un instant avant qu'elle n'arrive (vidéo du 28/12) */
   .product-card__img--alt {
     position: absolute;
     inset: 0;
+    background: none;
     opacity: 0;
     transition: opacity var(--dur) var(--ease);
   }
@@ -29,12 +32,16 @@
   .product-card__img img {
     transition: transform calc(var(--dur) * 2) var(--ease);
   }
+  /* la seconde photo vient quand la souris s'arrête sur la carte (--attente), une fois chargée
+     (data-prete, components/ui/PhotosPretes.tsx) : une souris qui traverse la grille n'allume rien */
   @media (hover: hover) {
-    .product-card__link:hover .product-card__img--alt {
+    .product-card__link:hover .product-card__img--alt[data-prete] {
       opacity: 1;
+      transition-delay: var(--attente);
     }
     .product-card__link:hover .product-card__img img {
       transform: scale(1.06);
+      transition-delay: var(--attente);
     }
   }
   /* vidéo au survol (CardVideo) : se fond par-dessus la seconde image dès qu'elle joue */

@@ -90,3 +90,8 @@ export function loadGsap() {
  * Les photos de la page qui arrive attendent ce moment pour tomber (ApparitionPhotos).
  */
 export const VOILE_LEVE = "awrea:voile-leve";
+/**
+ * Le voile couvre tout l'écran et la nouvelle page est dessous (<html data-voile="plein">) : le menu
+ * déroulant, resté en place pendant qu'il se posait, se referme là, sans se voir (Menu.tsx, 28/12).
+ */
+export const VOILE_PLEIN = "awrea:voile-plein";

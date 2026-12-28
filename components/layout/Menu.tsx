@@ -27,6 +27,7 @@
 import Link from "@/components/ui/Link";
 import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
+import { flushSync } from "react-dom";
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { Logo } from "@/components/brand/Logo";
 import { Chevron } from "@/components/ui/Chevron";
@@ -44,6 +45,7 @@ import { deployer } from "@/lib/deploi";
 import { fill } from "@/lib/edition/fill";
 import { CONSENT_OPEN_EVENT } from "@/lib/consent";
 import { stripLocale } from "@/lib/i18n/routing";
+import { VOILE_PLEIN } from "@/lib/motion";
 
 const loadSearch = () => import("@/components/search/SearchOverlay");
 const SearchOverlay = dynamic(loadSearch, { ssr: false });
@@ -222,11 +224,19 @@ type Ouverture = { i: number; par: "clic" | "survol" } | null;
  * Un court temps d'attente avant d'ouvrir au survol : le menu ne surgit pas quand la souris ne fait
  * que traverser la navigation. Le même temps vaut pour passer d'une entrée à l'autre ou refermer en
  * passant sur « Accueil » ou « Contact » : la main qui descend en diagonale vers les liens de gauche
- * traverse d'autres entrées sans changer le menu. Quitter l'en-tête referme aussitôt.
+ * traverse d'autres entrées sans changer le menu, et pour quitter l'en-tête : une souris qui frôle le
+ * bord de la feuille ne la referme pas pour la rouvrir (28/12).
  */
 const INTENTION_MS = 120;
 /** après la fermeture, le temps du fondu de sortie (--dur-vif, 0,32 s), avec de la marge */
 const FERMETURE_MS = 600;
+
+/**
+ * La page change sous le voile (PageTransition) : le menu reste en place tant qu'il n'a pas tout
+ * couvert. Refermé dès le clic, il rallumait la page quittée en pleine lumière avant qu'elle ne
+ * disparaisse (vidéo du 28/12).
+ */
+const pageQuiChange = () => document.documentElement.dataset.voile !== undefined;
 
 /** largeur des photos de la vitrine : sept par rangée dès 1440 px, cinq au plus en dessous */
 const VITRINE = { sizes: "(min-width: 90rem) 12vw, 20vw" } as const;
@@ -256,7 +266,7 @@ function Vitrine({ cartes, etapes, titre, onDone }: { cartes: VitrineCarte[]; et
       {cartes.map((c) => (
         <li key={c.href + c.nom}>
           <Link href={c.href} className="site-nav__carte" onClick={onDone}>
-            {c.image ? <Media image={c.image} ratio="portrait" sizes={VITRINE.sizes} eager decorative className="site-nav__photo" /> : null}
+            {c.image ? <Media image={c.image} ratio="portrait" sizes={VITRINE.sizes} eager dejaLa decorative className="site-nav__photo" /> : null}
             <span className="site-nav__nom">{c.nom}</span>
             {c.prix !== undefined ? <Price amount={c.prix} className="site-nav__prix" /> : null}
           </Link>
@@ -320,7 +330,9 @@ export function HeaderBar({ nav, vitrines = [], titres = [] }: { nav: Navigation
   }, []);
   const closeSearch = useCallback(() => setSearchOpen(false), []);
   const closeMenu = useCallback(() => setMenuOpen(false), []);
-  const fermer = useCallback(() => setOuvert(null), []);
+  const fermer = useCallback(() => {
+    if (!pageQuiChange()) setOuvert(null);
+  }, []);
 
   // une nouvelle page referme le menu, la recherche et les menus déroulants (ajustement pendant le rendu)
   const [shownPath, setShownPath] = useState(pathname);
@@ -328,8 +340,14 @@ export function HeaderBar({ nav, vitrines = [], titres = [] }: { nav: Navigation
     setShownPath(pathname);
     setMenuOpen(false);
     setSearchOpen(false);
-    setOuvert(null);
+    fermer();
   }
+  // le voile couvre tout : le menu se referme dessous, d'un coup (styles/layout.css, data-voile)
+  useEffect(() => {
+    const plein = () => flushSync(() => setOuvert(null));
+    window.addEventListener(VOILE_PLEIN, plein);
+    return () => window.removeEventListener(VOILE_PLEIN, plein);
+  }, []);
 
   // « / » ouvre la recherche, comme dans une application
   useEffect(() => {
@@ -462,10 +480,15 @@ export function HeaderBar({ nav, vitrines = [], titres = [] }: { nav: Navigation
         data-ouvert={actif !== null || undefined}
         data-passage={passage || undefined}
         data-fermeture={fermeture || undefined}
+        onPointerEnter={(e) => {
+          if (e.pointerType === "mouse") window.clearTimeout(intention.current);
+        }}
         onPointerLeave={(e) => {
           if (e.pointerType !== "mouse") return;
           window.clearTimeout(intention.current);
-          setOuvert((o) => (o?.par === "survol" ? null : o));
+          intention.current = window.setTimeout(() => {
+            if (!pageQuiChange()) setOuvert((o) => (o?.par === "survol" ? null : o));
+          }, INTENTION_MS);
         }}
       >
         {/* partie haute (tablette et ordinateur, et l'accueil sur téléphone) : le logo entier, centré ;

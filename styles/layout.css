@@ -332,11 +332,12 @@
     }
   }
   .site-nav__list {
+    --ecart: var(--spacing-m);
     height: 100%;
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: var(--spacing-m);
+    gap: var(--ecart);
   }
   /* « Rechercher » : la loupe seule tant que la navigation laisse peu de place à droite (16 px
      jusqu'à 1408 px de large avec le mot, contre 32 px entre deux entrées), le mot seul sur grand
@@ -357,7 +358,7 @@
      et l'icône de compte tiennent dans la place qui reste (demande du 07/12) */
   @media (min-width: 48rem) and (max-width: 63.99rem) {
     .site-nav__list {
-      gap: var(--spacing-s);
+      --ecart: var(--spacing-s);
     }
     .site-header__inner {
       column-gap: var(--spacing-2xs);
@@ -365,7 +366,7 @@
   }
   @media (min-width: 64rem) {
     .site-nav__list {
-      gap: calc(var(--spacing-m) + var(--spacing-3xs)); /* 32 px, l'écart de la maquette */
+      --ecart: calc(var(--spacing-m) + var(--spacing-3xs)); /* 32 px, l'écart de la maquette */
     }
   }
   /* chaque entrée occupe toute la hauteur de la bande : le survol passe de l'entrée à son menu
@@ -374,6 +375,12 @@
     height: 100%;
     display: flex;
     align-items: center;
+  }
+  /* les zones sensibles de deux entrées voisines se touchent (28/12) */
+  .site-nav__item > .link::after {
+    content: "";
+    position: absolute;
+    inset: 0 calc(var(--ecart) / -2);
   }
   /* page en cours (14/12, « plus de traits du tout ») : plus de filet. Dans la navigation de
      l'en-tête, du menu et du pied de page, l'entrée de la page en cours (ou celle qui contient la
@@ -431,22 +438,20 @@
   }
   .site-header[data-ouvert][data-passage] .site-header__feuille {
     transition:
-      height var(--dur-panneau) var(--ease),
+      height var(--dur-vif) var(--ease),
       visibility 0s;
   }
-  /* le voile sur le reste de la page, sous l'en-tête : peint hors de sa boîte (sans hauteur), sinon une
-     page courte, « Cette page n’existe pas », défilait sur 232 px de vide (22/12) */
+  /* le voile sur le reste de la page, sous l'en-tête : fixé à l'écran, il n'allonge jamais une page
+     courte (22/12). Une vraie boîte, jamais une peinture hors de sa boîte : pendant un fondu, Safari
+     ne montrait pas du tout ce qui dépassait, et la page passait d'un coup de clair à sombre à la fin
+     de l'ouverture (vidéo du 28/12) */
   .site-header::after {
     content: "";
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    height: 0;
+    position: fixed;
+    inset: 0;
     z-index: -1;
     pointer-events: none;
-    --voile: color-mix(in oklab, var(--bg) var(--voile-menu), transparent);
-    border-image: linear-gradient(var(--voile), var(--voile)) fill 0 / 0 / 0 0 100vh 0;
+    background-color: color-mix(in oklab, var(--bg) var(--voile-menu), transparent);
     opacity: 0;
     visibility: hidden;
     transition:
@@ -488,7 +493,8 @@
       opacity var(--dur-panneau) var(--ease),
       visibility 0s;
   }
-  /* d'une entrée à l'autre : l'ancien contenu s'efface, puis le nouveau apparaît */
+  /* d'une entrée à l'autre : l'ancien contenu s'efface vite, le nouveau apparaît déjà par-dessous, sans
+     feuille vide entre les deux (28/12) */
   .site-header[data-passage] .site-nav__panneau:not([data-open="true"]) {
     transition:
       opacity calc(var(--dur-vif) / 2) var(--ease),
@@ -496,7 +502,7 @@
   }
   .site-header[data-passage] .site-nav__panneau[data-open="true"] {
     transition:
-      opacity var(--dur-vif) var(--ease) calc(var(--dur-vif) / 2),
+      opacity var(--dur-vif) var(--ease) calc(var(--dur-vif) / 8),
       visibility 0s;
   }
   html:not([data-mode="dark"]) :is(.site-header__feuille, .site-nav__panneau) {
@@ -530,6 +536,13 @@
     align-items: baseline;
     column-gap: var(--spacing-l);
     margin-top: 0;
+  }
+  /* les zones sensibles se touchent : la souris passe d'un lien à l'autre sans jamais les quitter, les
+     voisins ne se rallument pas entre deux (28/12) */
+  .site-nav__panneau[data-seul] .site-nav__sub .link::after {
+    content: "";
+    position: absolute;
+    inset: 0 calc(var(--spacing-l) / -2);
   }
   /* à l'encre, même quand la souris est sur une entrée de la navigation (la règle du survol
      estompe les autres liens de l'en-tête) ; au survol d'un de ces liens, seuls les autres liens du
@@ -573,8 +586,16 @@
     }
   }
   .site-nav__carte {
+    position: relative;
     display: block;
     color: var(--fg);
+  }
+  /* les zones sensibles de deux photos voisines se touchent (28/12) : entre deux photos, plus rien
+     n'était survolé et toute la rangée se rallumait un instant */
+  .site-nav__carte::after {
+    content: "";
+    position: absolute;
+    inset: 0 calc(var(--spacing-xs) / -2);
   }
   .site-nav__nom,
   .site-nav__prix {
@@ -622,16 +643,23 @@
      à l'encre ; les autres photos pâlissent et leurs noms passent au gris taupe. Au survol d'un lien,
      toute la rangée de photos pâlit un peu : le regard reste sur le lien, les autres liens
      s'estompent. Une étape survolée reste à l'encre, les autres passent au gris taupe. Sans souris,
-     rien ne change ; animations apaisées : la photo pâlit sans s'approcher. */
+     rien ne change ; animations apaisées : la photo pâlit sans s'approcher. Jamais de clignotement
+     (28/12) : une photo ne s'allume que si la souris s'y arrête (--attente), et la rangée ne revient
+     au repos qu'après un temps (--attente-retour). */
   @media (hover: hover) {
     .site-nav__photo {
-      transition: opacity var(--dur-vif) var(--ease);
+      transition: opacity var(--dur-vif) var(--ease) var(--attente-retour);
     }
     .site-nav__photo > img {
       transition: scale var(--dur) var(--ease);
     }
     :is(.site-nav__nom, .site-nav__prix, .site-nav__etape) {
-      transition: color var(--dur-vif) var(--ease);
+      transition: color var(--dur-vif) var(--ease) var(--attente-retour);
+    }
+    .site-nav__panneau:has(:is(.site-nav__carte, .site-nav__sub .link, .site-nav__titre):hover) :is(.site-nav__photo, .site-nav__nom, .site-nav__prix),
+    .site-nav__etapes:has(.site-nav__etape:hover) .site-nav__etape,
+    .site-nav__carte:hover .site-nav__photo > img {
+      transition-delay: var(--attente);
     }
     .site-nav__carte:hover .site-nav__photo > img {
       scale: 1.05;
@@ -699,6 +727,18 @@
   }
   .site-header[data-ouvert] .site-nav__list > .site-nav__item > .link[aria-expanded="true"] {
     color: var(--fg);
+  }
+  /* la recherche, le compte et le panier restent en retrait tant que le menu est ouvert : ils
+     s'allumaient et s'éteignaient à chaque passage d'un lien à une photo (28/12) */
+  .site-header[data-ouvert] .site-header__outils .link:not(:hover) {
+    color: var(--fg-estompe);
+  }
+
+  /* page qui change (28/12) : une fois l'écran couvert par le voile du fondu, le menu resté ouvert se
+     referme d'un coup dessous (Menu.tsx, VOILE_PLEIN) ; la nouvelle page se découvre sans lui */
+  html[data-voile="plein"] :is(.site-header, .site-header *),
+  html[data-voile="plein"] .site-header::after {
+    transition: none !important;
   }
 
   /* ============================================================== MENU
@@ -997,7 +1037,10 @@
      s'estompent, comme dans l'en-tête ; plus de soulignement */
   @media (hover: hover) {
     .search__row {
-      transition: color var(--dur-vif) var(--ease);
+      transition: color var(--dur-vif) var(--ease) var(--attente-retour);
+    }
+    .search__list:has(.search__row:hover) .search__row {
+      transition-delay: initial;
     }
     .search__list:has(.search__row:hover) .search__row:not(:hover) {
       color: var(--fg-estompe);
@@ -1181,6 +1224,11 @@
     }
     :is(.site-header, .site-menu, .site-footer):has(:is(.link, .site-menu__entry):hover) :is(.link, .site-menu__entry):not(:hover) {
       color: var(--fg-estompe);
+    }
+    /* pied de page : entre deux liens, le retour attend (28/12) ; dans l'en-tête, dont les couleurs
+       suivent aussi le défilement, ce sont les zones sensibles qui se touchent */
+    .site-footer:not(:has(.link:hover)) .link {
+      transition-delay: var(--attente-retour);
     }
   }
   .site-footer__social-icon {
