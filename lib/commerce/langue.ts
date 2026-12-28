@@ -17,10 +17,11 @@ import "server-only";
 import { shop } from "@/content/settings";
 import { catalogueTranslations } from "@/lib/commerce";
 import { pieceImage, pieceTitle } from "@/lib/commerce/translations";
+import { libelleRemise } from "@/lib/commerce/cart";
 import { fill, type CommerceTexts } from "@/lib/commerce/texts";
 import { getDoc } from "@/lib/edition/read";
 import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n/routing";
-import type { Cart, Order } from "@/lib/commerce/types";
+import type { Cart, Order, Remise } from "@/lib/commerce/types";
 
 type TextesModes = Pick<CommerceTexts["commande"], "modes">;
 
@@ -33,10 +34,14 @@ export function nomDuMode(id: string | undefined, t: TextesModes, repli: string)
   return nom?.trim() ? nom : repli;
 }
 
-/** Le panier dans une langue : nom et photo de chaque pièce. */
-export async function panierEnLangue(cart: Cart, locale: Locale): Promise<Cart> {
-  if (locale === DEFAULT_LOCALE || !cart.lines.length) return cart;
+/** La ligne d'un code promo se récrit dans la langue ; un code d'essai garde son libellé. */
+const remiseEnLangue = (d: Remise, t: CommerceTexts): Remise => (d.promo ? { ...d, label: libelleRemise(t.panier, d.code, d.promo.taux) } : d);
+
+/** Le panier dans une langue : nom et photo de chaque pièce, ligne du code promo. */
+export async function panierEnLangue(panier: Cart, locale: Locale): Promise<Cart> {
+  if (locale === DEFAULT_LOCALE || !panier.lines.length) return panier;
   const doc = await catalogueTranslations(locale);
+  const cart = panier.discount?.promo ? { ...panier, discount: remiseEnLangue(panier.discount, await getDoc<CommerceTexts>("commerce", locale, { plain: true })) } : panier;
   if (!doc) return cart;
   return { ...cart, lines: cart.lines.map((l) => ({ ...l, title: pieceTitle(doc, l.productHandle, l.title), image: pieceImage(doc, l.productHandle, l.image) })) };
 }
@@ -52,8 +57,8 @@ export async function commandeEnLangue(order: Order, locale: Locale): Promise<Or
     lines: order.lines.map((l) => ({ ...l, title: titre(l.handle, l.title) })),
     shipping: { ...order.shipping, method: nomDuMode(modeDeCommande(order.shipping.method), t.commande, order.shipping.method) },
     ...(privilege ? { privilege } : {}),
-    // la ligne du privilège se récrit dans la langue ; un autre code garde son libellé
-    ...(privilege && order.discount ? { discount: { ...order.discount, label: fill(t.commande.privilege.ligne, { piece: privilege.title }) } } : {}),
+    // la ligne du privilège et celle d'un code promo se récrivent dans la langue
+    ...(order.discount ? { discount: privilege ? { ...order.discount, label: fill(t.commande.privilege.ligne, { piece: privilege.title }) } : remiseEnLangue(order.discount, t) } : {}),
   };
 }
 

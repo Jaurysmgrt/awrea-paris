@@ -28,6 +28,12 @@
     "codeAvantage": "Offer code",
     "carteCadeau": "Gift card",
     "codeApplique": "{type}: {code}",
+    "codeLigne": "Code {code}",
+    "codeLigneTaux": "Code {code}, {taux}% off",
+    "codeSansEffet": {
+      "minimum": "The code {code} applies to orders of {minimum} or more.",
+      "fini": "The code {code} is no longer valid."
+    },
     "appliquer": "Apply",
     "sousTotal": "Subtotal",
     "emballage": "Gift wrapping",
@@ -44,6 +50,9 @@
       "quantite": "For more than {n} identical pieces, write to the Maison and we will talk it through together.",
       "piece": "This piece is no longer available.",
       "code": "This code is not valid.",
+      "codeFini": "This code is no longer valid.",
+      "codeMinimum": "This code applies to orders of {minimum} or more.",
+      "codeEssais": "Too many attempts in a short time. Please try again in a few minutes.",
       "carteCadeau": "This gift card is not recognised.",
       "date": "This date is not valid.",
       "dateTot": "Delivery possible from {date}.",
@@ -114,6 +123,12 @@
       "livraisonPays": "This delivery method is not available for this country.",
       "carteRefusee": "Payment declined by the bank (the “declined” test card). Try 4242 4242 4242 4242.",
       "carteIncomplete": "Incomplete card number."
+    },
+    "code": {
+      "misAJour": "The reduction of your code has changed: the total has been updated. Check it before paying.",
+      "fini": "Your code is no longer valid and has been removed from your order. Check the total before paying.",
+      "dejaServi": "This code has already been used with this email address and has been removed from your order. Check the total before paying.",
+      "occupe": "This code is held by another payment. Try again in a few minutes, or remove it from your cart."
     },
     "manquants": {
       "email": "Enter a complete email address, for example name@example.com.",

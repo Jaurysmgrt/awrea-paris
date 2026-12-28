@@ -670,6 +670,78 @@
     font-variant-numeric: tabular-nums;
   }
 
+  /* Codes promo (28/12) : la réduction en grand, le code et ses conditions, puis les gestes */
+  .promo-tete {
+    display: grid;
+    gap: var(--spacing-s);
+    justify-items: start;
+  }
+  .promo-fiche,
+  .promo__texte {
+    --measure: 100%; /* conditions et exemples sur toute la largeur de la carte */
+  }
+  .admin .promo-fiche {
+    width: 100%;
+    max-width: var(--container-prose);
+  }
+  .promo-fiche__code,
+  .promo-fiche__reduction {
+    display: grid;
+    align-items: end;
+    gap: var(--spacing-s);
+  }
+  .promo-fiche__unite {
+    display: flex;
+    gap: var(--spacing-2xs);
+  }
+  .promo-liste {
+    display: grid;
+    gap: var(--spacing-l);
+  }
+  .promo {
+    display: grid;
+    gap: var(--spacing-2xs) var(--spacing-s);
+  }
+  .promo__reduction {
+    font-family: var(--font-display);
+    font-style: var(--font-style-title);
+    font-weight: var(--font-weight-title);
+    font-size: var(--text-step-3);
+    line-height: var(--lh-step-3);
+    white-space: nowrap;
+  }
+  .promo__texte {
+    display: grid;
+    gap: var(--spacing-3xs);
+    min-width: 0;
+  }
+  .promo__code {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing-2xs) var(--spacing-s);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: var(--tracking-snug);
+  }
+  .promo__gestes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--spacing-2xs) var(--spacing-m);
+  }
+  @media (min-width: 48rem) {
+    .promo-fiche__code,
+    .promo-fiche__reduction {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+    .promo {
+      grid-template-columns: var(--spacing-2xl) minmax(0, 1fr);
+    }
+    .promo__gestes:not(.promo-fiche *) {
+      grid-column: 2;
+    }
+  }
+
   .kpis {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));

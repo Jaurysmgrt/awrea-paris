@@ -28,6 +28,12 @@
     "codeAvantage": "Code avantage",
     "carteCadeau": "Carte cadeau",
     "codeApplique": "{type} : {code}",
+    "codeLigne": "Code {code}",
+    "codeLigneTaux": "Code {code}, {taux} %",
+    "codeSansEffet": {
+      "minimum": "Le code {code} s’applique dès {minimum} d’achat.",
+      "fini": "Le code {code} n’est plus valable."
+    },
     "appliquer": "Appliquer",
     "sousTotal": "Sous-total",
     "emballage": "Emballage cadeau",
@@ -44,6 +50,9 @@
       "quantite": "Pour plus de {n} pièces identiques, écrivez à la Maison : nous en parlerons ensemble.",
       "piece": "Cette pièce n’existe plus.",
       "code": "Ce code n’est pas valable.",
+      "codeFini": "Ce code n’est plus valable.",
+      "codeMinimum": "Ce code s’applique dès {minimum} d’achat.",
+      "codeEssais": "Trop d’essais en peu de temps. Merci de réessayer dans quelques minutes.",
       "carteCadeau": "Cette carte cadeau n’est pas reconnue.",
       "date": "Cette date n’est pas valable.",
       "dateTot": "Livraison possible à partir du {date}.",
@@ -114,6 +123,12 @@
       "livraisonPays": "Ce mode de livraison n’est pas disponible pour ce pays.",
       "carteRefusee": "Paiement refusé par la banque (carte de test « refusée »). Essayez 4242 4242 4242 4242.",
       "carteIncomplete": "Numéro de carte incomplet."
+    },
+    "code": {
+      "misAJour": "La réduction de votre code a changé : le total est mis à jour. Vérifiez-le avant de payer.",
+      "fini": "Votre code n’est plus valable, il est retiré de votre commande. Vérifiez le total avant de payer.",
+      "dejaServi": "Ce code a déjà servi avec cette adresse e-mail, il est retiré de votre commande. Vérifiez le total avant de payer.",
+      "occupe": "Ce code est engagé dans un autre paiement. Réessayez dans quelques minutes, ou retirez-le de votre panier."
     },
     "manquants": {
       "email": "Indiquez une adresse e-mail complète, par exemple prenom@exemple.fr.",

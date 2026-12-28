@@ -11,6 +11,9 @@ import { shop } from "@/content/settings";
 import { legalVersions } from "@/content/legal-versions";
 import { getAllProducts } from "./index";
 import { getOrder } from "./orders";
+import { codeAuPanier } from "@/lib/promo";
+import { fill, type CommerceTexts } from "./texts";
+import { getDoc } from "@/lib/edition/read";
 import { boutiqueReelle } from "@/lib/config/boutique";
 import { longestLeadTime, MAX_PER_LINE, overLineLimit } from "./availability";
 import { earliestGiftDate, latestGiftDate } from "./international";
@@ -54,7 +57,7 @@ export type CartAction =
  * valeurs. La route le dit dans la langue de la page (les messages étaient écrits ici, en français,
  * et s'affichaient tels quels sous /en, visite du 08/12).
  */
-export type RefusPanier = "quantite" | "piece" | "code" | "carteCadeau" | "date" | "dateTot" | "dateTard";
+export type RefusPanier = "quantite" | "piece" | "code" | "codeFini" | "codeMinimum" | "carteCadeau" | "date" | "dateTot" | "dateTard";
 export class CartError extends Error {
   readonly cle: RefusPanier;
   readonly valeurs: Record<string, string | number>;
@@ -70,8 +73,9 @@ export class CartError extends Error {
 /** Pièce, taille et couleur d'une référence (les couleurs ont leurs propres références). */
 const findVariant = (products: Product[], variantId: string) => trouverVariante(products, variantId);
 
-export function computeDemoCart(state: DemoState, products: Product[]): Cart {
-  const lines = state.l
+/** Lignes du panier : les pièces encore proposées, à leur prix du catalogue. */
+function lignesDuPanier(state: DemoState, products: Product[]): Cart["lines"] {
+  return state.l
     .map((l) => {
       const found = findVariant(products, l.v);
       if (!found) return null;
@@ -90,15 +94,39 @@ export function computeDemoCart(state: DemoState, products: Product[]): Cart {
       };
     })
     .filter((x): x is NonNullable<typeof x> => Boolean(x));
+}
 
-  const subtotal = lines.reduce((s, l) => s + l.unitPrice * l.quantity, 0);
-  // codes et cartes d'essai : démonstration seulement, jamais sur la boutique réelle
-  const essai = !boutiqueReelle();
-  const rule = essai && state.d ? shop.demoDiscounts.find((d) => d.code === state.d) : undefined;
-  const discountAmount = rule ? (rule.type === "percent" ? Math.round((subtotal * rule.value) / 100) : Math.min(rule.value, subtotal)) : 0;
+const sousTotalDe = (lines: Cart["lines"]) => lines.reduce((s, l) => s + l.unitPrice * l.quantity, 0);
+
+/** Remise du code gardé par le panier : un code de l'Atelier (lib/promo), ou un code d'essai en démonstration. */
+async function remiseDuPanier(code: string | null, subtotal: number): Promise<Pick<Cart, "discount" | "codeSansEffet">> {
+  if (!code || !subtotal) return { discount: null };
+  const r = await codeAuPanier(code, subtotal);
+  if ("montant" in r) {
+    const taux = r.code.type === "pourcentage" ? r.code.valeur : null;
+    const t = (await getDoc<CommerceTexts>("commerce", undefined, { plain: true })).panier;
+    return { discount: { code: r.code.code, amount: r.montant, label: libelleRemise(t, r.code.code, taux), promo: { taux } } };
+  }
+  if (r.refus === "minimum" && r.code?.minimum) return { discount: null, codeSansEffet: { code: r.code.code, raison: "minimum", minimum: r.code.minimum } };
+  if (r.code) return { discount: null, codeSansEffet: { code: r.code.code, raison: "fini" } };
+  // codes d'essai : démonstration seulement, jamais sur la boutique réelle
+  const essai = boutiqueReelle() ? undefined : shop.demoDiscounts.find((d) => d.code === code);
+  if (!essai) return { discount: null };
+  return { discount: { code: essai.code, amount: essai.type === "percent" ? Math.round((subtotal * essai.value) / 100) : Math.min(essai.value, subtotal), label: essai.label } };
+}
+
+/** « Code NOEL, 10 % », ou « Code NOEL » pour un montant (il est écrit en face). */
+export const libelleRemise = (t: Pick<CommerceTexts["panier"], "codeLigne" | "codeLigneTaux">, code: string, taux: number | null) => (taux === null ? fill(t.codeLigne, { code }) : fill(t.codeLigneTaux, { code, taux }));
+
+async function computeDemoCart(state: DemoState, products: Product[]): Promise<Cart> {
+  const lines = lignesDuPanier(state, products);
+  const subtotal = sousTotalDe(lines);
+  const remise = await remiseDuPanier(state.d, subtotal);
+  const discountAmount = remise.discount?.amount ?? 0;
   const wrap = state.w && lines.length > 0 ? shop.giftWrapPrice : 0;
   const afterDiscount = subtotal - discountAmount + wrap;
-  const card = essai && state.g ? shop.demoGiftCards.find((g) => g.code === state.g) : undefined;
+  // cartes cadeaux d'essai : démonstration seulement, jamais sur la boutique réelle
+  const card = !boutiqueReelle() && state.g ? shop.demoGiftCards.find((g) => g.code === state.g) : undefined;
   const giftAmount = card ? Math.min(card.balance, afterDiscount) : 0;
   const shippingEstimate = lines.length === 0 ? null : subtotal - discountAmount >= shop.freeShippingThreshold ? 0 : null;
 
@@ -106,7 +134,7 @@ export function computeDemoCart(state: DemoState, products: Product[]): Cart {
     id: "demo",
     lines,
     subtotal,
-    discount: rule ? { code: rule.code, amount: discountAmount, label: rule.label } : null,
+    ...remise,
     giftCard: card ? { code: card.code, amount: giftAmount } : null,
     gift: { wrap: state.w, message: state.m, hidePrices: state.h ?? true, deliveryDate: state.dd ?? null },
     giftWrapPrice: shop.giftWrapPrice,
@@ -165,13 +193,20 @@ async function demoApply(state: DemoState, action: CartAction): Promise<DemoStat
       s.l = s.l.filter((l) => l.v !== action.lineId);
       break;
     case "discount": {
-      const code = action.code.trim().toUpperCase();
-      if (!code) {
+      if (!action.code.trim()) {
         s.d = null;
         break;
       }
-      if (boutiqueReelle() || !shop.demoDiscounts.some((d) => d.code === code)) throw new CartError("code");
-      s.d = code;
+      const r = await codeAuPanier(action.code, sousTotalDe(lignesDuPanier(s, products)));
+      if ("montant" in r) {
+        s.d = r.code.code;
+        break;
+      }
+      if (r.refus === "minimum") throw new CartError("codeMinimum", { minimum: r.code?.minimum ?? 0 });
+      if (r.refus !== "inconnu") throw new CartError("codeFini");
+      const essai = action.code.trim().toUpperCase();
+      if (r.code || boutiqueReelle() || !shop.demoDiscounts.some((d) => d.code === essai)) throw new CartError("code");
+      s.d = essai;
       break;
     }
     case "giftCard": {
@@ -229,6 +264,12 @@ export async function applyCartAction(action: CartAction): Promise<Cart> {
   const next = await demoApply(await etatCourant(jar.get(CART_COOKIE)?.value), action);
   jar.set(CART_COOKIE, serialize(next), OPTIONS_COOKIE);
   return computeDemoCart(next, await getAllProducts());
+}
+
+/** Retire le code du panier (la commande vient de le refuser pour cette cliente). */
+export async function oublierCode(): Promise<void> {
+  const jar = await cookies();
+  jar.set(CART_COOKIE, serialize({ ...parseState(jar.get(CART_COOKIE)?.value), d: null }), OPTIONS_COOKIE);
 }
 
 /** Note sur le panier la commande ouverte pour lui (route de commande, paiement Stripe). */

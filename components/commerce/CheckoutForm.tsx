@@ -64,7 +64,7 @@ export function CheckoutForm({ paiement = "essai", stripeTest = false }: { paiem
   const p = texts.panier;
   const f = t.champs;
   const tc = useTexts<CatalogueTexts>("catalogue");
-  const { cart } = useCart();
+  const { cart, recharger } = useCart();
   const router = useRouter();
   const localize = useLocalize();
   const [country, setCountry] = useState("FR");
@@ -282,6 +282,7 @@ export function CheckoutForm({ paiement = "essai", stripeTest = false }: { paiem
       acceptTerms: form.get("terms") === "on",
       source: readSource(),
       privilegeAffiche: privilege.remise?.montant ?? 0,
+      remiseAffichee: cart?.discount?.amount ?? 0,
       langue: locale === "en" ? "en" : "fr",
     };
     if (rate?.relay && !relayId) {
@@ -296,6 +297,8 @@ export function CheckoutForm({ paiement = "essai", stripeTest = false }: { paiem
       setError(j.error ?? t.erreur);
       // privilège refusé par la commande (déjà utilisé, engagé ailleurs) : le récapitulatif se met à jour
       if (j.privilege) privilege.reverifier();
+      // code promo refusé ou changé : le panier se relit, le récapitulatif montre le nouveau total
+      if (j.panier) await recharger();
       return;
     }
     // Stripe : la cliente règle sur la page sécurisée de Stripe, puis revient sur la confirmation

@@ -442,6 +442,10 @@
   .cart-code__field {
     flex: 1;
   }
+  /* code en place et « Retirer » : sur la même ligne */
+  p.cart-code {
+    align-items: center;
+  }
 
   /* ================================================================ TOTAUX */
   .totals {
