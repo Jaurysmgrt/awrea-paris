@@ -369,6 +369,7 @@ seulement, son paragraphe « savoir-faire » mis en place, « Toutes les collect
   espace au-delà de 2. Le testeur homogénéité mesure maintenant ces espaces lui-même.
 
 ## Maintenance quotidienne
+- 2027-01-01 — 2 contrôle(s) en échec que l'agent n'a pas pu corriger seul : votre attention est requise. (Écriture des pages en ligne ; Textes des agents et de l'assistante (à relire dans l'Atelier)) — https://github.com/Jaurysmgrt/awrea-paris/actions/runs/53128024410
 - 2026-12-31 — 2 contrôle(s) en échec que l'agent n'a pas pu corriger seul : votre attention est requise. (Écriture des pages en ligne ; Textes des agents et de l'assistante (à relire dans l'Atelier)) — https://github.com/Jaurysmgrt/awrea-paris/actions/runs/52947997426
 - 2026-12-30 — 2 contrôle(s) en échec que l'agent n'a pas pu corriger seul : votre attention est requise. (Écriture des pages en ligne ; Textes des agents et de l'assistante (à relire dans l'Atelier)) — https://github.com/Jaurysmgrt/awrea-paris/actions/runs/52730886909
 - 2026-12-29 — 2 contrôle(s) en échec que l'agent n'a pas pu corriger seul : votre attention est requise. (Écriture des pages en ligne ; Textes des agents et de l'assistante (à relire dans l'Atelier)) — https://github.com/Jaurysmgrt/awrea-paris/actions/runs/52502992498
